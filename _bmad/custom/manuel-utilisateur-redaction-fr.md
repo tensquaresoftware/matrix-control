@@ -86,6 +86,7 @@ Référence de style pour l’intro d’installation (à conserver / imiter) :
 | **`SETTINGS…`** | « Settings » sans libellé UI (sauf citation exacte d’un message anglais) |
 | **`INTERNAL PATCHES`** / **`COMPUTER PATCHES`** | « Internal Patches » / « Computer Patches » en Title Case hors backticks |
 | Affirmation directe (« changez via… », « le Matrix-Control propose… ») | Hedges flous : « surtout », « en général », « idéalement », « dans la mesure du possible », « un peu » — ils laissent croire à une autre voie non dite |
+| Phrases construites (sujet, verbe, explication) pour les gestes importants | Style télégraphique : `X : Y`, piles `A → B → C`, listes de libellés sans phrase porteuse |
 | **bus de modulation** | « ligne » de modulation |
 | Titres de section : **verbe d’action** quand c’est naturel, sinon formulation claire ; **éviter** les parenthèses finales « d’appoint » | Titres du type *… (version plugin)*, *En haut (HEADER)*, *Parcourir (BROWSER)* |
 | Exception — H2 avec rappel GUI en **MAJUSCULES** entre parenthèses : uniquement les titres déjà validés (*GETTING STARTED*, *PATCH EDIT*, *MATRIX MODULATION*, *INTERNAL PATCHES*, *BANK UTILITY*, *COMPUTER PATCHES*, *PATCH MUTATOR*, *MASTER EDIT*, *SETTINGS*) | Étendre ce motif à d’autres H2 / H3 « pour coller un libellé » |
