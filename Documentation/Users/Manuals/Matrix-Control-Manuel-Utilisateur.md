@@ -680,7 +680,7 @@ L’onglet **`GETTING STARTED`** contient la ligne `SETUP WIZARD`, pour contrôl
 
 L’onglet **`AUDIO`** n’apparaît qu’en **application autonome**. Il permet de choisir l’interface et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (libellés `SYNTH FROM`), la fréquence d’échantillonnage et la taille de buffer. Selon votre machine, ASIO (Windows) ou JACK (Linux) peuvent apparaître dans la liste des pilotes. Ces réglages sont mémorisés au prochain lancement — voir [Ce qui est mémorisé d’une session à l’autre](#ce-qui-est-mémorisé-dune-session-à-lautre) (§17).
 
-**`PATCH`** regroupe l’affichage des noms, l’avertissement de patch non sauvé, et le modèle `INIT` du patch. **`MASTER`** regroupe les utilitaires Master et le modèle `INIT` du Master — détail dans la sous-section suivante.
+**`PATCH`** regroupe l’affichage des noms, l’avertissement de patch non sauvé, et le modèle `INIT` du patch. **`MASTER`** regroupe les utilitaires Master et le modèle `INIT` du Master — détail ci-dessous.
 
 **`PATCH MUTATOR`** propose l’avertissement avant suppression dans l’historique (`DELETE WARNING`) et le compactage de cet historique (`MUTATION HISTORY`, bouton `DEFRAG`). **`SUPPORT`** donne accès aux journaux de diagnostic (`DIAGNOSTIC LOGGING`, `OPEN LOG FOLDER`).
 
@@ -690,11 +690,7 @@ Dans `MIDI & DEVICE`, la liste **`EPROM TYPE`** indique quelle mémoire / firmwa
 
 L’édition SysEx est **plus fluide** avec une EPROM alternative (par ex. TaunTek) qu’avec une EPROM d’usine : moins de ralentissements ou de blocages lors des échanges. Le Matrix-Control fonctionne aussi en `FACTORY` ; choisissez la valeur qui correspond à votre machine. Le remplacement d’EPROM est une opération technique (risque électrique) — consultez la documentation du fabricant de l’EPROM si vous envisagez une mise à jour matérielle.
 
-## Affichage, modèles et utilitaires Master
-
-Les onglets **`PATCH`** et **`MASTER`** rassemblent des réglages qui touchent le quotidien de l’édition : comment les noms s’affichent, quand le Matrix-Control vous prévient avant de quitter un patch modifié, quels modèles servent de point de départ pour `INIT`, et comment charger ou sauver un Master.
-
-### Noms affichés
+## Noms affichés
 
 Dans l’onglet **`PATCH`**, la liste **`MATRIX-1000 PATCHES`** choisit comment afficher le nom d’un patch chargé depuis la mémoire du synthé. Elle concerne le **Matrix-1000** ; sur Matrix-6/6R, ce réglage ne s’applique pas.
 
@@ -713,7 +709,7 @@ La liste **`COMPUTER PATCHES`** concerne les fichiers sur le disque, lorsque le 
 
 Le lien entre nom de patch et nom de fichier est détaillé à la [section PATCH NAME](#patch-name).
 
-### Avertissement de patch non sauvé
+## Avertissement de patch non sauvé
 
 **`UNSAVED STATE`** contrôle la boîte `Unsaved patch` qui peut apparaître quand vous changez de patch ou de banque alors que des modifications ne sont pas encore enregistrées — voir aussi [section 10](#10-gérer-les-patches-dans-le-synthé-internal-patches).
 
@@ -722,7 +718,7 @@ Le lien entre nom de patch et nom de fichier est détaillé à la [section PATCH
 | `ALWAYS WARN` | (défaut) Affiche la boîte avant de basculer |
 | `NEVER WARN` | Bascule sans demander ; les modifications non enregistrées sont perdues |
 
-### Modèles INIT
+## Modèles INIT
 
 Chaque ligne **`INIT TEMPLATE`** — dans l’onglet **`PATCH`** pour le patch, dans l’onglet **`MASTER`** pour le Master — propose `SAVE AS INIT` et `DELETE`.
 
@@ -732,7 +728,7 @@ Chaque ligne **`INIT TEMPLATE`** — dans l’onglet **`PATCH`** pour le patch, 
 
 Ces fichiers modèles vivent dans un dossier fixe géré par l’application. Utilisez les boutons de `SETTINGS…` plutôt que d’éditer à la main les fichiers dans le Finder ou l’Explorateur Windows.
 
-### Utilitaires Master
+## Utilitaires Master
 
 Dans l’onglet **`MASTER`**, la ligne **`UTILITY`** propose :
 
