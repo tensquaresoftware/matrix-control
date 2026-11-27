@@ -680,6 +680,10 @@ L’onglet **`GETTING STARTED`** contient la ligne `SETUP WIZARD`, pour contrôl
 
 L’onglet **`AUDIO`** n’apparaît qu’en **application autonome**. Il permet de choisir l’interface et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (libellés `SYNTH FROM`), la fréquence d’échantillonnage et la taille de buffer. Selon votre machine, ASIO (Windows) ou JACK (Linux) peuvent apparaître dans la liste des pilotes.
 
+**`PATCH`** regroupe l’affichage des noms, l’avertissement de patch non sauvé, et le modèle `INIT` du patch. **`MASTER`** regroupe les utilitaires Master et le modèle `INIT` du Master — détail dans la sous-section suivante.
+
+**`PATCH MUTATOR`** propose l’avertissement avant suppression dans l’historique (`DELETE WARNING`) et le compactage de cet historique (`MUTATION HISTORY`, bouton `DEFRAG`). **`SUPPORT`** donne accès aux journaux de diagnostic (`DIAGNOSTIC LOGGING`, `OPEN LOG FOLDER`).
+
 ## Type d’EPROM
 
 Dans `MIDI & DEVICE`, la liste **`EPROM TYPE`** indique quelle mémoire / firmware équipe votre Matrix — d’usine (`FACTORY`) ou alternative (`GLIGLI`, `TAUNTEK`, `UNTERGEEK`…). Quand le synthé est reconnu, le Matrix-Control propose la valeur adaptée. Si vous ouvrez la liste, une étoile ` *` marque cette suggestion : vous pouvez la confirmer ou en choisir une autre.
@@ -688,7 +692,57 @@ L’édition SysEx est **plus fluide** avec une EPROM alternative (par ex. TaunT
 
 ## Affichage, modèles et utilitaires Master
 
-D’autres réglages utiles figurent aussi dans `SETTINGS…` : l’affichage des noms de patches (`MATRIX-1000 PATCHES`, `COMPUTER PATCHES`), l’avertissement de patch non sauvé (`UNSAVED STATE`), les modèles `INIT` pour le patch et le Master (`SAVE AS INIT` / `DELETE`), et les utilitaires Master (`LOAD` / `SAVE AS` / `INIT`). Utilisez ces boutons plutôt que d’éditer à la main les fichiers modèles dans le Finder.
+Les onglets **`PATCH`** et **`MASTER`** rassemblent des réglages qui touchent le quotidien de l’édition : comment les noms s’affichent, quand le Matrix-Control vous prévient avant de quitter un patch modifié, quels modèles servent de point de départ pour `INIT`, et comment charger ou sauver un Master.
+
+### Noms affichés
+
+Dans l’onglet **`PATCH`**, la liste **`MATRIX-1000 PATCHES`** choisit comment afficher le nom d’un patch chargé depuis la mémoire du synthé. Elle concerne le **Matrix-1000** ; sur Matrix-6/6R, ce réglage ne s’applique pas.
+
+| Option | Effet |
+|--------|--------|
+| `DISPLAY MUSICAL NAMES` | (défaut) Privilégie un nom musical / d’usine quand il est disponible — utile sur les banques ROM 2–9 |
+| `DISPLAY HARDWARE NAMES` | Montre le nom tel qu’il est côté machine, ou un libellé du type `B0-P05` s’il n’y a pas de nom utilisable |
+
+La liste **`COMPUTER PATCHES`** concerne les fichiers sur le disque, lorsque le nom stocké dans le fichier et le nom du fichier ne correspondent pas :
+
+| Option | Effet |
+|--------|--------|
+| `DISPLAY SYSEX NAMES` | (défaut) Conserve le nom interne du patch (celui décodé depuis le fichier) |
+| `DISPLAY FILE NAMES` | Affiche un nom calqué sur le nom du fichier |
+| `ASK ONCE PER LOAD` | Demande à chaque chargement concerné lequel des deux noms utiliser |
+
+Le lien entre nom de patch et nom de fichier est détaillé à la [section PATCH NAME](#patch-name).
+
+### Avertissement de patch non sauvé
+
+**`UNSAVED STATE`** contrôle la boîte `Unsaved patch` qui peut apparaître quand vous changez de patch ou de banque alors que des modifications ne sont pas encore enregistrées — voir aussi [section 10](#10-gérer-les-patches-dans-le-synthé-internal-patches).
+
+| Option | Effet |
+|--------|--------|
+| `ALWAYS WARN` | (défaut) Affiche la boîte avant de basculer |
+| `NEVER WARN` | Bascule sans demander ; les modifications non enregistrées sont perdues |
+
+### Modèles INIT
+
+Chaque ligne **`INIT TEMPLATE`** — dans l’onglet **`PATCH`** pour le patch, dans l’onglet **`MASTER`** pour le Master — propose `SAVE AS INIT` et `DELETE`.
+
+`SAVE AS INIT` enregistre le patch ou le Master courant comme modèle système. Ensuite, un `INIT` (dans `INTERNAL PATCHES`, ou via `UTILITY` → `INIT` pour le Master) repart de ce modèle plutôt que des valeurs d’usine intégrées. Après un `INIT` de patch, l’afficheur montre le libellé provisoire `* INIT *` — voir [Nom de patch initialisé](#nom-de-patch-initialisé).
+
+`DELETE` retire le modèle personnalisé : le prochain `INIT` reprend alors les valeurs par défaut du Matrix-Control. Le bouton n’est actif que si un modèle a déjà été enregistré.
+
+Ces fichiers modèles vivent dans un dossier fixe géré par l’application. Utilisez les boutons de `SETTINGS…` plutôt que d’éditer à la main les fichiers dans le Finder ou l’Explorateur Windows.
+
+### Utilitaires Master
+
+Dans l’onglet **`MASTER`**, la ligne **`UTILITY`** propose :
+
+| Bouton | Action |
+|--------|--------|
+| `LOAD` | Charge un fichier Master (`.syx` ou `.m1km`) |
+| `SAVE AS` | Enregistre le Master courant dans un fichier |
+| `INIT` | Réinitialise **tous** les modules Master à partir du modèle (confirmation `RESET ALL MASTER MODULES?`) |
+
+Pour un fichier `.m1km` qui contient aussi des données Groupes / cascade, `LOAD` peut proposer `MASTER SETTINGS ONLY`, `FULL MASTER` ou `CANCEL` — détail à la [section Groupes](#groupes-matrix-1000).
 
 ## Persistance des ports MIDI
 
@@ -699,7 +753,7 @@ Le Matrix-Control mémorise les ports choisis et tente de les rouvrir au prochai
 En **application autonome**, le Matrix-Control mémorise l’interface choisie, les canaux d’écoute (`SYNTH FROM`), la fréquence d’échantillonnage, la taille de buffer et le `INPUT GAIN`. Au prochain lancement, si la même interface est disponible, il rouvre ces réglages. Si l’interface est absente (éteinte ou débranchée), aucune entrée / sortie n’est ouverte à sa place ; dès que vous la resélectionnez dans `SETTINGS…` → `AUDIO`, les réglages associés sont rétablis.
 
 > **Capture d’écran — À placer ici**  
-> *Légende :* Onglets `SETTINGS…` (`GETTING STARTED`, `USER INTERFACE`, `MIDI & DEVICE`, `AUDIO`…).
+> *Légende :* Onglets `SETTINGS…` (`GETTING STARTED`, `USER INTERFACE`, `MIDI & DEVICE`, `AUDIO`, `PATCH`, `MASTER`…).
 
 # 17. Utiliser l’application autonome et la version plugin
 
