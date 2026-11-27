@@ -272,7 +272,7 @@ Vous réglerez ces ports dans l’assistant `GETTING STARTED` ([section 7](#7-pr
 
 Dans le bandeau du haut (`HEADER`), le groupe `MIDI` comporte des **LEDs** `FROM SYNTH`, `TO SYNTH` et `FROM KEYBOARD` qui clignotent lorsque des messages MIDI circulent. Les mêmes voyants se retrouvent dans `SETTINGS…` → `MIDI & DEVICE` : ils aident à sélectionner les bons ports. Quand le Matrix-Control interroge le synthé à intervalle régulier et que celui-ci répond, ou lorsque vous jouez sur le clavier MIDI, le clignotement des LEDs confirme que les ports choisis correspondent au matériel branché.
 
-Dès que les ports sont ouverts, le Matrix-Control demande au synthé de s’identifier : le badge `DEVICE` (bas à droite) affiche alors le modèle détecté. Les ports choisis sont mémorisés d’une session à l’autre — voir [Ce qui est mémorisé d’une session à l’autre](#ce-qui-est-mémorisé-dune-session-à-lautre).
+Dès que les ports sont ouverts, le Matrix-Control demande au synthé de s’identifier : le badge `DEVICE` (bas à droite) affiche alors le modèle détecté. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 17](#17-utiliser-lapplication-autonome-et-la-version-plugin).
 
 ## Utiliser plusieurs instances
 
@@ -676,9 +676,9 @@ L’onglet **`GETTING STARTED`** contient la ligne `SETUP WIZARD`, pour contrôl
 
 **`USER INTERFACE`** regroupe la taille de fenêtre (`UI SCALE`), l’apparence (`SKIN`), et les options d’aide à l’écran (`INFO MESSAGE`, `CONTEXTUAL HELP`).
 
-**`MIDI & DEVICE`** sert à choisir les ports `SYNTH FROM` / `SYNTH TO`, le clavier maître (`KEYBOARD FROM` en application autonome), le badge `DEVICE`, et le type d’EPROM (`EPROM TYPE`). Dans la version plugin seulement, vous y trouvez aussi `HARDWARE LATENCY`. Les ports choisis sont mémorisés d’une session à l’autre — voir [Ce qui est mémorisé d’une session à l’autre](#ce-qui-est-mémorisé-dune-session-à-lautre) (§17).
+**`MIDI & DEVICE`** sert à choisir les ports `SYNTH FROM` / `SYNTH TO`, le clavier maître (`KEYBOARD FROM` en application autonome), le badge `DEVICE`, et le type d’EPROM (`EPROM TYPE`). Dans la version plugin seulement, vous y trouvez aussi `HARDWARE LATENCY`. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 17](#17-utiliser-lapplication-autonome-et-la-version-plugin).
 
-L’onglet **`AUDIO`** n’apparaît qu’en **application autonome**. Il permet de choisir l’interface et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (libellés `SYNTH FROM`), la fréquence d’échantillonnage et la taille de buffer. Selon votre machine, ASIO (Windows) ou JACK (Linux) peuvent apparaître dans la liste des pilotes. Ces réglages sont mémorisés au prochain lancement — voir [Ce qui est mémorisé d’une session à l’autre](#ce-qui-est-mémorisé-dune-session-à-lautre) (§17).
+L’onglet **`AUDIO`** n’apparaît qu’en **application autonome**. Il permet de choisir l’interface et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (libellés `SYNTH FROM`), la fréquence d’échantillonnage et la taille de buffer. Selon votre machine, ASIO (Windows) ou JACK (Linux) peuvent apparaître dans la liste des pilotes. Ces réglages sont mémorisés au prochain lancement — voir [Mémorisation des réglages dans l'application autonome](#mémorisation-des-réglages-dans-lapplication-autonome) (§17).
 
 **`PATCH`** regroupe l’affichage des noms, l’avertissement de patch non sauvé, et le modèle `INIT` du patch. **`MASTER`** regroupe les utilitaires Master et le modèle `INIT` du Master — détail ci-dessous.
 
@@ -757,11 +757,15 @@ Le Matrix-Control s’utilise de deux façons : en **application autonome**, ou 
 | `INPUT GAIN` / monitoring bandeau | Visibles | Masqués |
 | `HARDWARE LATENCY` | Masqué | Visible (`SETTINGS…` → `MIDI & DEVICE`) |
 
-## Ce qui est mémorisé d’une session à l’autre
-
 Le Matrix-Control mémorise surtout **comment** vous travaillez (ports, préférences, apparence) — pas le patch affiché à l’écran. **Où** cela est stocké dépend de la version. Les ports et le type d’EPROM se choisissent dans `SETTINGS…` → `MIDI & DEVICE` — voir [section 16](#16-régler-les-préférences-settings).
 
-### Version plugin — avec le projet du DAW
+## Mémorisation des réglages dans l'application autonome
+
+Au prochain démarrage, le Matrix-Control retrouve les ports MIDI (même logique de réouverture et d’identification `DEVICE`), l’apparence et la taille de fenêtre, et les autres préférences de `SETTINGS…`.
+
+Il mémorise aussi les **réglages audio** : interface, canaux d’écoute (`SYNTH FROM`), fréquence d’échantillonnage, taille de buffer et `INPUT GAIN`. Si l’interface mémorisée est absente (éteinte ou débranchée), aucune entrée / sortie n’est ouverte à sa place ; dès que vous la resélectionnez dans `SETTINGS…` → `AUDIO`, les réglages associés sont rétablis.
+
+## Mémorisation des réglages dans le plugin
 
 Quand vous enregistrez le projet de votre DAW (Ableton Live, Logic Pro, Bitwig, Cubase, Reaper…), le Matrix-Control y joint ses réglages de session. À la réouverture de ce projet, vous retrouvez notamment :
 
@@ -774,13 +778,7 @@ Chaque instance de plugin dans un projet a son propre état : deux pistes Matrix
 
 L’audio de session, lui, reste du ressort du DAW : pas d’onglet `AUDIO` ni de mémorisation audio côté Matrix-Control.
 
-### Application autonome — d’un lancement à l’autre
-
-Au prochain démarrage, le Matrix-Control retrouve les ports MIDI (même logique de réouverture et d’identification `DEVICE`), l’apparence et la taille de fenêtre, et les autres préférences de `SETTINGS…`.
-
-Il mémorise aussi les **réglages audio** : interface, canaux d’écoute (`SYNTH FROM`), fréquence d’échantillonnage, taille de buffer et `INPUT GAIN`. Si l’interface mémorisée est absente (éteinte ou débranchée), aucune entrée / sortie n’est ouverte à sa place ; dès que vous la resélectionnez dans `SETTINGS…` → `AUDIO`, les réglages associés sont rétablis.
-
-### Ce qui ne revient pas automatiquement
+## Ce qui ne revient pas automatiquement
 
 Ni le projet DAW ni le prochain lancement de l’application autonome ne restaurent le **patch tel que vous l’aviez sous les yeux**. Dès que les ports MIDI sont de nouveau ouverts, l’éditeur se **resynchronise avec le patch courant du synthé**. L’historique du `PATCH MUTATOR` et l’état Compare repartent aussi à zéro à la fermeture.
 
