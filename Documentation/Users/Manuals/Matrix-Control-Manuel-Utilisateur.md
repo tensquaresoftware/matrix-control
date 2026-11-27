@@ -383,22 +383,24 @@ Pour le relancer, ou pour empêcher qu’il s’ouvre tout seul au démarrage, o
 
 Dès que le synthé est détecté, le patch courant de la machine apparaît ici. Pour en charger un autre depuis la mémoire du synthé ou depuis un fichier, utilisez `INTERNAL PATCHES` et `COMPUTER PATCHES` — voir [section 10](#10-gérer-les-patches-dans-le-synthé-internal-patches) et [section 12](#12-gérer-les-patches-dans-lordinateur-computer-patches).
 
-## Undo / Redo
+## Modules de synthèse
 
-| Action | Raccourci clavier macOS | Raccourci clavier Windows / Linux |
-|--------|-------|-----------------|
-| Annuler la dernière opération | ⌘Z | Ctrl+Z |
-| Rétablir l'opération annulée | ⌘⇧Z | Ctrl+Shift+Z |
+`PATCH EDIT` regroupe les briques classiques de la synthèse Oberheim. Les libellés à l’écran sont en anglais ; le [lexique](#lexique) précise les sigles.
 
-Ces raccourcis concernent les **réglages** du Patch, du Master et de la matrice de modulation. Ils ne remplacent ni l’historique du `PATCH MUTATOR`, ni le bouton `C` (Compare) — voir [section 13](#13-créer-des-variations-de-patch-patch-mutator).
+Les modules **`DCO 1`** et **`DCO 2`** sont les oscillateurs : ils produisent les formes d’onde de base du patch. `SYNC` n’existe que sur `DCO 1` ; `DETUNE` et `NOISE` sont propres à `DCO 2`.
 
-En pratique, une **étape** d’annulation correspond à **un geste d’édition**, pas à chaque valeur intermédiaire. Par exemple : faire glisser un curseur du début à la fin, dessiner un segment d’enveloppe ou du Track Generator, cliquer `I` / `P` sur un module, ou réordonner un bus de Matrix Modulation — tout cela compte comme **une** seule étape. Un ⌘Z / Ctrl+Z ramène donc le réglage à l’état d’**avant** ce geste, et non à chaque cran du mouvement.
+**`VCF/VCA`** réunit le filtre (qui sculpte le timbre) et le volume. Le curseur `DCO 2 | DCO 1 MIX` dose le mélange entre les deux oscillateurs.
 
-Ce choix est volontaire. Annuler chaque micro-changement enverrait au synthé une avalanche de messages SysEx : les Matrix supportent mal ce flot dense (latences, saccades, voire blocages). Regrouper par geste limite ce trafic et rend l’annulation plus naturelle — revenir sur « le réglage que je viens de faire », plutôt que de défaire un curseur cran par cran.
+**`FM/TRACK`** combine la modulation de fréquence du filtre et le Track Generator — une courbe à cinq points qui remodelle une source de modulation (voir [lexique](#track-generator)). L’afficheur du Track Generator se dessine à la souris.
 
-En revanche, si vous chargez un autre patch, importez une banque, collez un patch complet, ou lancez `MUTATE` / `RETRY`, l’historique d’annulation repart à zéro : vous ne pourrez plus revenir aux réglages d’avant ce geste.
+**`RAMP/PORTAMENTO`** regroupe les rampes, le glissando de hauteur entre les notes, et le mode clavier.
 
-`STORE`, `SAVE` / `SAVE AS`, l’import / export de banque et le simple changement de patch avec `<` / `>` ne s’annulent pas non plus avec ⌘Z / Ctrl+Z. Pour conserver un travail important, enregistrez-le (`STORE` ou `SAVE` / `SAVE AS`), ou utilisez Compare dans le `PATCH MUTATOR`.
+Les enveloppes **`ENV 1`**, **`ENV 2`** et **`ENV 3`** façonnent l’évolution du son dans le temps (attaque, decay, sustain, release…). Leurs afficheurs se dessinent aussi à la souris.
+
+Enfin, **`LFO 1`** et **`LFO 2`** sont des oscillateurs basse fréquence : ils animent automatiquement la hauteur, le filtre, l’amplitude, et d’autres destinations selon ce que vous branchez.
+
+> **Capture d’écran — À placer ici**  
+> *Légende :* Section `PATCH EDIT` avec les modules DCO, `VCF/VCA` (curseur `DCO 2 | DCO 1 MIX`), et un afficheur d’enveloppe éditable.
 
 ## Boutons `I` / `C` / `P`
 
@@ -434,24 +436,22 @@ Ce libellé de 8 caractères et le **nom du fichier** `.syx` sur le disque sont 
 
 Après un `INIT`, l’afficheur montre le libellé provisoire `* INIT *`. Ce n’est pas un vrai nom de patch : tant qu’il est affiché, `STORE` comme `SAVE` / `SAVE AS` vous demandent d’abord de le remplacer dans `PATCH NAME` (double-clic). `SAVE AS` ne permet pas de contourner cette étape en choisissant seulement un nom de fichier — le message en bas de fenêtre le rappelle. Une fois un nom valide saisi, vous pouvez enregistrer dans le synthé ou sur le disque. Pour un fichier `.m1kp`, le nom affiché vient du nom de fichier — voir [section 12](#12-gérer-les-patches-dans-lordinateur-computer-patches) et [formats de fichiers](#formats-de-fichiers).
 
-## Modules de synthèse
+## Undo / Redo
 
-`PATCH EDIT` regroupe les briques classiques de la synthèse Oberheim. Les libellés à l’écran sont en anglais ; le [lexique](#lexique) précise les sigles.
+| Action | Raccourci clavier macOS | Raccourci clavier Windows / Linux |
+|--------|-------|-----------------|
+| Annuler la dernière opération | ⌘Z | Ctrl+Z |
+| Rétablir l'opération annulée | ⌘⇧Z | Ctrl+Shift+Z |
 
-Les modules **`DCO 1`** et **`DCO 2`** sont les oscillateurs : ils produisent les formes d’onde de base du patch. `SYNC` n’existe que sur `DCO 1` ; `DETUNE` et `NOISE` sont propres à `DCO 2`.
+Ces raccourcis concernent les **réglages** du Patch, du Master et de la matrice de modulation. Ils ne remplacent ni l’historique du `PATCH MUTATOR`, ni le bouton `C` (Compare) — voir [section 13](#13-créer-des-variations-de-patch-patch-mutator).
 
-**`VCF/VCA`** réunit le filtre (qui sculpte le timbre) et le volume. Le curseur `DCO 2 | DCO 1 MIX` dose le mélange entre les deux oscillateurs.
+En pratique, une **étape** d’annulation correspond à **un geste d’édition**, pas à chaque valeur intermédiaire. Par exemple : faire glisser un curseur du début à la fin, dessiner un segment d’enveloppe ou du Track Generator, cliquer `I` / `P` sur un module, ou réordonner un bus de Matrix Modulation — tout cela compte comme **une** seule étape. Un ⌘Z / Ctrl+Z ramène donc le réglage à l’état d’**avant** ce geste, et non à chaque cran du mouvement.
 
-**`FM/TRACK`** combine la modulation de fréquence du filtre et le Track Generator — une courbe à cinq points qui remodelle une source de modulation (voir [lexique](#track-generator)). L’afficheur du Track Generator se dessine à la souris.
+Ce choix est volontaire. Annuler chaque micro-changement enverrait au synthé une avalanche de messages SysEx : les Matrix supportent mal ce flot dense (latences, saccades, voire blocages). Regrouper par geste limite ce trafic et rend l’annulation plus naturelle — revenir sur « le réglage que je viens de faire », plutôt que de défaire un curseur cran par cran.
 
-**`RAMP/PORTAMENTO`** regroupe les rampes, le glissando de hauteur entre les notes, et le mode clavier.
+En revanche, si vous chargez un autre patch, importez une banque, collez un patch complet, ou lancez `MUTATE` / `RETRY`, l’historique d’annulation repart à zéro : vous ne pourrez plus revenir aux réglages d’avant ce geste.
 
-Les enveloppes **`ENV 1`**, **`ENV 2`** et **`ENV 3`** façonnent l’évolution du son dans le temps (attaque, decay, sustain, release…). Leurs afficheurs se dessinent aussi à la souris.
-
-Enfin, **`LFO 1`** et **`LFO 2`** sont des oscillateurs basse fréquence : ils animent automatiquement la hauteur, le filtre, l’amplitude, et d’autres destinations selon ce que vous branchez.
-
-> **Capture d’écran — À placer ici**  
-> *Légende :* Section `PATCH EDIT` avec les modules DCO, `VCF/VCA` (curseur `DCO 2 | DCO 1 MIX`), et un afficheur d’enveloppe éditable.
+`STORE`, `SAVE` / `SAVE AS`, l’import / export de banque et le simple changement de patch avec `<` / `>` ne s’annulent pas non plus avec ⌘Z / Ctrl+Z. Pour conserver un travail important, enregistrez-le (`STORE` ou `SAVE` / `SAVE AS`), ou utilisez Compare dans le `PATCH MUTATOR`.
 
 # 9. Éditer la matrice de modulation (MATRIX MODULATION)
 
