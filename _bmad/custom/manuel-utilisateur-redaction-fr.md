@@ -87,6 +87,7 @@ Référence de style pour l’intro d’installation (à conserver / imiter) :
 | **`INTERNAL PATCHES`** / **`COMPUTER PATCHES`** | « Internal Patches » / « Computer Patches » en Title Case hors backticks |
 | Affirmation directe (« changez via… », « le Matrix-Control propose… ») | Hedges flous : « surtout », « en général », « idéalement », « dans la mesure du possible », « un peu » — ils laissent croire à une autre voie non dite |
 | Phrases construites (sujet, verbe, explication) pour les gestes importants | Style télégraphique : `X : Y`, piles `A → B → C`, listes de libellés sans phrase porteuse |
+| **Formats de fichiers** : expliquer **une fois** tôt (`.syx` natif ; `.m1kp` / `.m1km` = rétrocompatibilité *Matrix-1000 Editor*), puis renvoyer à cette ancre | Répéter « hérité du *Matrix-1000 Editor* » à chaque occurrence de `.m1kp` / `.m1km` |
 | **bus de modulation** | « ligne » de modulation |
 | Titres de section : **verbe d’action** quand c’est naturel, sinon formulation claire ; **éviter** les parenthèses finales « d’appoint » | Titres du type *… (version plugin)*, *En haut (HEADER)*, *Parcourir (BROWSER)* |
 | Exception — H2 avec rappel GUI en **MAJUSCULES** entre parenthèses : uniquement les titres déjà validés (*GETTING STARTED*, *PATCH EDIT*, *MATRIX MODULATION*, *INTERNAL PATCHES*, *BANK UTILITY*, *COMPUTER PATCHES*, *PATCH MUTATOR*, *MASTER EDIT*, *SETTINGS*) | Étendre ce motif à d’autres H2 / H3 « pour coller un libellé » |
@@ -126,9 +127,9 @@ Aligné sur la table des matières du manuel FR (ne pas renuméroter « pour le 
 2. Qu’est-ce que le Matrix-Control ? (découverte produit + capture d’ensemble ; transition : refonte du Matrix-1000 Editor → Matrix-1000 non programmable en façade, utile aussi Matrix-6/6R)  
 3. Se repérer dans la fenêtre principale (plan ASCII + légende `HEADER` / `BODY` / `FOOTER`)  
 4. Équipements nécessaires pour utiliser le Matrix-Control  
-5. Installer et lancer le Matrix-Control  
-6. Connecter le synthé et établir la communication MIDI (avant l’assistant : câblage idéal avant / pendant le premier lancement)  
-7. Assistant de premier lancement (`GETTING STARTED`)  
+5. Installer le Matrix-Control (ZIP sans installeur ; chemins OS ; quarantaine / SmartScreen ; rescan — **sans** lancer pour éditer ; SSOT utilisateur ; le guide bêta pointe ici)  
+6. Connecter le synthé et établir la communication MIDI (câblage **avant** le premier lancement d’édition)  
+7. Premier lancement et assistant `GETTING STARTED` (ouvrir app / plugin **après** §5–§6)  
 8. Éditer un patch (`PATCH EDIT`)  
 9. Éditer la matrice de modulation (`MATRIX MODULATION`)  
 10. Gérer les patches dans la mémoire du synthé (`INTERNAL PATCHES`) — inclure le focus de navigation Internal ↔ Computer  
@@ -136,15 +137,23 @@ Aligné sur la table des matières du manuel FR (ne pas renuméroter « pour le 
 12. Gérer les patches sur l’ordinateur (`COMPUTER PATCHES`) — pas de doublon `STORE` (déjà en §10)  
 13. Créer des variations de patch (`PATCH MUTATOR`)  
 14. Gérer les paramètres globaux du synthé (`MASTER EDIT`)  
-15. Sélectionner un Skin et ajuster la taille de la fenêtre (`SETTINGS`)  
-16. Utiliser l’application autonome et la version plugin  
-17. Guide de dépannage  
-18. Lexique
+15. Choisir un Skin et ajuster la taille de la fenêtre (menu du logo : `UI SCALE`, `SKIN`)  
+16. Régler les préférences (`SETTINGS`) — onglets, persistances MIDI / audio, EPROM, utilitaires  
+17. Utiliser l’application autonome et la version plugin  
+18. Guide de dépannage  
+19. Lexique
+
+### SETTINGS vs menu logo
+
+- **§15** = menu du logo (`UI SCALE`, `SKIN`, ouverture de `SETTINGS…` / `ABOUT…`, raccourcis d’apparence)
+- **§16** = détail des onglets `SETTINGS…` **et** persistances (MIDI + audio)
+- Dans le parcours amont (§6–§7, scénarios d’édition) : geste + renvoi vers §16 — **ne pas** y refaire le mode d’emploi SETTINGS ni les chapitres de persistance
 
 ### Ce qu’il ne faut plus faire
 
 - **Ne pas** centraliser toutes les boîtes de dialogue dans une section « Messages et dialogues » : les décrire **dans la section du scénario concerné** (meilleur flow de lecture)
 - **Ne pas** maintenir une section catalogue « Ce qui n’est pas disponible dans cette version » (les absences se traitent au fil du récit si vraiment utile, sans inventaire produit)
+- **Ne pas** fusionner Skin / UI Scale et le catalogue SETTINGS dans un seul chapitre au titre trompeur
 
 ### Captures d’écran
 
