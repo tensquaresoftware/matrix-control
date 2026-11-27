@@ -13,6 +13,16 @@ Source complète : `CONVENTIONS.md` §5–§6.2, §9. Constitution BMad : `_bmad
 - Builds dans `Builds/` (`macOS/`, `Windows/`, `Linux/`) — **pas** `build/` à la racine
 - IDE / agent : **Cursor Pro+**
 
+## Docs / lab locaux (Dropbox, hors dépôt)
+
+L’ancien dossier `_local/` du dépôt a été retiré. Le matériel local partagé entre machines est dans Dropbox :
+
+- Racine : `/Users/Guillaume/Library/CloudStorage/Dropbox/Dev/Projects/JUCE/Matrix-Control`
+- Références Oberheim : `…/Documents/References/Oberheim/`
+  (ex. `oberheim-matrix-6-6r-midi-sysex-implementation.md`, guide de lecture)
+
+Quand une note protocolaire / lab doit être mise à jour (longueur SysEx, captures hardware, etc.), **éditer ces fichiers Dropbox**, pas un chemin `_local/` disparu.
+
 ## Git
 
 - Commits **uniquement sur demande explicite** de Guillaume — jamais de commit proactif

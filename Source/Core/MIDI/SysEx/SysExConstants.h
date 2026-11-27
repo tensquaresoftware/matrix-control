@@ -45,7 +45,8 @@ namespace SysExConstants
     constexpr size_t kMasterMessageLength = 351;  // M-1000: 172 packed = 344 nibbles + 5 header + CS + EOX
     // Matrix-6/6R Master dump (opcode 03H): 236 packed → 472 nibbles + 4-byte header (F0 10 06 03)
     // + checksum + EOX. youngmonkey prints 477 but the sum is 478; Alpes cites 479.
-    // Discovery accepts both wire lengths until a counted hardware capture narrows it.
+    // 2026-11-27: Matias (Matrix-6R hardware) confirmed wire length 479. Discovery still
+    // accepts 478 or 479 so formula-sized frames remain valid; no narrowing yet.
     constexpr size_t kMatrix6MasterPackedDataSize = 236;
     constexpr size_t kMatrix6MasterMessageLengthMin =
         (kMatrix6MasterPackedDataSize * 2) + 4 + 1 + 1; // 478
