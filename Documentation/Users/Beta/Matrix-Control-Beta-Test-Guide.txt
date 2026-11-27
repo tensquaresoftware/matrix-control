@@ -230,7 +230,9 @@ Frequent and NORMAL outcomes:
 - on Windows: a SmartScreen screen such as "Windows protected your PC".
 
 This is generally NOT a virus and NOT a plugin bug. Section 4 explains
-how to continue safely (for example right-click → Open on macOS).
+how to continue safely (on macOS Sequoia and later: System Settings →
+Privacy & Security → Open Anyway; right-click → Open no longer overrides
+Gatekeeper).
 
 --------------------------------------------------------------------------------
 2.3. Audio monitoring in the Standalone app under Windows (ASIO)
@@ -426,9 +428,12 @@ Terminal (⌘V), adapt the paths, then Return.
 
 4.2.3. First launch and DAW rescan
 ----------------------------------
-[ ] First launch: if macOS says "unidentified developer",
-    right-click → Open, or allow in System Settings.
-    That is expected for this beta. It is not a bug.
+[ ] First launch: if macOS blocks the app (unidentified developer /
+    could not verify), try opening once, then System Settings →
+    Privacy & Security → Open Anyway (available for about an hour after
+    that attempt; if it disappeared, open the app once more, then return).
+    On Sequoia and later, right-click → Open no longer bypasses Gatekeeper.
+    That warning is expected for this beta. It is not a bug.
 [ ] Launch Standalone: the window opens
     If GETTING STARTED appears: CONFIGURE LATER
 [ ] In the DAW: open preferences / settings, Plugins / Audio Units /
@@ -443,7 +448,7 @@ What is normal:
 - the app and plugins start;
 - after xattr, no more "damaged" message in principle;
 - an "unidentified developer" warning may still appear:
-  right-click → Open.
+  System Settings → Privacy & Security → Open Anyway.
 
 Personal notes:
 
