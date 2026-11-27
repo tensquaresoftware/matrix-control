@@ -15,7 +15,7 @@ Révision: 27/11/2026
 ## Sommaire
 
 1. [Matrix-1000, Matrix-6 et Matrix-6R](#1-matrix-1000-matrix-6-et-matrix-6r)
-2. [Qu’est-ce que le Matrix-Control ?](#2-quest-ce-que-le-matrix-control)
+2. [Bienvenue dans le Matrix-Control](#2-bienvenue-dans-le-matrix-control)
 3. [Équipements nécessaires](#3-équipements-nécessaires)
 4. [Installer le Matrix-Control](#4-installer-le-matrix-control)
 5. [Connecter le synthé, établir la communication MIDI](#5-connecter-le-synthé-établir-la-communication-midi)
@@ -59,7 +59,7 @@ Principales différences à l’usage :
 
 Sur le Matrix-1000, les banques **0** et **1** sont réinscriptibles (mémoire utilisateur). Les banques **2 à 9** sont en lecture seule (mémoire d’usine) : on y consulte les sons d’origine, on ne les écrase pas.
 
-# 2. Qu’est-ce que le Matrix-Control ?
+# 2. Bienvenue dans le Matrix-Control
 
 Le **Matrix-Control** est un **éditeur MIDI** moderne conçu pour cette famille de synthétiseurs. Il s’agit d’une refonte complète de mon périphérique Max for Live *Matrix-1000 Editor* diffusé en décembre 2020 sur [maxforlive.com](https://maxforlive.com/library/device/6806/matrix-1000-editor). Le Matrix-Control a été pensé d’abord pour le **Matrix-1000**, car non programmable en façade. Cet éditeur de nouvelle génération devrait être également très utile aux possesseurs de **Matrix-6** et **Matrix-6R**, qui partagent pour l’essentiel la même architecture. Il a été développé avec l’aide de l’intelligence artificielle ([Cursor](https://cursor.com/)) et de la [méthode BMad](https://bmadcode.com/), puis écrit entièrement en C++ — un langage de référence dans l’audionumérique.
 

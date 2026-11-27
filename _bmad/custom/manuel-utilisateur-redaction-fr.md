@@ -126,7 +126,7 @@ Aligné sur la table des matières du manuel FR (ne pas renuméroter « pour le 
 Titres de chapitre **sans** rappel GUI entre parenthèses (libellés écran cités dans le corps).
 
 1. Matrix-1000, Matrix-6 et Matrix-6R  
-2. Qu’est-ce que le Matrix-Control ?  
+2. Bienvenue dans le Matrix-Control  
 3. Équipements nécessaires  
 4. Installer le Matrix-Control (ZIP ; **sans** rescan ici — le rescan vit sous §6 DAW + plugin)  
 5. Connecter le synthé, établir la communication MIDI (câblage / ports / témoins — **pas** de tutoriel DAW)  
