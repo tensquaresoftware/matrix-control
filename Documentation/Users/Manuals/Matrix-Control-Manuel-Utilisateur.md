@@ -670,6 +670,8 @@ Les raccourcis 1–6 suivent l’ordre de la liste `SKIN` (menu du logo et `SETT
 
 Les préférences sont regroupées par onglets. Ouvrez `SETTINGS…` depuis le menu du logo `MATRIX-CONTROL`, par un Shift + clic sur le logo, ou avec le raccourci clavier — voir [section 15](#15-choisir-un-skin-et-ajuster-la-taille-de-la-fenêtre).
 
+## Onglets
+
 L’onglet **`GETTING STARTED`** contient la ligne `SETUP WIZARD`, pour contrôler l’assistant de premier lancement (`SHOW WHEN INCOMPLETE`, `NEVER SHOW AT LAUNCH`, ou `RUN SETUP AGAIN`) — voir [section 7](#7-premier-lancement-et-assistant-getting-started).
 
 **`USER INTERFACE`** regroupe la taille de fenêtre (`UI SCALE`), l’apparence (`SKIN`), et les options d’aide à l’écran (`INFO MESSAGE`, `CONTEXTUAL HELP`).
@@ -678,9 +680,13 @@ L’onglet **`GETTING STARTED`** contient la ligne `SETUP WIZARD`, pour contrôl
 
 L’onglet **`AUDIO`** n’apparaît qu’en **application autonome**. Il permet de choisir l’interface et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (libellés `SYNTH FROM`), la fréquence d’échantillonnage et la taille de buffer. Selon votre machine, ASIO (Windows) ou JACK (Linux) peuvent apparaître dans la liste des pilotes.
 
+## Type d’EPROM
+
 Dans `MIDI & DEVICE`, la liste **`EPROM TYPE`** indique quelle mémoire / firmware équipe votre Matrix — d’usine (`FACTORY`) ou alternative (`GLIGLI`, `TAUNTEK`, `UNTERGEEK`…). Quand le synthé est reconnu, le Matrix-Control propose la valeur adaptée. Si vous ouvrez la liste, une étoile ` *` marque cette suggestion : vous pouvez la confirmer ou en choisir une autre.
 
 L’édition SysEx est **plus fluide** avec une EPROM alternative (par ex. TaunTek) qu’avec une EPROM d’usine : moins de ralentissements ou de blocages lors des échanges. Le Matrix-Control fonctionne aussi en `FACTORY` ; choisissez la valeur qui correspond à votre machine. Le remplacement d’EPROM est une opération technique (risque électrique) — consultez la documentation du fabricant de l’EPROM si vous envisagez une mise à jour matérielle.
+
+## Affichage, modèles et utilitaires Master
 
 D’autres réglages utiles figurent aussi dans `SETTINGS…` : l’affichage des noms de patches (`MATRIX-1000 PATCHES`, `COMPUTER PATCHES`), l’avertissement de patch non sauvé (`UNSAVED STATE`), les modèles `INIT` pour le patch et le Master (`SAVE AS INIT` / `DELETE`), et les utilitaires Master (`LOAD` / `SAVE AS` / `INIT`). Utilisez ces boutons plutôt que d’éditer à la main les fichiers modèles dans le Finder.
 

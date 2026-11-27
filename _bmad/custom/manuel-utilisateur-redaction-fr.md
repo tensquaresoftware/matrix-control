@@ -90,6 +90,7 @@ Référence de style pour l’intro d’installation (à conserver / imiter) :
 | **Formats de fichiers** : expliquer **une fois** tôt (`.syx` natif ; `.m1kp` / `.m1km` = rétrocompatibilité *Matrix-1000 Editor*), puis renvoyer à cette ancre | Répéter « hérité du *Matrix-1000 Editor* » à chaque occurrence de `.m1kp` / `.m1km` |
 | **bus de modulation** | « ligne » de modulation |
 | Titres de section : **verbe d’action** quand c’est naturel, sinon formulation claire ; **éviter** les parenthèses finales « d’appoint » | Titres du type *… (version plugin)*, *En haut (HEADER)*, *Parcourir (BROWSER)* |
+| Titres H2 / H3 : **éviter** l’article initial (*Le*, *La*, *Les*, *L’*, *Un*, *Une*) — préférer le nom nu (*Onglets*, pas *Les onglets*) | Titres catalogue du type *Les onglets*, *La persistance…*, *Le type d’EPROM* |
 | Exception — H2 avec rappel GUI en **MAJUSCULES** entre parenthèses : uniquement les titres déjà validés (*GETTING STARTED*, *PATCH EDIT*, *MATRIX MODULATION*, *INTERNAL PATCHES*, *BANK UTILITY*, *COMPUTER PATCHES*, *PATCH MUTATOR*, *MASTER EDIT*, *SETTINGS*) | Étendre ce motif à d’autres H2 / H3 « pour coller un libellé » |
 | Sous-titres H3 de groupes / commandes GUI : préférer le **libellé seul** (`BROWSER`, `IMPORT`, `HEADER`…) ou un titre français **sans** parenthèses finales | Français + (`GUI`) en queue de titre |
 | Matrix-1000 : **non programmable en façade** (intérêt historique du Matrix-Control) ; Matrix-6/6R : programmables en façade | « Au lieu de tout manipuler depuis la façade » comme si cela valait pour tous les modèles |
