@@ -16,7 +16,7 @@ Révision: 27/11/2026
 
 1. [Matrix-1000, Matrix-6 et Matrix-6R](#1-matrix-1000-matrix-6-et-matrix-6r)
 2. [Qu’est-ce que le Matrix-Control ?](#2-quest-ce-que-le-matrix-control)
-3. [Fenêtre principale](#3-fenêtre-principale)
+3. [Se repérer dans la fenêtre principale](#3-se-repérer-dans-la-fenêtre-principale)
 4. [Équipements nécessaires](#4-équipements-nécessaires)
 5. [Installer le Matrix-Control](#5-installer-le-matrix-control)
 6. [Connecter le synthé, établir la communication MIDI](#6-connecter-le-synthé-établir-la-communication-midi)
@@ -88,7 +88,7 @@ Pour la **rétrocompatibilité** avec le *Matrix-1000 Editor*, il lit aussi les 
 
 Cliquez sur le logo `MATRIX-CONTROL` puis le menu `ABOUT…`.
 
-# 3. Fenêtre principale
+# 3. Se repérer dans la fenêtre principale
 
 La fenêtre principale du logiciel s'articule en trois panneaux horizontaux. En haut se trouve le `HEADER`, au centre, le panneau principal `BODY` (structuré en trois colonnes d’édition) et en bas, le `FOOTER` (messages / aide et badge `DEVICE`). Le schéma ci-dessous en donne une vue d’ensemble :
 
@@ -383,7 +383,7 @@ Pour le relancer, ou pour empêcher qu’il s’ouvre tout seul au démarrage, o
 
 Dès que le synthé est détecté, le patch courant de la machine apparaît ici. Pour en charger un autre depuis la mémoire du synthé ou depuis un fichier, utilisez `INTERNAL PATCHES` et `COMPUTER PATCHES` — voir [section 10](#10-gérer-les-patches-dans-le-synthé-internal-patches) et [section 12](#12-gérer-les-patches-dans-lordinateur-computer-patches).
 
-## UNDO / REDO
+## Undo / Redo
 
 | Action | Raccourci clavier macOS | Raccourci clavier Windows / Linux |
 |--------|-------|-----------------|
@@ -414,7 +414,7 @@ Dans plusieurs modules, l’en-tête propose :
 
 Entre deux modules du même type (`DCO 1` ↔ `DCO 2`, `ENV 1` ↔ `ENV 2` ↔ `ENV 3`, `LFO 1` ↔ `LFO 2`), le collage tient uniquement compte des réglages partagés. Les paramètres qui n’existent que sur l’un des deux modules (par ex. `SYNC` sur `DCO 1`, `DETUNE` / `NOISE` sur `DCO 2`, ou certaines modulations locales des LFO) restent inchangés sur la cible — sans message particulier. Un collage **dans le même module** reprend tous ses paramètres.
 
-## PATCH NAME
+## Nom des patches
 
 L’afficheur montre le nom du patch courant (8 caractères). Un **double-clic** permet de le renommer quand le contexte l’autorise — par exemple un fichier `COMPUTER PATCHES`, ou un patch en mémoire réinscriptible. En mode Compare, sur une banque ROM 2–9, ou quand les noms matériels issus du Matrix-1000 sont affichés, le double-clic laisse le nom en lecture seule.
 
@@ -426,7 +426,7 @@ Sur un Matrix-1000, les banques **2 à 9** (patches d'usine) affichent les noms 
 
 Quand vous renommez un patch (double-clic dans `PATCH NAME`), le nouveau nom s’affiche tout de suite, mais il n’est enregistré durablement qu’avec `STORE` (dans la mémoire du synthé) ou `SAVE` / `SAVE AS` (dans un fichier sur l’ordinateur).
 
-### Nom de patch et nom de fichier
+### Nom de fichier et nom affiché
 
 Ce libellé de 8 caractères et le **nom du fichier** `.syx` sur le disque sont deux choses différentes. Un double-clic dans `PATCH NAME` ne renomme pas le fichier ; inversement, changer seulement le nom du fichier dans le Finder ne met pas à jour l’afficheur. En revanche, quand vous utilisez `SAVE AS`, le Matrix-Control écrit dans le `.syx` un nom de patch calqué sur le nom de fichier choisi (dans la limite des 8 caractères autorisés) — voir [section 12](#12-gérer-les-patches-dans-lordinateur-computer-patches).
 
@@ -495,7 +495,7 @@ Quand vous changez de patch (ou de banque) alors que des modifications ne sont p
 | `PASTE` | Colle le patch présent dans le presse-papiers vers le patch courant |
 | `STORE` | Enregistre le patch dans l’emplacement courant **du synthé** |
 
-Après un `INIT`, l’afficheur `PATCH NAME` montre le libellé provisoire `* INIT *`. Remplacez-le par un vrai nom (double-clic dans `PATCH NAME`) avant d’enregistrer : ni `STORE` ni `SAVE` / `SAVE AS` n’acceptent de partir tant que ce libellé est encore affiché — `SAVE AS` ne suffit pas à lui seul pour renommer. Le détail est à la [section PATCH NAME](#patch-name).
+Après un `INIT`, l’afficheur `PATCH NAME` montre le libellé provisoire `* INIT *`. Remplacez-le par un vrai nom (double-clic dans `PATCH NAME`) avant d’enregistrer : ni `STORE` ni `SAVE` / `SAVE AS` n’acceptent de partir tant que ce libellé est encore affiché — `SAVE AS` ne suffit pas à lui seul pour renommer. Le détail est à la [section Nom des patches](#nom-des-patches).
 
 Sur les banques **2–9** du Matrix-1000 (mémoire d’usine en lecture seule), les boutons `INIT`, `PASTE` et `STORE` sont grisés : vous pouvez consulter et copier ces patches, mais pas les écraser depuis l’éditeur.
 
@@ -707,7 +707,7 @@ La liste **`COMPUTER PATCHES`** concerne les fichiers sur le disque, lorsque le 
 | `DISPLAY FILE NAMES` | Affiche un nom calqué sur le nom du fichier |
 | `ASK ONCE PER LOAD` | Demande à chaque chargement concerné lequel des deux noms utiliser |
 
-Le lien entre nom de patch et nom de fichier est détaillé à la [section PATCH NAME](#patch-name).
+Le lien entre nom de patch et nom de fichier est détaillé à la [section Nom des patches](#nom-des-patches).
 
 ## Avertissement de patch non sauvé
 
@@ -812,7 +812,7 @@ Définitions courtes. Les libellés entre guillemets sont ceux de l’écran (an
 
 | Terme | Définition |
 |-------|------------|
-| **Afficheur** | Région graphique ou panneau d’affichage : enveloppes et Track Generator (éditables à la souris) ; `PATCH NAME` (renommable par double-clic quand l’édition est autorisée — voir [section 8](#patch-name)). |
+| **Afficheur** | Région graphique ou panneau d’affichage : enveloppes et Track Generator (éditables à la souris) ; `PATCH NAME` (renommable par double-clic quand l’édition est autorisée — voir [section 8](#nom-des-patches)). |
 | **Application autonome** | Logiciel Matrix-Control sans DAW (nommé Standalone une seule fois en introduction). |
 | **Standalone** | Voir *Application autonome*. |
 | **ASIO** | Sous Windows, type de pilote audio courant en MAO (latence plus basse). Peut apparaître dans `SETTINGS…` → `AUDIO` → `DRIVER TYPE` en application autonome, selon votre installation. |
@@ -840,7 +840,7 @@ Définitions courtes. Les libellés entre guillemets sont ceux de l’écran (an
 | **`PATCH MUTATOR`** | Outil qui crée des variations aléatoires contrôlées d’un patch. |
 | **Panneau** | Grande région de la fenêtre principale : `HEADER` (bandeau du haut), `BODY` (trois colonnes du centre), `FOOTER` (bandeau du bas). |
 | **Patch** | Ensemble des réglages qui définissent un timbre mémorisé (vocabulaire Oberheim). |
-| **`PATCH NAME`** | Afficheur du nom de patch (8 caractères). Renommable par double-clic lorsque le contexte l’autorise (voir [section 8](#patch-name)). |
+| **`PATCH NAME`** | Afficheur du nom de patch (8 caractères). Renommable par double-clic lorsque le contexte l’autorise (voir [section 8](#nom-des-patches)). |
 | **Plugin** / **version plugin** | Le Matrix-Control ouvert *dans* un DAW (par opposition à l’application autonome). |
 | **Portamento** | Glissando de hauteur entre deux notes. |
 | **Presse-papiers** | Mémoire temporaire Copy / Paste *interne* au Matrix-Control (modules ou patches). |
