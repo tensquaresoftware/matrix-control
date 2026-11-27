@@ -23,11 +23,11 @@ Révision: 27/11/2026
 7. [Premier lancement et assistant GETTING STARTED](#7-premier-lancement-et-assistant-getting-started)
 8. [Éditer un patch (PATCH EDIT)](#8-éditer-un-patch-patch-edit)
 9. [Éditer la matrice de modulation (MATRIX MODULATION)](#9-éditer-la-matrice-de-modulation-matrix-modulation)
-10. [Gérer les patches dans le synthé (INTERNAL PATCHES)](#10-gérer-les-patches-dans-le-synthé-internal-patches)
-11. [Gérer les banques du Matrix-1000 (BANK UTILITY)](#11-gérer-les-banques-du-matrix-1000-bank-utility)
+10. [Gérer les paramètres globaux du synthé (MASTER EDIT)](#10-gérer-les-paramètres-globaux-du-synthé-master-edit)
+11. [Gérer les patches dans le synthé (INTERNAL PATCHES)](#11-gérer-les-patches-dans-le-synthé-internal-patches)
 12. [Gérer les patches dans l’ordinateur (COMPUTER PATCHES)](#12-gérer-les-patches-dans-lordinateur-computer-patches)
-13. [Créer des variations de patch (PATCH MUTATOR)](#13-créer-des-variations-de-patch-patch-mutator)
-14. [Gérer les paramètres globaux du synthé (MASTER EDIT)](#14-gérer-les-paramètres-globaux-du-synthé-master-edit)
+13. [Gérer les banques du Matrix-1000 (BANK UTILITY)](#13-gérer-les-banques-du-matrix-1000-bank-utility)
+14. [Créer des variations de patch (PATCH MUTATOR)](#14-créer-des-variations-de-patch-patch-mutator)
 15. [Choisir un Skin et ajuster la taille de la fenêtre](#15-choisir-un-skin-et-ajuster-la-taille-de-la-fenêtre)
 16. [Régler les préférences (SETTINGS)](#16-régler-les-préférences-settings)
 17. [Utiliser l’application autonome et la version plugin](#17-utiliser-lapplication-autonome-et-la-version-plugin)
@@ -51,7 +51,7 @@ Principales différences à l’usage :
 |---|-----------------|----------------|
 | **Façade** | Non programmable en façade (très peu de boutons) : un éditeur externe devient indispensable | Programmables en façade — version clavier (Matrix-6) ou rack (Matrix-6R) |
 | **Mémoire** | **10 banques** (0–9), **100 patches** par banque | **100 patches** seulement (pas de banques) |
-| **Réglages globaux (Master)** | Master avec notamment les **Groupes** propres au Matrix-1000 (pas encore éditables dans le Matrix-Control — voir [section 14](#groupes-matrix-1000)) | Master différent sur quelques points ; **pas de Groupes** |
+| **Réglages globaux (Master)** | Master avec notamment les **Groupes** propres au Matrix-1000 (pas encore éditables dans le Matrix-Control — voir [section 10](#groupes-matrix-1000)) | Master différent sur quelques points ; **pas de Groupes** |
 | **Autres écarts** | Pas de mode Split ; sortie audio mono | Mode Split ; sortie audio stéréo ; davantage de commandes directes en façade |
 
 Sur le Matrix-1000, les banques **0** et **1** sont réinscriptibles (mémoire utilisateur). Les banques **2 à 9** sont en lecture seule (mémoire d’usine) : on y consulte les sons d’origine, on ne les écrase pas.
@@ -82,7 +82,7 @@ Dès que les connexions MIDI sont opérationnelles, le Matrix-Control demande au
 
 Le Matrix-Control s’appuie **nativement** sur le format **`.syx`** (SysEx) pour les patches et les Masters — un format standard et unifié, aussi bien à la sauvegarde qu’à l’échange avec d’autres outils SysEx.
 
-Pour la **rétrocompatibilité** avec le *Matrix-1000 Editor*, il lit aussi les anciens formats **`.m1kp`** (Patch) et **`.m1km`** (Master). Ces fichiers restent pris en charge à l’ouverture ; la sauvegarde depuis le Matrix-Control produit en revanche un `.syx` (le `.m1kp` ou `.m1km` d’origine n’est pas réécrit). Le détail d’usage figure aux [sections 12](#12-gérer-les-patches-dans-lordinateur-computer-patches) et [14](#14-gérer-les-paramètres-globaux-du-synthé-master-edit).
+Pour la **rétrocompatibilité** avec le *Matrix-1000 Editor*, il lit aussi les anciens formats **`.m1kp`** (Patch) et **`.m1km`** (Master). Ces fichiers restent pris en charge à l’ouverture ; la sauvegarde depuis le Matrix-Control produit en revanche un `.syx` (le `.m1kp` ou `.m1km` d’origine n’est pas réécrit). Le détail d’usage figure aux [sections 10](#10-gérer-les-paramètres-globaux-du-synthé-master-edit) et [12](#12-gérer-les-patches-dans-lordinateur-computer-patches).
 
 ## Crédits et contacts
 
@@ -381,7 +381,7 @@ Pour le relancer, ou pour empêcher qu’il s’ouvre tout seul au démarrage, o
 
 `PATCH EDIT` est le cœur de la programmation sonore : oscillateurs, filtre, enveloppes, LFO, etc. Chaque mouvement de bouton, de curseur ou de menu est transmis au synthé via des messages MIDI SysEx. Vous entendez le résultat immédiatement sur le synthé (et via l’écoute audio en application autonome).
 
-Dès que le synthé est détecté, le patch courant de la machine apparaît ici. Pour en charger un autre depuis la mémoire du synthé ou depuis un fichier, utilisez `INTERNAL PATCHES` et `COMPUTER PATCHES` — voir [section 10](#10-gérer-les-patches-dans-le-synthé-internal-patches) et [section 12](#12-gérer-les-patches-dans-lordinateur-computer-patches).
+Dès que le synthé est détecté, le patch courant de la machine apparaît ici. Pour en charger un autre depuis la mémoire du synthé ou depuis un fichier, utilisez `INTERNAL PATCHES` et `COMPUTER PATCHES` — voir [section 11](#11-gérer-les-patches-dans-le-synthé-internal-patches) et [section 12](#12-gérer-les-patches-dans-lordinateur-computer-patches).
 
 ## Modules de synthèse
 
@@ -418,7 +418,7 @@ Entre deux modules du même type (`DCO 1` ↔ `DCO 2`, `ENV 1` ↔ `ENV 2` ↔ `
 
 ## Nom des patches
 
-L’afficheur montre le nom du patch courant (8 caractères). Un **double-clic** permet de le renommer quand le contexte l’autorise — par exemple un fichier `COMPUTER PATCHES`, ou un patch en mémoire réinscriptible. En mode Compare, sur une banque ROM 2–9, ou quand les noms matériels issus du Matrix-1000 sont affichés, le double-clic laisse le nom en lecture seule.
+L’afficheur `PATCH NAME` montre le nom du patch courant (8 caractères). Un **double-clic** permet de le renommer quand le contexte l’autorise — par exemple un fichier `COMPUTER PATCHES`, ou un patch en mémoire réinscriptible. En mode Compare, sur une banque ROM 2–9, ou quand les noms matériels issus du Matrix-1000 sont affichés, le double-clic laisse le nom en lecture seule.
 
 ### Noms des patches d'usine
 
@@ -443,7 +443,7 @@ Après un `INIT`, l’afficheur montre le libellé provisoire `* INIT *`. Ce n�
 | Annuler la dernière opération | ⌘Z | Ctrl+Z |
 | Rétablir l'opération annulée | ⌘⇧Z | Ctrl+Shift+Z |
 
-Ces raccourcis concernent les **réglages** du Patch, du Master et de la matrice de modulation. Ils ne remplacent ni l’historique du `PATCH MUTATOR`, ni le bouton `C` (Compare) — voir [section 13](#13-créer-des-variations-de-patch-patch-mutator).
+Ces raccourcis concernent les **réglages** du Patch, du Master et de la matrice de modulation. Ils ne remplacent ni l’historique du `PATCH MUTATOR`, ni le bouton `C` (Compare) — voir [section 14](#14-créer-des-variations-de-patch-patch-mutator).
 
 En pratique, une **étape** d’annulation correspond à **un geste d’édition**, pas à chaque valeur intermédiaire. Par exemple : faire glisser un curseur du début à la fin, dessiner un segment d’enveloppe ou du Track Generator, cliquer `I` / `P` sur un module, ou réordonner un bus de Matrix Modulation — tout cela compte comme **une** seule étape. Un ⌘Z / Ctrl+Z ramène donc le réglage à l’état d’**avant** ce geste, et non à chaque cran du mouvement.
 
@@ -468,7 +468,39 @@ Vous pouvez également réinitialiser un bus (`I`) ou toute la matrice (bouton `
 > **Capture d’écran — À placer ici**  
 > *Légende :* Section `MATRIX MODULATION` avec les dix bus SOURCE / AMOUNT / DESTINATION.
 
-# 10. Gérer les patches dans le synthé (INTERNAL PATCHES)
+# 10. Gérer les paramètres globaux du synthé (MASTER EDIT)
+
+`MASTER EDIT` regroupe les **réglages globaux** du Matrix-1000 : ils concernent la machine entière et s’appliquent à **tous** les patches. La colonne n’est active que lorsqu’un Matrix-1000 est détecté ; sur Matrix-6/6R, elle est grisée.
+
+La section est organisée en trois modules : `MIDI`, `VIBRATO` et `MISC`. Chacun dispose d’un bouton `I` pour le réinitialiser ; une confirmation `RESET MASTER MODULE?` précède l’opération. Vous y trouvez notamment le canal MIDI, le vibrato, l’accordage, la transposition, et les protections mémoire.
+
+## Protections mémoire
+
+Dans le module `MISC` :
+
+| Réglage | Effet |
+|---------|--------|
+| `MEMORY PROTECT` | Empêche d’écrire des patches. Si `STORE` ne produit aucun enregistrement apparent, vérifiez ici d’abord |
+| `BANK LOCK` | Verrouille le changement de banque côté Matrix-1000 |
+
+Pour enregistrer, travaillez de préférence sur une banque `0` ou `1`.
+
+**Sur Matrix-6/6R**, mettez l’interrupteur **Memory Protect** à l’arrière de la machine sur Off pour pouvoir `STORE`.
+
+## Groupes (Matrix-1000)
+
+Les **Groupes** sont une fonction propre au Matrix-1000 (plusieurs machines / unités liées). Le Matrix-Control **n’édite pas encore** ces matrices à l’écran : vous continuez de les gérer sur la machine, ou via un fichier Master `.m1km` qui les contient déjà — voir [formats de fichiers](#formats-de-fichiers).
+
+Lorsque vous chargez un `.m1km` depuis `SETTINGS…` (utilitaires Master → `LOAD`), une boîte peut proposer trois choix. **`MASTER SETTINGS ONLY`** recharge les réglages Master affichés ici et **réinitialise** les données Groupes / cascade côté fichier appliqué. **`FULL MASTER`** conserve aussi les données Groupes / cascade présentes dans le fichier. **`CANCEL`** laisse le Master courant inchangé.
+
+## Si le synthé ne répond plus
+
+Après certaines manipulations Master (Groupes ou autres), le Matrix-1000 peut sembler « figé » face à l’éditeur. Commencez par sauvegarder le Master si besoin (`SAVE AS` dans `SETTINGS…`), puis utilisez `INIT` Master — depuis `SETTINGS…`, ou avec le bouton `I` sur les modules concernés. Attention : vous perdrez les réglages Master non sauvés. Si le contrôle ne revient pas, éteignez le synthé, maintenez **ENTER** enfoncé à la mise sous tension (procédure Oberheim ; quelques secondes), puis rouvrez les ports MIDI.
+
+> **Capture d’écran — À placer ici**  
+> *Légende :* Section `MASTER EDIT` (modules `MIDI`, `VIBRATO`, `MISC`) sur Matrix-1000.
+
+# 11. Gérer les patches dans le synthé (INTERNAL PATCHES)
 
 Dans `PATCH MANAGER`, deux modules gèrent des **sources de patches** différentes. **`INTERNAL PATCHES`** (cette section) porte sur la mémoire interne du synthé. **`COMPUTER PATCHES`** gère les fichiers sur l’ordinateur — voir [section 12](#12-gérer-les-patches-dans-lordinateur-computer-patches).
 
@@ -499,24 +531,53 @@ Après un `INIT`, l’afficheur `PATCH NAME` montre le libellé provisoire `* IN
 
 Sur les banques **2–9** du Matrix-1000 (mémoire d’usine en lecture seule), les boutons `INIT`, `PASTE` et `STORE` sont grisés : vous pouvez consulter et copier ces patches, mais pas les écraser depuis l’éditeur.
 
-**Si vous cliquez `STORE` et que rien ne semble s’enregistrer.** Sur Matrix-1000, vérifiez d’abord `MEMORY PROTECT` et `BANK LOCK` dans `MASTER EDIT` → `MISC` — voir [section 14](#14-gérer-les-paramètres-globaux-du-synthé-master-edit). Sur Matrix-6/6R, mettez l’interrupteur **Memory Protect** à l’arrière de la machine sur Off.
+**Si vous cliquez `STORE` et que rien ne semble s’enregistrer.** Sur Matrix-1000, vérifiez d’abord `MEMORY PROTECT` et `BANK LOCK` dans `MASTER EDIT` → `MISC` — voir [Protections mémoire](#protections-mémoire) ([section 10](#10-gérer-les-paramètres-globaux-du-synthé-master-edit)). Sur Matrix-6/6R, mettez l’interrupteur **Memory Protect** à l’arrière de la machine sur Off.
 
 > **Capture d’écran — À placer ici**  
 > *Légende :* Module `INTERNAL PATCHES` avec les groupes `BROWSER` et `MEMORY` (titre en rouge = focus de navigation).
 
-# 11. Gérer les banques du Matrix-1000 (BANK UTILITY)
+# 12. Gérer les patches dans l’ordinateur (COMPUTER PATCHES)
+
+Le module `COMPUTER PATCHES` gère les patches **comme fichiers** sur le disque — un patch à la fois. La mémoire du synthé reste du côté `INTERNAL PATCHES` ([section 11](#11-gérer-les-patches-dans-le-synthé-internal-patches)). `STORE` écrit dans la machine ; ici, `SAVE` et `SAVE AS` écrivent sur l’ordinateur.
+
+**Conseil.** Avant les gestes qui écrivent dans la machine — `STORE`, le `PATCH MUTATOR`, ou un `PASTE` / `IMPORT` de banque — sauvegardez d’abord sur l’ordinateur les patches que vous souhaitez conserver, avec `SAVE AS`.
+
+Comme pour `INTERNAL PATCHES`, cliquez le **titre** `COMPUTER PATCHES` pour lui donner le focus (titre en rouge) et recharger le fichier sélectionné. Les boutons `<` / `>` parcourent alors les fichiers du dossier ouvert, pas la mémoire du synthé.
+
+## Parcourir et enregistrer
+
+| Bouton | Rôle |
+|--------|------|
+| `OPEN` | Choisir le dossier de patches (fichiers `.syx` et `.m1kp`) |
+| `SAVE AS` | Enregistrer sous un nouveau nom `.syx` |
+| `SAVE` | Enregistrer en `.syx` (fichier déjà associé, ou même nom de base après un `.m1kp`) |
+
+Vous pouvez aussi **glisser-déposer** un `.syx` ou un `.m1kp` sur la fenêtre. `OPEN` / `SAVE` portent sur un patch à la fois ; pour une **banque entière**, utilisez `BANK UTILITY` ([section 13](#13-gérer-les-banques-du-matrix-1000-bank-utility)).
+
+`SAVE` / `SAVE AS` écrivent **toujours** un fichier `.syx` — y compris si vous aviez ouvert un `.m1kp` : dans ce cas, `SAVE` crée ou met à jour un `.syx` portant le même nom de base (avec confirmation s’il existe déjà), sans réécrire le `.m1kp` d’origine. Pour un `.m1kp`, le nom montré dans `PATCH NAME` est celui du fichier — voir [formats de fichiers](#formats-de-fichiers).
+
+Si vous renvoyez plus tard un `.syx` sauvé par le Matrix-Control avec un autre outil SysEx, le son arrive dans le **buffer d’édition** du synthé : pratique pour réécouter sans écraser tout de suite un emplacement mémoire. Les fichiers d’usine ou de la communauté dans d’autres formats restent acceptés à l’ouverture.
+
+## Nom de fichier et nom interne différents
+
+Parfois le nom **dans** le fichier `.syx` et le **nom du fichier** sur le disque ne coïncident pas. Au chargement, la boîte `Patch name mismatch` demande alors lequel utiliser : `Internal` garde le nom contenu dans le fichier, `Filename` prend le nom du fichier, et `Cancel` annule le chargement. Cela ne s’applique pas aux `.m1kp`. Le choix par défaut se règle dans `SETTINGS…` — voir [section 16](#16-régler-les-préférences-settings).
+
+> **Capture d’écran — À placer ici**  
+> *Légende :* Module `COMPUTER PATCHES` avec `OPEN` / `SAVE AS` / `SAVE` (titre en rouge = focus de navigation).
+
+# 13. Gérer les banques du Matrix-1000 (BANK UTILITY)
 
 Le module `BANK UTILITY` sert à **changer de banque** sur un Matrix-1000 et à **transférer une banque entière** (copie, collage, import, export).
 
 Sur **Matrix-6/6R**, il n’y a pas de banques. Les boutons `0`–`9`, ainsi que `COPY` et `PASTE`, sont donc grisés. `IMPORT` et `EXPORT` restent utiles : ils permettent d’échanger les 100 patches de la machine avec un dossier sur l’ordinateur (dossier `PATCHES`).
 
-**Avant d’écrire** dans la machine avec `PASTE` ou `IMPORT`, sauvegardez d’abord ce que vous voulez garder. Utilisez `SAVE AS` dans `COMPUTER PATCHES`, ou un `EXPORT` de banque — voir [section 12](#12-gérer-les-patches-dans-lordinateur-computer-patches). Ces opérations peuvent écraser la mémoire du synthé.
+**Avant d’écrire** dans la machine avec `PASTE` ou `IMPORT`, sauvegardez d’abord ce que vous voulez garder. Utilisez `SAVE AS` dans `COMPUTER PATCHES` ([section 12](#12-gérer-les-patches-dans-lordinateur-computer-patches)), ou un `EXPORT` de banque. Ces opérations peuvent écraser la mémoire du synthé.
 
 Pendant une session, changez de banque **depuis le Matrix-Control**, pas depuis la façade du synthé. Un changement de banque ou de `BANK LOCK` fait à la main sur la machine peut laisser l’écran de l’éditeur en décalage avec ce qui est réellement sélectionné. `BANK LOCK` se trouve dans `MASTER EDIT` → `MISC`, pas dans `BANK UTILITY`.
 
 ## Boutons de banque
 
-Sur Matrix-1000, les boutons `0`–`9` sélectionnent la banque active. Le Matrix-Control bascule alors sur cette banque, puis **relit** le patch courant — avec la même confirmation `Unsaved patch` qu’en [section 10](#10-gérer-les-patches-dans-le-synthé-internal-patches) si des modifications n’étaient pas encore enregistrées.
+Sur Matrix-1000, les boutons `0`–`9` sélectionnent la banque active. Le Matrix-Control bascule alors sur cette banque, puis **relit** le patch courant — avec la même confirmation `Unsaved patch` qu’en [section 11](#11-gérer-les-patches-dans-le-synthé-internal-patches) si des modifications n’étaient pas encore enregistrées.
 
 Les banques **0** et **1** acceptent l’écriture. Les banques **2**–**9** sont en lecture seule pour le collage et l’import (et pour `INIT` / `PASTE` / `STORE` dans `INTERNAL PATCHES`). Vous pouvez quand même les sélectionner, les copier ou les exporter, mais pas les écraser depuis l’éditeur.
 
@@ -543,36 +604,7 @@ Une barre de progression accompagne l’export. Si vous annulez en cours de rout
 > **Capture d’écran — À placer ici**  
 > *Légende :* Module `BANK UTILITY` avec les boutons `0`–`9`, `COPY`, `PASTE`, `IMPORT` et `EXPORT`.
 
-# 12. Gérer les patches dans l’ordinateur (COMPUTER PATCHES)
-
-Le module `COMPUTER PATCHES` gère les patches **comme fichiers** sur le disque — un patch à la fois. La mémoire du synthé reste du côté `INTERNAL PATCHES` ([section 10](#10-gérer-les-patches-dans-le-synthé-internal-patches)). `STORE` écrit dans la machine ; ici, `SAVE` et `SAVE AS` écrivent sur l’ordinateur.
-
-**Conseil.** Avant les gestes qui écrivent dans la machine — `STORE`, le `PATCH MUTATOR`, ou un `PASTE` / `IMPORT` de banque — sauvegardez d’abord sur l’ordinateur les patches que vous souhaitez conserver, avec `SAVE AS`.
-
-Comme pour `INTERNAL PATCHES`, cliquez le **titre** `COMPUTER PATCHES` pour lui donner le focus (titre en rouge) et recharger le fichier sélectionné. Les boutons `<` / `>` parcourent alors les fichiers du dossier ouvert, pas la mémoire du synthé.
-
-## Parcourir et enregistrer
-
-| Bouton | Rôle |
-|--------|------|
-| `OPEN` | Choisir le dossier de patches (fichiers `.syx` et `.m1kp`) |
-| `SAVE AS` | Enregistrer sous un nouveau nom `.syx` |
-| `SAVE` | Enregistrer en `.syx` (fichier déjà associé, ou même nom de base après un `.m1kp`) |
-
-Vous pouvez aussi **glisser-déposer** un `.syx` ou un `.m1kp` sur la fenêtre. `OPEN` / `SAVE` portent sur un patch à la fois ; pour une **banque entière**, utilisez `BANK UTILITY` ([section 11](#11-gérer-les-banques-du-matrix-1000-bank-utility)).
-
-`SAVE` / `SAVE AS` écrivent **toujours** un fichier `.syx` — y compris si vous aviez ouvert un `.m1kp` : dans ce cas, `SAVE` crée ou met à jour un `.syx` portant le même nom de base (avec confirmation s’il existe déjà), sans réécrire le `.m1kp` d’origine. Pour un `.m1kp`, le nom montré dans `PATCH NAME` est celui du fichier — voir [formats de fichiers](#formats-de-fichiers).
-
-Si vous renvoyez plus tard un `.syx` sauvé par le Matrix-Control avec un autre outil SysEx, le son arrive dans le **buffer d’édition** du synthé : pratique pour réécouter sans écraser tout de suite un emplacement mémoire. Les fichiers d’usine ou de la communauté dans d’autres formats restent acceptés à l’ouverture.
-
-## Nom de fichier et nom interne différents
-
-Parfois le nom **dans** le fichier `.syx` et le **nom du fichier** sur le disque ne coïncident pas. Au chargement, la boîte `Patch name mismatch` demande alors lequel utiliser : `Internal` garde le nom contenu dans le fichier, `Filename` prend le nom du fichier, et `Cancel` annule le chargement. Cela ne s’applique pas aux `.m1kp`. Le choix par défaut se règle dans `SETTINGS…` — voir [section 16](#16-régler-les-préférences-settings).
-
-> **Capture d’écran — À placer ici**  
-> *Légende :* Module `COMPUTER PATCHES` avec `OPEN` / `SAVE AS` / `SAVE` (titre en rouge = focus de navigation).
-
-# 13. Créer des variations de patch (PATCH MUTATOR)
+# 14. Créer des variations de patch (PATCH MUTATOR)
 
 Le `PATCH MUTATOR` crée des variations aléatoires contrôlées du patch courant — utile pour explorer des timbres sans tout régler à la main.
 
@@ -607,37 +639,6 @@ L’historique disparaît à la fermeture de l’application. Une boîte de dial
 > **Capture d’écran — À placer ici**  
 > *Légende :* Module `PATCH MUTATOR` avec `AMOUNT`, `RANDOM`, commutateurs de modules et boutons `MUTATE` / `RETRY` / `HISTORY`.
 
-# 14. Gérer les paramètres globaux du synthé (MASTER EDIT)
-
-`MASTER EDIT` regroupe les **réglages globaux** du Matrix-1000 : ils concernent la machine entière et s’appliquent à **tous** les patches. La colonne n’est active que lorsqu’un Matrix-1000 est détecté ; sur Matrix-6/6R, elle est grisée.
-
-La section est organisée en trois modules : `MIDI`, `VIBRATO` et `MISC`. Chacun dispose d’un bouton `I` pour le réinitialiser ; une confirmation `RESET MASTER MODULE?` précède l’opération. Vous y trouvez notamment le canal MIDI, le vibrato, l’accordage, la transposition, et les protections mémoire.
-
-## Protections mémoire
-
-Dans le module `MISC` :
-
-| Réglage | Effet |
-|---------|--------|
-| `MEMORY PROTECT` | Empêche d’écrire des patches. Si `STORE` ne produit aucun enregistrement apparent, vérifiez ici d’abord |
-| `BANK LOCK` | Verrouille le changement de banque côté Matrix-1000 |
-
-Pour enregistrer, travaillez de préférence sur une banque `0` ou `1`.
-
-**Sur Matrix-6/6R**, mettez l’interrupteur **Memory Protect** à l’arrière de la machine sur Off pour pouvoir `STORE`.
-
-## Groupes (Matrix-1000)
-
-Les **Groupes** sont une fonction propre au Matrix-1000 (plusieurs machines / unités liées). Le Matrix-Control **n’édite pas encore** ces matrices à l’écran : vous continuez de les gérer sur la machine, ou via un fichier Master `.m1km` qui les contient déjà — voir [formats de fichiers](#formats-de-fichiers).
-
-Lorsque vous chargez un `.m1km` depuis `SETTINGS…` (utilitaires Master → `LOAD`), une boîte peut proposer trois choix. **`MASTER SETTINGS ONLY`** recharge les réglages Master affichés ici et **réinitialise** les données Groupes / cascade côté fichier appliqué. **`FULL MASTER`** conserve aussi les données Groupes / cascade présentes dans le fichier. **`CANCEL`** laisse le Master courant inchangé.
-
-## Si le synthé ne répond plus
-
-Après certaines manipulations Master (Groupes ou autres), le Matrix-1000 peut sembler « figé » face à l’éditeur. Commencez par sauvegarder le Master si besoin (`SAVE AS` dans `SETTINGS…`), puis utilisez `INIT` Master — depuis `SETTINGS…`, ou avec le bouton `I` sur les modules concernés. Attention : vous perdrez les réglages Master non sauvés. Si le contrôle ne revient pas, éteignez le synthé, maintenez **ENTER** enfoncé à la mise sous tension (procédure Oberheim ; quelques secondes), puis rouvrez les ports MIDI.
-
-> **Capture d’écran — À placer ici**  
-> *Légende :* Section `MASTER EDIT` (modules `MIDI`, `VIBRATO`, `MISC`) sur Matrix-1000.
 
 # 15. Choisir un Skin et ajuster la taille de la fenêtre
 
@@ -711,7 +712,7 @@ Le lien entre nom de patch et nom de fichier est détaillé à la [section Nom d
 
 ## Avertissement de patch non sauvé
 
-**`UNSAVED STATE`** contrôle la boîte `Unsaved patch` qui peut apparaître quand vous changez de patch ou de banque alors que des modifications ne sont pas encore enregistrées — voir aussi [section 10](#10-gérer-les-patches-dans-le-synthé-internal-patches).
+**`UNSAVED STATE`** contrôle la boîte `Unsaved patch` qui peut apparaître quand vous changez de patch ou de banque alors que des modifications ne sont pas encore enregistrées — voir aussi [section 11](#11-gérer-les-patches-dans-le-synthé-internal-patches).
 
 | Option | Effet |
 |--------|--------|
@@ -782,7 +783,7 @@ L’audio de session, lui, reste du ressort du DAW : pas d’onglet `AUDIO` ni d
 
 Ni le projet DAW ni le prochain lancement de l’application autonome ne restaurent le **patch tel que vous l’aviez sous les yeux**. Dès que les ports MIDI sont de nouveau ouverts, l’éditeur se **resynchronise avec le patch courant du synthé**. L’historique du `PATCH MUTATOR` et l’état Compare repartent aussi à zéro à la fermeture.
 
-Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `SAVE` / `SAVE AS` (fichier sur l’ordinateur) — voir les [sections 10](#10-gérer-les-patches-dans-le-synthé-internal-patches) et [12](#12-gérer-les-patches-dans-lordinateur-computer-patches).
+Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `SAVE` / `SAVE AS` (fichier sur l’ordinateur) — voir les [sections 11](#11-gérer-les-patches-dans-le-synthé-internal-patches) et [12](#12-gérer-les-patches-dans-lordinateur-computer-patches).
 
 # 18. Guide de dépannage
 
@@ -829,7 +830,7 @@ Définitions courtes. Les libellés entre guillemets sont ceux de l’écran (an
 | **FM** | Modulation de fréquence du filtre par l’oscillateur, pour des timbres plus riches ou métalliques. |
 | **GETTING STARTED** | Assistant de premier lancement : Skin et taille de fenêtre, ports MIDI vers / depuis le synthé, clavier maître éventuel, et écoute audio en application autonome. S’ouvre au premier lancement ; se relance depuis `SETTINGS…` → `GETTING STARTED` → `SETUP WIZARD`. |
 | **Groupe** (UI) | Sous-partie d’un module de l’interface (`BROWSER`, `MEMORY`, `STORAGE`, etc.). |
-| **Groupes** (Master) | Fonction Matrix-1000 reliant plusieurs unités / patches. Pas encore éditables dans le Matrix-Control ; pris en charge à l’import d’un `.m1km` (`MASTER SETTINGS ONLY` / `FULL MASTER`) — voir [section 14](#groupes-matrix-1000). |
+| **Groupes** (Master) | Fonction Matrix-1000 reliant plusieurs unités / patches. Pas encore éditables dans le Matrix-Control ; pris en charge à l’import d’un `.m1km` (`MASTER SETTINGS ONLY` / `FULL MASTER`) — voir [section 10](#groupes-matrix-1000). |
 | **JACK** | Sous Linux, serveur / pilote audio courant en MAO. Peut apparaître dans `SETTINGS…` → `AUDIO` → `DRIVER TYPE` en application autonome, selon votre installation. |
 | **LFO** | Oscillateur lent : fait vibrer, trembler ou balayer un paramètre. |
 | **MASTER** | Réglages globaux de la machine (canal MIDI, vibrato, accordage…), distincts d’un patch. |
