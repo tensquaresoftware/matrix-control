@@ -133,24 +133,25 @@ Aligné sur la table des matières du manuel FR (ne pas renuméroter « pour le 
 7. Premier lancement et assistant `GETTING STARTED` (ouvrir app / plugin **après** §5–§6)  
 8. Éditer un patch (`PATCH EDIT`)  
 9. Éditer la matrice de modulation (`MATRIX MODULATION`)  
-10. Gérer les paramètres globaux du synthé (`MASTER EDIT`)  
+10. Écrire dans la mémoire du synthé — pont court avant la gestion des patches : `STORE`, `MEMORY PROTECT` / `BANK LOCK`, banques ROM 2–9, interrupteur Matrix-6/6R ; renvoi vers §16 pour le reste de `MASTER EDIT`  
 11. Deux sources de patches et le focus de navigation — duo `INTERNAL PATCHES` / `COMPUTER PATCHES`, une seule source active à la fois ; **pas** sous Internal ni Computer  
-12. Gérer les patches dans la mémoire du synthé (`INTERNAL PATCHES`) — renvoi court au focus (§11) ; pas de doublon du récit focus  
+12. Gérer les patches dans la mémoire du synthé (`INTERNAL PATCHES`) — renvoi court au focus (§11) ; pas de doublon du récit focus ; diagnostic `STORE` → renvoi §10  
 13. Gérer les patches sur l’ordinateur (`COMPUTER PATCHES`) — renvoi court au focus (§11) ; pas de doublon `STORE` (déjà en §12)  
 14. Gérer les banques du Matrix-1000 (`BANK UTILITY`)  
 15. Créer des variations de patch (`PATCH MUTATOR`)  
-16. Choisir un Skin et ajuster la taille de la fenêtre (menu du logo : `UI SCALE`, `SKIN`)  
-17. Régler les préférences (`SETTINGS`) — onglets, EPROM, utilitaires (renvoi vers §18 pour la mémorisation)  
-18. Utiliser l’application autonome et la version plugin — tableau comparatif **et** mémorisation en H2 directs (« Mémorisation des réglages dans l'application autonome / dans le plugin » ; ce qui ne revient pas)  
-19. Guide de dépannage  
-20. Lexique
+16. Gérer les paramètres globaux du synthé (`MASTER EDIT`) — après le bloc patches ; protections = rappel court + renvoi §10 (pas de doublon du tableau)  
+17. Choisir un Skin et ajuster la taille de la fenêtre (menu du logo : `UI SCALE`, `SKIN`)  
+18. Régler les préférences (`SETTINGS`) — onglets, EPROM, utilitaires (renvoi vers §19 pour la mémorisation)  
+19. Utiliser l’application autonome et la version plugin — tableau comparatif **et** mémorisation en H2 directs (« Mémorisation des réglages dans l'application autonome / dans le plugin » ; ce qui ne revient pas)  
+20. Guide de dépannage  
+21. Lexique
 
 ### SETTINGS vs menu logo
 
-- **§16** = menu du logo (`UI SCALE`, `SKIN`, ouverture de `SETTINGS…` / `ABOUT…`, raccourcis d’apparence)
-- **§17** = détail des onglets `SETTINGS…` (choix des ports / audio / prefs) — renvoi court vers §18 pour la mémorisation
-- **§18** = Standalone vs plugin **et** récit de persistance en H2 directs (« Mémorisation des réglages dans l'application autonome / dans le plugin », puis ce qui ne revient pas — pas de H2 fourre-tout « Ce qui est mémorisé… » ; le détail ports / audio vit dans ces H2)
-- Dans le parcours amont (§6–§7, scénarios d’édition) : geste + renvoi vers §17 pour SETTINGS, vers §18 pour la mémorisation — **ne pas** y refaire le mode d’emploi SETTINGS ni le récit de persistance
+- **§17** = menu du logo (`UI SCALE`, `SKIN`, ouverture de `SETTINGS…` / `ABOUT…`, raccourcis d’apparence)
+- **§18** = détail des onglets `SETTINGS…` (choix des ports / audio / prefs) — renvoi court vers §19 pour la mémorisation
+- **§19** = Standalone vs plugin **et** récit de persistance en H2 directs (« Mémorisation des réglages dans l'application autonome / dans le plugin », puis ce qui ne revient pas — pas de H2 fourre-tout « Ce qui est mémorisé… » ; le détail ports / audio vit dans ces H2)
+- Dans le parcours amont (§6–§7, scénarios d’édition) : geste + renvoi vers §18 pour SETTINGS, vers §19 pour la mémorisation — **ne pas** y refaire le mode d’emploi SETTINGS ni le récit de persistance
 
 ### Ce qu’il ne faut plus faire
 
@@ -214,11 +215,10 @@ Format type — **image placée** (centrage + italique ; pas de préfixe « Lég
 - Étoffer SOURCE / AMOUNT / DESTINATION (menus, intensité, paramètre modulé en temps réel) — ton manuel, pas énumération sèche
 - Réordonnancement : **cliquer-glisser vertical** sur le numéro de bus ; point de départ **gris**, point d’arrivée **rouge**
 
-### `MASTER EDIT`
+### Écrire dans la mémoire (§10) puis `MASTER EDIT` (§16)
 
-- Philosophie : **paramètres globaux** qui affectent **tous les patches**
-- **Ne pas** lister tous les paramètres ; indiquer les modules (`MIDI`, `VIBRATO`, `MISC`) et l’intention
-- Expliquer clairement `MEMORY PROTECT` / `BANK LOCK` (et le cas Matrix-6/6R : interrupteur arrière, `MASTER EDIT` grisé) — `STORE` « qui semble cassé » n’est souvent pas un bug
+- **§10** (pont) : expliquer clairement `STORE` vs écriture machine, `MEMORY PROTECT` / `BANK LOCK`, banques ROM 2–9, et le cas Matrix-6/6R (interrupteur arrière, `MASTER EDIT` grisé) — `STORE` « qui semble cassé » n’est souvent pas un bug ; renvoi vers §16 pour le reste du Master
+- **§16** `MASTER EDIT` : philosophie **paramètres globaux** qui affectent **tous les patches** ; **ne pas** lister tous les paramètres ; indiquer les modules (`MIDI`, `VIBRATO`, `MISC`) et l’intention ; protections = **rappel court + renvoi §10** (pas de second tableau complet)
 
 ### Patch Mutator
 
