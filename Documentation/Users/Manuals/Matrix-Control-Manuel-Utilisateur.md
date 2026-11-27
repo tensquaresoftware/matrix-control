@@ -110,14 +110,14 @@ La fenêtre principale du logiciel s'articule en trois panneaux horizontaux. En 
 +--------------------------------------------------------------------+
 ```
 
-## HEADER
+## Panneau HEADER
 
 - Logo `MATRIX-CONTROL` (clic → menu : `UI SCALE`, `SKIN`, `SETTINGS…`, `ABOUT…`)
 - Groupe `EDIT` avec boutons `UNDO` / `REDO`
 - Groupe `MIDI` avec LEDs `FROM SYNTH` / `TO SYNTH` / `FROM KEYBOARD`
 - En application autonome seulement : groupe `AUDIO` avec réglage `INPUT GAIN` et indicateur de niveau crête pour le monitoring audio du synthé (l’interface d’écoute se règle dans `SETTINGS…` → `AUDIO`)
 
-## BODY
+## Panneau BODY
 
 Le panneau est structuré en trois colonnes d’édition :
 
@@ -129,7 +129,7 @@ Le panneau est structuré en trois colonnes d’édition :
 
 Dans ce manuel, **section** désigne un grand bloc (`PATCH EDIT`, `MATRIX MODULATION`…), **module** un bloc fonctionnel (`DCO 1`, `BANK UTILITY`…), et **afficheur** une zone graphique (enveloppes, Track Generator, `PATCH NAME`). Le reste du vocabulaire est dans le [lexique](#lexique).
 
-## FOOTER
+## Panneau FOOTER
 
 - **À gauche :** messages utilisateur et une aide contextuelle au survol d'un élément de l'interface
 - **À droite :** badge `DEVICE` — machine détectée (par exemple « Matrix-1000 ») ou `NOT CONNECTED`
@@ -337,7 +337,7 @@ Sous macOS ou Windows, un avertissement de sécurité peut apparaître : suivez 
 
 1. Créez une piste **MIDI / instrument**
 2. Chargez le **Matrix-Control** comme instrument virtuel (après le rescan de la [section 5](#rescanner-les-plugins-dans-le-daw) si besoin)
-3. Au premier lancement, l’assistant `GETTING STARTED` s’ouvre automatiquement
+3. Au premier lancement, l’assistant `GETTING STARTED` s’ouvre automatiquement (détail ci-dessous)
 4. Assurez-vous que la piste peut envoyer et recevoir du MIDI vers / depuis votre interface (selon votre DAW)
 5. Pour l’écoute : prévoyez aussi une **piste audio** séparée pour le retour du synthé — le détail est à [Jouer et éditer dans un DAW](#jouer-et-éditer-dans-un-daw)
 
@@ -420,7 +420,7 @@ Entre deux modules du même type (`DCO 1` ↔ `DCO 2`, `ENV 1` ↔ `ENV 2` ↔ `
 
 L’afficheur `PATCH NAME` montre le nom du patch courant (8 caractères). Un **double-clic** permet de le renommer quand le contexte l’autorise — par exemple un fichier `COMPUTER PATCHES`, ou un patch en mémoire réinscriptible. En mode Compare, sur une banque ROM 2–9, ou quand les noms matériels issus du Matrix-1000 sont affichés, le double-clic laisse le nom en lecture seule.
 
-### Noms des patches d'usine
+### Patches d'usine
 
 Sur un Matrix-1000, les banques **2 à 9** (patches d'usine) affichent les noms Oberheim d’origine. La liste complète figure dans le document [Oberheim Matrix-1000 – Factory Patch Names](Oberheim-Matrix-1000-Factory-Patch-Names.pdf), fourni avec ce manuel. Les banques **0** et **1** (utilisateur) n’ont pas de noms mémorisés dans la machine : l’éditeur peut afficher un libellé générique du type `BNK0:77` selon le réglage d’affichage des noms.
 
@@ -428,11 +428,11 @@ Sur un Matrix-1000, les banques **2 à 9** (patches d'usine) affichent les noms 
 
 Quand vous renommez un patch (double-clic dans `PATCH NAME`), le nouveau nom s’affiche tout de suite, mais il n’est enregistré durablement qu’avec `STORE` (dans la mémoire du synthé) ou `SAVE` / `SAVE AS` (dans un fichier sur l’ordinateur).
 
-### Nom de fichier et nom affiché
+### Patches .syx
 
-Ce libellé de 8 caractères et le **nom du fichier** `.syx` sur le disque sont deux choses différentes. Un double-clic dans `PATCH NAME` ne renomme pas le fichier ; inversement, changer seulement le nom du fichier dans le Finder ne met pas à jour l’afficheur. En revanche, quand vous utilisez `SAVE AS`, le Matrix-Control écrit dans le `.syx` un nom de patch calqué sur le nom de fichier choisi (dans la limite des 8 caractères autorisés) — voir [section 12](#12-gérer-les-patches-dans-lordinateur-computer-patches).
+Ce libellé de 8 caractères et le **nom du fichier de patch** `.syx` sur le disque sont deux choses différentes. Un double-clic dans `PATCH NAME` ne renomme pas le fichier ; inversement, changer seulement le nom du fichier dans le Finder ne met pas à jour l’afficheur. En revanche, quand vous utilisez `SAVE AS`, le Matrix-Control écrit dans le `.syx` un nom de patch calqué sur le nom de fichier choisi (dans la limite des 8 caractères autorisés) — voir [section 12](#12-gérer-les-patches-dans-lordinateur-computer-patches).
 
-### Nom de patch initialisé
+### Patch initialisé
 
 Après un `INIT`, l’afficheur montre le libellé provisoire `* INIT *`. Ce n’est pas un vrai nom de patch : tant qu’il est affiché, `STORE` comme `SAVE` / `SAVE AS` vous demandent d’abord de le remplacer dans `PATCH NAME` (double-clic). `SAVE AS` ne permet pas de contourner cette étape en choisissant seulement un nom de fichier — le message en bas de fenêtre le rappelle. Une fois un nom valide saisi, vous pouvez enregistrer dans le synthé ou sur le disque. Pour un fichier `.m1kp`, le nom affiché vient du nom de fichier — voir [section 12](#12-gérer-les-patches-dans-lordinateur-computer-patches) et [formats de fichiers](#formats-de-fichiers).
 
@@ -510,7 +510,7 @@ Les boutons `<` / `>` ne pilotent qu’**une** source à la fois : soit la mémo
 
 Les boutons `<` / `>` parcourent ensuite cette source. Au survol, le titre change aussi de couleur pour montrer qu’il est cliquable. Cliquez l’autre titre pour basculer : même logique, avec rechargement du patch courant de la nouvelle source. Si des modifications n’étaient pas encore enregistrées, la boîte `Unsaved patch` peut apparaître avant ce rechargement.
 
-## BROWSER
+## Groupe BROWSER
 
 Quand le focus est sur `INTERNAL PATCHES`, les boutons `<` et `>` font défiler les patches dans la mémoire du synthé. Vous pouvez aussi double-cliquer le numéro de **patch** (0–99) pour en saisir un directement.
 
@@ -518,7 +518,7 @@ Sur Matrix-1000, le numéro de **banque** est affiché ici pour information. Pou
 
 Quand vous changez de patch (ou de banque) alors que des modifications ne sont pas encore enregistrées, le Matrix-Control peut d’abord afficher la boîte `Unsaved patch`. `Cancel` vous laisse où vous êtes ; `Discard` abandonne les changements ; `Store`, `Save` ou `Save As` proposent d’enregistrer selon le contexte. Ce comportement se règle dans `SETTINGS…` (`UNSAVED STATE`). Ensuite seulement, l’éditeur bascule sur le nouvel emplacement, **lit** le patch depuis le synthé et l’affiche — il ne l’écrit pas automatiquement dans la mémoire juste après cette lecture.
 
-## MEMORY
+## Groupe MEMORY
 
 | Bouton | Rôle |
 |--------|------|
@@ -723,7 +723,7 @@ Le lien entre nom de patch et nom de fichier est détaillé à la [section Nom d
 
 Chaque ligne **`INIT TEMPLATE`** — dans l’onglet **`PATCH`** pour le patch, dans l’onglet **`MASTER`** pour le Master — propose `SAVE AS INIT` et `DELETE`.
 
-`SAVE AS INIT` enregistre le patch ou le Master courant comme modèle système. Ensuite, un `INIT` (dans `INTERNAL PATCHES`, ou via `UTILITY` → `INIT` pour le Master) repart de ce modèle plutôt que des valeurs d’usine intégrées. Après un `INIT` de patch, l’afficheur montre le libellé provisoire `* INIT *` — voir [Nom de patch initialisé](#nom-de-patch-initialisé).
+`SAVE AS INIT` enregistre le patch ou le Master courant comme modèle système. Ensuite, un `INIT` (dans `INTERNAL PATCHES`, ou via `UTILITY` → `INIT` pour le Master) repart de ce modèle plutôt que des valeurs d’usine intégrées. Après un `INIT` de patch, l’afficheur montre le libellé provisoire `* INIT *` — voir [Patch initialisé](#patch-initialisé).
 
 `DELETE` retire le modèle personnalisé : le prochain `INIT` reprend alors les valeurs par défaut du Matrix-Control. Le bouton n’est actif que si un modèle a déjà été enregistré.
 
