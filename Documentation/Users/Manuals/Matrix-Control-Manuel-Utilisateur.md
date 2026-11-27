@@ -315,7 +315,7 @@ Par prudence — en jeu live devant une audience, c’est indispensable — bais
 
 Dans Logic Pro, Reason Studios, Bitwig Studio, Cubase, Reaper, etc., le principe est le même : piste MIDI / instrument pour le Matrix-Control (armée pour jouer), piste audio séparée pour le retour du synthé, et édition toujours active via `SYNTH FROM` / `SYNTH TO`. Cherchez l’équivalent de **Monitor : In** — l’écoute permanente de l’entrée (aussi appelée « input monitoring »). Si votre DAW n’offre pas cette option, maintenez la piste audio armée. Gardez aussi le fader de la piste Matrix-Control à **-inf**, en particulier en live.
 
-## Windows et ports MIDI déjà utilisés
+## Windows et ports MIDI déjà en service
 
 Sous Windows, un port MIDI est réservé à une seule application à la fois. Si un autre logiciel l’occupe déjà, fermez-le, ou utilisez un port MIDI virtuel (par exemple loopMIDI) pour partager le flux.
 
