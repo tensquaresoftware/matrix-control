@@ -133,23 +133,24 @@ Aligné sur la table des matières du manuel FR (ne pas renuméroter « pour le 
 7. Premier lancement et assistant `GETTING STARTED` (ouvrir app / plugin **après** §5–§6)  
 8. Éditer un patch (`PATCH EDIT`)  
 9. Éditer la matrice de modulation (`MATRIX MODULATION`)  
-10. Gérer les patches dans la mémoire du synthé (`INTERNAL PATCHES`) — inclure le focus de navigation Internal ↔ Computer  
-11. Gérer les banques du Matrix-1000 (`BANK UTILITY`)  
-12. Gérer les patches sur l’ordinateur (`COMPUTER PATCHES`) — pas de doublon `STORE` (déjà en §10)  
-13. Créer des variations de patch (`PATCH MUTATOR`)  
-14. Gérer les paramètres globaux du synthé (`MASTER EDIT`)  
-15. Choisir un Skin et ajuster la taille de la fenêtre (menu du logo : `UI SCALE`, `SKIN`)  
-16. Régler les préférences (`SETTINGS`) — onglets, EPROM, utilitaires (renvoi vers §17 pour la mémorisation)  
-17. Utiliser l’application autonome et la version plugin — tableau comparatif **et** mémorisation en H2 directs (« Mémorisation des réglages dans l'application autonome / dans le plugin » ; ce qui ne revient pas)  
-18. Guide de dépannage  
-19. Lexique
+10. Gérer les paramètres globaux du synthé (`MASTER EDIT`)  
+11. Deux sources de patches et le focus de navigation — duo `INTERNAL PATCHES` / `COMPUTER PATCHES`, une seule source active à la fois ; **pas** sous Internal ni Computer  
+12. Gérer les patches dans la mémoire du synthé (`INTERNAL PATCHES`) — renvoi court au focus (§11) ; pas de doublon du récit focus  
+13. Gérer les patches sur l’ordinateur (`COMPUTER PATCHES`) — renvoi court au focus (§11) ; pas de doublon `STORE` (déjà en §12)  
+14. Gérer les banques du Matrix-1000 (`BANK UTILITY`)  
+15. Créer des variations de patch (`PATCH MUTATOR`)  
+16. Choisir un Skin et ajuster la taille de la fenêtre (menu du logo : `UI SCALE`, `SKIN`)  
+17. Régler les préférences (`SETTINGS`) — onglets, EPROM, utilitaires (renvoi vers §18 pour la mémorisation)  
+18. Utiliser l’application autonome et la version plugin — tableau comparatif **et** mémorisation en H2 directs (« Mémorisation des réglages dans l'application autonome / dans le plugin » ; ce qui ne revient pas)  
+19. Guide de dépannage  
+20. Lexique
 
 ### SETTINGS vs menu logo
 
-- **§15** = menu du logo (`UI SCALE`, `SKIN`, ouverture de `SETTINGS…` / `ABOUT…`, raccourcis d’apparence)
-- **§16** = détail des onglets `SETTINGS…` (choix des ports / audio / prefs) — renvoi court vers §17 pour la mémorisation
-- **§17** = Standalone vs plugin **et** récit de persistance en H2 directs (« Mémorisation des réglages dans l'application autonome / dans le plugin », puis ce qui ne revient pas — pas de H2 fourre-tout « Ce qui est mémorisé… » ; le détail ports / audio vit dans ces H2)
-- Dans le parcours amont (§6–§7, scénarios d’édition) : geste + renvoi vers §16 pour SETTINGS, vers §17 pour la mémorisation — **ne pas** y refaire le mode d’emploi SETTINGS ni le récit de persistance
+- **§16** = menu du logo (`UI SCALE`, `SKIN`, ouverture de `SETTINGS…` / `ABOUT…`, raccourcis d’apparence)
+- **§17** = détail des onglets `SETTINGS…` (choix des ports / audio / prefs) — renvoi court vers §18 pour la mémorisation
+- **§18** = Standalone vs plugin **et** récit de persistance en H2 directs (« Mémorisation des réglages dans l'application autonome / dans le plugin », puis ce qui ne revient pas — pas de H2 fourre-tout « Ce qui est mémorisé… » ; le détail ports / audio vit dans ces H2)
+- Dans le parcours amont (§6–§7, scénarios d’édition) : geste + renvoi vers §17 pour SETTINGS, vers §18 pour la mémorisation — **ne pas** y refaire le mode d’emploi SETTINGS ni le récit de persistance
 
 ### Ce qu’il ne faut plus faire
 
