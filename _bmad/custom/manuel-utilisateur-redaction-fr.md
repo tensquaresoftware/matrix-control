@@ -139,16 +139,17 @@ Aligné sur la table des matières du manuel FR (ne pas renuméroter « pour le 
 13. Créer des variations de patch (`PATCH MUTATOR`)  
 14. Gérer les paramètres globaux du synthé (`MASTER EDIT`)  
 15. Choisir un Skin et ajuster la taille de la fenêtre (menu du logo : `UI SCALE`, `SKIN`)  
-16. Régler les préférences (`SETTINGS`) — onglets, persistances MIDI / audio, EPROM, utilitaires  
-17. Utiliser l’application autonome et la version plugin  
+16. Régler les préférences (`SETTINGS`) — onglets, EPROM, utilitaires (renvoi vers §17 pour la mémorisation)  
+17. Utiliser l’application autonome et la version plugin — tableau comparatif **et** un seul bloc « Ce qui est mémorisé… » (plugin = projet DAW ; autonome = prochain lancement + audio ; ce qui ne revient pas)  
 18. Guide de dépannage  
 19. Lexique
 
 ### SETTINGS vs menu logo
 
 - **§15** = menu du logo (`UI SCALE`, `SKIN`, ouverture de `SETTINGS…` / `ABOUT…`, raccourcis d’apparence)
-- **§16** = détail des onglets `SETTINGS…` **et** persistances (MIDI + audio)
-- Dans le parcours amont (§6–§7, scénarios d’édition) : geste + renvoi vers §16 — **ne pas** y refaire le mode d’emploi SETTINGS ni les chapitres de persistance
+- **§16** = détail des onglets `SETTINGS…` (choix des ports / audio / prefs) — renvoi court vers §17 « Ce qui est mémorisé… »
+- **§17** = Standalone vs plugin **et** un **seul** récit de persistance (pas de sous-chapitres « Persistance des ports / audio » séparés : le détail ports / audio vit dans les sous-sections plugin vs autonome)
+- Dans le parcours amont (§6–§7, scénarios d’édition) : geste + renvoi vers §16 pour SETTINGS, vers §17 pour la mémorisation — **ne pas** y refaire le mode d’emploi SETTINGS ni le récit de persistance
 
 ### Ce qu’il ne faut plus faire
 
