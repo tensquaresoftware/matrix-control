@@ -140,7 +140,7 @@ Titres de chapitre **sans** rappel GUI entre parenthèses (libellés écran cit�
 13. Éditer un patch — modules ; **gestes curseur** (flèches / Shift×10 / double-clic saisie / ⌘·Ctrl+clic défaut) + menus ; `I`/`C`/`P` ; `PATCH NAME`  
 14. Éditer la matrice de modulation — renvoi gestes curseur → §13 pour `AMOUNT`  
 15. Créer des variations de patch — intro Absynth en **texte**, pas en titre ; puis réglages / actions / Compare / historique  
-16. Gérer les paramètres Master du synthé — rappel protections → §8 ; gestes curseur → §13 ; charge via SETTINGS + glisser-déposer Master  
+16. Gérer les paramètres Master du synthé — rappel protections → §8 ; gestes curseur → §13 ; Charger (`LOAD` / glisser-déposer) ≠ Enregistrer (`SAVE AS`) / `INIT`  
 17. Annuler / rétablir un réglage — transverse `PATCH EDIT` / `MATRIX MODULATION` / `MASTER EDIT` ; pas STORE/SAVE/chargement ; distinct du Mutator  
 18. Skin et taille de la fenêtre  
 19. Préférences du logiciel — utilitaires Master = rappel + renvoi §16  
@@ -220,7 +220,7 @@ Format type — **image placée** (centrage + italique ; pas de préfixe « Lég
 ### Autoriser l’écriture (§8) puis Master (§16)
 
 - **§8** : patches **et** Master ; `MEMORY PROTECT` / `BANK LOCK` dans `MASTER EDIT` ; façade Matrix-1000 (*Ext Funct* / `Pon`–`Pof`) ; Matrix-6/6R interrupteur arrière ; banques ROM 2–9 — `STORE` « qui semble cassé » n’est souvent pas un bug ; renvoi §16 pour le reste du Master
-- **§16** Master : paramètres globaux ; modules `MIDI` / `VIBRATO` / `MISC` sans inventaire ; protections = rappel + renvoi §8 ; charge / sauve via SETTINGS **et** glisser-déposer Master
+- **§16** Master : paramètres globaux ; modules `MIDI` / `VIBRATO` / `MISC` sans inventaire ; protections = rappel + renvoi §8 ; **Charger** (`LOAD` + glisser-déposer) séparé de **Enregistrer ou réinitialiser** (`SAVE AS` / `INIT`) — le glisser-déposer ne sauve pas
 
 ### Patch Mutator
 
@@ -229,6 +229,7 @@ Format type — **image placée** (centrage + italique ; pas de préfixe « Lég
 - Modules ciblés = **commutateurs**, pas « cases »
 - Condition utile : au moins un commutateur de module activé
 - Rappel de sauvegarde avant les gestes qui écrivent dans le synthé (`MUTATE`, etc.)
+- Export `E` : sous-dossier de session (`Nom @ B0:P42` / `… @ SyxFile`) ; fichiers `INITIAL.syx`, `Mxx.syx`, `Mxx-Ryy.syx` ; collision `OVERWRITE` / `KEEP BOTH` / `CANCEL`
 
 ### Prérequis (§2) et câblage (§4)
 

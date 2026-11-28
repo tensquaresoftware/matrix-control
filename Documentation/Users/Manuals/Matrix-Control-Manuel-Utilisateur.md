@@ -658,7 +658,7 @@ Elle propose **dix bus** de modulation (`0` à `9`). Chaque bus comprend :
 
 `SOURCE` et `DESTINATION` sont des menus ; `AMOUNT` se règle comme un curseur (flèches, Shift + flèches, double-clic, ⌘ / Ctrl + clic) — détail à la [section 13](#ajuster-un-curseur).
 
-## Initialiser, copier, coller un bus
+## Initialiser / copier / coller un bus
 
 Vous pouvez réinitialiser un bus (`I`) ou toute la matrice (bouton `I` global dans l'en-tête de section), et copier / coller (`C` / `P`) vers un bus compatible.
 
@@ -703,11 +703,25 @@ Au moins **un** commutateur de module doit être activé, sinon la mutation ne p
 
 Tant que Compare est actif (`C`), le reste de l’édition est **verrouillé** : recliquez `C` pour reprendre.
 
-## Historique de session et export
+## Exporter l'historique de mutations
 
-Les fichiers exportés avec `E` se rouvrent ensuite via `COMPUTER PATCHES` → `OPEN`.
+Le bouton `E` enregistre **toute la session** du `PATCH MUTATOR` sur le disque : le patch de départ et chaque variation encore présente dans l’historique, chacun dans un fichier `.syx` séparé. C’est le moyen de garder ces essais après la fermeture de l’application — l’historique en mémoire, lui, disparaît à la sortie.
 
-L’historique disparaît à la fermeture de l’application. Une boîte de dialogue peut aussi apparaître dans trois situations : l’historique est plein, vous changez de patch sans avoir exporté, ou le dossier d’export existe déjà.
+Vous choisissez un **dossier parent**. Le Matrix-Control y crée un **sous-dossier de session**, dont le nom est figé dès le premier `MUTATE` : le nom du patch, puis `@`, puis l’origine (emplacement machine du type `B0:P42`, ou `SyxFile` si le point de départ était un fichier). Exemple : `WARM PAD @ B0:P07`.
+
+Dans ce dossier, les fichiers reprennent les libellés de l’historique :
+
+| Fichier | Contenu |
+|---------|---------|
+| `INITIAL.syx` | Patch de départ (avant les mutations) |
+| `M00.syx`, `M01.syx`, … | Résultat d’un `MUTATE` |
+| `M00-R01.syx`, … | Résultat d’un `RETRY` rattaché à ce `MUTATE` |
+
+Vous les rouvrez ensuite un par un via `COMPUTER PATCHES` → `OPEN` (ou par glisser-déposer).
+
+Si un dossier de session du même nom existe déjà, la boîte `Export folder exists` propose `OVERWRITE` (écraser), `KEEP BOTH` (créer un dossier voisin du type `…-2`, `…-3`, …) ou `CANCEL`.
+
+Une autre boîte peut aussi apparaître quand l’historique est plein, ou quand vous changez de patch sans avoir exporté.
 
 > **Capture d’écran — À placer ici**  
 > *Légende :* Module `PATCH MUTATOR` avec `AMOUNT`, `RANDOM`, commutateurs de modules et boutons `MUTATE` / `RETRY` / `HISTORY`.
@@ -726,23 +740,28 @@ Curseurs et menus se manipulent comme dans `PATCH EDIT` — flèches, Shift + fl
 
 Les interrupteurs `MEMORY PROTECT` et `BANK LOCK` se trouvent dans `MISC`. Leur effet sur `STORE` et le changement de banque — y compris le cas Matrix-6/6R (interrupteur à l’arrière) et l’équivalent façade du Matrix-1000 — est décrit en [section 8](#8-autoriser-lécriture-dans-le-synthé).
 
-## Charger et enregistrer un Master
+## Charger un Master
 
-### Via la fenêtre SETTINGS…
+Deux façons de **charger** un fichier Master (`.syx` ou `.m1km`) : depuis `SETTINGS…`, ou en le glissant sur la fenêtre. L’enregistrement sur le disque est un autre geste — voir [Enregistrer ou réinitialiser un Master](#enregistrer-ou-réinitialiser-un-master).
 
-Dans l’onglet **`MASTER`** de `SETTINGS…`, la ligne **`UTILITY`** propose :
+### Via SETTINGS…
+
+Dans l’onglet **`MASTER`** de `SETTINGS…`, la ligne **`UTILITY`** propose le bouton `LOAD` : il ouvre un fichier Master et l’applique à la machine. Le détail des onglets figure à la [section 19](#utilitaires-master).
+
+### Par glisser-déposer
+
+Vous pouvez aussi **glisser-déposer** un fichier Master (`.syx` ou `.m1km`) sur la fenêtre : le Matrix-Control le reconnaît comme Master et propose de le **charger** — même résultat qu’avec `LOAD`, pas un enregistrement. Pour un `.m1km` qui contient aussi des données Groupes / cascade, la même boîte de choix s’applique qu’avec `LOAD` (voir [Groupes](#groupes-matrix-1000)).
+
+## Enregistrer ou réinitialiser un Master
+
+Toujours dans `SETTINGS…` → onglet **`MASTER`** → ligne **`UTILITY`** :
 
 | Bouton | Action |
 |--------|--------|
-| `LOAD` | Charge un fichier Master (`.syx` ou `.m1km`) |
 | `SAVE AS` | Enregistre le Master courant dans un fichier |
 | `INIT` | Réinitialise **tous** les modules Master à partir du modèle (confirmation `RESET ALL MASTER MODULES?`) |
 
-Le détail des onglets figure à la [section 19](#utilitaires-master).
-
-### Glisser-déposer un Master
-
-Vous pouvez aussi **glisser-déposer** un fichier Master (`.syx` ou `.m1km`) sur la fenêtre : le Matrix-Control le reconnaît comme Master et propose de le charger. Pour un `.m1km` qui contient aussi des données Groupes / cascade, la même boîte de choix s’applique qu’avec `LOAD` (voir ci-dessous).
+Il n’y a pas de glisser-déposer pour enregistrer : seul `SAVE AS` écrit un fichier Master sur le disque.
 
 ## Groupes (Matrix-1000)
 
@@ -869,7 +888,7 @@ Ces fichiers modèles vivent dans un dossier fixe géré par l’application. Ut
 
 ## Utilitaires Master
 
-Dans l’onglet **`MASTER`**, la ligne **`UTILITY`** propose `LOAD`, `SAVE AS` et `INIT` — le récit d’usage (y compris le glisser-déposer et les Groupes) est à la [section 16](#charger-et-enregistrer-un-master).
+Dans l’onglet **`MASTER`**, la ligne **`UTILITY`** propose `LOAD`, `SAVE AS` et `INIT` — le récit d’usage (chargement, glisser-déposer, enregistrement, Groupes) est à la [section 16](#charger-un-master).
 
 > **Capture d’écran — À placer ici**  
 > *Légende :* Onglets `SETTINGS…` (`GETTING STARTED`, `USER INTERFACE`, `MIDI & DEVICE`, `AUDIO`, `PATCH`, `MASTER`…).
@@ -999,7 +1018,7 @@ Définitions courtes. Les libellés entre guillemets sont ceux de l’écran (an
 | **SYNTH FROM / SYNTH TO** | Ports MIDI vers / depuis le synthé, dans `SETTINGS…` → `MIDI & DEVICE`. Dans le `HEADER`, `FROM SYNTH` / `TO SYNTH` désignent les **voyants** d’activité MIDI. |
 | **SysEx** | Messages MIDI détaillés propres à une marque / un modèle, utilisés pour éditer le synthé en profondeur. |
 | **`.m1kp`** | Ancien fichier de patch (*Matrix-1000 Editor*), lu pour rétrocompatibilité. Chargement via `COMPUTER PATCHES` / glisser-déposer ; la sauvegarde produit un `.syx` — voir [formats de fichiers](#formats-de-fichiers-pris-en-charge). |
-| **`.m1km`** | Ancien fichier Master (*Matrix-1000 Editor*), lu pour rétrocompatibilité ; peut inclure des données Groupes / cascade. Chargement via `SETTINGS…` → utilitaires Master → `LOAD`, ou glisser-déposer — voir [formats de fichiers](#formats-de-fichiers-pris-en-charge) et [section 16](#charger-et-enregistrer-un-master). |
+| **`.m1km`** | Ancien fichier Master (*Matrix-1000 Editor*), lu pour rétrocompatibilité ; peut inclure des données Groupes / cascade. Chargement via `SETTINGS…` → utilitaires Master → `LOAD`, ou glisser-déposer — voir [formats de fichiers](#formats-de-fichiers-pris-en-charge) et [section 16](#charger-un-master). |
 | **`.syx`** | Format natif SysEx du Matrix-Control pour un patch ou un Master — voir [formats de fichiers](#formats-de-fichiers-pris-en-charge). |
 | **Track Generator** | Remodèle une source de modulation (`INPUT`) via une courbe de transfert à cinq points (`POINT` 1–5) pour produire une nouvelle valeur (`OUTPUT`). On assigne ensuite `TRACK` comme source dans `MATRIX MODULATION`, comme n’importe quelle autre source. Afficheur éditable à la souris. |
 | **VCA** | Étage de volume du patch. |
