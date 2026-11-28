@@ -4,8 +4,8 @@ Auteur: Guillaume DUPONT
 Projet: Matrix-Control
 Titre: Matrix-Control — Manuel utilisateur
 Version: 1.0
-Version-Produit: 1.0.0-alpha.8
-Révision: 27/11/2026
+Version-Produit: 1.0.0-alpha.9
+Révision: 28/11/2026
 ---
 
 # Matrix-Control — Manuel utilisateur
@@ -320,7 +320,7 @@ L’écran d’accueil de l'assistant propose un bouton `CONTINUE` pour démarre
 | 1 | `USER INTERFACE` | Choisir une taille de fenêtre (`UI SCALE`) et une apparence graphique (`SKIN`) |
 | 2 | `SYNTH COMMUNICATION` | Sélectionter les ports MIDI pour une communication bidirectionnelle avec le synthé (`SYNTH FROM` / `SYNTH TO`) |
 | 3 | `MIDI KEYBOARD` | Sélectionner un clavier maître MIDI (facultatif, détail ci-dessous) |
-| 4 | `AUDIO` | **Application autonome seulement** — choisir une interface audio et une entrée pour récupérer le son provenant du synthé |
+| 4 | `AUDIO` | **Application autonome seulement** — choisir une interface audio et les canaux d’écoute `AUDIO FROM` pour récupérer le son provenant du synthé |
 
 Dans la version plugin, l’assistant s’arrête après l’étape 3 / Clavier maître : le DAW gère déjà l’audio de la session (écoute du synthé : [section 6](#jouer-et-éditer-le-synthé-depuis-un-daw)).
 
@@ -784,7 +784,7 @@ L’onglet **`GETTING STARTED`** contient la ligne `SETUP WIZARD`, pour contrôl
 
 **`MIDI & DEVICE`** sert à choisir les ports `SYNTH FROM` / `SYNTH TO`, le clavier maître (`KEYBOARD FROM` en application autonome), le badge `DEVICE`, et le type d’EPROM (`EPROM TYPE`). Dans la version plugin seulement, vous y trouvez aussi `HARDWARE LATENCY`. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 20](#20-application-autonome-vs-plugin).
 
-L’onglet **`AUDIO`** n’apparaît qu’en **application autonome**. Il permet de choisir l’interface et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (libellés `SYNTH FROM`), la fréquence d’échantillonnage et la taille de buffer. Selon votre machine, ASIO (Windows) ou JACK (Linux) peuvent apparaître dans la liste des pilotes. Ces réglages sont mémorisés au prochain lancement — voir [Dans l’application autonome](#dans-lapplication-autonome).
+L’onglet **`AUDIO`** n’apparaît qu’en **application autonome**. Il permet de choisir l’interface et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (`AUDIO FROM`), la fréquence d’échantillonnage et la taille de buffer. Selon votre machine, ASIO (Windows) ou JACK (Linux) peuvent apparaître dans la liste des pilotes. Ces réglages sont mémorisés au prochain lancement — voir [Dans l’application autonome](#dans-lapplication-autonome).
 
 **`PATCH`** regroupe l’affichage des noms, l’avertissement de patch non sauvé, et le modèle `INIT` du patch. **`MASTER`** regroupe les utilitaires Master et le modèle `INIT` du Master — détail ci-dessous.
 
@@ -865,7 +865,7 @@ Le Matrix-Control mémorise surtout **comment** vous travaillez (ports, préfér
 
 Au prochain démarrage, le Matrix-Control retrouve les ports MIDI (même logique de réouverture et d’identification `DEVICE`), l’apparence et la taille de fenêtre, et les autres préférences de `SETTINGS…`.
 
-Il mémorise aussi les **réglages audio** : interface, canaux d’écoute (`SYNTH FROM`), fréquence d’échantillonnage, taille de buffer et `INPUT GAIN`. Si l’interface mémorisée est absente (éteinte ou débranchée), aucune entrée / sortie n’est ouverte à sa place ; dès que vous la resélectionnez dans `SETTINGS…` → `AUDIO`, les réglages associés sont rétablis.
+Il mémorise aussi les **réglages audio** : interface, canaux d’écoute (`AUDIO FROM`), fréquence d’échantillonnage, taille de buffer et `INPUT GAIN`. Si l’interface mémorisée est absente (éteinte ou débranchée), aucune entrée / sortie n’est ouverte à sa place ; dès que vous la resélectionnez dans `SETTINGS…` → `AUDIO`, les réglages associés sont rétablis.
 
 ### Dans le plugin
 
@@ -907,7 +907,7 @@ Pour charger le plugin, jouer depuis le DAW et écouter le retour audio du synth
 | Windows : SmartScreen (« Windows a protégé votre PC ») | Informations complémentaires → Exécuter quand même — voir [section 4](#installer-sous-windows) |
 | Pas de notes dans la version plugin | Armer la piste Matrix-Control et router le clavier maître vers elle ([exemples](#exemple-dans-ableton-live)) ; `KEYBOARD FROM` reste sur `HOST` |
 | Assistant `GETTING STARTED` ne s’ouvre plus | Dans `SETTINGS…` → `GETTING STARTED` → `SETUP WIZARD`, choisir `SHOW WHEN INCOMPLETE` ou cliquer `RUN SETUP AGAIN` |
-| Pas de son en application autonome | Vérifier `SETTINGS…` → `AUDIO` (`DRIVER TYPE` / interface, entrée, canaux d’écoute `SYNTH FROM`) et le câblage vers l’interface audio |
+| Pas de son en application autonome | Vérifier `SETTINGS…` → `AUDIO` (`DRIVER TYPE` / interface, entrée, canaux d’écoute `AUDIO FROM`) et le câblage vers l’interface audio |
 | Interface VST3 floue dans Ableton Live (Windows) | Désactiver **Auto-Scale Plugin Window** (clic droit sur la barre du device **en bas**, dans la vue Device), puis recharger le device. Le réglage `UI SCALE` du Matrix-Control est indépendant ; l’application autonome reste nette sur la même machine |
 | Deux instances entrent en conflit (détection / édition instable ou incohérente) | Ne pas partager les mêmes ports : une paire `SYNTH FROM` / `SYNTH TO` distincte par instance (et par machine si vous en avez plusieurs) — voir [section 5](#5-connecter-le-synthé-établir-la-communication-midi) |
 | Audio en retard dans le DAW | Ajuster `HARDWARE LATENCY` dans `SETTINGS…` → `MIDI & DEVICE` (version plugin) ; et la taille de buffer du DAW / de l’interface audio |
@@ -923,6 +923,7 @@ Définitions courtes. Les libellés entre guillemets sont ceux de l’écran (an
 | **Standalone** | Voir *Application autonome*. |
 | **ASIO** | Sous Windows, type de pilote audio courant en MAO (latence plus basse). Peut apparaître dans `SETTINGS…` → `AUDIO` → `DRIVER TYPE` en application autonome, selon votre installation. |
 | **AU** | Format de plugin sur macOS (Audio Unit). |
+| **`AUDIO FROM`** | Canaux d’écoute du retour audio du synthé dans `SETTINGS…` → `AUDIO` (application autonome) et à l’étape Audio de l’assistant. |
 | **Banque (Bank)** | Sur le Matrix-1000 : regroupement de 100 patches. Il y a 10 banques (0–9). Le Matrix-6/6R n’a pas de banques. |
 | **BANK LOCK** | Dans `MASTER EDIT` → `MISC` : verrouille le changement de banque côté Matrix-1000. |
 | **MEMORY PROTECT** | Dans `MASTER EDIT` → `MISC` (Matrix-1000) : empêche d’écrire des patches dans la mémoire du synthé. Sur Matrix-6/6R, l’équivalent se règle à l’arrière de la machine. Sur Matrix-1000, un équivalent façade existe aussi (*Ext Funct* / `Pon`–`Pof`). Voir [section 9](#9-autoriser-lécriture-dans-le-synthé). |
@@ -957,7 +958,7 @@ Définitions courtes. Les libellés entre guillemets sont ceux de l’écran (an
 | **Section** | Grand ensemble de l’interface (`PATCH EDIT`, `MATRIX MODULATION`, `PATCH MANAGER`, `MASTER EDIT`). |
 | **`SKIN`** | Apparence visuelle de l’interface (six variantes de base `BLACK/…` et `CREAM/…`, plus la famille `TONES/…` — menu logo et `SETTINGS…` → `USER INTERFACE`). |
 | **STORE** | Enregistrer le patch courant dans la mémoire du synthé. |
-| **SYNTH FROM / SYNTH TO** | Ports MIDI vers / depuis le synthé, dans `SETTINGS…` → `MIDI & DEVICE`. Dans le `HEADER`, `FROM SYNTH` / `TO SYNTH` désignent les **voyants** d’activité MIDI. Dans `SETTINGS…` → `AUDIO` (application autonome), `SYNTH FROM` désigne aussi les canaux d’écoute du retour audio. |
+| **SYNTH FROM / SYNTH TO** | Ports MIDI vers / depuis le synthé, dans `SETTINGS…` → `MIDI & DEVICE`. Dans le `HEADER`, `FROM SYNTH` / `TO SYNTH` désignent les **voyants** d’activité MIDI. |
 | **SysEx** | Messages MIDI détaillés propres à une marque / un modèle, utilisés pour éditer le synthé en profondeur. |
 | **`.m1kp`** | Ancien fichier de patch (*Matrix-1000 Editor*), lu pour rétrocompatibilité. Chargement via `COMPUTER PATCHES` / glisser-déposer ; la sauvegarde produit un `.syx` — voir [formats de fichiers](#formats-de-fichiers). |
 | **`.m1km`** | Ancien fichier Master (*Matrix-1000 Editor*), lu pour rétrocompatibilité ; peut inclure des données Groupes / cascade. Chargement via `SETTINGS…` → utilitaires Master → `LOAD`, ou glisser-déposer — voir [formats de fichiers](#formats-de-fichiers) et [section 17](#charger-et-enregistrer-un-master). |

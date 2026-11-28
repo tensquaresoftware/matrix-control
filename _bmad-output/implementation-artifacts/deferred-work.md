@@ -1,5 +1,14 @@
 # Deferred Work
 
+## Deferred from: oneshot review of spec-contextual-help-control-names.md (2026-11-25)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-contextual-help-control-names.md`
+  summary: No automated assertion that every control HELP string embeds its face label (beyond golden Mutator / Wave 2 samples).
+  evidence: Blind Hunter; ship risk covered by existing copy-pin tests; exhaustive generator test is follow-up.
+- source_spec: `_bmad-output/implementation-artifacts/spec-contextual-help-control-names.md`
+  summary: `inventory-contextual-help-messages.md` still lists pre-label HELP copy.
+  evidence: Blind Hunter; PluginDisplayNames.h is production SSOT; inventory refresh is docs hygiene.
+
 ## Deferred from: code review of spec-unify-logs-application-support.md (2026-11-19)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-unify-logs-application-support.md`
@@ -3502,3 +3511,9 @@ Original review bullets below remain for history; status for U-10-owned residual
 - source_spec: `_bmad-output/implementation-artifacts/spec-manual-fr-patch-name-skins.md`
   summary: Align `_bmad/custom/manuel-utilisateur-redaction-fr.md` so Afficheur / PATCH NAME no longer say read-only (otherwise later manual passes may reintroduce the old wording).
   evidence: Blind Hunter; redaction SSOT left intentionally out of this oneshot (single target file was the FR manual).
+
+## Deferred from: spec-audio-from-label.md (2026-11-28)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-audio-from-label.md`
+  summary: Beta guide session/notes checklists still record MIDI SYNTH FROM/TO only and omit Standalone AUDIO FROM listen choice for reproduction notes.
+  evidence: Blind Hunter; optional enrichment outside rename oneshot.
