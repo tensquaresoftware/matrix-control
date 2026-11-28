@@ -25,7 +25,7 @@ Révision: 28/11/2026
 9. [Gérer les banques, transférer des patches](#9-gérer-les-banques-transférer-des-patches)
 10. [Gérer les patches dans le synthé](#10-gérer-les-patches-dans-le-synthé)
 11. [Gérer les patches dans l’ordinateur](#11-gérer-les-patches-dans-lordinateur)
-12. [Alterner entre les deux sources de patches](#12-alterner-entre-les-deux-sources-de-patches)
+12. [Basculer entre patches internes et fichiers](#12-basculer-entre-patches-internes-et-fichiers)
 13. [Éditer un patch](#13-éditer-un-patch)
 14. [Éditer la matrice de modulation](#14-éditer-la-matrice-de-modulation)
 15. [Créer des variations de patch](#15-créer-des-variations-de-patch)
@@ -474,7 +474,7 @@ Avant l’écriture, une confirmation `Import bank?` s’affiche, puis une barre
 
 # 10. Gérer les patches dans le synthé
 
-Le module `INTERNAL PATCHES` porte sur la **mémoire interne** du synthé. Pour les fichiers sur l’ordinateur, voir [section 11](#11-gérer-les-patches-dans-lordinateur). Pour basculer la navigation entre ces deux sources, voir [section 12](#12-alterner-entre-les-deux-sources-de-patches).
+Le module `INTERNAL PATCHES` porte sur la **mémoire interne** du synthé. Pour les fichiers sur l’ordinateur, voir [section 11](#11-gérer-les-patches-dans-lordinateur). Pour basculer la navigation entre ces deux sources, voir [section 12](#12-basculer-entre-patches-internes-et-fichiers).
 
 ## Naviguer dans les patches
 
@@ -517,7 +517,7 @@ Le module `COMPUTER PATCHES` gère les patches **comme fichiers** sur le disque 
 
 **Conseil.** Avant les gestes qui écrivent dans la machine — `STORE`, le `PATCH MUTATOR`, ou un `PASTE` / `IMPORT` de banque — sauvegardez d’abord sur l’ordinateur les patches que vous souhaitez conserver, avec `SAVE AS`.
 
-Pour donner le focus à ce module (titre en rouge, boutons `<` / `>` sur les fichiers du dossier ouvert), cliquez le **titre** `COMPUTER PATCHES` — voir [section 12](#12-alterner-entre-les-deux-sources-de-patches).
+Pour donner le focus à ce module (titre en rouge, boutons `<` / `>` sur les fichiers du dossier ouvert), cliquez le **titre** `COMPUTER PATCHES` — voir [section 12](#12-basculer-entre-patches-internes-et-fichiers).
 
 ## Naviguer dans un dossier de patches
 
@@ -547,7 +547,7 @@ Parfois le nom **dans** le fichier `.syx` et le **nom du fichier** sur le disque
 > **Capture d’écran — À placer ici**  
 > *Légende :* Module `COMPUTER PATCHES` avec `OPEN` / `SAVE AS` / `SAVE` (titre en rouge = focus de navigation).
 
-# 12. Alterner entre les deux sources de patches
+# 12. Basculer entre patches internes et fichiers
 
 Dans `PATCH MANAGER`, le Matrix-Control propose **deux sources** pour charger et parcourir des patches :
 
@@ -573,7 +573,7 @@ Les boutons `<` / `>` parcourent uniquement la source qui a le focus (titre en r
 
 `PATCH EDIT` est le cœur de la programmation sonore : oscillateurs, filtre, enveloppes, LFO, etc. Chaque mouvement de bouton, de curseur ou de menu est transmis au synthé via des messages MIDI SysEx. Vous entendez le résultat immédiatement sur le synthé (et via l’écoute audio en application autonome).
 
-Dès que le synthé est détecté, le patch courant de la machine apparaît ici. Pour en charger un autre depuis la mémoire du synthé ou depuis un fichier, utilisez `INTERNAL PATCHES` et `COMPUTER PATCHES` — voir les [sections 10](#10-gérer-les-patches-dans-le-synthé), [11](#11-gérer-les-patches-dans-lordinateur) et [12](#12-alterner-entre-les-deux-sources-de-patches).
+Dès que le synthé est détecté, le patch courant de la machine apparaît ici. Pour en charger un autre depuis la mémoire du synthé ou depuis un fichier, utilisez `INTERNAL PATCHES` et `COMPUTER PATCHES` — voir les [sections 10](#10-gérer-les-patches-dans-le-synthé), [11](#11-gérer-les-patches-dans-lordinateur) et [12](#12-basculer-entre-patches-internes-et-fichiers).
 
 ## Modules de synthèse
 
@@ -970,7 +970,7 @@ Définitions courtes. Les libellés entre guillemets sont ceux de l’écran (an
 | **DCO** | Oscillateur : source qui produit la forme d’onde de base du patch. |
 | **`DCO 2 \| DCO 1 MIX`** | Curseur du module `VCF/VCA` qui dose le mélange entre les deux oscillateurs (libellé à l’écran). |
 | **ENV** | Envelope — enveloppe (attaque, decay, sustain, release…) qui façonne l’évolution du patch dans le temps. |
-| **Focus de navigation** | Dans `PATCH MANAGER` : laquelle des deux sources (`INTERNAL PATCHES` ou `COMPUTER PATCHES`) pilote les boutons `<` / `>` — une seule à la fois ; titre du module en rouge. Voir [section 12](#12-alterner-entre-les-deux-sources-de-patches). |
+| **Focus de navigation** | Dans `PATCH MANAGER` : laquelle des deux sources (`INTERNAL PATCHES` ou `COMPUTER PATCHES`) pilote les boutons `<` / `>` — une seule à la fois ; titre du module en rouge. Voir [section 12](#12-basculer-entre-patches-internes-et-fichiers). |
 | **FM** | Modulation de fréquence du filtre par l’oscillateur, pour des timbres plus riches ou métalliques. |
 | **GETTING STARTED** | Assistant de premier lancement : Skin et taille de fenêtre, ports MIDI vers / depuis le synthé, clavier maître éventuel, et écoute audio en application autonome. S’ouvre au premier lancement ; se relance depuis `SETTINGS…` → `GETTING STARTED` → `SETUP WIZARD`. Voir [section 6](#6-assistant-de-premier-lancement). |
 | **Groupe** (UI) | Sous-partie d’un module de l’interface (`BROWSER`, `MEMORY`, `STORAGE`, etc.). |

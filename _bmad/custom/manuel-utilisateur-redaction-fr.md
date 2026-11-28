@@ -136,7 +136,7 @@ Titres de chapitre **sans** rappel GUI entre parenthèses (libellés écran cit�
 9. Gérer les banques, transférer des patches — module `BANK UTILITY` ; Matrix-1000 : banques + COPY/PASTE ; 6/6R : IMPORT/EXPORT utiles (pas de banques)  
 10. Gérer les patches dans le synthé — module entier (naviguer + INIT/COPY/PASTE/STORE)  
 11. Gérer les patches dans l’ordinateur — y compris glisser-déposer patch  
-12. Alterner entre les deux sources de patches (focus) — **après** §10–§11  
+12. Basculer entre patches internes et fichiers (focus) — **après** §10–§11  
 13. Éditer un patch — modules ; **gestes curseur** (flèches / Shift×10 / double-clic saisie / ⌘·Ctrl+clic défaut) + menus ; `I`/`C`/`P` ; `PATCH NAME`  
 14. Éditer la matrice de modulation — renvoi gestes curseur → §13 pour `AMOUNT`  
 15. Créer des variations de patch — intro Absynth en **texte**, pas en titre ; puis réglages / actions / Compare / historique  
