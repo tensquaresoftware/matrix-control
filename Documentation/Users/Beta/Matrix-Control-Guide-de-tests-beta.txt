@@ -37,7 +37,7 @@ SOMMAIRE
   (suite optionnelle pour un parcours complet)
   13. Gérer les patches et masters dans des fichiers informatiques
   14. Créer des variations de patch
-  15. Gérer les banques (Matrix-1000 uniquement)
+  15. Banques et transferts de patches (BANK UTILITY ; Matrix-6/6R : import/export)
   16. Réglages globaux du synthé (Matrix-1000 uniquement)
   17. Réglages du Matrix-Control
 
@@ -200,7 +200,7 @@ Au moins un synthétiseur Oberheim compatible avec le Matrix-Control :
 1.4. Logiciels
 --------------------------------------------------------------------------------
 [ ] Le fichier ZIP du Matrix-Control fourni pour la bêta (pas
-    d'installeur : copie manuelle — manuel utilisateur section 5 ;
+    d'installeur : copie manuelle — manuel utilisateur section 3 ;
     checklist bêta en section 4). Le ZIP contient aussi une documentation
     et un dossier Test-Data/ (Patches & Masters) — détail en section 4.1.
 [ ] Un éditeur de texte basique pour renseigner ce guide au fur et à mesure
@@ -224,7 +224,7 @@ avertissement de sécurité au premier lancement (développeur non identifié,
 fichier « endommagé », SmartScreen…) — c'est attendu.
 
 Le détail (chemins de copie, quarantaine macOS, SmartScreen, rescan DAW)
-figure dans le manuel utilisateur, section 5 :
+figure dans le manuel utilisateur, section 3 :
 
   Documentation/Users/Manuals/Matrix-Control-Manuel-Utilisateur.md
 
@@ -335,10 +335,10 @@ arrêter et passer à la PARTIE C (bilan + envoi).
 4. INSTALLER LE MATRIX-CONTROL
 ================================================================================
 
-Suivez d'abord le manuel utilisateur, section 5 (« Installer le
+Suivez d'abord le manuel utilisateur, section 3 (« Installer le
 Matrix-Control ») : archive ZIP, copie manuelle, chemins macOS / Windows /
 Linux, quarantaine / SmartScreen, rescan DAW. Ne lancez pas encore pour
-éditer : câblage en section 6 du manuel, premier lancement en section 7.
+éditer : câblage en section 4 du manuel, premier lancement en section 6.
 
   Documentation/Users/Manuals/Matrix-Control-Manuel-Utilisateur.md
 
@@ -375,7 +375,7 @@ Si quelque chose manque, notez le nom exact du fichier ZIP et ce qui est absent.
 --------------------------------------------------------------------------------
 4.2. Vérification après installation
 --------------------------------------------------------------------------------
-[ ] Les fichiers ont été copiés selon le manuel (section 5)
+[ ] Les fichiers ont été copiés selon le manuel (section 3)
 [ ] Sous macOS : quarantaine levée si besoin (xattr) ; l'app ou le plugin
     s'ouvre
 [ ] Sous Windows : SmartScreen contourné si besoin ; Standalone et/ou VST3

@@ -14,30 +14,40 @@ Révision: 28/11/2026
 
 ## Sommaire
 
-1. [Matrix-1000, Matrix-6 et Matrix-6R](#1-matrix-1000-matrix-6-et-matrix-6r)
-2. [Bienvenue dans le Matrix-Control](#2-bienvenue-dans-le-matrix-control)
-3. [Équipements nécessaires](#3-équipements-nécessaires)
-4. [Installer le Matrix-Control](#4-installer-le-matrix-control)
-5. [Connecter le synthé, établir la communication MIDI](#5-connecter-le-synthé-établir-la-communication-midi)
-6. [Lancer le Matrix-Control](#6-lancer-le-matrix-control)
-7. [Assistant de premier lancement](#7-assistant-de-premier-lancement)
-8. [Fenêtre principale du Matrix-Control](#8-fenêtre-principale-du-matrix-control)
-9. [Autoriser l’écriture dans le synthé](#9-autoriser-lécriture-dans-le-synthé)
-10. [Gérer les banques (Matrix-1000)](#10-gérer-les-banques-matrix-1000)
-11. [Gérer les patches dans le synthé](#11-gérer-les-patches-dans-le-synthé)
-12. [Gérer les patches dans l’ordinateur](#12-gérer-les-patches-dans-lordinateur)
-13. [Alterner entre les deux sources de patches](#13-alterner-entre-les-deux-sources-de-patches)
-14. [Éditer un patch](#14-éditer-un-patch)
-15. [Éditer la matrice de modulation](#15-éditer-la-matrice-de-modulation)
-16. [Créer des variations de patch](#16-créer-des-variations-de-patch)
-17. [Gérer les paramètres Master du synthé](#17-gérer-les-paramètres-master-du-synthé)
-18. [Skin et taille de la fenêtre](#18-skin-et-taille-de-la-fenêtre)
-19. [Préférences du logiciel](#19-préférences-du-logiciel)
-20. [Application autonome vs Plugin](#20-application-autonome-vs-plugin)
-21. [Guide de dépannage](#21-guide-de-dépannage)
-22. [Lexique](#lexique)
+1. [Bienvenue dans le Matrix-Control](#1-bienvenue-dans-le-matrix-control)
+2. [Équipements nécessaires](#2-équipements-nécessaires)
+3. [Installer le Matrix-Control](#3-installer-le-matrix-control)
+4. [Connecter le synthé, établir la communication MIDI](#4-connecter-le-synthé-établir-la-communication-midi)
+5. [Lancer le Matrix-Control](#5-lancer-le-matrix-control)
+6. [Assistant de premier lancement](#6-assistant-de-premier-lancement)
+7. [Fenêtre principale du Matrix-Control](#7-fenêtre-principale-du-matrix-control)
+8. [Autoriser l’écriture dans le synthé](#8-autoriser-lécriture-dans-le-synthé)
+9. [Banques et transferts de patches](#9-banques-et-transferts-de-patches)
+10. [Gérer les patches dans le synthé](#10-gérer-les-patches-dans-le-synthé)
+11. [Gérer les patches dans l’ordinateur](#11-gérer-les-patches-dans-lordinateur)
+12. [Alterner entre les deux sources de patches](#12-alterner-entre-les-deux-sources-de-patches)
+13. [Éditer un patch](#13-éditer-un-patch)
+14. [Éditer la matrice de modulation](#14-éditer-la-matrice-de-modulation)
+15. [Créer des variations de patch](#15-créer-des-variations-de-patch)
+16. [Gérer les paramètres Master du synthé](#16-gérer-les-paramètres-master-du-synthé)
+17. [Skin et taille de la fenêtre](#17-skin-et-taille-de-la-fenêtre)
+18. [Préférences du logiciel](#18-préférences-du-logiciel)
+19. [Application autonome vs Plugin](#19-application-autonome-vs-plugin)
+20. [Guide de dépannage](#20-guide-de-dépannage)
+21. [Lexique](#lexique)
 
-# 1. Matrix-1000, Matrix-6 et Matrix-6R
+
+# 1. Bienvenue dans le Matrix-Control
+
+Le **Matrix-Control** est un **éditeur MIDI** moderne pour les synthétiseurs Oberheim **Matrix-1000**, **Matrix-6** et **Matrix-6R**. Il s’agit d’une refonte complète de mon périphérique Max for Live *Matrix-1000 Editor* diffusé en décembre 2020 sur [maxforlive.com](https://maxforlive.com/library/device/6806/matrix-1000-editor). Pensé d’abord pour le **Matrix-1000** — non programmable en façade — il reste très utile aux possesseurs de **Matrix-6** et **Matrix-6R**. Il a été développé avec l’aide de l’intelligence artificielle ([Cursor](https://cursor.com/)) et de la [méthode BMad](https://bmadcode.com/), puis écrit entièrement en C++ — un langage de référence dans l’audionumérique.
+
+<div align="center">
+<img src="Screenshots/01-main-window-matrix-1000.png" alt="Fenêtre principale du Matrix-Control avec un Matrix-1000 détecté." />
+<br />
+<em>Fenêtre principale du Matrix-Control avec un synthé Oberheim Matrix-1000 détecté.</em>
+</div>
+
+## Matrix-1000, Matrix-6 et Matrix-6R
 
 Les synthétiseurs Oberheim **Matrix-1000**, **Matrix-6** et **Matrix-6R** forment une même famille. Ils partagent en grande partie la même architecture sonore : deux oscillateurs (DCO), un filtre passe-bas résonant (VCF), deux amplificateurs (VCA), trois enveloppes (ENV), deux modulateurs cycliques (LFO), une matrice de modulation (MATRIX MODULATION) — le « cœur Matrix » qui a donné son nom à ces machines.
 
@@ -54,31 +64,21 @@ Principales différences à l’usage :
 |---|-----------------|----------------|
 | **Façade** | Non programmable en façade (très peu de boutons) : un éditeur externe devient indispensable | Programmables en façade — version clavier (Matrix-6) ou rack (Matrix-6R) |
 | **Mémoire** | **10 banques** (0–9), **100 patches** par banque | **100 patches** seulement (pas de banques) |
-| **Réglages globaux (Master)** | Master avec notamment les **Groupes** propres au Matrix-1000 (pas encore éditables dans le Matrix-Control — voir [section 17](#groupes-matrix-1000)) | Master différent sur quelques points ; **pas de Groupes** |
+| **Réglages globaux (Master)** | Master avec notamment les **Groupes** propres au Matrix-1000 (pas encore éditables dans le Matrix-Control — voir [section 16](#groupes-matrix-1000)) | Master différent sur quelques points ; **pas de Groupes** |
 | **Autres écarts** | Pas de mode Split ; sortie audio mono | Mode Split ; sortie audio stéréo ; davantage de commandes directes en façade |
 
 Sur le Matrix-1000, les banques **0** et **1** sont réinscriptibles (mémoire utilisateur). Les banques **2 à 9** sont en lecture seule (mémoire d’usine) : on y consulte les sons d’origine, on ne les écrase pas.
 
-# 2. Bienvenue dans le Matrix-Control
-
-Le **Matrix-Control** est un **éditeur MIDI** moderne conçu pour cette famille de synthétiseurs. Il s’agit d’une refonte complète de mon périphérique Max for Live *Matrix-1000 Editor* diffusé en décembre 2020 sur [maxforlive.com](https://maxforlive.com/library/device/6806/matrix-1000-editor). Le Matrix-Control a été pensé d’abord pour le **Matrix-1000**, car non programmable en façade. Cet éditeur de nouvelle génération devrait être également très utile aux possesseurs de **Matrix-6** et **Matrix-6R**, qui partagent pour l’essentiel la même architecture. Il a été développé avec l’aide de l’intelligence artificielle ([Cursor](https://cursor.com/)) et de la [méthode BMad](https://bmadcode.com/), puis écrit entièrement en C++ — un langage de référence dans l’audionumérique.
-
-<div align="center">
-<img src="Screenshots/02-main-window-matrix-1000.png" alt="Fenêtre principale du Matrix-Control avec un Matrix-1000 détecté." />
-<br />
-<em>Fenêtre principale du Matrix-Control avec un synthé Oberheim Matrix-1000 détecté.</em>
-</div>
-
 ## Fonctionnement de base
 
-Le Matrix-Control agit comme une télécommande MIDI à l’écran — boutons, curseurs, menus et afficheurs — en échangeant des messages MIDI « System Exclusive » (SysEx) avec la machine. Le logiciel ne produit pas de son : celui-ci est toujours généré par votre synthé. Le chemin audio (sortie du synthé vers votre écoute) se règle côté matériel ; le détail figure à la [section 5](#5-connecter-le-synthé-établir-la-communication-midi).
+Le Matrix-Control agit comme une télécommande MIDI à l’écran — boutons, curseurs, menus et afficheurs — en échangeant des messages MIDI « System Exclusive » (SysEx) avec la machine. Le logiciel ne produit pas de son : celui-ci est toujours généré par votre synthé. Le chemin audio (sortie du synthé vers votre écoute) se règle côté matériel ; le détail figure à la [section 4](#4-connecter-le-synthé-établir-la-communication-midi).
 
 Vous pouvez utiliser le Matrix-Control :
 
 - **En tant qu'application autonome** (Standalone), sans DAW
 - **En tant que plugin dans un DAW** (Ableton Live, Logic Pro, Reason Studios, Bitwig Studio, Cubase, Reaper, GarageBand, etc.), ouvert comme un instrument virtuel qui pilote le synthé en MIDI
 
-Dès que les connexions MIDI sont opérationnelles, le Matrix-Control demande au synthé de s’identifier. En bas à droite, le badge `DEVICE` affiche alors le type de machine détectée, ou `NOT CONNECTED` si la communication n’est pas encore établie.
+Dès que les connexions MIDI sont opérationnelles, le Matrix-Control demande au synthé de s’identifier. En bas à droite, le badge `DEVICE` affiche alors le **modèle** détecté (par ex. « Matrix-1000 ») et, quand l’information est disponible, une indication liée à l’**EPROM**. Si la communication n’est pas encore établie, vous lisez `NOT CONNECTED`.
 
 > **À noter.** Un Matrix-6R peut pour l’instant apparaître simplement comme « Matrix-6 ». Cela n'a aucune incidence sur l’édition, la sauvegarde et le rappel d’un patch.
 
@@ -86,13 +86,13 @@ Dès que les connexions MIDI sont opérationnelles, le Matrix-Control demande au
 
 Le Matrix-Control s’appuie **nativement** sur le format **`.syx`** (SysEx) pour les patches et les Masters — un format standard et unifié, aussi bien à la sauvegarde qu’à l’échange avec d’autres outils SysEx.
 
-Pour la **rétrocompatibilité** avec le *Matrix-1000 Editor*, il lit aussi les anciens formats **`.m1kp`** (Patch) et **`.m1km`** (Master). Ces fichiers restent pris en charge à l’ouverture ; la sauvegarde depuis le Matrix-Control produit en revanche un `.syx` (le `.m1kp` ou `.m1km` d’origine n’est pas réécrit). Le détail d’usage figure aux [sections 17](#17-gérer-les-paramètres-master-du-synthé) et [12](#12-gérer-les-patches-dans-lordinateur).
+Pour la **rétrocompatibilité** avec le *Matrix-1000 Editor*, il lit aussi les anciens formats **`.m1kp`** (Patch) et **`.m1km`** (Master). Ces fichiers restent pris en charge à l’ouverture ; la sauvegarde depuis le Matrix-Control produit en revanche un `.syx` (le `.m1kp` ou `.m1km` d’origine n’est pas réécrit). Le détail d’usage figure aux [sections 11](#11-gérer-les-patches-dans-lordinateur) et [16](#16-gérer-les-paramètres-master-du-synthé).
 
 ## Crédits et contacts
 
 Cliquez sur le logo `MATRIX-CONTROL` puis le menu `ABOUT…`.
 
-# 3. Équipements nécessaires
+# 2. Équipements nécessaires
 
 ## Matériel
 
@@ -101,7 +101,7 @@ Cliquez sur le logo `MATRIX-CONTROL` puis le menu `ABOUT…`.
 - **Deux câbles MIDI** pour une communication **bidirectionnelle** (ordinateur ↔ synthé) :
   - De l’ordinateur **vers** le synthé (pour transmettre les patches et les réglages globaux « Master »)
   - Du synthé **vers** l’ordinateur (afin que le Matrix-Control puisse reconnaître la machine, lire le patch courant, etc.)
-- Un **chemin audio** : sortie du synthé vers une entrée d’interface audio, une table de mixage ou des enceintes (schéma et réglages à la [section 5](#5-connecter-le-synthé-établir-la-communication-midi))
+- Un **chemin audio** : sortie du synthé vers une entrée d’interface audio, une table de mixage ou des enceintes (schéma et réglages à la [section 4](#4-connecter-le-synthé-établir-la-communication-midi))
 
 ## Ordinateur
 
@@ -119,9 +119,9 @@ Cliquez sur le logo `MATRIX-CONTROL` puis le menu `ABOUT…`.
 
 L’interface du Matrix-Control est en **anglais** : ce manuel traduit et explique chaque section au fil de la lecture.
 
-# 4. Installer le Matrix-Control
+# 3. Installer le Matrix-Control
 
-Cette section sert uniquement à **placer les fichiers** sur votre ordinateur. Ne lancez pas encore le Matrix-Control pour éditer : branchez d’abord le synthé ([section 5](#5-connecter-le-synthé-établir-la-communication-midi)), puis ouvrez le logiciel ([section 6](#6-lancer-le-matrix-control)).
+Cette section sert uniquement à **placer les fichiers** sur votre ordinateur. Ne lancez pas encore le Matrix-Control pour éditer : branchez d’abord le synthé ([section 4](#4-connecter-le-synthé-établir-la-communication-midi)), puis ouvrez le logiciel ([section 5](#5-lancer-le-matrix-control)).
 
 ## Installation en mode manuel
 
@@ -160,7 +160,7 @@ xattr -cr /Applications/Matrix-Control.app \
   ~/Library/Audio/Plug-Ins/Components/Matrix-Control.component
 ```
 
-Quand vous ouvrirez l’application pour la première fois ([section 6](#6-lancer-le-matrix-control)), si macOS la bloque (développeur non identifié, ou message du type « Apple n’a pas pu vérifier… »), essayez d’abord de l’ouvrir une fois, puis allez dans **Réglages Système** → **Confidentialité et sécurité**, descendez jusqu’à la section **Sécurité**, et cliquez **Ouvrir quand même**. Ce bouton reste disponible pendant environ une heure après la tentative ; s’il a disparu, rouvrez l’application une fois, puis revenez dans ce panneau. Confirmez avec votre mot de passe ou Touch ID. Depuis **macOS Sequoia**, l’ancien contournement clic droit → **Ouvrir** ne suffit plus.
+Quand vous ouvrirez l’application pour la première fois ([section 5](#5-lancer-le-matrix-control)), si macOS la bloque (développeur non identifié, ou message du type « Apple n’a pas pu vérifier… »), essayez d’abord de l’ouvrir une fois, puis allez dans **Réglages Système** → **Confidentialité et sécurité**, descendez jusqu’à la section **Sécurité**, et cliquez **Ouvrir quand même**. Ce bouton reste disponible pendant environ une heure après la tentative ; s’il a disparu, rouvrez l’application une fois, puis revenez dans ce panneau. Confirmez avec votre mot de passe ou Touch ID. Depuis **macOS Sequoia**, l’ancien contournement clic droit → **Ouvrir** ne suffit plus.
 
 ## Installer sous Windows
 
@@ -169,9 +169,9 @@ Quand vous ouvrirez l’application pour la première fois ([section 6](#6-lance
 | Plugin VST3 (`Matrix-Control.vst3`) | `C:\Program Files\Common Files\VST3\` (souvent réservé aux administrateurs) |
 | Application (`Matrix-Control.exe`) | L’emplacement de votre choix |
 
-Si Windows refuse la copie du VST3 (accès refusé / droits administrateur), ce n’est pas bloquant. Placez plutôt le fichier dans un dossier que vous contrôlez — par exemple `C:\Users\VotreNom\Documents\VST3\` — ou dans un dossier de plugins déjà utilisé par votre DAW, puis **ajoutez ce dossier** dans les préférences plugins du DAW avant de rescanner ([section 6](#rescanner-les-plugins-dans-le-daw)).
+Si Windows refuse la copie du VST3 (accès refusé / droits administrateur), ce n’est pas bloquant. Placez plutôt le fichier dans un dossier que vous contrôlez — par exemple `C:\Users\VotreNom\Documents\VST3\` — ou dans un dossier de plugins déjà utilisé par votre DAW, puis **ajoutez ce dossier** dans les préférences plugins du DAW avant de rescanner ([section 5](#rescanner-les-plugins-dans-le-daw)).
 
-Quand vous lancerez l’application pour la première fois ([section 6](#6-lancer-le-matrix-control)), **SmartScreen** peut afficher « Windows a protégé votre PC ». Cliquez **Informations complémentaires** (lien souvent discret en bas à gauche), puis **Exécuter quand même**. Acceptez une éventuelle confirmation administrateur.
+Quand vous lancerez l’application pour la première fois ([section 5](#5-lancer-le-matrix-control)), **SmartScreen** peut afficher « Windows a protégé votre PC ». Cliquez **Informations complémentaires** (lien souvent discret en bas à gauche), puis **Exécuter quand même**. Acceptez une éventuelle confirmation administrateur.
 
 ## Installer sous Linux
 
@@ -184,20 +184,20 @@ Pour afficher les fichiers cachés dans le gestionnaire de fichiers (Nautilus so
 
 Si Linux refuse de lancer l’application autonome (« Permission denied »), rendez le fichier exécutable une fois : dans le Terminal, tapez `chmod +x` suivi d’un espace, glissez-déposez le binaire `Matrix-Control`, puis Entrée.
 
-Les fichiers sont en place. Passez à la [section 5](#5-connecter-le-synthé-établir-la-communication-midi) pour brancher le synthé, puis à la [section 6](#6-lancer-le-matrix-control) pour ouvrir le Matrix-Control.
+Les fichiers sont en place. Passez à la [section 4](#4-connecter-le-synthé-établir-la-communication-midi) pour brancher le synthé, puis à la [section 5](#5-lancer-le-matrix-control) pour ouvrir le Matrix-Control.
 
-# 5. Connecter le synthé, établir la communication MIDI
+# 4. Connecter le synthé, établir la communication MIDI
 
-C’est l’étape la plus importante côté matériel — à faire **avant** d’ouvrir le Matrix-Control pour éditer. Tant que le synthé n’est pas reconnu, une grande partie de l’éditeur reste indisponible (fenêtre grisée) ; et sans sortie audio branchée, vous n’entendrez pas vos changements. Vous pourrez encore peaufiner les ports pendant l’assistant `GETTING STARTED` ([section 7](#7-assistant-de-premier-lancement)).
+C’est l’étape la plus importante côté matériel — à faire **avant** d’ouvrir le Matrix-Control pour éditer. Tant que le synthé n’est pas reconnu, une grande partie de l’éditeur reste indisponible (fenêtre grisée) ; et sans sortie audio branchée, vous n’entendrez pas vos changements. Vous pourrez encore peaufiner les ports pendant l’assistant `GETTING STARTED` ([section 6](#6-assistant-de-premier-lancement)).
 
 ## Exemple de câblage
 
-Voici un exemple de branchement courant : le synthé échange le MIDI dans les **deux** sens avec une interface audio/MIDI, et renvoie son audio vers une entrée ligne de cette interface. L’ordinateur (DAW + Matrix-Control) dialogue en USB avec l'interface audio/MIDI et un éventuel clavier maître (facultatif), également connecté en USB à l’ordinateur.
+Voici un exemple de branchement courant : le synthé échange le MIDI dans les **deux** sens avec une interface audio/MIDI, et renvoie son audio vers une entrée ligne de cette interface. L’ordinateur (DAW + Matrix-Control) dialogue en USB avec l’interface audio/MIDI et un éventuel clavier maître (facultatif), également connecté en USB à l’ordinateur.
 
 Les connecteurs et les boîtiers (interface audio/MIDI, interface MIDI dédiée, etc.) dépendent de votre installation ; le schéma ci-dessous indique le **sens** des liaisons à respecter.
 
 <div align="center">
-<img src="Screenshots/06-midi-audio-cabling.png" alt="Schéma de câblage MIDI et audio entre un Matrix, une interface Audio/MIDI, un ordinateur et un clavier maître." />
+<img src="Screenshots/04-midi-audio-cabling.png" alt="Schéma de câblage MIDI et audio entre un Matrix, une interface Audio/MIDI, un ordinateur et un clavier maître." />
 <br />
 <em>Exemple de câblage MIDI et audio (clavier maître facultatif).</em>
 </div>
@@ -214,7 +214,7 @@ Réservez une **paire de ports MIDI dédiée** au Matrix (entrée + sortie). Cel
 
 ## Sélection des ports MIDI
 
-Vous réglerez ces ports dans l’assistant `GETTING STARTED` ([section 7](#7-assistant-de-premier-lancement)), puis vous pourrez les revoir dans `SETTINGS…` → `MIDI & DEVICE` — détail dans [section 19](#19-préférences-du-logiciel).
+Vous réglerez ces ports dans l’assistant `GETTING STARTED` ([section 6](#6-assistant-de-premier-lancement)), puis vous pourrez les revoir dans `SETTINGS…` → `MIDI & DEVICE` — détail dans [section 18](#18-préférences-du-logiciel).
 
 | Libellé | Rôle |
 |---------|------|
@@ -226,7 +226,7 @@ Vous réglerez ces ports dans l’assistant `GETTING STARTED` ([section 7](#7-as
 
 Dans le bandeau du haut (`HEADER`), le groupe `MIDI` comporte des **LEDs** `FROM SYNTH`, `TO SYNTH` et `FROM KEYBOARD` qui clignotent lorsque des messages MIDI circulent. Les mêmes voyants se retrouvent dans `SETTINGS…` → `MIDI & DEVICE` : ils aident à sélectionner les bons ports. Quand le Matrix-Control interroge le synthé à intervalle régulier et que celui-ci répond, ou lorsque vous jouez sur le clavier MIDI, le clignotement des LEDs confirme que les ports choisis correspondent au matériel branché.
 
-Dès que les ports sont ouverts, le Matrix-Control demande au synthé de s’identifier : le badge `DEVICE` (bas à droite) affiche alors le modèle détecté. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 20](#20-application-autonome-vs-plugin).
+Dès que les ports sont ouverts, le Matrix-Control demande au synthé de s’identifier : le badge `DEVICE` (bas à droite) affiche alors le modèle — et, si possible, un indice sur l’EPROM. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 19](#19-application-autonome-vs-plugin).
 
 ## Utiliser plusieurs instances
 
@@ -244,25 +244,25 @@ Les sections d’édition restent alors verrouillées (zone grisée dans la fen�
 
 Sous Windows, un port MIDI est réservé à une seule application à la fois. Si un autre logiciel l’occupe déjà, fermez-le, ou utilisez un port MIDI virtuel (par exemple loopMIDI) pour partager le flux.
 
-Le câblage est prêt. Vous pouvez maintenant ouvrir le Matrix-Control — [section 6](#6-lancer-le-matrix-control).
+Le câblage est prêt. Vous pouvez maintenant ouvrir le Matrix-Control — [section 5](#5-lancer-le-matrix-control).
 
-# 6. Lancer le Matrix-Control
+# 5. Lancer le Matrix-Control
 
-Une fois les fichiers installés ([section 4](#4-installer-le-matrix-control)) et le synthé branché ([section 5](#5-connecter-le-synthé-établir-la-communication-midi)), ouvrez le Matrix-Control — en **application autonome**, ou en **plugin** dans un DAW.
+Une fois les fichiers installés ([section 3](#3-installer-le-matrix-control)) et le synthé branché ([section 4](#4-connecter-le-synthé-établir-la-communication-midi)), ouvrez le Matrix-Control — en **application autonome**, ou en **plugin** dans un DAW.
 
 ## Application autonome
 
 1. Lancez l’application **Matrix-Control**
-2. Au premier lancement, l’assistant `GETTING STARTED` s’ouvre automatiquement — détail à la [section 7](#7-assistant-de-premier-lancement)
-3. Vous pourrez ensuite revoir les réglages dans `SETTINGS…` — détail à la [section 19](#19-préférences-du-logiciel)
+2. Au premier lancement, l’assistant `GETTING STARTED` s’ouvre automatiquement — détail à la [section 6](#6-assistant-de-premier-lancement)
+3. Vous pourrez ensuite revoir les réglages dans `SETTINGS…` — détail à la [section 18](#18-préférences-du-logiciel)
 
-Sous macOS ou Windows, un avertissement de sécurité peut apparaître : suivez les indications de la [section 4](#installer-sous-macos) ou [section 4 — Windows](#installer-sous-windows).
+Sous macOS ou Windows, un avertissement de sécurité peut apparaître : suivez les indications de la [section 3](#installer-sous-macos) ou [section 3 — Windows](#installer-sous-windows).
 
-## DAW + plugin
+## DAW et plugin
 
 1. Créez une piste **MIDI / instrument**
 2. Chargez le **Matrix-Control** comme instrument virtuel (après le [rescan](#rescanner-les-plugins-dans-le-daw) si besoin)
-3. Au premier lancement, l’assistant `GETTING STARTED` s’ouvre automatiquement — détail à la [section 7](#7-assistant-de-premier-lancement)
+3. Au premier lancement, l’assistant `GETTING STARTED` s’ouvre automatiquement — détail à la [section 6](#6-assistant-de-premier-lancement)
 4. Assurez-vous que la piste peut envoyer et recevoir du MIDI vers / depuis votre interface (selon votre DAW)
 5. Pour l’écoute : prévoyez aussi une **piste audio** séparée pour le retour du synthé — détail ci-dessous
 
@@ -286,7 +286,7 @@ Deux flux MIDI coexistent :
 Par prudence — en jeu live devant une audience, c’est indispensable — baissez le fader de la piste Matrix-Control à **-inf**. Le plugin est conçu pour être totalement silencieux en sortie. Cependant, fermer le fader offre une double sécurité et évite ainsi tout risque de bruit ou de routage malencontreux sur un gros système. Le son en provenance du synthé est géré dans la piste audio dédiée au monitoring.
 
 <div align="center">
-<img src="Screenshots/04-matrix-control-in-daw.png" alt="Ableton Live : piste MIDI Matrix-Control à -inf, piste audio du synthé avec Monitor In et signal au Main." />
+<img src="Screenshots/05-matrix-control-in-daw.png" alt="Ableton Live : piste MIDI Matrix-Control à -inf, piste audio du synthé avec Monitor In et signal au Main." />
 <br />
 <em>Exemple dans Ableton Live : piste MIDI <code>Matrix-Control</code> (fader à <strong>-inf</strong>), piste audio du synthé avec <strong>Monitor : In</strong>.</em>
 </div>
@@ -297,16 +297,16 @@ Dans Logic Pro, Reason Studios, Bitwig Studio, Cubase, Reaper, etc., le principe
 
 ### Rescanner les plugins dans le DAW
 
-Après la copie des fichiers ([section 4](#4-installer-le-matrix-control)), ouvrez les préférences de votre DAW (Plugins / VST / VST3 / Audio Units) et lancez un **rescan** (ou « Actualiser »). Sans cette étape, les fichiers peuvent être correctement placés sur le disque tout en restant invisibles dans la liste des instruments. Si vous avez choisi un dossier VST3 non standard sous Windows, ajoutez-le d’abord dans ces préférences.
+Après la copie des fichiers ([section 3](#3-installer-le-matrix-control)), ouvrez les préférences de votre DAW (Plugins / VST / VST3 / Audio Units) et lancez un **rescan** (ou « Actualiser »). Sans cette étape, les fichiers peuvent être correctement placés sur le disque tout en restant invisibles dans la liste des instruments. Si vous avez choisi un dossier VST3 non standard sous Windows, ajoutez-le d’abord dans ces préférences.
 
-# 7. Assistant de premier lancement
+# 6. Assistant de premier lancement
 
 ## Présentation
 
-Au premier lancement, le Matrix-Control ouvre automatiquement l’assistant **`GETTING STARTED`**. Il est organisé en plusieurs étapes et vous aide à configurer l’essentiel avant d’éditer votre synthé : taille de la fenêtre (`UI SCALE`), apparence graphique (`SKIN`), ports MIDI vers / depuis le synthé, clavier maître éventuel, et — en application autonome — chemin d'écoute audio. Rien n’est définitif : vous pourrez tout revoir ensuite dans `SETTINGS…`.
+Au premier lancement, le Matrix-Control ouvre automatiquement l’assistant **`GETTING STARTED`**. Il est organisé en plusieurs étapes et vous aide à configurer l’essentiel avant d’éditer votre synthé : taille de la fenêtre (`UI SCALE`), apparence graphique (`SKIN`), ports MIDI vers / depuis le synthé, clavier maître éventuel, et — en application autonome — chemin d’écoute audio. Rien n’est définitif : vous pourrez tout revoir ensuite dans `SETTINGS…`.
 
 <div align="center">
-<img src="Screenshots/05-getting-started-intro.png" alt="Fenêtre GETTING STARTED à l’étape d’introduction." />
+<img src="Screenshots/06-getting-started-intro.png" alt="Fenêtre GETTING STARTED à l’étape d’introduction." />
 <br />
 <em>Fenêtre <code>GETTING STARTED</code> à l’étape d’introduction.</em>
 </div>
@@ -322,34 +322,34 @@ L’écran d’accueil de l'assistant propose un bouton `CONTINUE` pour démarre
 | 3 | `MIDI KEYBOARD` | Sélectionner un clavier maître MIDI (facultatif, détail ci-dessous) |
 | 4 | `AUDIO` | **Application autonome seulement** — choisir une interface audio et les canaux d’écoute `AUDIO FROM` pour récupérer le son provenant du synthé |
 
-Dans la version plugin, l’assistant s’arrête après l’étape 3 / Clavier maître : le DAW gère déjà l’audio de la session (écoute du synthé : [section 6](#jouer-et-éditer-le-synthé-depuis-un-daw)).
+Dans la version plugin, l’assistant s’arrête après l’étape 3 / Clavier maître : le DAW gère déjà l’audio de la session (écoute du synthé : [section 5](#jouer-et-éditer-le-synthé-depuis-un-daw)).
 
-Après l’étape d'introduction, naviguez avec `PREVIOUS` et `NEXT`, puis `FINISH` à la dernière étape. Vous pouvez avancer même si le synthé n’est pas encore reconnu : vérifiez le câblage de la [section 5](#5-connecter-le-synthé-établir-la-communication-midi) si besoin, et réglez les ports ici ou dans `SETTINGS…`.
+Après l’étape d’introduction, naviguez avec `PREVIOUS` et `NEXT`, puis `FINISH` à la dernière étape. Vous pouvez avancer même si le synthé n’est pas encore reconnu : vérifiez le câblage de la [section 4](#4-connecter-le-synthé-établir-la-communication-midi) si besoin, et réglez les ports ici ou dans `SETTINGS…`.
 
 ## Clavier maître MIDI
 
 - **Application autonome :** la liste `KEYBOARD FROM` sert à choisir le port MIDI correspondant à votre clavier maître. Si vous possédez un Matrix-6 et que vous jouez directement sur son clavier, ou si vous ne souhaitez pas utiliser de clavier maître, utilisez `SKIP`
-- **Version plugin :** les notes MIDI proviennent du DAW (`KEYBOARD FROM` est fixé à `HOST`). Des exemples de branchement figurent à la [section 6](#jouer-et-éditer-le-synthé-depuis-un-daw)
+- **Version plugin :** les notes MIDI proviennent du DAW (`KEYBOARD FROM` est fixé à `HOST`). Des exemples de branchement figurent à la [section 5](#jouer-et-éditer-le-synthé-depuis-un-daw)
 
 ## Terminer / relancer l’assistant
 
-`CONFIGURE LATER` ferme l’assistant : vous terminez la configuration dans `SETTINGS…` (ports MIDI, apparence, écoute audio en application autonome — [section 19](#19-préférences-du-logiciel)). Le Matrix-Control peut rappeler l’assistant **une fois** au prochain lancement ; ensuite il ne s’ouvre plus automatiquement.
+`CONFIGURE LATER` ferme l’assistant : vous terminez la configuration dans `SETTINGS…` (ports MIDI, apparence, écoute audio en application autonome — [section 18](#18-préférences-du-logiciel)). Le Matrix-Control peut rappeler l’assistant **une fois** au prochain lancement ; ensuite il ne s’ouvre plus automatiquement.
 
-Pour le relancer, ou pour empêcher qu’il s’ouvre tout seul au démarrage, ouvrez `SETTINGS…`, allez dans l’onglet `GETTING STARTED`, puis utilisez la ligne `SETUP WIZARD` (`SHOW WHEN INCOMPLETE`, `NEVER SHOW AT LAUNCH`, ou `RUN SETUP AGAIN`). Les réglages d’apparence se retrouvent aussi dans le menu du logo `MATRIX-CONTROL` ([section 18](#18-skin-et-taille-de-la-fenêtre)) ; le détail des onglets `SETTINGS…` est à la [section 19](#19-préférences-du-logiciel).
+Pour le relancer, ou pour empêcher qu’il s’ouvre tout seul au démarrage, ouvrez `SETTINGS…`, allez dans l’onglet `GETTING STARTED`, puis utilisez la ligne `SETUP WIZARD` (`SHOW WHEN INCOMPLETE`, `NEVER SHOW AT LAUNCH`, ou `RUN SETUP AGAIN`). Les réglages d’apparence se retrouvent aussi dans le menu du logo `MATRIX-CONTROL` ([section 17](#17-skin-et-taille-de-la-fenêtre)) ; le détail des onglets `SETTINGS…` est à la [section 18](#18-préférences-du-logiciel).
 
-Quand la configuration est en place, prenez un instant pour [vous repérer dans la fenêtre principale](#8-fenêtre-principale-du-matrix-control).
+Quand la configuration est en place, prenez un instant pour [vous repérer dans la fenêtre principale](#7-fenêtre-principale-du-matrix-control).
 
-# 8. Fenêtre principale du Matrix-Control
+# 7. Fenêtre principale du Matrix-Control
 
 ## Introduction
 
-La fenêtre principale du logiciel s'articule en trois panneaux horizontaux. En haut se trouve le `HEADER`, au centre, le panneau principal `BODY` (structuré en trois colonnes d’édition) et en bas, le `FOOTER` (messages / aide et badge `DEVICE`). Le schéma ci-dessous en donne une vue d’ensemble.
+La fenêtre principale du logiciel s’articule en trois panneaux horizontaux. En haut se trouve le `HEADER`, au centre, le panneau principal `BODY` (structuré en trois colonnes d’édition) et en bas, le `FOOTER` (messages / aide et badge `DEVICE`). Le schéma ci-dessous en donne une vue d’ensemble.
 
 Dans ce manuel, **section** désigne un grand bloc (`PATCH EDIT`, `MATRIX MODULATION`…), **module** un bloc fonctionnel (`DCO 1`, `BANK UTILITY`…), et **afficheur** une zone graphique (enveloppes, Track Generator, `PATCH NAME`). Le reste du vocabulaire est dans le [lexique](#lexique).
 
 ```
 +--------------------------------------------------------------------+
-| Logo MATRIX-CONTROL | Undo/Redo, LEDs MIDI (FROM/TO SYNTH, etc.)   | <- HEADER
+| Logo | UNDO/REDO | LEDs MIDI + PANIC | (Standalone: INPUT GAIN)     | <- HEADER
 +--------------------------------------------------------------------+
 |                     |                        |                     |
 | PATCH EDIT          | MATRIX MODULATION      | MASTER EDIT         |
@@ -361,7 +361,7 @@ Dans ce manuel, **section** désigne un grand bloc (`PATCH EDIT`, `MATRIX MODULA
 |   - 1 PATCH NAME    | - BANK UTILITY         |                     |
 |                     | - PATCH MUTATOR        |                     |
 +--------------------------------------------------------------------+
-| Messages/aide utilisateur            Badge DEVICE (type de synthé) | <- FOOTER
+| Messages/aide utilisateur     Badge DEVICE (modèle + EPROM / état) | <- FOOTER
 +--------------------------------------------------------------------+
 ```
 
@@ -369,8 +369,14 @@ Dans ce manuel, **section** désigne un grand bloc (`PATCH EDIT`, `MATRIX MODULA
 
 - Logo `MATRIX-CONTROL` (clic → menu : `UI SCALE`, `SKIN`, `SETTINGS…`, `ABOUT…`)
 - Groupe `EDIT` avec boutons `UNDO` / `REDO`
-- Groupe `MIDI` avec LEDs `FROM SYNTH` / `TO SYNTH` / `FROM KEYBOARD`
+- Groupe `MIDI` avec LEDs `FROM SYNTH` / `TO SYNTH` / `FROM KEYBOARD`, et le bouton `PANIC`
 - En application autonome seulement : groupe `AUDIO` avec réglage `INPUT GAIN` et indicateur de niveau crête pour le monitoring audio du synthé (l’interface d’écoute se règle dans `SETTINGS…` → `AUDIO`)
+
+### Bouton PANIC
+
+`PANIC` coupe les notes qui restent accrochées et remet les contrôleurs MIDI dans un état neutre (Note Off des notes tenues, *All Notes Off*, *Reset Controllers*). Utilisez-le si une note reste coincée, ou si le bas de fenêtre signale une saturation MIDI et invite à cliquer `PANIC` — le bouton peut alors passer en rouge pour attirer l’œil.
+
+Le bouton reste grisé tant qu’aucun port `SYNTH TO` n’est choisi : sans sortie MIDI vers le synthé, la commande n’aurait nulle part où partir.
 
 ## Panneau BODY
 
@@ -384,10 +390,12 @@ Le panneau est structuré en trois colonnes d’édition :
 
 ## Panneau FOOTER
 
-- **À gauche :** messages utilisateur et une aide contextuelle au survol d'un élément de l'interface
-- **À droite :** badge `DEVICE` — machine détectée (par exemple « Matrix-1000 ») ou `NOT CONNECTED`
+- **À gauche :** messages utilisateur et une aide contextuelle au survol d’un élément de l’interface
+- **À droite :** badge `DEVICE` — en cas de succès, le **modèle** du synthé (par ex. « Matrix-1000 ») et, quand le logiciel l’obtient, une indication d’**EPROM** ; sinon un état de connexion (`NOT CONNECTED`, parfois `UNKNOWN`)
 
-# 9. Autoriser l’écriture dans le synthé
+Si un appareil de la famille Matrix est bien branché mais **n’est pas un modèle pris en charge**, l’édition reste verrouillée et un message en bas de fenêtre l’explique. Changez alors les ports dans `SETTINGS…` → `MIDI & DEVICE`, ou branchez un Matrix-1000 / Matrix-6 / Matrix-6R.
+
+# 8. Autoriser l’écriture dans le synthé
 
 ## Patches et Master : ce qui est concerné
 
@@ -410,7 +418,7 @@ Dans `MASTER EDIT` → `MISC` :
 | `MEMORY PROTECT` | Empêche d’écrire des patches. Si `STORE` ne produit aucun enregistrement apparent, vérifiez ici d’abord |
 | `BANK LOCK` | Verrouille le changement de banque côté Matrix-1000 |
 
-Pour enregistrer, travaillez de préférence sur une banque `0` ou `1`. Le détail des autres réglages Master figure à la [section 17](#17-gérer-les-paramètres-master-du-synthé).
+Pour enregistrer, travaillez de préférence sur une banque `0` ou `1`. Le détail des autres réglages Master figure à la [section 16](#16-gérer-les-paramètres-master-du-synthé).
 
 ### Autoriser en façade du synthé
 
@@ -424,19 +432,19 @@ Les banques **2–9** (patches d’usine) sont en lecture seule : `INIT`, `PASTE
 
 Mettez l’interrupteur **Memory Protect** à l’arrière de la machine sur **Off** pour pouvoir `STORE`. La colonne `MASTER EDIT` est grisée sur ces modèles : ce réglage se fait uniquement sur la machine.
 
-# 10. Gérer les banques (Matrix-1000)
+# 9. Banques et transferts de patches
 
-Le module `BANK UTILITY` sert à **changer de banque** sur un Matrix-1000 et à **transférer une banque entière** (copie, collage, import, export).
+Le module `BANK UTILITY` regroupe deux familles de gestes : **changer de banque** (Matrix-1000) et **transférer des patches en lot** — copie / collage d’une banque, ou import / export vers un dossier sur l’ordinateur.
 
-Sur **Matrix-6/6R**, il n’y a pas de banques. Les boutons `0`–`9`, ainsi que `COPY` et `PASTE`, sont donc grisés. `IMPORT` et `EXPORT` restent utiles : ils permettent d’échanger les 100 patches de la machine avec un dossier sur l’ordinateur (dossier `PATCHES`).
+Sur **Matrix-6/6R**, il n’y a pas de banques. Les boutons `0`–`9`, ainsi que `COPY` et `PASTE`, sont donc grisés — vous pouvez passer directement aux sous-sections **Exporter** et **Importer**. `IMPORT` et `EXPORT` restent utiles : ils permettent d’échanger les 100 patches de la machine avec un dossier sur l’ordinateur (dossier `PATCHES`).
 
-**Avant d’écrire** dans la machine avec `PASTE` ou `IMPORT`, sauvegardez d’abord ce que vous voulez garder. Utilisez `SAVE AS` dans `COMPUTER PATCHES` ([section 12](#12-gérer-les-patches-dans-lordinateur)), ou un `EXPORT` de banque. Ces opérations peuvent écraser la mémoire du synthé.
+**Avant d’écrire** dans la machine avec `PASTE` ou `IMPORT`, sauvegardez d’abord ce que vous voulez garder. Utilisez `SAVE AS` dans `COMPUTER PATCHES` ([section 11](#11-gérer-les-patches-dans-lordinateur)), ou un `EXPORT` de banque. Ces opérations peuvent écraser la mémoire du synthé.
 
-Pendant une session, changez de banque **depuis le Matrix-Control**, pas depuis la façade du synthé. Un changement de banque ou de `BANK LOCK` fait à la main sur la machine peut laisser l’écran de l’éditeur en décalage avec ce qui est réellement sélectionné. `BANK LOCK` se trouve dans `MASTER EDIT` → `MISC`, pas dans `BANK UTILITY` — voir [section 9](#9-autoriser-lécriture-dans-le-synthé).
+Pendant une session, changez de banque **depuis le Matrix-Control**, pas depuis la façade du synthé. Un changement de banque ou de `BANK LOCK` fait à la main sur la machine peut laisser l’écran de l’éditeur en décalage avec ce qui est réellement sélectionné. `BANK LOCK` se trouve dans `MASTER EDIT` → `MISC`, pas dans `BANK UTILITY` — voir [section 8](#8-autoriser-lécriture-dans-le-synthé).
 
 ## Sélectionner une banque
 
-Sur Matrix-1000, les boutons `0`–`9` sélectionnent la banque active. Le Matrix-Control bascule alors sur cette banque, puis **relit** le patch courant — avec la même confirmation `Unsaved patch` qu’en [section 11](#dialogue-unsaved-patch) si des modifications n’étaient pas encore enregistrées.
+Sur Matrix-1000, les boutons `0`–`9` sélectionnent la banque active. Le Matrix-Control bascule alors sur cette banque, puis **relit** le patch courant — avec la même confirmation `Unsaved patch` qu’en [section 10](#dialogue-unsaved-patch) si des modifications n’étaient pas encore enregistrées.
 
 Les banques **0** et **1** acceptent l’écriture. Les banques **2**–**9** sont en lecture seule pour le collage et l’import (et pour `INIT` / `PASTE` / `STORE` dans `INTERNAL PATCHES`). Vous pouvez quand même les sélectionner, les copier ou les exporter, mais pas les écraser depuis l’éditeur.
 
@@ -463,19 +471,19 @@ Avant l’écriture, une confirmation `Import bank?` s’affiche, puis une barre
 > **Capture d’écran — À placer ici**  
 > *Légende :* Module `BANK UTILITY` avec les boutons `0`–`9`, `COPY`, `PASTE`, `IMPORT` et `EXPORT`.
 
-# 11. Gérer les patches dans le synthé
+# 10. Gérer les patches dans le synthé
 
-Le module `INTERNAL PATCHES` porte sur la **mémoire interne** du synthé. Pour les fichiers sur l’ordinateur, voir [section 12](#12-gérer-les-patches-dans-lordinateur). Pour basculer la navigation entre ces deux sources, voir [section 13](#13-alterner-entre-les-deux-sources-de-patches).
+Le module `INTERNAL PATCHES` porte sur la **mémoire interne** du synthé. Pour les fichiers sur l’ordinateur, voir [section 11](#11-gérer-les-patches-dans-lordinateur). Pour basculer la navigation entre ces deux sources, voir [section 12](#12-alterner-entre-les-deux-sources-de-patches).
 
 ## Naviguer dans les patches
 
 Quand le focus est sur `INTERNAL PATCHES`, les boutons `<` et `>` font défiler les patches dans la mémoire du synthé. Vous pouvez aussi double-cliquer le numéro de **patch** (0–99) pour en saisir un directement.
 
-Sur Matrix-1000, le numéro de **banque** est affiché ici pour information. Pour changer de banque, utilisez les boutons `0`–`9` de `BANK UTILITY` ([section 10](#10-gérer-les-banques-matrix-1000)). Sur Matrix-6/6R, il n’y a pas de banques.
+Sur Matrix-1000, le numéro de **banque** est affiché ici pour information. Pour changer de banque, utilisez les boutons `0`–`9` de `BANK UTILITY` ([section 9](#9-banques-et-transferts-de-patches)). Sur Matrix-6/6R, il n’y a pas de banques.
 
 ## Initialiser le patch courant
 
-`INIT` réinitialise le patch à ses valeurs par défaut (ou au modèle `INIT` que vous avez enregistré dans `SETTINGS…` — [section 19](#modèles-init)).
+`INIT` réinitialise le patch à ses valeurs par défaut (ou au modèle `INIT` que vous avez enregistré dans `SETTINGS…` — [section 18](#modèles-init)).
 
 Après un `INIT`, l’afficheur `PATCH NAME` montre le libellé provisoire `* INIT *`. Remplacez-le par un vrai nom (double-clic dans `PATCH NAME`) avant d’enregistrer : ni `STORE` ni `SAVE` / `SAVE AS` n’acceptent de partir tant que ce libellé est encore affiché — `SAVE AS` ne suffit pas à lui seul pour renommer. Le détail est à la [section Nom des patches](#nom-des-patches).
 
@@ -489,7 +497,7 @@ Après un `INIT`, l’afficheur `PATCH NAME` montre le libellé provisoire `* IN
 
 ## Si l’enregistrement échoue
 
-Si vous cliquez `STORE` et que rien ne semble s’enregistrer : sur Matrix-1000, vérifiez d’abord `MEMORY PROTECT` et `BANK LOCK` dans `MASTER EDIT` → `MISC` — voir [section 9](#9-autoriser-lécriture-dans-le-synthé). Sur Matrix-6/6R, mettez l’interrupteur **Memory Protect** à l’arrière de la machine sur Off.
+Si vous cliquez `STORE` et que rien ne semble s’enregistrer : sur Matrix-1000, vérifiez d’abord `MEMORY PROTECT` et `BANK LOCK` dans `MASTER EDIT` → `MISC` — voir [section 8](#8-autoriser-lécriture-dans-le-synthé). Sur Matrix-6/6R, mettez l’interrupteur **Memory Protect** à l’arrière de la machine sur Off.
 
 ## Cas des banques 2 à 9 (Matrix-1000)
 
@@ -497,24 +505,24 @@ Sur les banques **2–9** (mémoire d’usine en lecture seule), les boutons `IN
 
 ## Dialogue « Unsaved patch »
 
-Quand vous changez de patch (ou de banque) alors que des modifications ne sont pas encore enregistrées, le Matrix-Control peut d’abord afficher la boîte `Unsaved patch`. `Cancel` vous laisse où vous êtes ; `Discard` abandonne les changements ; `Store`, `Save` ou `Save As` proposent d’enregistrer selon le contexte. Ce comportement se règle dans `SETTINGS…` (`UNSAVED STATE` — [section 19](#avertissement-de-patch-non-sauvé)). Ensuite seulement, l’éditeur bascule sur le nouvel emplacement, **lit** le patch depuis le synthé et l’affiche — il ne l’écrit pas automatiquement dans la mémoire juste après cette lecture.
+Quand vous changez de patch (ou de banque) alors que des modifications ne sont pas encore enregistrées, le Matrix-Control peut d’abord afficher la boîte `Unsaved patch`. `Cancel` vous laisse où vous êtes ; `Discard` abandonne les changements ; `Store`, `Save` ou `Save As` proposent d’enregistrer selon le contexte. Ce comportement se règle dans `SETTINGS…` (`UNSAVED STATE` — [section 18](#avertissement-de-patch-non-sauvé)). Ensuite seulement, l’éditeur bascule sur le nouvel emplacement, **lit** le patch depuis le synthé et l’affiche — il ne l’écrit pas automatiquement dans la mémoire juste après cette lecture.
 
 > **Capture d’écran — À placer ici**  
 > *Légende :* Module `INTERNAL PATCHES` avec les groupes `BROWSER` et `MEMORY` (titre en rouge = focus de navigation).
 
-# 12. Gérer les patches dans l’ordinateur
+# 11. Gérer les patches dans l’ordinateur
 
-Le module `COMPUTER PATCHES` gère les patches **comme fichiers** sur le disque — un patch à la fois. La mémoire du synthé reste du côté `INTERNAL PATCHES` ([section 11](#11-gérer-les-patches-dans-le-synthé)). `STORE` écrit dans la machine ; ici, `SAVE` et `SAVE AS` écrivent sur l’ordinateur.
+Le module `COMPUTER PATCHES` gère les patches **comme fichiers** sur le disque — un patch à la fois. La mémoire du synthé reste du côté `INTERNAL PATCHES` ([section 10](#10-gérer-les-patches-dans-le-synthé)). `STORE` écrit dans la machine ; ici, `SAVE` et `SAVE AS` écrivent sur l’ordinateur.
 
 **Conseil.** Avant les gestes qui écrivent dans la machine — `STORE`, le `PATCH MUTATOR`, ou un `PASTE` / `IMPORT` de banque — sauvegardez d’abord sur l’ordinateur les patches que vous souhaitez conserver, avec `SAVE AS`.
 
-Pour donner le focus à ce module (titre en rouge, boutons `<` / `>` sur les fichiers du dossier ouvert), cliquez le **titre** `COMPUTER PATCHES` — voir [section 13](#13-alterner-entre-les-deux-sources-de-patches).
+Pour donner le focus à ce module (titre en rouge, boutons `<` / `>` sur les fichiers du dossier ouvert), cliquez le **titre** `COMPUTER PATCHES` — voir [section 12](#12-alterner-entre-les-deux-sources-de-patches).
 
 ## Naviguer dans un dossier de patches
 
 `OPEN` choisit le dossier de patches (fichiers `.syx` et `.m1kp`). Quand le focus est sur `COMPUTER PATCHES`, les boutons `<` et `>` parcourent les fichiers de ce dossier.
 
-Pour une **banque entière**, utilisez `BANK UTILITY` ([section 10](#10-gérer-les-banques-matrix-1000)).
+Pour une **banque entière**, utilisez `BANK UTILITY` ([section 9](#9-banques-et-transferts-de-patches)).
 
 ## Sauvegarder un patch dans un fichier .syx
 
@@ -523,7 +531,7 @@ Pour une **banque entière**, utilisez `BANK UTILITY` ([section 10](#10-gérer-l
 | `SAVE AS` | Enregistrer sous un nouveau nom `.syx` |
 | `SAVE` | Enregistrer en `.syx` (fichier déjà associé, ou même nom de base après un `.m1kp`) |
 
-`SAVE` / `SAVE AS` écrivent **toujours** un fichier `.syx` — y compris si vous aviez ouvert un `.m1kp` : dans ce cas, `SAVE` crée ou met à jour un `.syx` portant le même nom de base (avec confirmation s’il existe déjà), sans réécrire le `.m1kp` d’origine. Pour un `.m1kp`, le nom montré dans `PATCH NAME` est celui du fichier — voir [formats de fichiers](#formats-de-fichiers).
+`SAVE` / `SAVE AS` écrivent **toujours** un fichier `.syx` — y compris si vous aviez ouvert un `.m1kp` : dans ce cas, `SAVE` crée ou met à jour un `.syx` portant le même nom de base (avec confirmation s’il existe déjà), sans réécrire le `.m1kp` d’origine. Pour un `.m1kp`, le nom montré dans `PATCH NAME` est celui du fichier — voir [formats de fichiers](#formats-de-fichiers-pris-en-charge).
 
 Si vous renvoyez plus tard un `.syx` sauvé par le Matrix-Control avec un autre outil SysEx, le son arrive dans le **buffer d’édition** du synthé : pratique pour réécouter sans écraser tout de suite un emplacement mémoire. Les fichiers d’usine ou de la communauté dans d’autres formats restent acceptés à l’ouverture.
 
@@ -533,17 +541,17 @@ Vous pouvez **glisser-déposer** un `.syx` ou un `.m1kp` sur la fenêtre pour ch
 
 ## Nom de fichier et nom interne différents
 
-Parfois le nom **dans** le fichier `.syx` et le **nom du fichier** sur le disque ne coïncident pas. Au chargement, la boîte `Patch name mismatch` demande alors lequel utiliser : `Internal` garde le nom contenu dans le fichier, `Filename` prend le nom du fichier, et `Cancel` annule le chargement. Cela ne s’applique pas aux `.m1kp`. Le choix par défaut se règle dans `SETTINGS…` — voir [section 19](#19-préférences-du-logiciel).
+Parfois le nom **dans** le fichier `.syx` et le **nom du fichier** sur le disque ne coïncident pas. Au chargement, la boîte `Patch name mismatch` demande alors lequel utiliser : `Internal` garde le nom contenu dans le fichier, `Filename` prend le nom du fichier, et `Cancel` annule le chargement. Cela ne s’applique pas aux `.m1kp`. Le choix par défaut se règle dans `SETTINGS…` — voir [section 18](#18-préférences-du-logiciel).
 
 > **Capture d’écran — À placer ici**  
 > *Légende :* Module `COMPUTER PATCHES` avec `OPEN` / `SAVE AS` / `SAVE` (titre en rouge = focus de navigation).
 
-# 13. Alterner entre les deux sources de patches
+# 12. Alterner entre les deux sources de patches
 
 Dans `PATCH MANAGER`, le Matrix-Control propose **deux sources** pour charger et parcourir des patches :
 
-- **`INTERNAL PATCHES`** — la mémoire interne du synthé ([section 11](#11-gérer-les-patches-dans-le-synthé))
-- **`COMPUTER PATCHES`** — les fichiers sur l’ordinateur ([section 12](#12-gérer-les-patches-dans-lordinateur))
+- **`INTERNAL PATCHES`** — la mémoire interne du synthé ([section 10](#10-gérer-les-patches-dans-le-synthé))
+- **`COMPUTER PATCHES`** — les fichiers sur l’ordinateur ([section 11](#11-gérer-les-patches-dans-lordinateur))
 
 ## Donner le focus de navigation
 
@@ -551,7 +559,7 @@ Une seule source est active à la fois : `INTERNAL PATCHES` ou `COMPUTER PATCHES
 
 Cliquez le **titre** `INTERNAL PATCHES` ou `COMPUTER PATCHES` selon la source à parcourir. Le titre passe en **rouge** : ce module a le focus. Le Matrix-Control **recharge aussitôt** le patch courant de cette source — l’emplacement mémoire affiché côté synthé, ou le fichier sélectionné côté ordinateur.
 
-Au survol, le titre change aussi de couleur pour montrer qu’il est cliquable. Cliquez l’autre titre pour basculer : même logique, avec rechargement du patch courant de la nouvelle source. Si des modifications n’étaient pas encore enregistrées, la boîte `Unsaved patch` peut apparaître avant ce rechargement ([section 11](#dialogue-unsaved-patch)).
+Au survol, le titre change aussi de couleur pour montrer qu’il est cliquable. Cliquez l’autre titre pour basculer : même logique, avec rechargement du patch courant de la nouvelle source. Si des modifications n’étaient pas encore enregistrées, la boîte `Unsaved patch` peut apparaître avant ce rechargement ([section 10](#dialogue-unsaved-patch)).
 
 ## Naviguer dans la source active
 
@@ -560,11 +568,11 @@ Les boutons `<` / `>` parcourent uniquement la source qui a le focus (titre en r
 > **Capture d’écran — À placer ici**  
 > *Légende :* Titre `INTERNAL PATCHES` ou `COMPUTER PATCHES` en rouge = focus de navigation ; les boutons `<` / `>` suivent cette source.
 
-# 14. Éditer un patch
+# 13. Éditer un patch
 
 `PATCH EDIT` est le cœur de la programmation sonore : oscillateurs, filtre, enveloppes, LFO, etc. Chaque mouvement de bouton, de curseur ou de menu est transmis au synthé via des messages MIDI SysEx. Vous entendez le résultat immédiatement sur le synthé (et via l’écoute audio en application autonome).
 
-Dès que le synthé est détecté, le patch courant de la machine apparaît ici. Pour en charger un autre depuis la mémoire du synthé ou depuis un fichier, utilisez `INTERNAL PATCHES` et `COMPUTER PATCHES` — voir les [sections 11](#11-gérer-les-patches-dans-le-synthé), [12](#12-gérer-les-patches-dans-lordinateur) et [13](#13-alterner-entre-les-deux-sources-de-patches).
+Dès que le synthé est détecté, le patch courant de la machine apparaît ici. Pour en charger un autre depuis la mémoire du synthé ou depuis un fichier, utilisez `INTERNAL PATCHES` et `COMPUTER PATCHES` — voir les [sections 10](#10-gérer-les-patches-dans-le-synthé), [11](#11-gérer-les-patches-dans-lordinateur) et [12](#12-alterner-entre-les-deux-sources-de-patches).
 
 ## Modules de synthèse
 
@@ -574,7 +582,7 @@ Les modules **`DCO 1`** et **`DCO 2`** sont les oscillateurs : ils produisent le
 
 **`VCF/VCA`** réunit le filtre (qui sculpte le timbre) et le volume. Le curseur `DCO 2 | DCO 1 MIX` dose le mélange entre les deux oscillateurs.
 
-**`FM/TRACK`** combine la modulation de fréquence du filtre et le Track Generator — une courbe à cinq points qui remodelle une source de modulation (voir [lexique](#track-generator)). L’afficheur du Track Generator se dessine à la souris.
+**`FM/TRACK`** combine la modulation de fréquence du filtre et le Track Generator — une courbe à cinq points qui remodelle une source de modulation (voir *Track Generator* dans le [lexique](#lexique)). L’afficheur du Track Generator se dessine à la souris.
 
 **`RAMP/PORTAMENTO`** regroupe les rampes, le glissando de hauteur entre les notes, et le mode clavier.
 
@@ -613,11 +621,11 @@ Sur un Matrix-1000, les banques **2 à 9** (patches d'usine) affichent les noms 
 
 ### Patches .syx
 
-Ce libellé de 8 caractères et le **nom du fichier de patch** `.syx` sur le disque sont deux choses différentes. Un double-clic dans `PATCH NAME` ne renomme pas le fichier ; inversement, changer seulement le nom du fichier dans le Finder ne met pas à jour l’afficheur. En revanche, quand vous utilisez `SAVE AS`, le Matrix-Control écrit dans le `.syx` un nom de patch calqué sur le nom de fichier choisi (dans la limite des 8 caractères autorisés) — voir [section 12](#12-gérer-les-patches-dans-lordinateur).
+Ce libellé de 8 caractères et le **nom du fichier de patch** `.syx` sur le disque sont deux choses différentes. Un double-clic dans `PATCH NAME` ne renomme pas le fichier ; inversement, changer seulement le nom du fichier dans le Finder ne met pas à jour l’afficheur. En revanche, quand vous utilisez `SAVE AS`, le Matrix-Control écrit dans le `.syx` un nom de patch calqué sur le nom de fichier choisi (dans la limite des 8 caractères autorisés) — voir [section 11](#11-gérer-les-patches-dans-lordinateur).
 
 ### Patch initialisé
 
-Après un `INIT`, l’afficheur montre le libellé provisoire `* INIT *`. Ce n’est pas un vrai nom de patch : tant qu’il est affiché, `STORE` comme `SAVE` / `SAVE AS` vous demandent d’abord de le remplacer dans `PATCH NAME` (double-clic). `SAVE AS` ne permet pas de contourner cette étape en choisissant seulement un nom de fichier — le message en bas de fenêtre le rappelle. Une fois un nom valide saisi, vous pouvez enregistrer dans le synthé ou sur le disque. Pour un fichier `.m1kp`, le nom affiché vient du nom de fichier — voir [section 12](#12-gérer-les-patches-dans-lordinateur) et [formats de fichiers](#formats-de-fichiers).
+Après un `INIT`, l’afficheur montre le libellé provisoire `* INIT *`. Ce n’est pas un vrai nom de patch : tant qu’il est affiché, `STORE` comme `SAVE` / `SAVE AS` vous demandent d’abord de le remplacer dans `PATCH NAME` (double-clic). `SAVE AS` ne permet pas de contourner cette étape en choisissant seulement un nom de fichier — le message en bas de fenêtre le rappelle. Une fois un nom valide saisi, vous pouvez enregistrer dans le synthé ou sur le disque. Pour un fichier `.m1kp`, le nom affiché vient du nom de fichier — voir [section 11](#11-gérer-les-patches-dans-lordinateur) et [formats de fichiers](#formats-de-fichiers-pris-en-charge).
 
 ## Annuler / rétablir une édition
 
@@ -626,7 +634,7 @@ Après un `INIT`, l’afficheur montre le libellé provisoire `* INIT *`. Ce n�
 | Annuler la dernière opération | ⌘Z | Ctrl+Z |
 | Rétablir l'opération annulée | ⌘⇧Z | Ctrl+Shift+Z |
 
-Ces raccourcis concernent les **réglages** du Patch, du Master et de la matrice de modulation. Ils ne remplacent ni l’historique du `PATCH MUTATOR`, ni le bouton `C` (Compare) — voir [section 16](#16-créer-des-variations-de-patch).
+Ces raccourcis concernent les **réglages** du Patch, du Master et de la matrice de modulation. Ils ne remplacent ni l’historique du `PATCH MUTATOR`, ni le bouton `C` (Compare) — voir [section 15](#15-créer-des-variations-de-patch).
 
 En pratique, une **étape** d’annulation correspond à **un geste d’édition**, pas à chaque valeur intermédiaire. Par exemple : faire glisser un curseur du début à la fin, dessiner un segment d’enveloppe ou du Track Generator, cliquer `I` / `P` sur un module, ou réordonner un bus de Matrix Modulation — tout cela compte comme **une** seule étape. Un ⌘Z / Ctrl+Z ramène donc le réglage à l’état d’**avant** ce geste, et non à chaque cran du mouvement.
 
@@ -636,7 +644,7 @@ En revanche, si vous chargez un autre patch, importez une banque, collez un patc
 
 `STORE`, `SAVE` / `SAVE AS`, l’import / export de banque et le simple changement de patch avec `<` / `>` ne s’annulent pas non plus avec ⌘Z / Ctrl+Z. Pour conserver un travail important, enregistrez-le (`STORE` ou `SAVE` / `SAVE AS`), ou utilisez Compare dans le `PATCH MUTATOR`.
 
-# 15. Éditer la matrice de modulation
+# 14. Éditer la matrice de modulation
 
 La section `MATRIX MODULATION` est le **centre nerveux** du synthé : c’est ici que l’on donne vie aux patches en reliant des sources à des destinations — d’où le nom « Matrix-XXX » de cette famille de synthés.
 
@@ -659,11 +667,11 @@ Pour **réordonner** les bus, faites glisser verticalement le numéro `#` : le b
 > **Capture d’écran — À placer ici**  
 > *Légende :* Section `MATRIX MODULATION` avec les dix bus SOURCE / AMOUNT / DESTINATION.
 
-# 16. Créer des variations de patch
+# 15. Créer des variations de patch
 
 Le `PATCH MUTATOR` crée des variations aléatoires contrôlées du patch courant — utile pour explorer des timbres sans tout régler à la main. L’idée s’inspire du module **Mutator** du plugin Native Instruments Absynth : partir d’un son, le faire muter, comparer, recommencer.
 
-`MUTATE` envoie la variation au synthé. Si le patch de départ vous importe, sauvegardez-le d’abord ([section 12](#12-gérer-les-patches-dans-lordinateur)).
+`MUTATE` envoie la variation au synthé. Si le patch de départ vous importe, sauvegardez-le d’abord ([section 11](#11-gérer-les-patches-dans-lordinateur)).
 
 ## Réglages du Patch Mutator
 
@@ -671,6 +679,8 @@ Le `PATCH MUTATOR` crée des variations aléatoires contrôlées du patch couran
 |----------|------|
 | `AMOUNT` | Intensité de la variation (1–100 %) |
 | `RANDOM` | Degré d’aléatoire (1–100 %) |
+| `MODE` | Style de mutation (`KINDRED`, `DRIFT`, `WARP`, `WILD`) — du plus proche au plus audacieux |
+| `PITCH` | Traitement des hauteurs (`KEEP`, `CONSONANT`, `DISSONANT`, `FREE`) ; sous `CONSONANT` / `DISSONANT`, une fenêtre d’octaves peut s’ajouter |
 | Commutateurs `D1` `D2` `F/A`… `MM` | Modules inclus dans la mutation |
 
 Au moins **un** commutateur de module doit être activé, sinon la mutation ne part pas. Dans l’historique de la session, chaque variation porte un libellé du type `M00` ou `M00-R01` : la lettre `M` désigne un `MUTATE`, et `R` un `RETRY`.
@@ -700,7 +710,7 @@ L’historique disparaît à la fermeture de l’application. Une boîte de dial
 > **Capture d’écran — À placer ici**  
 > *Légende :* Module `PATCH MUTATOR` avec `AMOUNT`, `RANDOM`, commutateurs de modules et boutons `MUTATE` / `RETRY` / `HISTORY`.
 
-# 17. Gérer les paramètres Master du synthé
+# 16. Gérer les paramètres Master du synthé
 
 `MASTER EDIT` regroupe les **réglages globaux** du Matrix-1000 : ils concernent la machine entière et s’appliquent à **tous** les patches. La colonne n’est active que lorsqu’un Matrix-1000 est détecté ; sur Matrix-6/6R, elle est grisée.
 
@@ -710,7 +720,7 @@ La section est organisée en trois modules : `MIDI`, `VIBRATO` et `MISC`. Chacun
 
 ## Rappel — protections mémoire
 
-Les interrupteurs `MEMORY PROTECT` et `BANK LOCK` se trouvent dans `MISC`. Leur effet sur `STORE` et le changement de banque — y compris le cas Matrix-6/6R (interrupteur à l’arrière) et l’équivalent façade du Matrix-1000 — est décrit en [section 9](#9-autoriser-lécriture-dans-le-synthé).
+Les interrupteurs `MEMORY PROTECT` et `BANK LOCK` se trouvent dans `MISC`. Leur effet sur `STORE` et le changement de banque — y compris le cas Matrix-6/6R (interrupteur à l’arrière) et l’équivalent façade du Matrix-1000 — est décrit en [section 8](#8-autoriser-lécriture-dans-le-synthé).
 
 ## Charger et enregistrer un Master
 
@@ -724,7 +734,7 @@ Dans l’onglet **`MASTER`** de `SETTINGS…`, la ligne **`UTILITY`** propose :
 | `SAVE AS` | Enregistre le Master courant dans un fichier |
 | `INIT` | Réinitialise **tous** les modules Master à partir du modèle (confirmation `RESET ALL MASTER MODULES?`) |
 
-Le détail des onglets figure à la [section 19](#utilitaires-master).
+Le détail des onglets figure à la [section 18](#utilitaires-master).
 
 ### Glisser-déposer un Master
 
@@ -732,7 +742,7 @@ Vous pouvez aussi **glisser-déposer** un fichier Master (`.syx` ou `.m1km`) sur
 
 ## Groupes (Matrix-1000)
 
-Les **Groupes** sont une fonction propre au Matrix-1000 (plusieurs machines / unités liées). Le Matrix-Control **n’édite pas encore** ces matrices à l’écran : vous continuez de les gérer sur la machine, ou via un fichier Master `.m1km` qui les contient déjà — voir [formats de fichiers](#formats-de-fichiers).
+Les **Groupes** sont une fonction propre au Matrix-1000 (plusieurs machines / unités liées). Le Matrix-Control **n’édite pas encore** ces matrices à l’écran : vous continuez de les gérer sur la machine, ou via un fichier Master `.m1km` qui les contient déjà — voir [formats de fichiers](#formats-de-fichiers-pris-en-charge).
 
 Lorsque vous chargez un `.m1km` (via `SETTINGS…` → `LOAD`, ou par glisser-déposer), une boîte peut proposer trois choix. **`MASTER SETTINGS ONLY`** recharge les réglages Master affichés ici et **réinitialise** les données Groupes / cascade côté fichier appliqué. **`FULL MASTER`** conserve aussi les données Groupes / cascade présentes dans le fichier. **`CANCEL`** laisse le Master courant inchangé.
 
@@ -743,7 +753,7 @@ Après certaines manipulations Master (Groupes ou autres), le Matrix-1000 peut s
 > **Capture d’écran — À placer ici**  
 > *Légende :* Section `MASTER EDIT` (modules `MIDI`, `VIBRATO`, `MISC`) sur Matrix-1000.
 
-# 18. Skin et taille de la fenêtre
+# 17. Skin et taille de la fenêtre
 
 ## Menu du logo MATRIX-CONTROL
 
@@ -753,7 +763,7 @@ Un clic sur le logo `MATRIX-CONTROL` (en haut à gauche) ouvre :
 |--------|---------|
 | `UI SCALE` | Taille de l’interface (50 % à 200 %) |
 | `SKIN` | Familles `BLACK`, `CREAM` et `TONES` |
-| `SETTINGS…` | Préférences — détail à la [section 19](#19-préférences-du-logiciel) |
+| `SETTINGS…` | Préférences — détail à la [section 18](#18-préférences-du-logiciel) |
 | `ABOUT…` | Version, crédits, liens |
 
 Sur le logo, un double-clic ramène `UI SCALE` à 100 %. Un Shift + clic ouvre `SETTINGS…`. La touche **Échap** ferme `SETTINGS…`, `ABOUT…` et certains dialogues (dont `GETTING STARTED`).
@@ -772,17 +782,17 @@ Les raccourcis 1–6 suivent l’ordre de la liste `SKIN` (menu du logo et `SETT
 > **Capture d’écran — À placer ici**  
 > *Légende :* Menu du logo `MATRIX-CONTROL` (`UI SCALE`, `SKIN`, six variantes de base + `TONES`).
 
-# 19. Préférences du logiciel
+# 18. Préférences du logiciel
 
-Les préférences sont regroupées par onglets. Ouvrez `SETTINGS…` depuis le menu du logo `MATRIX-CONTROL`, par un Shift + clic sur le logo, ou avec le raccourci clavier — voir [section 18](#18-skin-et-taille-de-la-fenêtre).
+Les préférences sont regroupées par onglets. Ouvrez `SETTINGS…` depuis le menu du logo `MATRIX-CONTROL`, par un Shift + clic sur le logo, ou avec le raccourci clavier — voir [section 17](#17-skin-et-taille-de-la-fenêtre).
 
 ## Onglets
 
-L’onglet **`GETTING STARTED`** contient la ligne `SETUP WIZARD`, pour contrôler l’assistant de premier lancement (`SHOW WHEN INCOMPLETE`, `NEVER SHOW AT LAUNCH`, ou `RUN SETUP AGAIN`) — voir [section 7](#7-assistant-de-premier-lancement).
+L’onglet **`GETTING STARTED`** contient la ligne `SETUP WIZARD`, pour contrôler l’assistant de premier lancement (`SHOW WHEN INCOMPLETE`, `NEVER SHOW AT LAUNCH`, ou `RUN SETUP AGAIN`) — voir [section 6](#6-assistant-de-premier-lancement).
 
-**`USER INTERFACE`** regroupe la taille de fenêtre (`UI SCALE`), l’apparence (`SKIN`), et les options d’aide à l’écran (`INFO MESSAGE`, `CONTEXTUAL HELP`).
+**`USER INTERFACE`** regroupe la taille de fenêtre (`UI SCALE`), l’apparence (`SKIN`), et les options d’aide à l’écran : `INFO MESSAGE` (messages d’information en bas de fenêtre) et `CONTEXTUAL HELP` (texte d’aide au survol des éléments).
 
-**`MIDI & DEVICE`** sert à choisir les ports `SYNTH FROM` / `SYNTH TO`, le clavier maître (`KEYBOARD FROM` en application autonome), le badge `DEVICE`, et le type d’EPROM (`EPROM TYPE`). Dans la version plugin seulement, vous y trouvez aussi `HARDWARE LATENCY`. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 20](#20-application-autonome-vs-plugin).
+**`MIDI & DEVICE`** sert à choisir les ports `SYNTH FROM` / `SYNTH TO`, le clavier maître (`KEYBOARD FROM` en application autonome), le badge `DEVICE`, et le type d’EPROM (`EPROM TYPE`). Dans la version plugin seulement, vous y trouvez aussi `HARDWARE LATENCY`. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 19](#19-application-autonome-vs-plugin).
 
 L’onglet **`AUDIO`** n’apparaît qu’en **application autonome**. Il permet de choisir l’interface et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (`AUDIO FROM`), la fréquence d’échantillonnage et la taille de buffer. Selon votre machine, ASIO (Windows) ou JACK (Linux) peuvent apparaître dans la liste des pilotes. Ces réglages sont mémorisés au prochain lancement — voir [Dans l’application autonome](#dans-lapplication-autonome).
 
@@ -817,7 +827,7 @@ Le lien entre nom de patch et nom de fichier est détaillé à la [section Nom d
 
 ## Avertissement de patch non sauvé
 
-**`UNSAVED STATE`** contrôle la boîte `Unsaved patch` qui peut apparaître quand vous changez de patch ou de banque alors que des modifications ne sont pas encore enregistrées — voir aussi [section 11](#dialogue-unsaved-patch).
+**`UNSAVED STATE`** contrôle la boîte `Unsaved patch` qui peut apparaître quand vous changez de patch ou de banque alors que des modifications ne sont pas encore enregistrées — voir aussi [section 10](#dialogue-unsaved-patch).
 
 | Option | Effet |
 |--------|--------|
@@ -836,12 +846,12 @@ Ces fichiers modèles vivent dans un dossier fixe géré par l’application. Ut
 
 ## Utilitaires Master
 
-Dans l’onglet **`MASTER`**, la ligne **`UTILITY`** propose `LOAD`, `SAVE AS` et `INIT` — le récit d’usage (y compris le glisser-déposer et les Groupes) est à la [section 17](#charger-et-enregistrer-un-master).
+Dans l’onglet **`MASTER`**, la ligne **`UTILITY`** propose `LOAD`, `SAVE AS` et `INIT` — le récit d’usage (y compris le glisser-déposer et les Groupes) est à la [section 16](#charger-et-enregistrer-un-master).
 
 > **Capture d’écran — À placer ici**  
 > *Légende :* Onglets `SETTINGS…` (`GETTING STARTED`, `USER INTERFACE`, `MIDI & DEVICE`, `AUDIO`, `PATCH`, `MASTER`…).
 
-# 20. Application autonome vs Plugin
+# 19. Application autonome vs Plugin
 
 Le Matrix-Control s’utilise de deux façons : en **application autonome**, ou en **plugin** dans un DAW. L’édition du synthé reste la même ; ce qui change, c’est surtout d’où viennent les notes MIDI et CC, comment on écoute le retour audio, et quels réglages apparaissent à l’écran.
 
@@ -857,7 +867,7 @@ Le Matrix-Control s’utilise de deux façons : en **application autonome**, ou 
 | `INPUT GAIN` / monitoring bandeau | Visibles | Masqués |
 | `HARDWARE LATENCY` | Masqué | Visible (`SETTINGS…` → `MIDI & DEVICE`) |
 
-Le Matrix-Control mémorise surtout **comment** vous travaillez (ports, préférences, apparence) — pas le patch affiché à l’écran. **Où** cela est stocké dépend de la version. Les ports et le type d’EPROM se choisissent dans `SETTINGS…` → `MIDI & DEVICE` — voir [section 19](#19-préférences-du-logiciel).
+Le Matrix-Control mémorise surtout **comment** vous travaillez (ports, préférences, apparence) — pas le patch affiché à l’écran. **Où** cela est stocké dépend de la version. Les ports et le type d’EPROM se choisissent dans `SETTINGS…` → `MIDI & DEVICE` — voir [section 18](#18-préférences-du-logiciel).
 
 ## Mémorisation des réglages
 
@@ -884,32 +894,35 @@ L’audio de session, lui, reste du ressort du DAW : pas d’onglet `AUDIO` ni d
 
 Ni le projet DAW ni le prochain lancement de l’application autonome ne restaurent le **patch tel que vous l’aviez sous les yeux**. Dès que les ports MIDI sont de nouveau ouverts, l’éditeur se **resynchronise avec le patch courant du synthé**. L’historique du `PATCH MUTATOR` et l’état Compare repartent aussi à zéro à la fermeture.
 
-Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `SAVE` / `SAVE AS` (fichier sur l’ordinateur) — voir les [sections 11](#11-gérer-les-patches-dans-le-synthé) et [12](#12-gérer-les-patches-dans-lordinateur).
+Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `SAVE` / `SAVE AS` (fichier sur l’ordinateur) — voir les [sections 10](#10-gérer-les-patches-dans-le-synthé) et [11](#11-gérer-les-patches-dans-lordinateur).
 
-## Renvoi — lancer en DAW + plugin
+## Renvoi — lancer en DAW et plugin
 
-Pour charger le plugin, jouer depuis le DAW et écouter le retour audio du synthé (exemple Ableton Live), voir [section 6](#daw--plugin).
+Pour charger le plugin, jouer depuis le DAW et écouter le retour audio du synthé (exemple Ableton Live), voir [section 5](#daw-et-plugin).
 
-# 21. Guide de dépannage
+# 20. Guide de dépannage
 
 | Symptôme | Que faire |
 |----------|-----------|
 | `NOT CONNECTED` / éditeur verrouillé | Vérifier le sens des câbles ; les ports `SYNTH FROM` / `SYNTH TO` (`SETTINGS…` → `MIDI & DEVICE`) ; que le synthé est allumé ; sinon l’éteindre puis le rallumer ; sous Windows, s’assurer qu’aucune autre application n’occupe le port |
-| Le synthé ne répond plus aux commandes (après Master / Groupes…) | Sauvegarder le Master si besoin, puis `INIT` Master (`SETTINGS…`) ; si besoin, réinitialisation façade Oberheim : **ENTER** maintenu à la mise sous tension — voir [Si le synthé ne répond plus](#si-le-synthé-ne-répond-plus) |
-| Les contrôles bougent mais le patch ne change pas | Vérifier `SYNTH TO` ; le canal MIDI (`MASTER EDIT` sur Matrix-1000) ; `MEMORY PROTECT` / `BANK LOCK` — [section 9](#9-autoriser-lécriture-dans-le-synthé) |
+| Badge `DEVICE` sur `UNKNOWN`, ou message « Matrix device is not supported » | `UNKNOWN` : la machine répond mal / de façon incomplète — revérifier les ports et rallumer le synthé. Appareil Matrix non supporté : l’édition reste verrouillée ; branchez un Matrix-1000, Matrix-6 ou Matrix-6R, ou changez les ports |
+| Note coincée / message invitant à cliquer `PANIC` (bouton éventuellement rouge) | Cliquer `PANIC` dans le bandeau `MIDI` ; vérifier que `SYNTH TO` est bien choisi. Si le synthé reste figé après un gros transfert, éteignez-le puis rallumez-le, puis recliquez `PANIC` si besoin — voir [Bouton PANIC](#bouton-panic) |
+| En application autonome : message sur `SYNTH FROM` et `KEYBOARD FROM` | Choisissez **deux ports MIDI d’entrée distincts** — le même périphérique ne peut pas servir aux deux rôles |
+| Le synthé ne répond plus aux commandes (après Master / Groupes…) | Sauvegarder le Master si besoin, puis `INIT` Master (`SETTINGS…`) ; si besoin, réinitialisation façade Oberheim : **ENTER** maintenu à la mise sous tension — voir [Si le synthé ne répond plus](#si-le-synthé-ne-répond-plus) ; `PANIC` peut aussi aider après un gros échange SysEx |
+| Les contrôles bougent mais le patch ne change pas | Vérifier `SYNTH TO` ; le canal MIDI (`MASTER EDIT` sur Matrix-1000) ; `MEMORY PROTECT` / `BANK LOCK` — [section 8](#8-autoriser-lécriture-dans-le-synthé) |
 | Changement de patch : l’écran ne se met pas à jour | Vérifier le port MIDI `SYNTH FROM` (`SETTINGS…` → `MIDI & DEVICE` ; le synthé doit pouvoir répondre) |
 | `STORE` ou `PASTE` grisés | Banque 2–9 sur Matrix-1000 — passer en banque 0 ou 1 |
 | `MASTER EDIT` grisé ; banques / `COPY` / `PASTE` de `BANK UTILITY` grisés | Vous êtes sur Matrix-6/6R — `IMPORT` / `EXPORT` restent utilisables tant qu’un appareil est détecté |
 | Tout `BANK UTILITY` inutilisable, y compris `IMPORT` / `EXPORT` | Aucun appareil n’est détecté, ou un transfert de banque est déjà en cours |
 | Compare empêche toute édition | Cliquer à nouveau sur `C` dans le `PATCH MUTATOR` |
-| Plugin invisible dans le DAW | Rescanner les plugins ; vérifier le format (AU/VST3) et le dossier de copie — voir [section 4](#4-installer-le-matrix-control) et [rescan](#rescanner-les-plugins-dans-le-daw) |
-| macOS : app ou plugin « endommagé » / développeur non identifié | Lever la quarantaine (`xattr -cr`) ; sinon Réglages Système → Confidentialité et sécurité → **Ouvrir quand même** — voir [section 4](#installer-sous-macos) |
-| Windows : SmartScreen (« Windows a protégé votre PC ») | Informations complémentaires → Exécuter quand même — voir [section 4](#installer-sous-windows) |
+| Plugin invisible dans le DAW | Rescanner les plugins ; vérifier le format (AU/VST3) et le dossier de copie — voir [section 3](#3-installer-le-matrix-control) et [rescan](#rescanner-les-plugins-dans-le-daw) |
+| macOS : app ou plugin « endommagé » / développeur non identifié | Lever la quarantaine (`xattr -cr`) ; sinon Réglages Système → Confidentialité et sécurité → **Ouvrir quand même** — voir [section 3](#installer-sous-macos) |
+| Windows : SmartScreen (« Windows a protégé votre PC ») | Informations complémentaires → Exécuter quand même — voir [section 3](#installer-sous-windows) |
 | Pas de notes dans la version plugin | Armer la piste Matrix-Control et router le clavier maître vers elle ([exemples](#exemple-dans-ableton-live)) ; `KEYBOARD FROM` reste sur `HOST` |
 | Assistant `GETTING STARTED` ne s’ouvre plus | Dans `SETTINGS…` → `GETTING STARTED` → `SETUP WIZARD`, choisir `SHOW WHEN INCOMPLETE` ou cliquer `RUN SETUP AGAIN` |
 | Pas de son en application autonome | Vérifier `SETTINGS…` → `AUDIO` (`DRIVER TYPE` / interface, entrée, canaux d’écoute `AUDIO FROM`) et le câblage vers l’interface audio |
 | Interface VST3 floue dans Ableton Live (Windows) | Désactiver **Auto-Scale Plugin Window** (clic droit sur la barre du device **en bas**, dans la vue Device), puis recharger le device. Le réglage `UI SCALE` du Matrix-Control est indépendant ; l’application autonome reste nette sur la même machine |
-| Deux instances entrent en conflit (détection / édition instable ou incohérente) | Ne pas partager les mêmes ports : une paire `SYNTH FROM` / `SYNTH TO` distincte par instance (et par machine si vous en avez plusieurs) — voir [section 5](#5-connecter-le-synthé-établir-la-communication-midi) |
+| Deux instances entrent en conflit (détection / édition instable ou incohérente) | Ne pas partager les mêmes ports : une paire `SYNTH FROM` / `SYNTH TO` distincte par instance (et par machine si vous en avez plusieurs) — voir [section 4](#4-connecter-le-synthé-établir-la-communication-midi) |
 | Audio en retard dans le DAW | Ajuster `HARDWARE LATENCY` dans `SETTINGS…` → `MIDI & DEVICE` (version plugin) ; et la taille de buffer du DAW / de l’interface audio |
 
 # Lexique
@@ -918,7 +931,7 @@ Définitions courtes. Les libellés entre guillemets sont ceux de l’écran (an
 
 | Terme | Définition |
 |-------|------------|
-| **Afficheur** | Région graphique ou panneau d’affichage : enveloppes et Track Generator (éditables à la souris) ; `PATCH NAME` (renommable par double-clic quand l’édition est autorisée — voir [section 14](#nom-des-patches)). |
+| **Afficheur** | Région graphique ou panneau d’affichage : enveloppes et Track Generator (éditables à la souris) ; `PATCH NAME` (renommable par double-clic quand l’édition est autorisée — voir [section 13](#nom-des-patches)). |
 | **Application autonome** | Logiciel Matrix-Control sans DAW (nommé Standalone une seule fois en introduction). |
 | **Standalone** | Voir *Application autonome*. |
 | **ASIO** | Sous Windows, type de pilote audio courant en MAO (latence plus basse). Peut apparaître dans `SETTINGS…` → `AUDIO` → `DRIVER TYPE` en application autonome, selon votre installation. |
@@ -926,18 +939,19 @@ Définitions courtes. Les libellés entre guillemets sont ceux de l’écran (an
 | **`AUDIO FROM`** | Canaux d’écoute du retour audio du synthé dans `SETTINGS…` → `AUDIO` (application autonome) et à l’étape Audio de l’assistant. |
 | **Banque (Bank)** | Sur le Matrix-1000 : regroupement de 100 patches. Il y a 10 banques (0–9). Le Matrix-6/6R n’a pas de banques. |
 | **BANK LOCK** | Dans `MASTER EDIT` → `MISC` : verrouille le changement de banque côté Matrix-1000. |
-| **MEMORY PROTECT** | Dans `MASTER EDIT` → `MISC` (Matrix-1000) : empêche d’écrire des patches dans la mémoire du synthé. Sur Matrix-6/6R, l’équivalent se règle à l’arrière de la machine. Sur Matrix-1000, un équivalent façade existe aussi (*Ext Funct* / `Pon`–`Pof`). Voir [section 9](#9-autoriser-lécriture-dans-le-synthé). |
+| **MEMORY PROTECT** | Dans `MASTER EDIT` → `MISC` (Matrix-1000) : empêche d’écrire des patches dans la mémoire du synthé. Sur Matrix-6/6R, l’équivalent se règle à l’arrière de la machine. Sur Matrix-1000, un équivalent façade existe aussi (*Ext Funct* / `Pon`–`Pof`). Voir [section 8](#8-autoriser-lécriture-dans-le-synthé). |
 | **DRIVER TYPE** | Dans `SETTINGS…` → `AUDIO` (application autonome) : liste du type de pilote / interface audio (pilote système, ASIO, JACK… selon la plateforme). |
 | **Bus de modulation** | Une des dix voies de la section `MATRIX MODULATION` (source, intensité, destination). |
 | **DAW** | Digital Audio Workstation — un séquenceur / studio logiciel (Live, Logic, Reaper…). On dit *un* DAW. |
+| **`DEVICE`** | Badge en bas à droite : modèle du synthé détecté et, si disponible, indice d’EPROM ; sinon état de connexion (`NOT CONNECTED`, parfois `UNKNOWN`). Voir [section 7](#panneau-footer). |
 | **DCO** | Oscillateur : source qui produit la forme d’onde de base du patch. |
 | **`DCO 2 \| DCO 1 MIX`** | Curseur du module `VCF/VCA` qui dose le mélange entre les deux oscillateurs (libellé à l’écran). |
 | **ENV** | Envelope — enveloppe (attaque, decay, sustain, release…) qui façonne l’évolution du patch dans le temps. |
-| **Focus de navigation** | Dans `PATCH MANAGER` : laquelle des deux sources (`INTERNAL PATCHES` ou `COMPUTER PATCHES`) pilote les boutons `<` / `>` — une seule à la fois ; titre du module en rouge. Voir [section 13](#13-alterner-entre-les-deux-sources-de-patches). |
+| **Focus de navigation** | Dans `PATCH MANAGER` : laquelle des deux sources (`INTERNAL PATCHES` ou `COMPUTER PATCHES`) pilote les boutons `<` / `>` — une seule à la fois ; titre du module en rouge. Voir [section 12](#12-alterner-entre-les-deux-sources-de-patches). |
 | **FM** | Modulation de fréquence du filtre par l’oscillateur, pour des timbres plus riches ou métalliques. |
-| **GETTING STARTED** | Assistant de premier lancement : Skin et taille de fenêtre, ports MIDI vers / depuis le synthé, clavier maître éventuel, et écoute audio en application autonome. S’ouvre au premier lancement ; se relance depuis `SETTINGS…` → `GETTING STARTED` → `SETUP WIZARD`. Voir [section 7](#7-assistant-de-premier-lancement). |
+| **GETTING STARTED** | Assistant de premier lancement : Skin et taille de fenêtre, ports MIDI vers / depuis le synthé, clavier maître éventuel, et écoute audio en application autonome. S’ouvre au premier lancement ; se relance depuis `SETTINGS…` → `GETTING STARTED` → `SETUP WIZARD`. Voir [section 6](#6-assistant-de-premier-lancement). |
 | **Groupe** (UI) | Sous-partie d’un module de l’interface (`BROWSER`, `MEMORY`, `STORAGE`, etc.). |
-| **Groupes** (Master) | Fonction Matrix-1000 reliant plusieurs unités / patches. Pas encore éditables dans le Matrix-Control ; pris en charge à l’import d’un `.m1km` (`MASTER SETTINGS ONLY` / `FULL MASTER`) — voir [section 17](#groupes-matrix-1000). |
+| **Groupes** (Master) | Fonction Matrix-1000 reliant plusieurs unités / patches. Pas encore éditables dans le Matrix-Control ; pris en charge à l’import d’un `.m1km` (`MASTER SETTINGS ONLY` / `FULL MASTER`) — voir [section 16](#groupes-matrix-1000). |
 | **JACK** | Sous Linux, serveur / pilote audio courant en MAO. Peut apparaître dans `SETTINGS…` → `AUDIO` → `DRIVER TYPE` en application autonome, selon votre installation. |
 | **LFO** | Oscillateur lent : fait vibrer, trembler ou balayer un paramètre. |
 | **MASTER** | Réglages globaux de la machine (canal MIDI, vibrato, accordage…), distincts d’un patch. |
@@ -947,8 +961,9 @@ Définitions courtes. Les libellés entre guillemets sont ceux de l’écran (an
 | **Modulation** | Faire évoluer automatiquement un paramètre (filtre, volume, hauteur…) à partir d’une source. |
 | **`PATCH MUTATOR`** | Outil qui crée des variations aléatoires contrôlées d’un patch. |
 | **Panneau** | Grande région de la fenêtre principale : `HEADER` (bandeau du haut), `BODY` (trois colonnes du centre), `FOOTER` (bandeau du bas). |
+| **`PANIC`** | Bouton du bandeau `MIDI` : coupe les notes accrochées et remet les contrôleurs MIDI au neutre. Peut passer en rouge si le trafic MIDI vers le synthé sature. Voir [section 7](#bouton-panic). |
 | **Patch** | Ensemble des réglages qui définissent un timbre mémorisé (vocabulaire Oberheim). |
-| **`PATCH NAME`** | Afficheur du nom de patch (8 caractères). Renommable par double-clic lorsque le contexte l’autorise (voir [section 14](#nom-des-patches)). |
+| **`PATCH NAME`** | Afficheur du nom de patch (8 caractères). Renommable par double-clic lorsque le contexte l’autorise (voir [section 13](#nom-des-patches)). |
 | **Plugin** / **version plugin** | Le Matrix-Control ouvert *dans* un DAW (par opposition à l’application autonome). |
 | **Portamento** | Glissando de hauteur entre deux notes. |
 | **Presse-papiers** | Mémoire temporaire Copy / Paste *interne* au Matrix-Control (modules ou patches). |
@@ -960,9 +975,9 @@ Définitions courtes. Les libellés entre guillemets sont ceux de l’écran (an
 | **STORE** | Enregistrer le patch courant dans la mémoire du synthé. |
 | **SYNTH FROM / SYNTH TO** | Ports MIDI vers / depuis le synthé, dans `SETTINGS…` → `MIDI & DEVICE`. Dans le `HEADER`, `FROM SYNTH` / `TO SYNTH` désignent les **voyants** d’activité MIDI. |
 | **SysEx** | Messages MIDI détaillés propres à une marque / un modèle, utilisés pour éditer le synthé en profondeur. |
-| **`.m1kp`** | Ancien fichier de patch (*Matrix-1000 Editor*), lu pour rétrocompatibilité. Chargement via `COMPUTER PATCHES` / glisser-déposer ; la sauvegarde produit un `.syx` — voir [formats de fichiers](#formats-de-fichiers). |
-| **`.m1km`** | Ancien fichier Master (*Matrix-1000 Editor*), lu pour rétrocompatibilité ; peut inclure des données Groupes / cascade. Chargement via `SETTINGS…` → utilitaires Master → `LOAD`, ou glisser-déposer — voir [formats de fichiers](#formats-de-fichiers) et [section 17](#charger-et-enregistrer-un-master). |
-| **`.syx`** | Format natif SysEx du Matrix-Control pour un patch ou un Master — voir [formats de fichiers](#formats-de-fichiers). |
+| **`.m1kp`** | Ancien fichier de patch (*Matrix-1000 Editor*), lu pour rétrocompatibilité. Chargement via `COMPUTER PATCHES` / glisser-déposer ; la sauvegarde produit un `.syx` — voir [formats de fichiers](#formats-de-fichiers-pris-en-charge). |
+| **`.m1km`** | Ancien fichier Master (*Matrix-1000 Editor*), lu pour rétrocompatibilité ; peut inclure des données Groupes / cascade. Chargement via `SETTINGS…` → utilitaires Master → `LOAD`, ou glisser-déposer — voir [formats de fichiers](#formats-de-fichiers-pris-en-charge) et [section 16](#charger-et-enregistrer-un-master). |
+| **`.syx`** | Format natif SysEx du Matrix-Control pour un patch ou un Master — voir [formats de fichiers](#formats-de-fichiers-pris-en-charge). |
 | **Track Generator** | Remodèle une source de modulation (`INPUT`) via une courbe de transfert à cinq points (`POINT` 1–5) pour produire une nouvelle valeur (`OUTPUT`). On assigne ensuite `TRACK` comme source dans `MATRIX MODULATION`, comme n’importe quelle autre source. Afficheur éditable à la souris. |
 | **VCA** | Étage de volume du patch. |
 | **VCF** | Filtre qui sculpte le timbre dans le domaine fréquentiel (grave / aigu, résonance). |

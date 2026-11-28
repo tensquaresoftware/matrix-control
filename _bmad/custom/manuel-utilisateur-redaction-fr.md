@@ -105,7 +105,7 @@ Utiliser de façon cohérente :
 
 | Terme | Désigne |
 |-------|---------|
-| **Panneau** | Grandes régions de la fenêtre principale : `HEADER`, `BODY`, `FOOTER` (schéma ASCII §8 du manuel). **Disposition chrome** (`HEADER` / `FOOTER` / Settings / assistant) : vérifier le panneau dans `Source/` (ex. `HeaderPanel`) et les libellés dans `PluginDisplayNames.h`. Le guide de tests bêta **n’est pas** la référence de layout — il peut être en retard. |
+| **Panneau** | Grandes régions de la fenêtre principale : `HEADER`, `BODY`, `FOOTER` (schéma ASCII §7 du manuel). **Disposition chrome** (`HEADER` / `FOOTER` / Settings / assistant) : vérifier le panneau dans `Source/` (ex. `HeaderPanel`) et les libellés dans `PluginDisplayNames.h`. Le guide de tests bêta **n’est pas** la référence de layout — il peut être en retard. |
 | **`HEADER` (état actuel)** | Logo + Undo/Redo + **LEDs** d’activité MIDI (`FROM SYNTH` / `TO SYNTH` / `FROM KEYBOARD`) +, en application autonome, `INPUT GAIN` / monitoring. Ports MIDI : `SETTINGS…` → `MIDI & DEVICE` et assistant `GETTING STARTED`. Dans le **manuel**, formuler positivement (voyants d’activité ; ports dans Settings) — pas de négations du type « ce ne sont pas des listes ». |
 | **`FOOTER` (état actuel)** | Messages / aide à gauche ; badge `DEVICE` à droite. Pas de sélecteurs MIDI. |
 | **Section** | Grands blocs dans le `BODY` : `PATCH EDIT`, `MATRIX MODULATION`, `PATCH MANAGER`, `MASTER EDIT` |
@@ -125,35 +125,34 @@ Contrôles GUI mentionnés dans le texte : toujours en **`backticks`** (`STORE`,
 Aligné sur la table des matières du manuel FR (ne pas renuméroter « pour le plaisir »).  
 Titres de chapitre **sans** rappel GUI entre parenthèses (libellés écran cités dans le corps).
 
-1. Matrix-1000, Matrix-6 et Matrix-6R  
-2. Bienvenue dans le Matrix-Control  
-3. Équipements nécessaires  
-4. Installer le Matrix-Control (ZIP ; **sans** rescan ici — le rescan vit sous §6 DAW + plugin)  
-5. Connecter le synthé, établir la communication MIDI (câblage / ports / témoins — **pas** de tutoriel DAW)  
-6. Lancer le Matrix-Control — autonome **ou** DAW + plugin (SSOT « Jouer et éditer depuis un DAW » + Ableton + rescan)  
-7. Assistant de premier lancement (`GETTING STARTED` dans le corps)  
-8. Fenêtre principale du Matrix-Control (après lancement ; vocabulaire section / module / afficheur)  
-9. Autoriser l’écriture dans le synthé — patches **et** Master ; Matrix-1000 (`MASTER EDIT` + façade Ext Funct / `Pon`–`Pof`) ; Matrix-6/6R interrupteur ; banques ROM 2–9  
-10. Gérer les banques (Matrix-1000) — module entier ; 6/6R : IMPORT/EXPORT utiles  
-11. Gérer les patches dans le synthé — module entier (naviguer + INIT/COPY/PASTE/STORE)  
-12. Gérer les patches dans l’ordinateur — y compris glisser-déposer patch  
-13. Alterner entre les deux sources de patches (focus) — **après** §11–§12  
-14. Éditer un patch  
-15. Éditer la matrice de modulation  
-16. Créer des variations de patch — intro Absynth en **texte**, pas en titre ; puis réglages / actions / Compare / historique  
-17. Gérer les paramètres Master du synthé — rappel protections → §9 ; charge via SETTINGS + glisser-déposer Master  
-18. Skin et taille de la fenêtre  
-19. Préférences du logiciel — utilitaires Master = rappel + renvoi §17  
-20. Application autonome vs Plugin — comparatif + mémorisation ; renvoi §6 pour le tutoriel DAW (pas de doublon)  
-21. Guide de dépannage  
-22. Lexique
+1. Bienvenue dans le Matrix-Control — amorce produit + capture UI ; puis sous-sections **Matrix-1000, Matrix-6 et Matrix-6R** (famille / tableau), **Fonctionnement de base**, **Formats**, **Crédits**  
+2. Équipements nécessaires  
+3. Installer le Matrix-Control (ZIP ; **sans** rescan ici — le rescan vit sous §5 DAW + plugin)  
+4. Connecter le synthé, établir la communication MIDI (câblage / ports / témoins — **pas** de tutoriel DAW)  
+5. Lancer le Matrix-Control — autonome **ou** DAW + plugin (SSOT « Jouer et éditer depuis un DAW » + Ableton + rescan)  
+6. Assistant de premier lancement (`GETTING STARTED` dans le corps)  
+7. Fenêtre principale du Matrix-Control (après lancement ; vocabulaire section / module / afficheur)  
+8. Autoriser l’écriture dans le synthé — patches **et** Master ; Matrix-1000 (`MASTER EDIT` + façade Ext Funct / `Pon`–`Pof`) ; Matrix-6/6R interrupteur ; banques ROM 2–9  
+9. Banques et transferts de patches — module `BANK UTILITY` ; Matrix-1000 : banques + COPY/PASTE ; 6/6R : IMPORT/EXPORT utiles (pas de banques)  
+10. Gérer les patches dans le synthé — module entier (naviguer + INIT/COPY/PASTE/STORE)  
+11. Gérer les patches dans l’ordinateur — y compris glisser-déposer patch  
+12. Alterner entre les deux sources de patches (focus) — **après** §10–§11  
+13. Éditer un patch  
+14. Éditer la matrice de modulation  
+15. Créer des variations de patch — intro Absynth en **texte**, pas en titre ; puis réglages / actions / Compare / historique  
+16. Gérer les paramètres Master du synthé — rappel protections → §8 ; charge via SETTINGS + glisser-déposer Master  
+17. Skin et taille de la fenêtre  
+18. Préférences du logiciel — utilitaires Master = rappel + renvoi §16  
+19. Application autonome vs Plugin — comparatif + mémorisation ; renvoi §5 pour le tutoriel DAW (pas de doublon)  
+20. Guide de dépannage  
+21. Lexique
 
 ### SETTINGS vs menu logo
 
-- **§18** = menu du logo (`UI SCALE`, `SKIN`, ouverture de `SETTINGS…` / `ABOUT…`, raccourcis d’apparence)
-- **§19** = détail des onglets `SETTINGS…` — renvoi court vers §20 pour la mémorisation ; utilitaires Master → récit §17
-- **§20** = Standalone vs plugin (tableau + mémorisation + « Ce qui n’est pas restauré » + renvoi §6 DAW)
-- Parcours amont (§5–§7) : geste + renvoi vers §19 pour SETTINGS, vers §20 pour la mémorisation — **ne pas** y refaire le mode d’emploi SETTINGS ni le récit de persistance
+- **§17** = menu du logo (`UI SCALE`, `SKIN`, ouverture de `SETTINGS…` / `ABOUT…`, raccourcis d’apparence)
+- **§18** = détail des onglets `SETTINGS…` — renvoi court vers §19 pour la mémorisation ; utilitaires Master → récit §16
+- **§19** = Standalone vs plugin (tableau + mémorisation + « Ce qui n’est pas restauré » + renvoi §5 DAW)
+- Parcours amont (§4–§6) : geste + renvoi vers §18 pour SETTINGS, vers §19 pour la mémorisation — **ne pas** y refaire le mode d’emploi SETTINGS ni le récit de persistance
 
 ### Ce qu’il ne faut plus faire
 
@@ -167,7 +166,7 @@ Dossier : `Documentation/Users/Manuals/Screenshots/`.
 
 Nommage des fichiers (ASCII, stable) :
 
-`NN-english-slug.png` — `NN` = section number in the manual; **English** slug (project primary language), e.g. `02-main-window-matrix-1000.png`, `04-matrix-control-in-daw.png`, `05-getting-started-intro.png`, `06-midi-audio-cabling.png`.
+`NN-english-slug.png` — `NN` = section number in the manual; **English** slug (project primary language), e.g. `01-main-window-matrix-1000.png`, `01-oberheim-matrix-1000.jpg`, `04-midi-audio-cabling.png`, `05-matrix-control-in-daw.png`, `06-getting-started-intro.png`.
 
 Cible d’affichage principale : **Typora** (édition) et **PDF** exporté depuis Typora (musiciens). Le `.md` source reste lisible tel quel pour qui préfère Markdown.
 
@@ -217,10 +216,10 @@ Format type — **image placée** (centrage + italique ; pas de préfixe « Lég
 - Étoffer SOURCE / AMOUNT / DESTINATION (menus, intensité, paramètre modulé en temps réel) — ton manuel, pas énumération sèche
 - Réordonnancement : **cliquer-glisser vertical** sur le numéro de bus ; point de départ **gris**, point d’arrivée **rouge**
 
-### Autoriser l’écriture (§9) puis Master (§17)
+### Autoriser l’écriture (§8) puis Master (§16)
 
-- **§9** : patches **et** Master ; `MEMORY PROTECT` / `BANK LOCK` dans `MASTER EDIT` ; façade Matrix-1000 (*Ext Funct* / `Pon`–`Pof`) ; Matrix-6/6R interrupteur arrière ; banques ROM 2–9 — `STORE` « qui semble cassé » n’est souvent pas un bug ; renvoi §17 pour le reste du Master
-- **§17** Master : paramètres globaux ; modules `MIDI` / `VIBRATO` / `MISC` sans inventaire ; protections = rappel + renvoi §9 ; charge / sauve via SETTINGS **et** glisser-déposer Master
+- **§8** : patches **et** Master ; `MEMORY PROTECT` / `BANK LOCK` dans `MASTER EDIT` ; façade Matrix-1000 (*Ext Funct* / `Pon`–`Pof`) ; Matrix-6/6R interrupteur arrière ; banques ROM 2–9 — `STORE` « qui semble cassé » n’est souvent pas un bug ; renvoi §16 pour le reste du Master
+- **§16** Master : paramètres globaux ; modules `MIDI` / `VIBRATO` / `MISC` sans inventaire ; protections = rappel + renvoi §8 ; charge / sauve via SETTINGS **et** glisser-déposer Master
 
 ### Patch Mutator
 
@@ -230,9 +229,9 @@ Format type — **image placée** (centrage + italique ; pas de préfixe « Lég
 - Condition utile : au moins un commutateur de module activé
 - Rappel de sauvegarde avant les gestes qui écrivent dans le synthé (`MUTATE`, etc.)
 
-### Prérequis (§3) et câblage (§5)
+### Prérequis (§2) et câblage (§4)
 
-- Tutoriel DAW / Ableton : **§6** (pas §5) ; rescan plugins : sous §6 DAW + plugin
+- Tutoriel DAW / Ableton : **§5** (pas §4) ; rescan plugins : sous §5 DAW + plugin
 
 - Inclure un **chemin audio** (sortie synthé → interface / table / enceintes) dès les prérequis — pas seulement le MIDI
 - Préciser **deux câbles MIDI** (deux sens) ; DAW **optionnel** si application autonome seule
