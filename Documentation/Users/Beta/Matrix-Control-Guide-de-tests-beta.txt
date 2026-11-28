@@ -37,7 +37,7 @@ SOMMAIRE
   (suite optionnelle pour un parcours complet)
   13. Gérer les patches et masters dans des fichiers informatiques
   14. Créer des variations de patch
-  15. Banques et transferts de patches (BANK UTILITY ; Matrix-6/6R : import/export)
+  15. Gérer les banques, transférer des patches (BANK UTILITY ; Matrix-6/6R : import/export)
   16. Réglages globaux du synthé (Matrix-1000 uniquement)
   17. Réglages du Matrix-Control
 

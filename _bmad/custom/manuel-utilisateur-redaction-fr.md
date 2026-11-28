@@ -133,7 +133,7 @@ Titres de chapitre **sans** rappel GUI entre parenthèses (libellés écran cit�
 6. Assistant de premier lancement (`GETTING STARTED` dans le corps)  
 7. Fenêtre principale du Matrix-Control (après lancement ; vocabulaire section / module / afficheur)  
 8. Autoriser l’écriture dans le synthé — patches **et** Master ; Matrix-1000 (`MASTER EDIT` + façade Ext Funct / `Pon`–`Pof`) ; Matrix-6/6R interrupteur ; banques ROM 2–9  
-9. Banques et transferts de patches — module `BANK UTILITY` ; Matrix-1000 : banques + COPY/PASTE ; 6/6R : IMPORT/EXPORT utiles (pas de banques)  
+9. Gérer les banques, transférer des patches — module `BANK UTILITY` ; Matrix-1000 : banques + COPY/PASTE ; 6/6R : IMPORT/EXPORT utiles (pas de banques)  
 10. Gérer les patches dans le synthé — module entier (naviguer + INIT/COPY/PASTE/STORE)  
 11. Gérer les patches dans l’ordinateur — y compris glisser-déposer patch  
 12. Alterner entre les deux sources de patches (focus) — **après** §10–§11  

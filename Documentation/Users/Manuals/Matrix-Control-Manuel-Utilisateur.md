@@ -22,7 +22,7 @@ Révision: 28/11/2026
 6. [Assistant de premier lancement](#6-assistant-de-premier-lancement)
 7. [Fenêtre principale du Matrix-Control](#7-fenêtre-principale-du-matrix-control)
 8. [Autoriser l’écriture dans le synthé](#8-autoriser-lécriture-dans-le-synthé)
-9. [Banques et transferts de patches](#9-banques-et-transferts-de-patches)
+9. [Gérer les banques, transférer des patches](#9-gérer-les-banques-transférer-des-patches)
 10. [Gérer les patches dans le synthé](#10-gérer-les-patches-dans-le-synthé)
 11. [Gérer les patches dans l’ordinateur](#11-gérer-les-patches-dans-lordinateur)
 12. [Alterner entre les deux sources de patches](#12-alterner-entre-les-deux-sources-de-patches)
@@ -433,7 +433,7 @@ Les banques **2–9** (patches d’usine) sont en lecture seule : `INIT`, `PASTE
 
 Mettez l’interrupteur **Memory Protect** à l’arrière de la machine sur **Off** pour pouvoir `STORE`. La colonne `MASTER EDIT` est grisée sur ces modèles : ce réglage se fait uniquement sur la machine.
 
-# 9. Banques et transferts de patches
+# 9. Gérer les banques, transférer des patches
 
 Le module `BANK UTILITY` regroupe deux familles de gestes : **changer de banque** (Matrix-1000) et **transférer des patches en lot** — copie / collage d’une banque, ou import / export vers un dossier sur l’ordinateur.
 
@@ -480,7 +480,7 @@ Le module `INTERNAL PATCHES` porte sur la **mémoire interne** du synthé. Pour 
 
 Quand le focus est sur `INTERNAL PATCHES`, les boutons `<` et `>` font défiler les patches dans la mémoire du synthé. Vous pouvez aussi double-cliquer le numéro de **patch** (0–99) pour en saisir un directement.
 
-Sur Matrix-1000, le numéro de **banque** est affiché ici pour information. Pour changer de banque, utilisez les boutons `0`–`9` de `BANK UTILITY` ([section 9](#9-banques-et-transferts-de-patches)). Sur Matrix-6/6R, il n’y a pas de banques.
+Sur Matrix-1000, le numéro de **banque** est affiché ici pour information. Pour changer de banque, utilisez les boutons `0`–`9` de `BANK UTILITY` ([section 9](#9-gérer-les-banques-transférer-des-patches)). Sur Matrix-6/6R, il n’y a pas de banques.
 
 ## Initialiser le patch courant
 
@@ -523,7 +523,7 @@ Pour donner le focus à ce module (titre en rouge, boutons `<` / `>` sur les fic
 
 `OPEN` choisit le dossier de patches (fichiers `.syx` et `.m1kp`). Quand le focus est sur `COMPUTER PATCHES`, les boutons `<` et `>` parcourent les fichiers de ce dossier.
 
-Pour une **banque entière**, utilisez `BANK UTILITY` ([section 9](#9-banques-et-transferts-de-patches)).
+Pour une **banque entière**, utilisez `BANK UTILITY` ([section 9](#9-gérer-les-banques-transférer-des-patches)).
 
 ## Sauvegarder un patch dans un fichier .syx
 
