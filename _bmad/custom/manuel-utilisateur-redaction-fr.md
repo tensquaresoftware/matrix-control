@@ -137,10 +137,10 @@ Titres de chapitre **sans** rappel GUI entre parenthèses (libellés écran cit�
 10. Gérer les patches dans le synthé — module entier (naviguer + INIT/COPY/PASTE/STORE)  
 11. Gérer les patches dans l’ordinateur — y compris glisser-déposer patch  
 12. Alterner entre les deux sources de patches (focus) — **après** §10–§11  
-13. Éditer un patch  
-14. Éditer la matrice de modulation  
+13. Éditer un patch — modules ; **gestes curseur** (flèches / Shift×10 / double-clic saisie / ⌘·Ctrl+clic défaut) + menus ; `I`/`C`/`P` ; `PATCH NAME`  
+14. Éditer la matrice de modulation — renvoi gestes curseur → §13 pour `AMOUNT`  
 15. Créer des variations de patch — intro Absynth en **texte**, pas en titre ; puis réglages / actions / Compare / historique  
-16. Gérer les paramètres Master du synthé — rappel protections → §8 ; charge via SETTINGS + glisser-déposer Master  
+16. Gérer les paramètres Master du synthé — rappel protections → §8 ; gestes curseur → §13 ; charge via SETTINGS + glisser-déposer Master  
 17. Annuler / rétablir un réglage — transverse `PATCH EDIT` / `MATRIX MODULATION` / `MASTER EDIT` ; pas STORE/SAVE/chargement ; distinct du Mutator  
 18. Skin et taille de la fenêtre  
 19. Préférences du logiciel — utilitaires Master = rappel + renvoi §16  

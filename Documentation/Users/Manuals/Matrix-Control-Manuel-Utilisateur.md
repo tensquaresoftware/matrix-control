@@ -594,6 +594,22 @@ Enfin, **`LFO 1`** et **`LFO 2`** sont des oscillateurs basse fréquence : ils a
 > **Capture d’écran — À placer ici**  
 > *Légende :* Section `PATCH EDIT` avec les modules DCO, `VCF/VCA` (curseur `DCO 2 | DCO 1 MIX`), et un afficheur d’enveloppe éditable.
 
+## Ajuster un curseur
+
+Les curseurs (filtres, enveloppes numériques, LFO, etc.) se règlent à la souris ou au clavier. Cliquez d’abord le curseur pour lui donner le focus ; les flèches ne s’appliquent qu’au curseur actif.
+
+| Geste | Effet |
+|-------|--------|
+| Clic + glisser (vertical) | Ajuste la valeur en continu |
+| Flèches ↑ / → ou ↓ / ← | Monte ou baisse d’**un pas** |
+| Shift + flèches | Monte ou baisse de **dix pas** |
+| Double-clic | Ouvre la saisie directe de la valeur ; **Entrée** valide, **Échap** annule |
+| ⌘ + clic (macOS) ou Ctrl + clic (Windows / Linux) | Remet la **valeur par défaut** du paramètre |
+
+Les menus déroulants (formes d’onde, modes, destinations, etc.) s’ouvrent d’un clic : choisissez l’entrée dans la liste. Les afficheurs d’enveloppe et du Track Generator se dessinent à la souris, comme indiqué plus haut.
+
+Les mêmes gestes de curseur valent aussi dans `MATRIX MODULATION` et `MASTER EDIT` — voir [sections 14](#14-éditer-la-matrice-de-modulation) et [16](#16-gérer-les-paramètres-master-du-synthé). Pour revenir en arrière après un réglage, utilisez `UNDO` / `REDO` ([section 17](#17-annuler-rétablir-un-réglage)).
+
 ## Initialiser, copier, coller un module
 
 Dans plusieurs modules, l’en-tête propose les boutons `I` / `C` / `P` :
@@ -639,6 +655,8 @@ Elle propose **dix bus** de modulation (`0` à `9`). Chaque bus comprend :
 - `SOURCE` — ce qui produit la modulation (enveloppe, LFO, clavier, vélocité, pression, etc., ou `NONE`)
 - `AMOUNT` — l’intensité de la modulation
 - `DESTINATION` — le paramètre modulé (hauteur, filtre, volume, etc., ou `NONE`)
+
+`SOURCE` et `DESTINATION` sont des menus ; `AMOUNT` se règle comme un curseur (flèches, Shift + flèches, double-clic, ⌘ / Ctrl + clic) — détail à la [section 13](#ajuster-un-curseur).
 
 ## Initialiser, copier, coller un bus
 
@@ -701,6 +719,8 @@ L’historique disparaît à la fermeture de l’application. Une boîte de dial
 ## Modules MIDI, VIBRATO, MISC
 
 La section est organisée en trois modules : `MIDI`, `VIBRATO` et `MISC`. Chacun dispose d’un bouton `I` pour le réinitialiser ; une confirmation `RESET MASTER MODULE?` précède l’opération. Vous y trouvez notamment le canal MIDI, le vibrato, l’accordage, la transposition, et les protections mémoire.
+
+Curseurs et menus se manipulent comme dans `PATCH EDIT` — flèches, Shift + flèches, double-clic, ⌘ / Ctrl + clic : voir [section 13](#ajuster-un-curseur).
 
 ## Rappel — protections mémoire
 
