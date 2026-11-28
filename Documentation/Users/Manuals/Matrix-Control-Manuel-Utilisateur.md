@@ -30,11 +30,12 @@ Révision: 28/11/2026
 14. [Éditer la matrice de modulation](#14-éditer-la-matrice-de-modulation)
 15. [Créer des variations de patch](#15-créer-des-variations-de-patch)
 16. [Gérer les paramètres Master du synthé](#16-gérer-les-paramètres-master-du-synthé)
-17. [Skin et taille de la fenêtre](#17-skin-et-taille-de-la-fenêtre)
-18. [Préférences du logiciel](#18-préférences-du-logiciel)
-19. [Application autonome vs Plugin](#19-application-autonome-vs-plugin)
-20. [Guide de dépannage](#20-guide-de-dépannage)
-21. [Lexique](#lexique)
+17. [Annuler / rétablir un réglage](#17-annuler-rétablir-un-réglage)
+18. [Skin et taille de la fenêtre](#18-skin-et-taille-de-la-fenêtre)
+19. [Préférences du logiciel](#19-préférences-du-logiciel)
+20. [Application autonome vs Plugin](#20-application-autonome-vs-plugin)
+21. [Guide de dépannage](#21-guide-de-dépannage)
+22. [Lexique](#lexique)
 
 
 # 1. Bienvenue dans le Matrix-Control
@@ -214,7 +215,7 @@ Réservez une **paire de ports MIDI dédiée** au Matrix (entrée + sortie). Cel
 
 ## Sélection des ports MIDI
 
-Vous réglerez ces ports dans l’assistant `GETTING STARTED` ([section 6](#6-assistant-de-premier-lancement)), puis vous pourrez les revoir dans `SETTINGS…` → `MIDI & DEVICE` — détail dans [section 18](#18-préférences-du-logiciel).
+Vous réglerez ces ports dans l’assistant `GETTING STARTED` ([section 6](#6-assistant-de-premier-lancement)), puis vous pourrez les revoir dans `SETTINGS…` → `MIDI & DEVICE` — détail dans [section 19](#19-préférences-du-logiciel).
 
 | Libellé | Rôle |
 |---------|------|
@@ -226,7 +227,7 @@ Vous réglerez ces ports dans l’assistant `GETTING STARTED` ([section 6](#6-as
 
 Dans le bandeau du haut (`HEADER`), le groupe `MIDI` comporte des **LEDs** `FROM SYNTH`, `TO SYNTH` et `FROM KEYBOARD` qui clignotent lorsque des messages MIDI circulent. Les mêmes voyants se retrouvent dans `SETTINGS…` → `MIDI & DEVICE` : ils aident à sélectionner les bons ports. Quand le Matrix-Control interroge le synthé à intervalle régulier et que celui-ci répond, ou lorsque vous jouez sur le clavier MIDI, le clignotement des LEDs confirme que les ports choisis correspondent au matériel branché.
 
-Dès que les ports sont ouverts, le Matrix-Control demande au synthé de s’identifier : le badge `DEVICE` (bas à droite) affiche alors le modèle — et, si possible, un indice sur l’EPROM. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 19](#19-application-autonome-vs-plugin).
+Dès que les ports sont ouverts, le Matrix-Control demande au synthé de s’identifier : le badge `DEVICE` (bas à droite) affiche alors le modèle — et, si possible, un indice sur l’EPROM. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 20](#20-application-autonome-vs-plugin).
 
 ## Utiliser plusieurs instances
 
@@ -254,7 +255,7 @@ Une fois les fichiers installés ([section 3](#3-installer-le-matrix-control)) e
 
 1. Lancez l’application **Matrix-Control**
 2. Au premier lancement, l’assistant `GETTING STARTED` s’ouvre automatiquement — détail à la [section 6](#6-assistant-de-premier-lancement)
-3. Vous pourrez ensuite revoir les réglages dans `SETTINGS…` — détail à la [section 18](#18-préférences-du-logiciel)
+3. Vous pourrez ensuite revoir les réglages dans `SETTINGS…` — détail à la [section 19](#19-préférences-du-logiciel)
 
 Sous macOS ou Windows, un avertissement de sécurité peut apparaître : suivez les indications de la [section 3](#installer-sous-macos) ou [section 3 — Windows](#installer-sous-windows).
 
@@ -333,9 +334,9 @@ Après l’étape d’introduction, naviguez avec `PREVIOUS` et `NEXT`, puis `FI
 
 ## Terminer / relancer l’assistant
 
-`CONFIGURE LATER` ferme l’assistant : vous terminez la configuration dans `SETTINGS…` (ports MIDI, apparence, écoute audio en application autonome — [section 18](#18-préférences-du-logiciel)). Le Matrix-Control peut rappeler l’assistant **une fois** au prochain lancement ; ensuite il ne s’ouvre plus automatiquement.
+`CONFIGURE LATER` ferme l’assistant : vous terminez la configuration dans `SETTINGS…` (ports MIDI, apparence, écoute audio en application autonome — [section 19](#19-préférences-du-logiciel)). Le Matrix-Control peut rappeler l’assistant **une fois** au prochain lancement ; ensuite il ne s’ouvre plus automatiquement.
 
-Pour le relancer, ou pour empêcher qu’il s’ouvre tout seul au démarrage, ouvrez `SETTINGS…`, allez dans l’onglet `GETTING STARTED`, puis utilisez la ligne `SETUP WIZARD` (`SHOW WHEN INCOMPLETE`, `NEVER SHOW AT LAUNCH`, ou `RUN SETUP AGAIN`). Les réglages d’apparence se retrouvent aussi dans le menu du logo `MATRIX-CONTROL` ([section 17](#17-skin-et-taille-de-la-fenêtre)) ; le détail des onglets `SETTINGS…` est à la [section 18](#18-préférences-du-logiciel).
+Pour le relancer, ou pour empêcher qu’il s’ouvre tout seul au démarrage, ouvrez `SETTINGS…`, allez dans l’onglet `GETTING STARTED`, puis utilisez la ligne `SETUP WIZARD` (`SHOW WHEN INCOMPLETE`, `NEVER SHOW AT LAUNCH`, ou `RUN SETUP AGAIN`). Les réglages d’apparence se retrouvent aussi dans le menu du logo `MATRIX-CONTROL` ([section 18](#18-skin-et-taille-de-la-fenêtre)) ; le détail des onglets `SETTINGS…` est à la [section 19](#19-préférences-du-logiciel).
 
 Quand la configuration est en place, prenez un instant pour [vous repérer dans la fenêtre principale](#7-fenêtre-principale-du-matrix-control).
 
@@ -368,7 +369,7 @@ Dans ce manuel, **section** désigne un grand bloc (`PATCH EDIT`, `MATRIX MODULA
 ## Panneau HEADER
 
 - Logo `MATRIX-CONTROL` (clic → menu : `UI SCALE`, `SKIN`, `SETTINGS…`, `ABOUT…`)
-- Groupe `EDIT` avec boutons `UNDO` / `REDO`
+- Groupe `EDIT` avec boutons `UNDO` / `REDO` — détail à la [section 17](#17-annuler-rétablir-un-réglage)
 - Groupe `MIDI` avec LEDs `FROM SYNTH` / `TO SYNTH` / `FROM KEYBOARD`, et le bouton `PANIC`
 - En application autonome seulement : groupe `AUDIO` avec réglage `INPUT GAIN` et indicateur de niveau crête pour le monitoring audio du synthé (l’interface d’écoute se règle dans `SETTINGS…` → `AUDIO`)
 
@@ -483,7 +484,7 @@ Sur Matrix-1000, le numéro de **banque** est affiché ici pour information. Pou
 
 ## Initialiser le patch courant
 
-`INIT` réinitialise le patch à ses valeurs par défaut (ou au modèle `INIT` que vous avez enregistré dans `SETTINGS…` — [section 18](#modèles-init)).
+`INIT` réinitialise le patch à ses valeurs par défaut (ou au modèle `INIT` que vous avez enregistré dans `SETTINGS…` — [section 19](#modèles-init)).
 
 Après un `INIT`, l’afficheur `PATCH NAME` montre le libellé provisoire `* INIT *`. Remplacez-le par un vrai nom (double-clic dans `PATCH NAME`) avant d’enregistrer : ni `STORE` ni `SAVE` / `SAVE AS` n’acceptent de partir tant que ce libellé est encore affiché — `SAVE AS` ne suffit pas à lui seul pour renommer. Le détail est à la [section Nom des patches](#nom-des-patches).
 
@@ -505,7 +506,7 @@ Sur les banques **2–9** (mémoire d’usine en lecture seule), les boutons `IN
 
 ## Dialogue « Unsaved patch »
 
-Quand vous changez de patch (ou de banque) alors que des modifications ne sont pas encore enregistrées, le Matrix-Control peut d’abord afficher la boîte `Unsaved patch`. `Cancel` vous laisse où vous êtes ; `Discard` abandonne les changements ; `Store`, `Save` ou `Save As` proposent d’enregistrer selon le contexte. Ce comportement se règle dans `SETTINGS…` (`UNSAVED STATE` — [section 18](#avertissement-de-patch-non-sauvé)). Ensuite seulement, l’éditeur bascule sur le nouvel emplacement, **lit** le patch depuis le synthé et l’affiche — il ne l’écrit pas automatiquement dans la mémoire juste après cette lecture.
+Quand vous changez de patch (ou de banque) alors que des modifications ne sont pas encore enregistrées, le Matrix-Control peut d’abord afficher la boîte `Unsaved patch`. `Cancel` vous laisse où vous êtes ; `Discard` abandonne les changements ; `Store`, `Save` ou `Save As` proposent d’enregistrer selon le contexte. Ce comportement se règle dans `SETTINGS…` (`UNSAVED STATE` — [section 19](#avertissement-de-patch-non-sauvé)). Ensuite seulement, l’éditeur bascule sur le nouvel emplacement, **lit** le patch depuis le synthé et l’affiche — il ne l’écrit pas automatiquement dans la mémoire juste après cette lecture.
 
 > **Capture d’écran — À placer ici**  
 > *Légende :* Module `INTERNAL PATCHES` avec les groupes `BROWSER` et `MEMORY` (titre en rouge = focus de navigation).
@@ -541,7 +542,7 @@ Vous pouvez **glisser-déposer** un `.syx` ou un `.m1kp` sur la fenêtre pour ch
 
 ## Nom de fichier et nom interne différents
 
-Parfois le nom **dans** le fichier `.syx` et le **nom du fichier** sur le disque ne coïncident pas. Au chargement, la boîte `Patch name mismatch` demande alors lequel utiliser : `Internal` garde le nom contenu dans le fichier, `Filename` prend le nom du fichier, et `Cancel` annule le chargement. Cela ne s’applique pas aux `.m1kp`. Le choix par défaut se règle dans `SETTINGS…` — voir [section 18](#18-préférences-du-logiciel).
+Parfois le nom **dans** le fichier `.syx` et le **nom du fichier** sur le disque ne coïncident pas. Au chargement, la boîte `Patch name mismatch` demande alors lequel utiliser : `Internal` garde le nom contenu dans le fichier, `Filename` prend le nom du fichier, et `Cancel` annule le chargement. Cela ne s’applique pas aux `.m1kp`. Le choix par défaut se règle dans `SETTINGS…` — voir [section 19](#19-préférences-du-logiciel).
 
 > **Capture d’écran — À placer ici**  
 > *Légende :* Module `COMPUTER PATCHES` avec `OPEN` / `SAVE AS` / `SAVE` (titre en rouge = focus de navigation).
@@ -626,23 +627,6 @@ Ce libellé de 8 caractères et le **nom du fichier de patch** `.syx` sur le dis
 ### Patch initialisé
 
 Après un `INIT`, l’afficheur montre le libellé provisoire `* INIT *`. Ce n’est pas un vrai nom de patch : tant qu’il est affiché, `STORE` comme `SAVE` / `SAVE AS` vous demandent d’abord de le remplacer dans `PATCH NAME` (double-clic). `SAVE AS` ne permet pas de contourner cette étape en choisissant seulement un nom de fichier — le message en bas de fenêtre le rappelle. Une fois un nom valide saisi, vous pouvez enregistrer dans le synthé ou sur le disque. Pour un fichier `.m1kp`, le nom affiché vient du nom de fichier — voir [section 11](#11-gérer-les-patches-dans-lordinateur) et [formats de fichiers](#formats-de-fichiers-pris-en-charge).
-
-## Annuler / rétablir une édition
-
-| Action | Raccourci clavier macOS | Raccourci clavier Windows / Linux |
-|--------|-------|-----------------|
-| Annuler la dernière opération | ⌘Z | Ctrl+Z |
-| Rétablir l'opération annulée | ⌘⇧Z | Ctrl+Shift+Z |
-
-Ces raccourcis concernent les **réglages** du Patch, du Master et de la matrice de modulation. Ils ne remplacent ni l’historique du `PATCH MUTATOR`, ni le bouton `C` (Compare) — voir [section 15](#15-créer-des-variations-de-patch).
-
-En pratique, une **étape** d’annulation correspond à **un geste d’édition**, pas à chaque valeur intermédiaire. Par exemple : faire glisser un curseur du début à la fin, dessiner un segment d’enveloppe ou du Track Generator, cliquer `I` / `P` sur un module, ou réordonner un bus de Matrix Modulation — tout cela compte comme **une** seule étape. Un ⌘Z / Ctrl+Z ramène donc le réglage à l’état d’**avant** ce geste, et non à chaque cran du mouvement.
-
-Ce choix est volontaire. Annuler chaque micro-changement enverrait au synthé une avalanche de messages SysEx : les Matrix supportent mal ce flot dense (latences, saccades, voire blocages). Regrouper par geste limite ce trafic et rend l’annulation plus naturelle — revenir sur « le réglage que je viens de faire », plutôt que de défaire un curseur cran par cran.
-
-En revanche, si vous chargez un autre patch, importez une banque, collez un patch complet, ou lancez `MUTATE` / `RETRY`, l’historique d’annulation repart à zéro : vous ne pourrez plus revenir aux réglages d’avant ce geste.
-
-`STORE`, `SAVE` / `SAVE AS`, l’import / export de banque et le simple changement de patch avec `<` / `>` ne s’annulent pas non plus avec ⌘Z / Ctrl+Z. Pour conserver un travail important, enregistrez-le (`STORE` ou `SAVE` / `SAVE AS`), ou utilisez Compare dans le `PATCH MUTATOR`.
 
 # 14. Éditer la matrice de modulation
 
@@ -734,7 +718,7 @@ Dans l’onglet **`MASTER`** de `SETTINGS…`, la ligne **`UTILITY`** propose :
 | `SAVE AS` | Enregistre le Master courant dans un fichier |
 | `INIT` | Réinitialise **tous** les modules Master à partir du modèle (confirmation `RESET ALL MASTER MODULES?`) |
 
-Le détail des onglets figure à la [section 18](#utilitaires-master).
+Le détail des onglets figure à la [section 19](#utilitaires-master).
 
 ### Glisser-déposer un Master
 
@@ -753,7 +737,26 @@ Après certaines manipulations Master (Groupes ou autres), le Matrix-1000 peut s
 > **Capture d’écran — À placer ici**  
 > *Légende :* Section `MASTER EDIT` (modules `MIDI`, `VIBRATO`, `MISC`) sur Matrix-1000.
 
-# 17. Skin et taille de la fenêtre
+# 17. Annuler / rétablir un réglage
+
+Les boutons `UNDO` / `REDO` du bandeau `EDIT`, et les raccourcis clavier associés, permettent de revenir sur un **réglage** — dans `PATCH EDIT`, `MATRIX MODULATION` ou `MASTER EDIT`. Ce n’est pas un historique général de tout ce que fait le Matrix-Control : un chargement de patch, un `STORE` ou un import de banque ne s’annulent pas ainsi.
+
+| Action | Raccourci clavier macOS | Raccourci clavier Windows / Linux |
+|--------|-------|-----------------|
+| Annuler le dernier réglage | ⌘Z | Ctrl+Z |
+| Rétablir le réglage annulé | ⌘⇧Z | Ctrl+Shift+Z |
+
+Ces raccourcis ne remplacent ni l’historique du `PATCH MUTATOR`, ni le bouton `C` (Compare) — voir [section 15](#15-créer-des-variations-de-patch).
+
+En pratique, une **étape** d’annulation correspond à **un geste d’édition**, pas à chaque valeur intermédiaire. Par exemple : faire glisser un curseur du début à la fin, dessiner un segment d’enveloppe ou du Track Generator, cliquer `I` / `P` sur un module, ou réordonner un bus de Matrix Modulation — tout cela compte comme **une** seule étape. Un ⌘Z / Ctrl+Z ramène donc le réglage à l’état d’**avant** ce geste, et non à chaque cran du mouvement.
+
+Ce choix est volontaire. Annuler chaque micro-changement enverrait au synthé une avalanche de messages SysEx : les Matrix supportent mal ce flot dense (latences, saccades, voire blocages). Regrouper par geste limite ce trafic et rend l’annulation plus naturelle — revenir sur « le réglage que je viens de faire », plutôt que de défaire un curseur cran par cran.
+
+En revanche, si vous chargez un autre patch, importez une banque, collez un patch complet, ou lancez `MUTATE` / `RETRY`, l’historique d’annulation repart à zéro : vous ne pourrez plus revenir aux réglages d’avant ce geste.
+
+`STORE`, `SAVE` / `SAVE AS`, l’import / export de banque et le simple changement de patch avec `<` / `>` ne s’annulent pas non plus avec ⌘Z / Ctrl+Z. Pour conserver un travail important, enregistrez-le (`STORE` ou `SAVE` / `SAVE AS`), ou utilisez Compare dans le `PATCH MUTATOR`.
+
+# 18. Skin et taille de la fenêtre
 
 ## Menu du logo MATRIX-CONTROL
 
@@ -763,7 +766,7 @@ Un clic sur le logo `MATRIX-CONTROL` (en haut à gauche) ouvre :
 |--------|---------|
 | `UI SCALE` | Taille de l’interface (50 % à 200 %) |
 | `SKIN` | Familles `BLACK`, `CREAM` et `TONES` |
-| `SETTINGS…` | Préférences — détail à la [section 18](#18-préférences-du-logiciel) |
+| `SETTINGS…` | Préférences — détail à la [section 19](#19-préférences-du-logiciel) |
 | `ABOUT…` | Version, crédits, liens |
 
 Sur le logo, un double-clic ramène `UI SCALE` à 100 %. Un Shift + clic ouvre `SETTINGS…`. La touche **Échap** ferme `SETTINGS…`, `ABOUT…` et certains dialogues (dont `GETTING STARTED`).
@@ -782,9 +785,9 @@ Les raccourcis 1–6 suivent l’ordre de la liste `SKIN` (menu du logo et `SETT
 > **Capture d’écran — À placer ici**  
 > *Légende :* Menu du logo `MATRIX-CONTROL` (`UI SCALE`, `SKIN`, six variantes de base + `TONES`).
 
-# 18. Préférences du logiciel
+# 19. Préférences du logiciel
 
-Les préférences sont regroupées par onglets. Ouvrez `SETTINGS…` depuis le menu du logo `MATRIX-CONTROL`, par un Shift + clic sur le logo, ou avec le raccourci clavier — voir [section 17](#17-skin-et-taille-de-la-fenêtre).
+Les préférences sont regroupées par onglets. Ouvrez `SETTINGS…` depuis le menu du logo `MATRIX-CONTROL`, par un Shift + clic sur le logo, ou avec le raccourci clavier — voir [section 18](#18-skin-et-taille-de-la-fenêtre).
 
 ## Onglets
 
@@ -792,7 +795,7 @@ L’onglet **`GETTING STARTED`** contient la ligne `SETUP WIZARD`, pour contrôl
 
 **`USER INTERFACE`** regroupe la taille de fenêtre (`UI SCALE`), l’apparence (`SKIN`), et les options d’aide à l’écran : `INFO MESSAGE` (messages d’information en bas de fenêtre) et `CONTEXTUAL HELP` (texte d’aide au survol des éléments).
 
-**`MIDI & DEVICE`** sert à choisir les ports `SYNTH FROM` / `SYNTH TO`, le clavier maître (`KEYBOARD FROM` en application autonome), le badge `DEVICE`, et le type d’EPROM (`EPROM TYPE`). Dans la version plugin seulement, vous y trouvez aussi `HARDWARE LATENCY`. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 19](#19-application-autonome-vs-plugin).
+**`MIDI & DEVICE`** sert à choisir les ports `SYNTH FROM` / `SYNTH TO`, le clavier maître (`KEYBOARD FROM` en application autonome), le badge `DEVICE`, et le type d’EPROM (`EPROM TYPE`). Dans la version plugin seulement, vous y trouvez aussi `HARDWARE LATENCY`. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 20](#20-application-autonome-vs-plugin).
 
 L’onglet **`AUDIO`** n’apparaît qu’en **application autonome**. Il permet de choisir l’interface et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (`AUDIO FROM`), la fréquence d’échantillonnage et la taille de buffer. Selon votre machine, ASIO (Windows) ou JACK (Linux) peuvent apparaître dans la liste des pilotes. Ces réglages sont mémorisés au prochain lancement — voir [Dans l’application autonome](#dans-lapplication-autonome).
 
@@ -851,7 +854,7 @@ Dans l’onglet **`MASTER`**, la ligne **`UTILITY`** propose `LOAD`, `SAVE AS` e
 > **Capture d’écran — À placer ici**  
 > *Légende :* Onglets `SETTINGS…` (`GETTING STARTED`, `USER INTERFACE`, `MIDI & DEVICE`, `AUDIO`, `PATCH`, `MASTER`…).
 
-# 19. Application autonome vs Plugin
+# 20. Application autonome vs Plugin
 
 Le Matrix-Control s’utilise de deux façons : en **application autonome**, ou en **plugin** dans un DAW. L’édition du synthé reste la même ; ce qui change, c’est surtout d’où viennent les notes MIDI et CC, comment on écoute le retour audio, et quels réglages apparaissent à l’écran.
 
@@ -867,7 +870,7 @@ Le Matrix-Control s’utilise de deux façons : en **application autonome**, ou 
 | `INPUT GAIN` / monitoring bandeau | Visibles | Masqués |
 | `HARDWARE LATENCY` | Masqué | Visible (`SETTINGS…` → `MIDI & DEVICE`) |
 
-Le Matrix-Control mémorise surtout **comment** vous travaillez (ports, préférences, apparence) — pas le patch affiché à l’écran. **Où** cela est stocké dépend de la version. Les ports et le type d’EPROM se choisissent dans `SETTINGS…` → `MIDI & DEVICE` — voir [section 18](#18-préférences-du-logiciel).
+Le Matrix-Control mémorise surtout **comment** vous travaillez (ports, préférences, apparence) — pas le patch affiché à l’écran. **Où** cela est stocké dépend de la version. Les ports et le type d’EPROM se choisissent dans `SETTINGS…` → `MIDI & DEVICE` — voir [section 19](#19-préférences-du-logiciel).
 
 ## Mémorisation des réglages
 
@@ -900,7 +903,7 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
 
 Pour charger le plugin, jouer depuis le DAW et écouter le retour audio du synthé (exemple Ableton Live), voir [section 5](#daw-et-plugin).
 
-# 20. Guide de dépannage
+# 21. Guide de dépannage
 
 | Symptôme | Que faire |
 |----------|-----------|

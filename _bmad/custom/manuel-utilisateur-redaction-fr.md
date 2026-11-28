@@ -141,18 +141,19 @@ Titres de chapitre **sans** rappel GUI entre parenthèses (libellés écran cit�
 14. Éditer la matrice de modulation  
 15. Créer des variations de patch — intro Absynth en **texte**, pas en titre ; puis réglages / actions / Compare / historique  
 16. Gérer les paramètres Master du synthé — rappel protections → §8 ; charge via SETTINGS + glisser-déposer Master  
-17. Skin et taille de la fenêtre  
-18. Préférences du logiciel — utilitaires Master = rappel + renvoi §16  
-19. Application autonome vs Plugin — comparatif + mémorisation ; renvoi §5 pour le tutoriel DAW (pas de doublon)  
-20. Guide de dépannage  
-21. Lexique
+17. Annuler / rétablir un réglage — transverse `PATCH EDIT` / `MATRIX MODULATION` / `MASTER EDIT` ; pas STORE/SAVE/chargement ; distinct du Mutator  
+18. Skin et taille de la fenêtre  
+19. Préférences du logiciel — utilitaires Master = rappel + renvoi §16  
+20. Application autonome vs Plugin — comparatif + mémorisation ; renvoi §5 pour le tutoriel DAW (pas de doublon)  
+21. Guide de dépannage  
+22. Lexique
 
 ### SETTINGS vs menu logo
 
-- **§17** = menu du logo (`UI SCALE`, `SKIN`, ouverture de `SETTINGS…` / `ABOUT…`, raccourcis d’apparence)
-- **§18** = détail des onglets `SETTINGS…` — renvoi court vers §19 pour la mémorisation ; utilitaires Master → récit §16
-- **§19** = Standalone vs plugin (tableau + mémorisation + « Ce qui n’est pas restauré » + renvoi §5 DAW)
-- Parcours amont (§4–§6) : geste + renvoi vers §18 pour SETTINGS, vers §19 pour la mémorisation — **ne pas** y refaire le mode d’emploi SETTINGS ni le récit de persistance
+- **§18** = menu du logo (`UI SCALE`, `SKIN`, ouverture de `SETTINGS…` / `ABOUT…`, raccourcis d’apparence)
+- **§19** = détail des onglets `SETTINGS…` — renvoi court vers §20 pour la mémorisation ; utilitaires Master → récit §16
+- **§20** = Standalone vs plugin (tableau + mémorisation + « Ce qui n’est pas restauré » + renvoi §5 DAW)
+- Parcours amont (§4–§6) : geste + renvoi vers §19 pour SETTINGS, vers §20 pour la mémorisation — **ne pas** y refaire le mode d’emploi SETTINGS ni le récit de persistance
 
 ### Ce qu’il ne faut plus faire
 
