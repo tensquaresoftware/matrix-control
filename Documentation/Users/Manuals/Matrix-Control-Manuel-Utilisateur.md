@@ -135,13 +135,13 @@ Révision: 29/11/2026
 
 # 1. Bienvenue dans le Matrix-Control
 
-Le **Matrix-Control** est un **éditeur MIDI** moderne pour les synthétiseurs Oberheim **Matrix-1000**, **Matrix-6** et **Matrix-6R**. Il s’agit d’une refonte complète de mon périphérique Max for Live *Matrix-1000 Editor* diffusé en décembre 2020 sur [maxforlive.com](https://maxforlive.com/library/device/6806/matrix-1000-editor). Pensé d’abord pour le **Matrix-1000** — non programmable en façade — il reste très utile aux possesseurs de **Matrix-6** et **Matrix-6R**. Il a été développé avec l’aide de l’intelligence artificielle ([Cursor](https://cursor.com/)) et de la [méthode BMad](https://bmadcode.com/), puis écrit entièrement en C++ — un langage de référence dans l’audionumérique.
+Le **Matrix-Control** est un **éditeur MIDI** moderne pour les synthétiseurs Oberheim **Matrix-1000**, **Matrix-6** et **Matrix-6R**. Il s’agit d’une refonte complète de mon périphérique Max for Live *Matrix-1000 Editor* diffusé en décembre 2020 sur [maxforlive.com](https://maxforlive.com/library/device/6806/matrix-1000-editor). Pensé d’abord pour le **Matrix-1000** — car non programmable en façade — le Matrix-Control est également très utile aux possesseurs de **Matrix-6** et **Matrix-6R**. Il a été développé avec l’aide de l’intelligence artificielle ([Cursor](https://cursor.com/)) et de la [méthode BMad](https://bmadcode.com/), puis écrit entièrement en C++ — un langage de référence dans l’audionumérique.
 
 ![Fenêtre principale du Matrix-Control avec un synthé Oberheim Matrix-1000 détecté.](Screenshots/01-main-window-matrix-1000.png){width=100%}
 
 ## Matrix-1000, Matrix-6 et Matrix-6R
 
-Les synthétiseurs Oberheim **Matrix-1000**, **Matrix-6** et **Matrix-6R** forment une même famille. Ils partagent en grande partie la même architecture sonore : deux oscillateurs (DCO), un filtre passe-bas résonant (VCF), deux amplificateurs (VCA), trois enveloppes (ENV), deux modulateurs cycliques (LFO), une matrice de modulation (MATRIX MODULATION) — le « cœur Matrix » qui a donné son nom à ces machines.
+Les synthétiseurs Oberheim **Matrix-1000**, **Matrix-6** et **Matrix-6R** forment une même famille. Ils partagent en grande partie la même architecture sonore : deux oscillateurs (DCO), un filtre passe-bas résonant (VCF), deux amplificateurs (VCA), trois enveloppes (ENV), deux modulateurs cycliques (LFO) ainsi qu'une matrice de modulation très complète (MATRIX MODULATION) — le « cœur Matrix » qui a donné son nom à ces machines.
 
 ![Synthétiseur Oberheim Matrix-1000 (1987, Black version).](Screenshots/01-oberheim-matrix-1000.jpg){width=100%}
 
@@ -150,25 +150,25 @@ Principales différences à l’usage :
 
 | | **Matrix-1000** | **Matrix-6/6R** |
 |---|-----------------|----------------|
-| **Façade** | Non programmable en façade (très peu de boutons) : un éditeur externe devient indispensable | Programmables en façade — version clavier (Matrix-6) ou rack (Matrix-6R) |
+| **Façade** | Non programmable en façade (très peu de boutons) : un éditeur externe devient indispensable pour exploiter tout le potentiel de la machine | Programmables en façade — version clavier (Matrix-6) ou rack (Matrix-6R) |
 | **Mémoire** | **10 banques** (0–9), **100 patches** par banque | **100 patches** seulement (pas de banques) |
-| **Réglages globaux (Master)** | Master avec notamment les **Groupes** propres au Matrix-1000 (pas encore éditables dans le Matrix-Control — voir [section 16](#groupes-matrix-1000)) | Master différent sur quelques points ; **pas de Groupes** |
-| **Autres écarts** | Pas de mode Split ; sortie audio mono | Mode Split ; sortie audio stéréo ; davantage de commandes directes en façade |
+| **Réglages globaux (Master)** | Master incluant notamment les **Groupes** propres au Matrix-1000 (pas encore éditables dans le Matrix-Control — voir [section 16](#groupes-matrix-1000)) | Master différent sur quelques points ; **pas de Groupes** |
+| **Autres écarts** | Pas de mode Split ; sortie audio mono uniquement | Mode Split ; sortie audio stéréo ; davantage de commandes directes en façade |
 
 Sur le Matrix-1000, les banques **0** et **1** sont réinscriptibles (mémoire utilisateur). Les banques **2 à 9** sont en lecture seule (mémoire d’usine) : on y consulte les sons d’origine, on ne les écrase pas.
 
 ## Principe de base du Matrix-Control
 
-Le Matrix-Control agit comme une télécommande MIDI à l’écran — boutons, curseurs, menus et afficheurs — en échangeant des messages MIDI « System Exclusive » (SysEx) avec la machine. Le logiciel ne produit pas de son : celui-ci est toujours généré par votre synthé. Le chemin audio (sortie du synthé vers votre écoute) se règle côté matériel ; le détail figure à la [section 4](#4-connecter-le-synthé-établir-la-communication-midi).
+Le Matrix-Control agit comme une télécommande MIDI à l’écran — boutons, curseurs, menus et afficheurs — en échangeant des messages MIDI « System Exclusive » (SysEx) avec la machine. Le logiciel ne produit pas de son : celui-ci est toujours généré par votre synthé. Le chemin audio (sortie du synthé vers votre système d'écoute) se règle dans la configuration matérielle ; le détail figure à la [section 4](#4-connecter-le-synthé-établir-la-communication-midi).
 
 Vous pouvez utiliser le Matrix-Control :
 
 - **En tant qu'application autonome** (Standalone), sans DAW
 - **En tant que plugin dans un DAW** (Ableton Live, Logic Pro, Reason Studios, Bitwig Studio, Cubase, Reaper, GarageBand, etc.), ouvert comme un instrument virtuel qui pilote le synthé en MIDI
 
-Dès que les connexions MIDI sont opérationnelles, le Matrix-Control demande au synthé de s’identifier. En bas à droite, le badge `DEVICE` affiche alors le **modèle** détecté (par ex. « Matrix-1000 ») et, quand l’information est disponible, une indication liée à l’**EPROM**. Si la communication n’est pas encore établie, vous lisez `NOT CONNECTED`.
+Dès que les connexions MIDI sont opérationnelles, le Matrix-Control demande au synthé de s’identifier. En bas à droite, le badge `DEVICE` affiche alors le **modèle** détecté (par ex. « Matrix-1000 ») et, quand l’information est disponible, une indication liée à l’**EPROM**. Si la communication n’est pas encore établie, le badge indique `NOT CONNECTED`.
 
-> **À noter.** Un Matrix-6R peut pour l’instant apparaître simplement comme « Matrix-6 ». Cela n'a aucune incidence sur l’édition, la sauvegarde et le rappel d’un patch.
+> **À noter.** Interrogés en MIDI, les Matrix-6 et Matrix-6R ne renvoient pas d’informations aussi détaillées qu’un Matrix-1000. En présence de ces modèles, le badge `DEVICE` affiche donc simplement `Matrix-6/6R`, sans numéro de version.
 
 ## Formats de fichiers pris en charge
 
@@ -467,7 +467,7 @@ Le panneau est structuré en trois colonnes d’édition :
 ## Panneau FOOTER
 
 - **À gauche :** messages utilisateur et une aide contextuelle au survol d’un élément de l’interface
-- **À droite :** badge `DEVICE` — en cas de succès, le **modèle** du synthé (par ex. « Matrix-1000 ») et, quand le logiciel l’obtient, une indication d’**EPROM** ; sinon un état de connexion (`NOT CONNECTED`, parfois `UNKNOWN`)
+- **À droite :** badge `DEVICE` — en cas de succès, le **modèle** du synthé (par ex. « Matrix-1000 ») et, quand le logiciel l’obtient, une indication d’**EPROM** ; sur Matrix-6 / Matrix-6R, le badge affiche `Matrix-6/6R` sans numéro de version ([section 1](#principe-de-base-du-matrix-control)) ; sinon un état de connexion (`NOT CONNECTED`, parfois `UNKNOWN`)
 
 Si un appareil de la famille Matrix est bien branché mais **n’est pas un modèle pris en charge**, l’édition reste verrouillée et un message en bas de fenêtre l’explique. Changez alors les ports dans `SETTINGS…` → `MIDI & DEVICE`, ou branchez un Matrix-1000 / Matrix-6 / Matrix-6R.
 
@@ -1076,7 +1076,7 @@ Définitions courtes. Les libellés entre guillemets sont ceux de l’écran (an
 | **DRIVER TYPE** | Dans `SETTINGS…` → `AUDIO` (application autonome) : liste du type de pilote / interface audio (pilote système, ASIO, JACK… selon la plateforme). |
 | **Bus de modulation** | Une des dix voies de la section `MATRIX MODULATION` (source, intensité, destination). |
 | **DAW** | Digital Audio Workstation — un séquenceur / studio logiciel (Live, Logic, Reaper…). On dit *un* DAW. |
-| **`DEVICE`** | Badge en bas à droite : modèle du synthé détecté et, si disponible, indice d’EPROM ; sinon état de connexion (`NOT CONNECTED`, parfois `UNKNOWN`). Voir [section 7](#panneau-footer). |
+| **`DEVICE`** | Badge en bas à droite : modèle du synthé détecté et, si disponible, indice d’EPROM ; sur Matrix-6 / Matrix-6R : `Matrix-6/6R` sans numéro de version ([section 1](#principe-de-base-du-matrix-control)) ; sinon état de connexion (`NOT CONNECTED`, parfois `UNKNOWN`). Voir [section 7](#panneau-footer). |
 | **DCO** | Oscillateur : source qui produit la forme d’onde de base du patch. |
 | **`DCO 2 \| DCO 1 MIX`** | Curseur du module `VCF/VCA` qui dose le mélange entre les deux oscillateurs (libellé à l’écran). |
 | **ENV** | Envelope — enveloppe (attaque, decay, sustain, release…) qui façonne l’évolution du patch dans le temps. |

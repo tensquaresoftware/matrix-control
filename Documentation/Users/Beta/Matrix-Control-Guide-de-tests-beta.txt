@@ -478,8 +478,9 @@ l'aveugle ».
     ou l’assistant GETTING STARTED — pas de listes de ports dans le HEADER)
 [ ] Quand du MIDI circule, les LEDs FROM SYNTH / TO SYNTH / FROM KEYBOARD
     du HEADER clignotent
-[ ] En bas à droite, le badge DEVICE affiche Matrix-1000, Matrix-6, etc.
-    (un Matrix-6R peut apparaître comme Matrix-6 : notez-le si c'est le cas)
+[ ] En bas à droite, le badge DEVICE affiche Matrix-1000, ou Matrix-6/6R
+    (Matrix-6 et Matrix-6R : le badge affiche Matrix-6/6R, sans numéro de
+    version — notez ce que vous voyez)
 [ ] Si NOT CONNECTED : suivez le message en bas de fenêtre
     (câbles — section 5 —, ports, éteindre/rallumer le synthé)
 
@@ -513,11 +514,11 @@ renvoyée. Notez ce qui s'affiche — surtout si cela diffère de ce que vous
 pensiez avoir. Si la liste indique UNKNOWN, notez-le aussi.
 
 Sur un Matrix-6/6R : en pratique, cette interrogation de version n'est en
-général pas disponible. Le logiciel peut quand même reconnaître la famille
-Matrix-6 via un autre échange MIDI, sans obtenir le type d'EPROM.
-Choisissez alors EPROM TYPE vous-même si besoin, ou laissez UNKNOWN si
-vous n'êtes pas sûr — et notez ce que vous voyez.
-(Rappel : un Matrix-6R peut s'afficher comme Matrix-6 — voir section 7.1.)
+général pas disponible. Le logiciel peut quand même reconnaître la machine
+et afficher Matrix-6/6R sur le badge DEVICE, sans obtenir le type d'EPROM
+ni un numéro de version. Choisissez alors EPROM TYPE vous-même si besoin,
+ou laissez UNKNOWN si vous n'êtes pas sûr — et notez ce que vous voyez.
+(Rappel : badge DEVICE = Matrix-6/6R pour ces deux modèles — section 7.1.)
 
 Version testée du Matrix-Control :
 (logo MATRIX-CONTROL → ABOUT…, ou message / page du téléchargement)
@@ -1404,7 +1405,8 @@ Certains comportements surprennent. Confirmez ce que vous voyez.
 [ ] Sur un Matrix-6/6R : MASTER EDIT et BANK UTILITY sont grisés (voulu)
 [ ] Avertissements macOS / Windows au lancement : souvent normaux
     (section 2)
-[ ] Un Matrix-6R peut s'afficher comme « Matrix-6 » (section 7.1)
+[ ] Sur Matrix-6 / Matrix-6R : le badge DEVICE affiche Matrix-6/6R, sans
+    numéro de version (section 7.1)
 [ ] ASIO peut manquer : contexte en section 2.3, test d'écoute en 8.3
 
 Notes personnelles :

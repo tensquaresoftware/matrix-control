@@ -694,8 +694,9 @@ intentional, to avoid sending changes "blind".
     or the GETTING STARTED assistant — no port lists in the HEADER)
 [ ] When MIDI traffic flows, the HEADER LEDs FROM SYNTH / TO SYNTH /
     FROM KEYBOARD blink
-[ ] Bottom right, the DEVICE badge shows Matrix-1000, Matrix-6, etc.
-    (a Matrix-6R may appear as Matrix-6: note it if that happens)
+[ ] Bottom right, the DEVICE badge shows Matrix-1000, or Matrix-6/6R
+    (Matrix-6 and Matrix-6R: the badge shows Matrix-6/6R, with no version
+    number — note what you see)
 [ ] If NOT CONNECTED: follow the message at the bottom of the window
     (cables — section 5 —, ports, power-cycle the synth)
 
@@ -729,11 +730,11 @@ version. Note what is shown — especially if it differs from what you
 thought you had. If the list shows UNKNOWN, note that too.
 
 On a Matrix-6/6R: in practice, that version query is usually unavailable.
-The software may still recognize the Matrix-6 family via another MIDI
-exchange, without obtaining the EPROM type. Then choose EPROM TYPE
-yourself if needed, or leave UNKNOWN if you are unsure — and note what
-you see.
-(Reminder: a Matrix-6R may display as Matrix-6 — see section 7.1.)
+The software may still recognize the machine and show Matrix-6/6R on the
+DEVICE badge, without obtaining the EPROM type or a version number. Then
+choose EPROM TYPE yourself if needed, or leave UNKNOWN if you are unsure
+— and note what you see.
+(Reminder: DEVICE badge = Matrix-6/6R for both models — see section 7.1.)
 
 Matrix-Control version under test:
 (MATRIX-CONTROL logo → ABOUT…, or download message / page)
@@ -1606,7 +1607,8 @@ Some behaviors surprise people. Confirm what you see.
 [ ] On a Matrix-6/6R: MASTER EDIT and BANK UTILITY are grayed out
     (intentional)
 [ ] macOS / Windows launch warnings: often normal (section 2)
-[ ] A Matrix-6R may display as "Matrix-6" (section 7.1)
+[ ] On Matrix-6 / Matrix-6R: the DEVICE badge shows Matrix-6/6R, with no
+    version number (section 7.1)
 [ ] ASIO may be missing: context in section 2.3, monitoring test in 8.3
 
 Personal notes:
