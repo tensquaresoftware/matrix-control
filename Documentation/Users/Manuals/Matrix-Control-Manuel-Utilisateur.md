@@ -172,13 +172,15 @@ Dès que les connexions MIDI sont opérationnelles, le Matrix-Control demande au
 
 ## Formats de fichiers pris en charge
 
-Le Matrix-Control s’appuie **nativement** sur le format **`.syx`** (SysEx) pour les patches et les Masters — un format standard et unifié, aussi bien à la sauvegarde qu’à l’échange avec d’autres outils SysEx.
+Le Matrix-Control s’appuie **nativement** sur le format standard **`.syx`** (fichiers SysEx) pour les Patches et les Masters, à la sauvegarde comme au chargement de données. Les fichiers **`.syx`** générés peuvent également être renvoyés au synthé à l'aide d'un utilitaire SysEx classique — par exemple [SysEx Librarian](https://www.snoize.com/SysExLibrarian/) (macOS) ou [MIDI-OX](https://www.midiox.com/) (Windows) — sans avoir à ouvrir ni même devoir installer le Matrix-Control. Ceci est pratique si vous voulez seulement charger un Patch ou un Master depuis un autre ordinateur (réécoute rapide, restitution d’une sauvegarde, machine de scène non équipée du Matrix-Control, etc.).
 
-Pour la **rétrocompatibilité** avec le *Matrix-1000 Editor*, il lit aussi les anciens formats **`.m1kp`** (Patch) et **`.m1km`** (Master). Ces fichiers restent pris en charge à l’ouverture ; la sauvegarde depuis le Matrix-Control produit en revanche un `.syx` (le `.m1kp` ou `.m1km` d’origine n’est pas réécrit). Le détail d’usage figure aux [sections 11](#11-gérer-les-patches-dans-lordinateur) et [16](#16-gérer-les-paramètres-master-du-synthé).
+Le partage entre possesseurs de Matrix-1000, Matrix-6 ou Matrix-6R est tout aussi simple : un dossier ou une archive ZIP contenant des Patches/Masters envoyée par e-mail, ou mise en ligne. Le destinataire n’a **pas** besoin d’installer le Matrix-Control pour transmettre ces `.syx` au synthé ; un utilitaire SysEx et une interface MIDI suffisent.
+
+Pour la **rétrocompatibilité** avec le *Matrix-1000 Editor*, il lit aussi les anciens formats **`.m1kp`** (Patch) et **`.m1km`** (Master). Ces fichiers restent pris en charge au chargement ; la sauvegarde depuis le Matrix-Control produit en revanche un `.syx` (le `.m1kp` ou `.m1km` d’origine n’est pas réécrit). Le détail d’usage figure aux [sections 11](#11-gérer-les-patches-dans-lordinateur) et [16](#16-gérer-les-paramètres-master-du-synthé).
 
 ## Crédits et contacts
 
-Cliquez sur le logo `MATRIX-CONTROL` puis le menu `ABOUT…`.
+Cliquez sur le logo `MATRIX-CONTROL` puis le menu `ABOUT…`. La version du Matrix-Control ainsi que les coordonnées du développeur sont indiquées ici.
 
 # 2. Équipements nécessaires
 
@@ -186,7 +188,7 @@ Cliquez sur le logo `MATRIX-CONTROL` puis le menu `ABOUT…`.
 
 - Un synthétiseur Oberheim **Matrix-1000**, **Matrix-6** ou **Matrix-6R**
 - Une interface MIDI : boîtier USB-MIDI dédié, ou interface audio équipée de connecteurs MIDI au format DIN 5 broches, selon votre installation
-- **Deux câbles MIDI** pour une communication **bidirectionnelle** (ordinateur ↔ synthé) :
+- **Deux câbles MIDI** au format **DIN 5 broches** pour une communication **bidirectionnelle** (ordinateur ↔ synthé) :
   - De l’ordinateur **vers** le synthé (pour transmettre les patches et les réglages globaux « Master »)
   - Du synthé **vers** l’ordinateur (afin que le Matrix-Control puisse reconnaître la machine, lire le patch courant, etc.)
 - Un **chemin audio** : sortie du synthé vers une entrée d’interface audio, une table de mixage ou des enceintes (schéma et réglages à la [section 4](#4-connecter-le-synthé-établir-la-communication-midi))
@@ -205,17 +207,17 @@ Cliquez sur le logo `MATRIX-CONTROL` puis le menu `ABOUT…`.
 - **Soit** uniquement l’application autonome — un DAW n’est alors **pas** nécessaire
 - **Soit** un DAW (Ableton Live, Bitwig Studio, Logic Pro, Cubase, Reason, Reaper, GarageBand, etc.) si vous voulez utiliser le plugin VST3 ou AU
 
-L’interface du Matrix-Control est en **anglais** : ce manuel traduit et explique chaque section au fil de la lecture.
+L’interface du Matrix-Control est exclusivement en **anglais** : ce manuel traduit et explique chaque section au fil de la lecture.
 
 # 3. Installer le Matrix-Control
 
-Cette section sert uniquement à **placer les fichiers** sur votre ordinateur. Ne lancez pas encore le Matrix-Control pour éditer : branchez d’abord le synthé ([section 4](#4-connecter-le-synthé-établir-la-communication-midi)), puis ouvrez le logiciel ([section 5](#5-lancer-le-matrix-control)).
+Cette section sert uniquement à **copier les fichiers** aux bons emplacements sur votre ordinateur. Ne lancez pas encore le Matrix-Control, branchez d’abord le synthé ([section 4](#4-connecter-le-synthé-établir-la-communication-midi)), et seulement ensuite ouvrez le logiciel ([section 5](#5-lancer-le-matrix-control)).
 
 ## Installation en mode manuel
 
-Le Matrix-Control est livré dans une **archive ZIP**, sans assistant d’installation du type « Suivant → Suivant → Terminer ». Ce n’est pas un oubli : vous extrayez l’archive, puis vous copiez vous-même l’application et/ou les plugins aux emplacements habituels de votre système (détail ci-dessous selon macOS, Windows ou Linux).
+Le Matrix-Control est livré dans une **archive ZIP**, et volontairement sans assistant d’installation du type « Suivant → Suivant → Terminer ». Vous extrayez donc l’archive, puis vous copiez vous-même l’application et/ou les plugins aux emplacements habituels de votre système (détail ci-dessous selon macOS, Windows ou Linux).
 
-Les fichiers ne passent pas encore par la certification payante d’Apple (notarisation) ni par la signature éditeur Microsoft Windows. Quand vous ouvrirez le logiciel pour la première fois, macOS ou Windows peuvent donc afficher un avertissement de sécurité (« développeur non identifié », fichier « endommagé », SmartScreen…). Ce comportement est **attendu** : ce n’est en principe ni un virus, ni un défaut du Matrix-Control. Les sous-sections par système indiquent comment lever ces blocages le moment venu.
+**Pourquoi cette installation « à la main » ?** Le Matrix-Control est mis gratuitement à disposition de la communauté. Un programme payant chez Apple (notarisation) ou Microsoft (signature éditeur Windows) permettrait un installeur « officiel », une copie automatique des fichiers aux bons endroits, et une certification reconnue par le système. Ces frais annuels ne font pas partie du projet : ils n’apporteraient rien au fonctionnement du logiciel. En contrepartie, au premier lancement, macOS ou Windows peuvent afficher un avertissement de sécurité (« développeur non identifié », fichier « endommagé », SmartScreen…). Ce comportement est **attendu** : ce n’est en principe ni un virus, ni un défaut du Matrix-Control. Les sous-sections par système indiquent comment lever ces blocages le moment venu.
 
 ## Contenu de l’archive ZIP
 

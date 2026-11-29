@@ -213,17 +213,20 @@ macOS / Windows messages for bugs.
 --------------------------------------------------------------------------------
 2.1. ZIP distribution
 --------------------------------------------------------------------------------
-In its beta version, Matrix-Control ships as a ZIP archive, with no
-installer wizard. You extract the ZIP, then copy the application and/or
-plugins yourself to the usual locations on your system (detail in
-section 4). There is therefore no classic "Run > Next > Next > ... >
-Finish" wizard yet: that is not an oversight.
+Matrix-Control ships as a ZIP archive, with no installer wizard. You
+extract the ZIP, then copy the application and/or plugins yourself to
+the usual locations on your system (detail in section 4). There is
+therefore no classic "Run > Next > Next > ... > Finish" wizard: that is
+intentional.
 
 --------------------------------------------------------------------------------
 2.2. macOS or Windows security messages
 --------------------------------------------------------------------------------
-Beta executables do not yet go through Apple's paid certification
-("notarization") or Microsoft Windows publisher signing.
+Matrix-Control is offered free to the community, so it does not use
+Apple's paid certification ("notarization") or Microsoft Windows
+publisher signing — the programs that would allow an official installer,
+automatic placement of files in the right locations, and OS-trusted
+certification of those files.
 
 Frequent and NORMAL outcomes:
 - on macOS: a warning such as "unidentified developer";

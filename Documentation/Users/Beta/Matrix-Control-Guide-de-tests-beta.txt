@@ -218,10 +218,14 @@ habituels sous macOS / Windows, avec des bugs.
 --------------------------------------------------------------------------------
 2.1. Distribution en fichier ZIP et messages de sécurité
 --------------------------------------------------------------------------------
-Le Matrix-Control est livré en archive ZIP, sans assistant d'installation :
-vous copiez les fichiers à la main. macOS ou Windows peuvent afficher un
-avertissement de sécurité au premier lancement (développeur non identifié,
-fichier « endommagé », SmartScreen…) — c'est attendu.
+Le Matrix-Control est mis gratuitement à disposition de la communauté et
+livré en archive ZIP, sans assistant d'installation : vous copiez les
+fichiers à la main. Il ne passe pas par la notarisation Apple ni la
+signature éditeur Windows (programmes payants qui permettraient un
+installeur officiel, une copie automatique aux bons emplacements et une
+certification des fichiers). macOS ou Windows peuvent donc afficher un
+avertissement de sécurité au premier lancement (développeur non
+identifié, fichier « endommagé », SmartScreen…) — c'est attendu.
 
 Le détail (chemins de copie, quarantaine macOS, SmartScreen, rescan DAW)
 figure dans le manuel utilisateur, section 3 :
