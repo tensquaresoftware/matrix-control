@@ -485,7 +485,7 @@ Sont notamment concernés :
 
 - l’enregistrement d’un patch (`STORE`) et le collage / l’import vers la mémoire
 - certaines actions du `PATCH MUTATOR` qui envoient une variation au synthé
-- le chargement d’un fichier Master vers la machine
+- le chargement d’un fichier Master vers la machine (Matrix-1000 uniquement)
 
 ## Matrix-1000
 
@@ -498,11 +498,11 @@ Dans `MASTER EDIT` → `MISC` :
 | `MEMORY PROTECT` | Empêche d’écrire des patches. Si `STORE` ne produit aucun enregistrement apparent, vérifiez ici d’abord |
 | `BANK LOCK` | Verrouille le changement de banque côté Matrix-1000 |
 
-Pour enregistrer, travaillez de préférence sur une banque `0` ou `1`. Le détail des autres réglages Master figure à la [section 16](#16-gérer-les-paramètres-master-du-synthé).
+Pour enregistrer, travaillez de préférence sur une banque Utilisateur `0` ou `1`. Le détail des autres réglages Master figure à la [section 16](#16-gérer-les-paramètres-master-du-synthé).
 
 ### Autoriser en façade du synthé
 
-Par symétrie avec le Matrix-6/6R, vous pouvez aussi gérer la protection mémoire **sur la façade** du Matrix-1000 : **Select** → **Ext Funct** → bouton **6**, puis `Pon` (Memory Protect ON) ou `Pof` (Memory Protect OFF). Le détail de cette procédure figure dans le manuel Oberheim du Matrix-1000.
+Vous pouvez également gérer la protection mémoire **sur la façade** du Matrix-1000 : **Select** → **Ext Funct** → bouton **6**, puis `Pon` (Memory Protect ON) ou `Pof` (Memory Protect OFF). Le détail de cette procédure figure dans le manuel Oberheim du Matrix-1000.
 
 ### Banques d’usine 2–9
 
@@ -510,15 +510,15 @@ Les banques **2–9** (patches d’usine) sont en lecture seule : `INIT`, `PASTE
 
 ## Matrix-6 / Matrix-6R
 
-Mettez l’interrupteur **Memory Protect** à l’arrière de la machine sur **Off** pour pouvoir `STORE`. La colonne `MASTER EDIT` est grisée sur ces modèles : ce réglage se fait uniquement sur la machine.
+Mettez l’interrupteur **Memory Protect** à l’arrière de la machine sur **Off** pour pouvoir écrire les patches en mémoire avec `STORE`. La colonne `MASTER EDIT` est grisée sur ces modèles : ce réglage se fait uniquement sur la machine.
 
 # 9. Gérer les banques, transférer des patches
 
-Le module `BANK UTILITY` regroupe deux familles de gestes : **changer de banque** (Matrix-1000) et **transférer des patches en lot** — copie / collage d’une banque, ou import / export vers un dossier sur l’ordinateur.
+Le module `BANK UTILITY` regroupe deux familles de gestes : **changer de banque** (Matrix-1000) et **transférer des patches en lot** — copie / collage d’une banque, ou import / export vers un dossier de patches sur l’ordinateur.
 
 Sur **Matrix-6/6R**, il n’y a pas de banques. Les boutons `0`–`9`, ainsi que `COPY` et `PASTE`, sont donc grisés — vous pouvez passer directement aux sous-sections **Exporter** et **Importer**. `IMPORT` et `EXPORT` restent utiles : ils permettent d’échanger les 100 patches de la machine avec un dossier sur l’ordinateur (dossier `PATCHES`).
 
-**Avant d’écrire** dans la machine avec `PASTE` ou `IMPORT`, sauvegardez d’abord ce que vous voulez garder. Utilisez `SAVE AS` dans `COMPUTER PATCHES` ([section 11](#11-gérer-les-patches-dans-lordinateur)), ou un `EXPORT` de banque. Ces opérations peuvent écraser la mémoire du synthé.
+**Avant d’écrire** dans la machine avec `PASTE` ou `IMPORT`, sauvegardez d’abord ce que vous voulez garder car ces opérations peuvent écraser la mémoire du synthé. Utilisez `SAVE AS` dans `COMPUTER PATCHES` ([section 11](#11-gérer-les-patches-dans-lordinateur)), ou un `EXPORT` de banque pour sauvegarder vos patches internes.
 
 Pendant une session, changez de banque **depuis le Matrix-Control**, pas depuis la façade du synthé. Un changement de banque ou de `BANK LOCK` fait à la main sur la machine peut laisser l’écran de l’éditeur en décalage avec ce qui est réellement sélectionné. `BANK LOCK` se trouve dans `MASTER EDIT` → `MISC`, pas dans `BANK UTILITY` — voir [section 8](#8-autoriser-lécriture-dans-le-synthé).
 
@@ -530,7 +530,7 @@ Les banques **0** et **1** acceptent l’écriture. Les banques **2**–**9** so
 
 ## Copier / coller une banque
 
-`COPY` lit la banque sélectionnée depuis le synthé et la place en mémoire temporaire. `PASTE` l’écrit ensuite dans une autre banque **réinscriptible** (`0` ou `1`).
+Sur Matrix-1000,`COPY` lit la banque sélectionnée depuis le synthé et la place en mémoire temporaire. `PASTE` l’écrit ensuite dans une autre banque **réinscriptible** (`0` ou `1`).
 
 `PASTE` reste grisé s’il n’y a rien de copié, si la destination est une banque ROM, ou si la destination est la même que la source. Avant d’écrire, une confirmation `Paste bank?` s’affiche ; une barre de progression accompagne ensuite le transfert.
 
@@ -542,22 +542,19 @@ Une barre de progression accompagne l’export. Si vous annulez en cours de rout
 
 ## Importer une banque
 
-Sur Matrix-1000, `IMPORT` remplit la banque RAM sélectionnée (`0` ou `1`). Sur Matrix-6/6R, il écrit les **100 emplacements** de la machine. Choisissez le dossier **qui contient** les fichiers patch (par ex. `BANK 3` ou `PATCHES`), pas le dossier parent au-dessus.
+Sur Matrix-1000, `IMPORT` remplit la banque RAM sélectionnée (`0` ou `1`). Sur Matrix-6/6R, il écrit les **100 emplacements** de la machine. Choisissez le dossier **qui contient** les fichiers patch (par exemple `BANK 3` ou `PATCHES`), pas le dossier parent situé au-dessus.
 
 Le dossier peut contenir jusqu’à **100** fichiers valides, pris dans l’ordre alphabétique. S’il y en a moins de 100, seuls ces emplacements sont réécrits ; s’il y en a plus, le surplus est ignoré. Pour charger **un seul** fichier dans l’éditeur (sans remplir toute une banque), utilisez `OPEN` dans `COMPUTER PATCHES`.
 
 Avant l’écriture, une confirmation `Import bank?` s’affiche, puis une barre de progression suit le transfert. Sur les banques ROM 2–9, `IMPORT` est grisé.
 
-> **Capture d’écran — À placer ici**  
-> *Légende :* Module `BANK UTILITY` avec les boutons `0`–`9`, `COPY`, `PASTE`, `IMPORT` et `EXPORT`.
-
 # 10. Gérer les patches dans le synthé
 
-Le module `INTERNAL PATCHES` porte sur la **mémoire interne** du synthé. Pour les fichiers sur l’ordinateur, voir [section 11](#11-gérer-les-patches-dans-lordinateur). Pour basculer la navigation entre ces deux sources, voir [section 12](#12-basculer-entre-patches-internes-et-fichiers).
+Le module `INTERNAL PATCHES` porte sur la **mémoire interne** du synthé. Pour les fichiers de patches stockés sur l’ordinateur, voir [section 11](#11-gérer-les-patches-dans-lordinateur). Pour basculer la navigation entre ces deux sources de patches, voir [section 12](#12-basculer-entre-patches-internes-et-fichiers).
 
 ## Naviguer dans les patches
 
-Quand le focus est sur `INTERNAL PATCHES`, les boutons `<` et `>` font défiler les patches dans la mémoire du synthé. Vous pouvez aussi double-cliquer le numéro de **patch** (0–99) pour en saisir un directement.
+Quand le focus de navigation est sur `INTERNAL PATCHES`, les boutons `<` et `>` font défiler les patches dans la mémoire du synthé. Vous pouvez aussi double-cliquer le numéro de **patch** (0–99) pour en saisir un directement.
 
 Sur Matrix-1000, le numéro de **banque** est affiché ici pour information. Pour changer de banque, utilisez les boutons `0`–`9` de `BANK UTILITY` ([section 9](#9-gérer-les-banques-transférer-des-patches)). Sur Matrix-6/6R, il n’y a pas de banques.
 
@@ -565,11 +562,11 @@ Sur Matrix-1000, le numéro de **banque** est affiché ici pour information. Pou
 
 `INIT` réinitialise le patch à ses valeurs par défaut (ou au modèle `INIT` que vous avez enregistré dans `SETTINGS…` — [section 20](#modèles-init)).
 
-Après un `INIT`, l’afficheur `PATCH NAME` montre le libellé provisoire `* INIT *`. Remplacez-le par un vrai nom (double-clic dans `PATCH NAME`) avant d’enregistrer : ni `STORE` ni `SAVE` / `SAVE AS` n’acceptent de partir tant que ce libellé est encore affiché — `SAVE AS` ne suffit pas à lui seul pour renommer. Le détail est à la [section Nom des patches](#nom-des-patches).
+Après un `INIT`, l’afficheur `PATCH NAME` montre le libellé provisoire `* INIT *`. Remplacez-le par un vrai nom (double-clic dans `PATCH NAME`) avant d’enregistrer : ni `STORE` ni `SAVE` / `SAVE AS` n’acceptent de se lancer tant que ce libellé est encore affiché — `SAVE AS` ne suffit pas à lui seul pour renommer. Le détail est à la [section Nom des patches](#nom-des-patches).
 
 ## Copier / coller un patch
 
-`COPY` copie le patch courant vers le presse-papiers. `PASTE` colle le patch présent dans le presse-papiers vers le patch courant (édition à l’écran) — il faudra ensuite `STORE` pour figer le résultat dans la mémoire du synthé, si vous le souhaitez.
+`COPY` copie le patch courant vers le presse-papiers. `PASTE` colle le patch présent dans le presse-papiers vers le patch courant (édition à l’écran) — il faut ensuite utiliser `STORE` pour figer le résultat dans la mémoire du synthé, si vous le souhaitez.
 
 ## Enregistrer un patch en mémoire
 
@@ -582,9 +579,6 @@ Si vous cliquez `STORE` et que rien ne semble s’enregistrer : sur Matrix-1000,
 ## Cas des banques 2 à 9 (Matrix-1000)
 
 Sur les banques **2–9** (mémoire d’usine en lecture seule), les boutons `INIT`, `PASTE` et `STORE` sont grisés : vous pouvez consulter et copier ces patches, mais pas les écraser depuis l’éditeur.
-
-> **Capture d’écran — À placer ici**  
-> *Légende :* Module `INTERNAL PATCHES` avec les groupes `BROWSER` et `MEMORY` (titre en rouge = focus de navigation).
 
 # 11. Gérer les patches dans l’ordinateur
 
