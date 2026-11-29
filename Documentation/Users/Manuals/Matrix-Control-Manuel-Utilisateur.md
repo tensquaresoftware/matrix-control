@@ -5,7 +5,7 @@ Projet: Matrix-Control
 Titre: Matrix-Control — Manuel utilisateur
 Version: 1.0
 Version-Produit: 1.0.0-alpha.9
-Révision: 28/11/2026
+Révision: 29/11/2026
 ---
 
 # Matrix-Control — Manuel utilisateur
@@ -14,49 +14,135 @@ Révision: 28/11/2026
 
 ## Sommaire
 
-1. [Bienvenue dans le Matrix-Control](#1-bienvenue-dans-le-matrix-control)
-2. [Équipements nécessaires](#2-équipements-nécessaires)
-3. [Installer le Matrix-Control](#3-installer-le-matrix-control)
-4. [Connecter le synthé, établir la communication MIDI](#4-connecter-le-synthé-établir-la-communication-midi)
-5. [Lancer le Matrix-Control](#5-lancer-le-matrix-control)
-6. [Assistant de premier lancement](#6-assistant-de-premier-lancement)
-7. [Fenêtre principale du Matrix-Control](#7-fenêtre-principale-du-matrix-control)
-8. [Autoriser l’écriture dans le synthé](#8-autoriser-lécriture-dans-le-synthé)
-9. [Gérer les banques, transférer des patches](#9-gérer-les-banques-transférer-des-patches)
-10. [Gérer les patches dans le synthé](#10-gérer-les-patches-dans-le-synthé)
-11. [Gérer les patches dans l’ordinateur](#11-gérer-les-patches-dans-lordinateur)
-12. [Basculer entre patches internes et fichiers](#12-basculer-entre-patches-internes-et-fichiers)
-13. [Éditer un patch](#13-éditer-un-patch)
-14. [Éditer la matrice de modulation](#14-éditer-la-matrice-de-modulation)
-15. [Créer des variations de patch](#15-créer-des-variations-de-patch)
-16. [Gérer les paramètres Master du synthé](#16-gérer-les-paramètres-master-du-synthé)
-17. [Annuler / rétablir un réglage](#17-annuler-rétablir-un-réglage)
-18. [Skin et taille de la fenêtre](#18-skin-et-taille-de-la-fenêtre)
-19. [Préférences du logiciel](#19-préférences-du-logiciel)
-20. [Application autonome vs Plugin](#20-application-autonome-vs-plugin)
-21. [Guide de dépannage](#21-guide-de-dépannage)
-22. [Lexique](#lexique)
+- [1. Bienvenue dans le Matrix-Control](#1-bienvenue-dans-le-matrix-control)
+  - [Matrix-1000, Matrix-6 et Matrix-6R](#matrix-1000-matrix-6-et-matrix-6r)
+  - [Principe de base du Matrix-Control](#principe-de-base-du-matrix-control)
+  - [Formats de fichiers pris en charge](#formats-de-fichiers-pris-en-charge)
+  - [Crédits et contacts](#crédits-et-contacts)
+- [2. Équipements nécessaires](#2-équipements-nécessaires)
+  - [Matériel](#matériel)
+  - [Ordinateur](#ordinateur)
+  - [Logiciels](#logiciels)
+- [3. Installer le Matrix-Control](#3-installer-le-matrix-control)
+  - [Installation en mode manuel](#installation-en-mode-manuel)
+  - [Contenu de l’archive ZIP](#contenu-de-larchive-zip)
+  - [Installer sous macOS](#installer-sous-macos)
+  - [Installer sous Windows](#installer-sous-windows)
+  - [Installer sous Linux](#installer-sous-linux)
+- [4. Connecter le synthé, établir la communication MIDI](#4-connecter-le-synthé-établir-la-communication-midi)
+  - [Exemple de câblage](#exemple-de-câblage)
+  - [Sélection des ports MIDI](#sélection-des-ports-midi)
+  - [Témoins d'activité MIDI](#témoins-dactivité-midi)
+  - [Utiliser plusieurs instances](#utiliser-plusieurs-instances)
+  - [Synthé non détecté](#synthé-non-détecté)
+  - [Windows et ports MIDI déjà en service](#windows-et-ports-midi-déjà-en-service)
+- [5. Lancer le Matrix-Control](#5-lancer-le-matrix-control)
+  - [Application autonome](#application-autonome)
+  - [DAW et plugin](#daw-et-plugin)
+    - [Jouer et éditer le synthé depuis un DAW](#jouer-et-éditer-le-synthé-depuis-un-daw)
+    - [Exemple dans Ableton Live](#exemple-dans-ableton-live)
+    - [Autres DAW](#autres-daw)
+    - [Rescanner les plugins dans le DAW](#rescanner-les-plugins-dans-le-daw)
+- [6. Assistant de premier lancement](#6-assistant-de-premier-lancement)
+  - [Présentation](#présentation)
+  - [Étapes de configuration](#étapes-de-configuration)
+  - [Clavier maître MIDI](#clavier-maître-midi)
+  - [Audio](#audio)
+  - [Terminer / relancer l’assistant](#terminer-relancer-lassistant)
+- [7. Fenêtre principale du Matrix-Control](#7-fenêtre-principale-du-matrix-control)
+  - [Introduction](#introduction)
+  - [Panneau HEADER](#panneau-header)
+    - [Bouton PANIC](#bouton-panic)
+  - [Panneau BODY](#panneau-body)
+  - [Panneau FOOTER](#panneau-footer)
+- [8. Autoriser l’écriture dans le synthé](#8-autoriser-lécriture-dans-le-synthé)
+  - [Patches et Master : ce qui est concerné](#patches-et-master-ce-qui-est-concerné)
+  - [Matrix-1000](#matrix-1000)
+    - [Autoriser dans le Matrix-Control](#autoriser-dans-le-matrix-control)
+    - [Autoriser en façade du synthé](#autoriser-en-façade-du-synthé)
+    - [Banques d’usine 2–9](#banques-dusine-29)
+  - [Matrix-6 / Matrix-6R](#matrix-6-matrix-6r)
+- [9. Gérer les banques, transférer des patches](#9-gérer-les-banques-transférer-des-patches)
+  - [Sélectionner une banque](#sélectionner-une-banque)
+  - [Copier / coller une banque](#copier-coller-une-banque)
+  - [Exporter une banque](#exporter-une-banque)
+  - [Importer une banque](#importer-une-banque)
+- [10. Gérer les patches dans le synthé](#10-gérer-les-patches-dans-le-synthé)
+  - [Naviguer dans les patches](#naviguer-dans-les-patches)
+  - [Initialiser le patch courant](#initialiser-le-patch-courant)
+  - [Copier / coller un patch](#copier-coller-un-patch)
+  - [Enregistrer un patch en mémoire](#enregistrer-un-patch-en-mémoire)
+  - [Si l’enregistrement échoue](#si-lenregistrement-échoue)
+  - [Cas des banques 2 à 9 (Matrix-1000)](#cas-des-banques-2-à-9-matrix-1000)
+  - [Dialogue « Unsaved patch »](#dialogue-unsaved-patch)
+- [11. Gérer les patches dans l’ordinateur](#11-gérer-les-patches-dans-lordinateur)
+  - [Naviguer dans un dossier de patches](#naviguer-dans-un-dossier-de-patches)
+  - [Sauvegarder un patch dans un fichier .syx](#sauvegarder-un-patch-dans-un-fichier-syx)
+  - [Glisser-déposer un fichier de patch](#glisser-déposer-un-fichier-de-patch)
+  - [Nom de fichier et nom interne différents](#nom-de-fichier-et-nom-interne-différents)
+- [12. Basculer entre patches internes et fichiers](#12-basculer-entre-patches-internes-et-fichiers)
+  - [Donner le focus de navigation](#donner-le-focus-de-navigation)
+  - [Naviguer dans la source active](#naviguer-dans-la-source-active)
+- [13. Éditer un patch](#13-éditer-un-patch)
+  - [Modules de synthèse](#modules-de-synthèse)
+  - [Ajuster un curseur](#ajuster-un-curseur)
+  - [Initialiser, copier, coller un module](#initialiser-copier-coller-un-module)
+  - [Nom des patches](#nom-des-patches)
+    - [Éditer un nom de patch](#éditer-un-nom-de-patch)
+    - [Patches d'usine](#patches-dusine)
+    - [Patches .syx](#patches-syx)
+    - [Patch initialisé](#patch-initialisé)
+- [14. Éditer la matrice de modulation](#14-éditer-la-matrice-de-modulation)
+  - [Bus de modulation](#bus-de-modulation)
+  - [Initialiser / copier / coller un bus](#initialiser-copier-coller-un-bus)
+  - [Réordonner les bus](#réordonner-les-bus)
+- [15. Créer des variations de patch](#15-créer-des-variations-de-patch)
+  - [Réglages du Patch Mutator](#réglages-du-patch-mutator)
+  - [Actions du Patch Mutator](#actions-du-patch-mutator)
+  - [Mode Compare et verrouillage de l’édition](#mode-compare-et-verrouillage-de-lédition)
+  - [Exporter l'historique de mutations](#exporter-lhistorique-de-mutations)
+- [16. Gérer les paramètres Master du synthé](#16-gérer-les-paramètres-master-du-synthé)
+  - [Modules MIDI, VIBRATO, MISC](#modules-midi-vibrato-misc)
+  - [Rappel — protections mémoire](#rappel-protections-mémoire)
+  - [Charger un Master](#charger-un-master)
+    - [Via SETTINGS…](#via-settings)
+    - [Par glisser-déposer](#par-glisser-déposer)
+  - [Enregistrer ou réinitialiser un Master](#enregistrer-ou-réinitialiser-un-master)
+  - [Groupes (Matrix-1000)](#groupes-matrix-1000)
+  - [Si le synthé ne répond plus](#si-le-synthé-ne-répond-plus)
+- [17. Annuler / rétablir un réglage](#17-annuler-rétablir-un-réglage)
+- [18. Skin et taille de la fenêtre](#18-skin-et-taille-de-la-fenêtre)
+  - [Menu du logo MATRIX-CONTROL](#menu-du-logo-matrix-control)
+  - [Raccourcis clavier](#raccourcis-clavier)
+- [19. Préférences du logiciel](#19-préférences-du-logiciel)
+  - [Onglets](#onglets)
+  - [Type d’EPROM](#type-deprom)
+  - [Noms affichés](#noms-affichés)
+  - [Avertissement de patch non sauvé](#avertissement-de-patch-non-sauvé)
+  - [Modèles INIT](#modèles-init)
+  - [Utilitaires Master](#utilitaires-master)
+- [20. Application autonome vs Plugin](#20-application-autonome-vs-plugin)
+  - [Tableau comparatif](#tableau-comparatif)
+  - [Mémorisation des réglages](#mémorisation-des-réglages)
+    - [Dans l’application autonome](#dans-lapplication-autonome)
+    - [Dans le plugin](#dans-le-plugin)
+  - [Ce qui n’est pas restauré](#ce-qui-nest-pas-restauré)
+  - [Renvoi — lancer en DAW et plugin](#renvoi-lancer-en-daw-et-plugin)
+- [21. Guide de dépannage](#21-guide-de-dépannage)
+- [Lexique](#lexique)
 
 
 # 1. Bienvenue dans le Matrix-Control
 
 Le **Matrix-Control** est un **éditeur MIDI** moderne pour les synthétiseurs Oberheim **Matrix-1000**, **Matrix-6** et **Matrix-6R**. Il s’agit d’une refonte complète de mon périphérique Max for Live *Matrix-1000 Editor* diffusé en décembre 2020 sur [maxforlive.com](https://maxforlive.com/library/device/6806/matrix-1000-editor). Pensé d’abord pour le **Matrix-1000** — non programmable en façade — il reste très utile aux possesseurs de **Matrix-6** et **Matrix-6R**. Il a été développé avec l’aide de l’intelligence artificielle ([Cursor](https://cursor.com/)) et de la [méthode BMad](https://bmadcode.com/), puis écrit entièrement en C++ — un langage de référence dans l’audionumérique.
 
-<div align="center">
-<img src="Screenshots/01-main-window-matrix-1000.png" alt="Fenêtre principale du Matrix-Control avec un Matrix-1000 détecté." />
-<br />
-<em>Fenêtre principale du Matrix-Control avec un synthé Oberheim Matrix-1000 détecté.</em>
-</div>
+![Fenêtre principale du Matrix-Control avec un synthé Oberheim Matrix-1000 détecté.](Screenshots/01-main-window-matrix-1000.png){width=100%}
 
 ## Matrix-1000, Matrix-6 et Matrix-6R
 
 Les synthétiseurs Oberheim **Matrix-1000**, **Matrix-6** et **Matrix-6R** forment une même famille. Ils partagent en grande partie la même architecture sonore : deux oscillateurs (DCO), un filtre passe-bas résonant (VCF), deux amplificateurs (VCA), trois enveloppes (ENV), deux modulateurs cycliques (LFO), une matrice de modulation (MATRIX MODULATION) — le « cœur Matrix » qui a donné son nom à ces machines.
 
-<div align="center">
-<img src="Screenshots/01-oberheim-matrix-1000.jpg" alt="Synthétiseur Oberheim Matrix-1000  (1987, Black version)." />
-<br />
-<em>Synthétiseur Oberheim Matrix-1000 (1987, Black version).</em>
-</div>
+![Synthétiseur Oberheim Matrix-1000 (1987, Black version).](Screenshots/01-oberheim-matrix-1000.jpg){width=100%}
 
 
 Principales différences à l’usage :
@@ -70,7 +156,7 @@ Principales différences à l’usage :
 
 Sur le Matrix-1000, les banques **0** et **1** sont réinscriptibles (mémoire utilisateur). Les banques **2 à 9** sont en lecture seule (mémoire d’usine) : on y consulte les sons d’origine, on ne les écrase pas.
 
-## Fonctionnement de base
+## Principe de base du Matrix-Control
 
 Le Matrix-Control agit comme une télécommande MIDI à l’écran — boutons, curseurs, menus et afficheurs — en échangeant des messages MIDI « System Exclusive » (SysEx) avec la machine. Le logiciel ne produit pas de son : celui-ci est toujours généré par votre synthé. Le chemin audio (sortie du synthé vers votre écoute) se règle côté matériel ; le détail figure à la [section 4](#4-connecter-le-synthé-établir-la-communication-midi).
 
@@ -197,11 +283,7 @@ Voici un exemple de branchement courant : le synthé échange le MIDI dans les *
 
 Les connecteurs et les boîtiers (interface audio/MIDI, interface MIDI dédiée, etc.) dépendent de votre installation ; le schéma ci-dessous indique le **sens** des liaisons à respecter.
 
-<div align="center">
-<img src="Screenshots/04-midi-audio-cabling.png" alt="Schéma de câblage MIDI et audio entre un Matrix, une interface Audio/MIDI, un ordinateur et un clavier maître." />
-<br />
-<em>Exemple de câblage MIDI et audio (clavier maître facultatif).</em>
-</div>
+![Exemple de câblage MIDI et audio (clavier maître facultatif).](Screenshots/04-midi-audio-cabling.png){width=100%}
 
 Dans l’ordre, côté matériel :
 
@@ -286,11 +368,7 @@ Deux flux MIDI coexistent :
 
 Par prudence — en jeu live devant une audience, c’est indispensable — baissez le fader de la piste Matrix-Control à **-inf**. Le plugin est conçu pour être totalement silencieux en sortie. Cependant, fermer le fader offre une double sécurité et évite ainsi tout risque de bruit ou de routage malencontreux sur un gros système. Le son en provenance du synthé est géré dans la piste audio dédiée au monitoring.
 
-<div align="center">
-<img src="Screenshots/05-matrix-control-in-daw.png" alt="Ableton Live : piste MIDI Matrix-Control à -inf, piste audio du synthé avec Monitor In et signal au Main." />
-<br />
-<em>Exemple dans Ableton Live : piste MIDI <code>Matrix-Control</code> (fader à <strong>-inf</strong>), piste audio du synthé avec <strong>Monitor : In</strong>.</em>
-</div>
+![Exemple dans Ableton Live : piste MIDI `Matrix-Control` (fader à **-inf**), piste audio du synthé avec **Monitor : In**.](Screenshots/05-matrix-control-in-daw.png){width=100%}
 
 ### Autres DAW
 
@@ -306,11 +384,7 @@ Après la copie des fichiers ([section 3](#3-installer-le-matrix-control)), ouvr
 
 Au premier lancement, le Matrix-Control ouvre automatiquement l’assistant **`GETTING STARTED`**. Il est organisé en plusieurs étapes et vous aide à configurer l’essentiel avant d’éditer votre synthé : taille de la fenêtre (`UI SCALE`), apparence graphique (`SKIN`), ports MIDI vers / depuis le synthé, clavier maître éventuel, et — en application autonome — chemin d’écoute audio. Rien n’est définitif : vous pourrez tout revoir ensuite dans `SETTINGS…`.
 
-<div align="center">
-<img src="Screenshots/06-getting-started-intro.png" alt="Fenêtre GETTING STARTED à l’étape d’introduction." />
-<br />
-<em>Fenêtre <code>GETTING STARTED</code> à l’étape d’introduction.</em>
-</div>
+![Fenêtre `GETTING STARTED` à l’étape d’introduction.](Screenshots/06-getting-started-intro.png){width=100%}
 
 ## Étapes de configuration
 
@@ -321,9 +395,7 @@ L’écran d’accueil de l'assistant propose un bouton `CONTINUE` pour démarre
 | 1 | `USER INTERFACE` | Choisir une taille de fenêtre (`UI SCALE`) et une apparence graphique (`SKIN`) |
 | 2 | `SYNTH COMMUNICATION` | Sélectionter les ports MIDI pour une communication bidirectionnelle avec le synthé (`SYNTH FROM` / `SYNTH TO`) |
 | 3 | `MIDI KEYBOARD` | Sélectionner un clavier maître MIDI (facultatif, détail ci-dessous) |
-| 4 | `AUDIO` | **Application autonome seulement** — choisir une interface audio et les canaux d’écoute `AUDIO FROM` pour récupérer le son provenant du synthé |
-
-Dans la version plugin, l’assistant s’arrête après l’étape 3 / Clavier maître : le DAW gère déjà l’audio de la session (écoute du synthé : [section 5](#jouer-et-éditer-le-synthé-depuis-un-daw)).
+| 4 | `AUDIO` | Écoute du synthé (application autonome seulement — détail ci-dessous) |
 
 Après l’étape d’introduction, naviguez avec `PREVIOUS` et `NEXT`, puis `FINISH` à la dernière étape. Vous pouvez avancer même si le synthé n’est pas encore reconnu : vérifiez le câblage de la [section 4](#4-connecter-le-synthé-établir-la-communication-midi) si besoin, et réglez les ports ici ou dans `SETTINGS…`.
 
@@ -331,6 +403,11 @@ Après l’étape d’introduction, naviguez avec `PREVIOUS` et `NEXT`, puis `FI
 
 - **Application autonome :** la liste `KEYBOARD FROM` sert à choisir le port MIDI correspondant à votre clavier maître. Si vous possédez un Matrix-6 et que vous jouez directement sur son clavier, ou si vous ne souhaitez pas utiliser de clavier maître, utilisez `SKIP`
 - **Version plugin :** les notes MIDI proviennent du DAW (`KEYBOARD FROM` est fixé à `HOST`). Des exemples de branchement figurent à la [section 5](#jouer-et-éditer-le-synthé-depuis-un-daw)
+
+## Audio
+
+- **Application autonome :** l’étape `AUDIO` demande de choisir une interface (`DRIVER TYPE` / périphérique) et les canaux d’écoute `AUDIO FROM` pour récupérer le son provenant du synthé. Vous pourrez revoir ces réglages — et le `INPUT GAIN` du bandeau — dans `SETTINGS…` → `AUDIO` ([section 19](#19-préférences-du-logiciel))
+- **Version plugin :** l’assistant s’arrête après l’étape Clavier maître ; il n’y a pas d’étape `AUDIO`. Le DAW gère l’audio de la session : écoutez le synthé sur une piste audio séparée — exemples à la [section 5](#jouer-et-éditer-le-synthé-depuis-un-daw)
 
 ## Terminer / relancer l’assistant
 

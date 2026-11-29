@@ -125,7 +125,7 @@ Contrôles GUI mentionnés dans le texte : toujours en **`backticks`** (`STORE`,
 Aligné sur la table des matières du manuel FR (ne pas renuméroter « pour le plaisir »).  
 Titres de chapitre **sans** rappel GUI entre parenthèses (libellés écran cités dans le corps).
 
-1. Bienvenue dans le Matrix-Control — amorce produit + capture UI ; puis sous-sections **Matrix-1000, Matrix-6 et Matrix-6R** (famille / tableau), **Fonctionnement de base**, **Formats**, **Crédits**  
+1. Bienvenue dans le Matrix-Control — amorce produit + capture UI ; puis sous-sections **Matrix-1000, Matrix-6 et Matrix-6R** (famille / tableau), **Principe de base du Matrix-Control**, **Formats**, **Crédits**  
 2. Équipements nécessaires  
 3. Installer le Matrix-Control (ZIP ; **sans** rescan ici — le rescan vit sous §5 DAW + plugin)  
 4. Connecter le synthé, établir la communication MIDI (câblage / ports / témoins — **pas** de tutoriel DAW)  
@@ -169,7 +169,7 @@ Nommage des fichiers (ASCII, stable) :
 
 `NN-english-slug.png` — `NN` = section number in the manual; **English** slug (project primary language), e.g. `01-main-window-matrix-1000.png`, `01-oberheim-matrix-1000.jpg`, `04-midi-audio-cabling.png`, `05-matrix-control-in-daw.png`, `06-getting-started-intro.png`.
 
-Cible d’affichage principale : **Typora** (édition) et **PDF** exporté depuis Typora (musiciens). Le `.md` source reste lisible tel quel pour qui préfère Markdown.
+Le `.md` est la **source** du manuel. Édition dans Typora (ou autre) ; sortie musiciens = **DOCX/PDF** via Pandoc + Template Word (`Documentation/Users/Manuals/Export/`), pas l’export PDF Typora.
 
 **Séparateurs :** ne **pas** mettre de lignes horizontales Markdown (`---`) entre les sections `##` — GitHub (et souvent Typora) souligne déjà les H2 ; doubler avec un `---` alourdit le rendu. Réserver `---` au **frontmatter YAML** uniquement.
 
@@ -180,16 +180,12 @@ Format type — **placeholder** (tant que l’image n’est pas prête) :
 > *…légende provisoire…*
 ```
 
-Format type — **image placée** (centrage + italique ; pas de préfixe « Légende : »).
+Format type — **image placée** (Markdown figure Pandoc ; pas de préfixe « Légende : »).
 
-**Typora :** ne pas mélanger `![…](…)` Markdown *à l’intérieur* d’un `<p>` — Typora ferme le paragraphe avant l’image et affiche un `</p>` orphelin. Utiliser un bloc HTML pur :
+La légende est le texte entre `![` et `]` (Markdown inline autorisé : `` `code` ``, `**gras**`). `{width=100%}` demande la largeur utile de la page à l’export DOCX ; le Template centre les styles **Captioned Figure** / **Image Caption** (une image réduite à la main dans Word reste centrée).
 
-```html
-<div align="center">
-<img src="Screenshots/NN-english-slug.png" alt="Same caption as below, for accessibility." />
-<br />
-<em>Caption in French, italic, no “Légende :” prefix.</em>
-</div>
+```markdown
+![Caption in French, no “Légende :” prefix.](Screenshots/NN-english-slug.png){width=100%}
 ```
 
 ---
