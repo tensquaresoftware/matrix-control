@@ -94,7 +94,7 @@ Révision: 29/11/2026
     - [Patch initialisé](#patch-initialisé)
 - [14. Éditer la matrice de modulation](#14-éditer-la-matrice-de-modulation)
   - [Bus de modulation](#bus-de-modulation)
-  - [Initialiser / copier / coller un bus](#initialiser-copier-coller-un-bus)
+  - [Initialiser / copier / coller](#initialiser-copier-coller)
   - [Réordonner les bus](#réordonner-les-bus)
 - [15. Créer des variations de patch](#15-créer-des-variations-de-patch)
   - [Réglages du Patch Mutator](#réglages-du-patch-mutator)
@@ -724,28 +724,26 @@ Après un `INIT`, l’afficheur montre le libellé provisoire `* INIT *`. Ce n�
 
 # 14. Éditer la matrice de modulation
 
-La section `MATRIX MODULATION` est le **centre nerveux** du synthé : c’est ici que l’on donne vie aux patches en reliant des sources à des destinations — d’où le nom « Matrix-XXX » de cette famille de synthés.
+La section `MATRIX MODULATION` est le **centre nerveux** du synthé : c’est ici que l’on donne vie aux patches en reliant des sources à des destinations — d’où le nom « Matrix-XXX » de cette famille de synthés Oberheim.
 
 ## Bus de modulation
 
-Elle propose **dix bus** de modulation (`0` à `9`). Chaque bus comprend :
+La section `MATRIX MODULATION` propose **dix bus** de modulation (`0` à `9`). Chaque bus comprend :
 
-- `SOURCE` — ce qui produit la modulation (enveloppe, LFO, clavier, vélocité, pression, etc., ou `NONE`)
+- `SOURCE` — ce qui produit la modulation (enveloppe, LFO, clavier, vélocité, pression, etc. ou `NONE`)
 - `AMOUNT` — l’intensité de la modulation
-- `DESTINATION` — le paramètre modulé (hauteur, filtre, volume, etc., ou `NONE`)
+- `DESTINATION` — le paramètre modulé (hauteur, filtre, volume, etc. ou `NONE`)
 
-`SOURCE` et `DESTINATION` sont des menus ; `AMOUNT` se règle comme un curseur (flèches, Shift + flèches, double-clic, ⌘ / Ctrl + clic) — détail à la [section 13](#ajuster-un-curseur).
+## Initialiser / copier / coller
 
-## Initialiser / copier / coller un bus
+Vous pouvez :
 
-Vous pouvez réinitialiser un bus (`I`) ou toute la matrice (bouton `I` global dans l'en-tête de section), et copier / coller (`C` / `P`) vers un bus compatible.
+- réinitialiser **un** bus avec son bouton `I`, ou **toute** la matrice avec le `I` de l’en-tête de section
+- copier / coller **toute** la matrice (`C` / `P` dans l’en-tête de section) : `C` place les dix bus dans le presse-papiers ; `P` les applique au patch **courant**. Pour reprendre la matrice de modulation d’un autre patch, chargez d’abord ce patch, copiez sa matrice de modulation, chargez un nouveau patch, puis collez la matrice de modulation — il n’y a pas de copier / coller bus par bus
 
 ## Réordonner les bus
 
-Pour **réordonner** les bus, faites glisser verticalement le numéro `#` : le bus de départ se colore en gris, le bus d'arrivée en rouge. Les numéros `0`–`9` restent en place ; ce sont les contenus des bus qui s’échangent.
-
-> **Capture d’écran — À placer ici**  
-> *Légende :* Section `MATRIX MODULATION` avec les dix bus SOURCE / AMOUNT / DESTINATION.
+Pour **réordonner** les bus, faites glisser verticalement le numéro `#` : le bus de départ se colore en bleu, le bus d'arrivée en rouge. Les numéros `0`–`9` restent en place ; ce sont les contenus des bus qui s’échangent.
 
 # 15. Créer des variations de patch
 
