@@ -70,6 +70,7 @@ Référence de style pour l’intro d’installation (à conserver / imiter) :
 
 | Préférer | Éviter / ne plus faire |
 |----------|-------------------------|
+| **également** (ajout, alternative) | **aussi** dans le même rôle — sonne plus manuel pro ; garder *aussi* seulement si la phrase devient lourde ou orale à dessein |
 | **synthé** | « Matrix » seul pour désigner la machine |
 | **Matrix-1000**, **Matrix-6**, **Matrix-6R**, **Matrix-6/6R** | `Matrix-6 / 6R` (espaces autour du slash) |
 | **Matrix-Control** / logo **`MATRIX-CONTROL`** (majuscules comme dans la GUI) | « logo Matrix-Control » sans casse GUI |
@@ -131,29 +132,30 @@ Titres de chapitre **sans** rappel GUI entre parenthèses (libellés écran cit�
 4. Connecter le synthé, établir la communication MIDI (câblage / ports / témoins — **pas** de tutoriel DAW)  
 5. Lancer le Matrix-Control — autonome **ou** DAW + plugin (SSOT « Jouer et éditer depuis un DAW » + Ableton + rescan)  
 6. Assistant de premier lancement (`GETTING STARTED` dans le corps)  
-7. Fenêtre principale du Matrix-Control (après lancement ; vocabulaire section / module / afficheur)  
+7. Fenêtre principale du Matrix-Control — **points de repère** seulement (vocabulaire section / module / afficheur) ; détail `UNDO`/`REDO` → §17, `PANIC` → §18  
 8. Autoriser l’écriture dans le synthé — patches **et** Master ; Matrix-1000 (`MASTER EDIT` + façade Ext Funct / `Pon`–`Pof`) ; Matrix-6/6R interrupteur ; banques ROM 2–9  
 9. Gérer les banques, transférer des patches — module `BANK UTILITY` ; Matrix-1000 : banques + COPY/PASTE ; 6/6R : IMPORT/EXPORT utiles (pas de banques)  
 10. Gérer les patches dans le synthé — module entier (naviguer + INIT/COPY/PASTE/STORE)  
 11. Gérer les patches dans l’ordinateur — y compris glisser-déposer patch  
-12. Basculer entre patches internes et fichiers (focus) — **après** §10–§11  
+12. Basculer entre patches internes et fichiers (focus) — **après** §10–§11 ; **Patch non enregistré** (boîte `Unsaved patch`, transverse) **ici**, pas sous §10  
 13. Éditer un patch — modules ; **gestes curseur** (flèches / Shift×10 / double-clic saisie / ⌘·Ctrl+clic défaut) + menus ; `I`/`C`/`P` ; `PATCH NAME`  
 14. Éditer la matrice de modulation — renvoi gestes curseur → §13 pour `AMOUNT`  
 15. Créer des variations de patch — intro Absynth en **texte**, pas en titre ; puis réglages / actions / Compare / historique  
 16. Gérer les paramètres Master du synthé — rappel protections → §8 ; gestes curseur → §13 ; Charger (`LOAD` / glisser-déposer) ≠ Enregistrer (`SAVE AS`) / `INIT`  
 17. Annuler / rétablir un réglage — transverse `PATCH EDIT` / `MATRIX MODULATION` / `MASTER EDIT` ; pas STORE/SAVE/chargement ; distinct du Mutator  
-18. Skin et taille de la fenêtre  
-19. Préférences du logiciel — utilitaires Master = rappel + renvoi §16  
-20. Application autonome vs Plugin — comparatif + mémorisation ; renvoi §5 pour le tutoriel DAW (pas de doublon)  
-21. Guide de dépannage  
-22. Lexique
+18. Couper les notes MIDI coincées — bouton `PANIC` (bandeau `MIDI`) ; saturation / bouton rouge ; grisé sans `SYNTH TO`  
+19. Skin et taille de la fenêtre  
+20. Préférences du logiciel — utilitaires Master = rappel + renvoi §16  
+21. Application autonome vs Plugin — comparatif + mémorisation ; renvoi §5 pour le tutoriel DAW (pas de doublon)  
+22. Guide de dépannage  
+23. Lexique
 
 ### SETTINGS vs menu logo
 
-- **§18** = menu du logo (`UI SCALE`, `SKIN`, ouverture de `SETTINGS…` / `ABOUT…`, raccourcis d’apparence)
-- **§19** = détail des onglets `SETTINGS…` — renvoi court vers §20 pour la mémorisation ; utilitaires Master → récit §16
-- **§20** = Standalone vs plugin (tableau + mémorisation + « Ce qui n’est pas restauré » + renvoi §5 DAW)
-- Parcours amont (§4–§6) : geste + renvoi vers §19 pour SETTINGS, vers §20 pour la mémorisation — **ne pas** y refaire le mode d’emploi SETTINGS ni le récit de persistance
+- **§19** = menu du logo (`UI SCALE`, `SKIN`, ouverture de `SETTINGS…` / `ABOUT…`, raccourcis d’apparence)
+- **§20** = détail des onglets `SETTINGS…` — renvoi court vers §21 pour la mémorisation ; utilitaires Master → récit §16
+- **§21** = Standalone vs plugin (tableau + mémorisation + « Ce qui n’est pas restauré » + renvoi §5 DAW)
+- Parcours amont (§4–§6) : geste + renvoi vers §20 pour SETTINGS, vers §21 pour la mémorisation — **ne pas** y refaire le mode d’emploi SETTINGS ni le récit de persistance
 
 ### Ce qu’il ne faut plus faire
 
