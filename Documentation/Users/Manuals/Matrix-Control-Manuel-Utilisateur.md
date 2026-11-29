@@ -78,7 +78,7 @@ Révision: 29/11/2026
   - [Sauvegarder un patch dans un fichier .syx](#sauvegarder-un-patch-dans-un-fichier-syx)
   - [Glisser-déposer un fichier de patch](#glisser-déposer-un-fichier-de-patch)
   - [Nom de fichier et nom interne différents](#nom-de-fichier-et-nom-interne-différents)
-- [12. Basculer entre patches internes et fichiers](#12-basculer-entre-patches-internes-et-fichiers)
+- [12. Basculer entre patches internes et fichiers .syx](#12-basculer-entre-patches-internes-et-fichiers-syx)
   - [Donner le focus de navigation](#donner-le-focus-de-navigation)
   - [Naviguer dans la source active](#naviguer-dans-la-source-active)
   - [Patch non enregistré](#patch-non-enregistré)
@@ -615,18 +615,18 @@ Pour un fichier invalide (mauvaise extension, contenu illisible ou non reconnu c
 
 Parfois le nom du patch stocké **dans** les données du fichier `.syx` et le **nom du fichier** sur le disque ne coïncident pas. Au chargement, la boîte `Patch name mismatch` demande alors lequel utiliser : `Internal` garde le nom contenu dans le fichier, `Filename` prend le nom du fichier, et `Cancel` annule le chargement. Cela ne s’applique pas aux `.m1kp`. Le choix par défaut se règle dans `SETTINGS…` — voir [section 20](#20-préférences-du-logiciel).
 
-# 12. Basculer entre patches internes et fichiers
+# 12. Basculer entre patches internes et fichiers .syx
 
 Dans `PATCH MANAGER`, le Matrix-Control propose **deux sources** pour charger et parcourir des patches :
 
 - **`INTERNAL PATCHES`** — la mémoire interne du synthé ([section 10](#10-gérer-les-patches-dans-le-synthé))
-- **`COMPUTER PATCHES`** — les fichiers sur l’ordinateur ([section 11](#11-gérer-les-patches-dans-lordinateur))
+- **`COMPUTER PATCHES`** — les fichiers .syx sur l’ordinateur ([section 11](#11-gérer-les-patches-dans-lordinateur))
 
 ## Donner le focus de navigation
 
 Une seule source est active à la fois : `INTERNAL PATCHES` ou `COMPUTER PATCHES`. Les boutons `<` / `>` présents dans les deux modules ne pilotent jamais les deux sources en parallèle : une seule a le **focus de navigation**.
 
-Cliquez le **titre** `INTERNAL PATCHES` ou `COMPUTER PATCHES` selon la source à parcourir. Le titre passe en **rouge** : ce module a le focus. Le Matrix-Control **recharge aussitôt** le patch courant de cette source — l’emplacement mémoire affiché côté synthé, ou le fichier sélectionné côté ordinateur.
+Cliquez sur le **titre** `INTERNAL PATCHES` ou `COMPUTER PATCHES` selon la source à parcourir. Le titre passe en **rouge** : ce module a le focus. Le Matrix-Control **recharge aussitôt** le patch courant de cette source — l’emplacement mémoire affiché côté synthé, ou le fichier sélectionné côté ordinateur.
 
 Au survol, le titre change aussi de couleur pour montrer qu’il est cliquable. Cliquez l’autre titre pour basculer : même logique, avec rechargement du patch courant de la nouvelle source. Si des modifications n’étaient pas encore enregistrées, la boîte `Unsaved patch` peut apparaître avant ce rechargement — détail ci-dessous.
 
@@ -644,12 +644,9 @@ Quand vous changez de patch, de banque, de fichier, ou de source (`INTERNAL PATC
 
 Ce comportement se règle dans `SETTINGS…` (`UNSAVED STATE` — [section 20](#avertissement-de-patch-non-sauvé)). Ensuite seulement, l’éditeur bascule sur le nouvel emplacement et charge le patch correspondant — il ne l’écrit pas automatiquement juste après cette lecture.
 
-> **Capture d’écran — À placer ici**  
-> *Légende :* Titre `INTERNAL PATCHES` ou `COMPUTER PATCHES` en rouge = focus de navigation ; les boutons `<` / `>` suivent cette source.
-
 # 13. Éditer un patch
 
-`PATCH EDIT` est le cœur de la programmation sonore : oscillateurs, filtre, enveloppes, LFO, etc. Chaque mouvement de bouton, de curseur ou de menu est transmis au synthé via des messages MIDI SysEx. Vous entendez le résultat immédiatement sur le synthé (et via l’écoute audio en application autonome).
+`PATCH EDIT` est le cœur de la programmation sonore : oscillateurs, filtre, amplificateurs, enveloppes, LFO, etc. Chaque mouvement de bouton, de curseur ou de menu est transmis au synthé via des messages MIDI SysEx. Vous entendez le résultat immédiatement sur le synthé (et via l’écoute audio en application autonome).
 
 Dès que le synthé est détecté, le patch courant de la machine apparaît ici. Pour en charger un autre depuis la mémoire du synthé ou depuis un fichier, utilisez `INTERNAL PATCHES` et `COMPUTER PATCHES` — voir les [sections 10](#10-gérer-les-patches-dans-le-synthé), [11](#11-gérer-les-patches-dans-lordinateur) et [12](#12-basculer-entre-patches-internes-et-fichiers).
 
@@ -659,36 +656,35 @@ Dès que le synthé est détecté, le patch courant de la machine apparaît ici.
 
 Les modules **`DCO 1`** et **`DCO 2`** sont les oscillateurs : ils produisent les formes d’onde de base du patch. `SYNC` n’existe que sur `DCO 1` ; `DETUNE` et `NOISE` sont propres à `DCO 2`.
 
-**`VCF/VCA`** réunit le filtre (qui sculpte le timbre) et le volume. Le curseur `DCO 2 | DCO 1 MIX` dose le mélange entre les deux oscillateurs.
+**`VCF/VCA`** réunit le filtre (qui sculpte le timbre) et les amplificateurs (qui gèrent le volume). Le curseur `DCO 2 | DCO 1 MIX` dose le mélange entre les deux oscillateurs.
 
-**`FM/TRACK`** combine la modulation de fréquence du filtre et le Track Generator — une courbe à cinq points qui remodelle une source de modulation (voir *Track Generator* dans le [lexique](#lexique)). L’afficheur du Track Generator se dessine à la souris.
+**`FM/TRACK`** combine la modulation de fréquence du filtre et le Track Generator — une courbe à cinq points qui remodelle une source de modulation (voir *Track Generator* dans le [lexique](#lexique)). L’afficheur du Track Generator peut se dessiner à la souris.
 
-**`RAMP/PORTAMENTO`** regroupe les rampes, le glissando de hauteur entre les notes, et le mode clavier.
+**`RAMP/PORTAMENTO`** regroupe les rampes, le glissando de hauteur entre les notes, et le mode de clavier.
 
-Les enveloppes **`ENV 1`**, **`ENV 2`** et **`ENV 3`** façonnent l’évolution du son dans le temps (attaque, decay, sustain, release…). Leurs afficheurs se dessinent aussi à la souris.
+Les enveloppes **`ENV 1`**, **`ENV 2`** et **`ENV 3`** sont de type DADSR (Delay, Attack, Decay, Sustain, Release) et façonnent l’évolution du son dans le temps. Leurs courbes multi-segments peuvent également se dessiner à la souris dans les afficheurs.
 
-Enfin, **`LFO 1`** et **`LFO 2`** sont des oscillateurs basse fréquence : ils animent automatiquement la hauteur, le filtre, l’amplitude, et d’autres destinations selon ce que vous branchez.
-
-> **Capture d’écran — À placer ici**  
-> *Légende :* Section `PATCH EDIT` avec les modules DCO, `VCF/VCA` (curseur `DCO 2 | DCO 1 MIX`), et un afficheur d’enveloppe éditable.
+Enfin, **`LFO 1`** et **`LFO 2`** sont des oscillateurs basse fréquence ou « modulateurs cycliques » : ils animent automatiquement la hauteur, le filtre, l’amplitude, et d’autres destinations selon ce que vous branchez.
 
 ## Ajuster un curseur
 
-Les curseurs (filtres, enveloppes numériques, LFO, etc.) ou «sliders » se règlent à la souris ou au clavier. Cliquez d’abord sur un curseur pour lui donner le focus ; les touches fléchées du clavier modifient uniquement le curseur actif.
+Les curseurs (`PATCH EDIT` : DCO, filtre, enveloppes numériques, LFO, etc. ainsi `MATRIX MODULATION` et `MASTER EDIT` ) ou «sliders » se règlent à la souris ou au clavier informatique. Cliquez d’abord sur un curseur pour lui donner le focus ; les touches fléchées du clavier modifient uniquement le curseur actif.
 
 | Geste | Effet |
 |-------|--------|
 | Clic + glisser (vertical) | Ajuste la valeur en continu |
-| Flèches ↑ / → ou ↓ / ← | Monte ou baisse d’**un pas** |
-| Shift + flèches | Monte ou baisse de **dix pas** |
+| Flèches ↑ / → ou ↓ / ← | Incrémente ou décrémente d’**un pas** |
+| Shift + flèches | Incrémente ou décrémente de **dix pas** |
 | Double-clic | Ouvre la saisie directe de la valeur ; **Entrée** valide, **Échap** annule |
-| ⌘ + clic (macOS) ou Ctrl + clic (Windows / Linux) | Remet la **valeur par défaut** du paramètre |
+| ⌘ + clic (macOS) ou Ctrl + clic (Windows / Linux) | Rétablit la **valeur par défaut** du paramètre |
+
+Pour revenir en arrière après un réglage, utilisez `UNDO` / `REDO` ([section 17](#17-annuler-rétablir-un-réglage)).
 
 ## Ajuster un menu déroulant
 
-Les menus déroulants (formes d’onde, modes, destinations, etc.) ou « combos » s’ouvrent d’un clic : choisissez l’entrée dans la liste. Les afficheurs d’enveloppe et du Track Generator se dessinent à la souris, comme indiqué plus haut.
+Les menus déroulants (formes d’onde, modes, destinations, etc.) ou « combos » s’ouvrent d’un clic : choisissez l’entrée dans la liste, vous pouvez également naviguer dans la liste avec les touches fléchées du clavier, y compris lorsque le menu déroulant est refermé.
 
-Les mêmes gestes de curseur valent aussi dans `MATRIX MODULATION` et `MASTER EDIT` — voir [sections 14](#14-éditer-la-matrice-de-modulation) et [16](#16-gérer-les-paramètres-master-du-synthé). Pour revenir en arrière après un réglage, utilisez `UNDO` / `REDO` ([section 17](#17-annuler-rétablir-un-réglage)).
+Pour revenir en arrière après un réglage, utilisez `UNDO` / `REDO` ([section 17](#17-annuler-rétablir-un-réglage)).
 
 ## Initialiser, copier, coller un module
 
@@ -696,13 +692,15 @@ Dans plusieurs modules, l’en-tête propose les boutons `I` / `C` / `P` :
 
 | Bouton | Action |
 |--------|--------|
-| `I` | Réinitialise le module à ses valeurs par défaut |
-| `C` | Copie les réglages du module vers le presse-papiers |
-| `P` | Colle les réglages présents dans le presse-papiers vers le module |
+| `I` | `INIT` : Réinitialise le module à ses valeurs par défaut |
+| `C` | `COPY` : Copie les réglages du module vers le presse-papiers |
+| `P` | `PASTE` : Colle les réglages présents dans le presse-papiers vers le module |
 
-`P` n’est actif que si le presse-papiers contient des réglages compatibles avec le module sur lequel vous voulez coller (par ex. un LFO vers un LFO). Sinon le bouton reste grisé ; un clic affiche alors un message en bas de fenêtre.
+`P` n’est actif que si le presse-papiers contient des réglages compatibles avec le module sur lequel vous voulez coller (par exemple, un LFO vers un LFO), sinon le bouton reste grisé ; un clic affiche alors un message en bas de fenêtre.
 
 Entre deux modules du même type (`DCO 1` ↔ `DCO 2`, `ENV 1` ↔ `ENV 2` ↔ `ENV 3`, `LFO 1` ↔ `LFO 2`), le collage tient uniquement compte des réglages partagés. Les paramètres qui n’existent que sur l’un des deux modules (par ex. `SYNC` sur `DCO 1`, `DETUNE` / `NOISE` sur `DCO 2`, ou certaines modulations locales des LFO) restent inchangés sur la cible — sans message particulier. Un collage **dans le même module** reprend tous ses paramètres.
+
+Sur les enveloppes (`ENV 1`, `ENV 2`, `ENV 3`), maintenir **Alt** (Option sur macOS) en cliquant sur `C` copie uniquement les valeurs **DADSR** (Delay, Attack, Decay, Sustain, Release) — c'est-à-dire la forme de l’enveloppe — vers le presse-papiers. Un `P` ensuite colle alors seulement cette forme vers l’enveloppe de destination, sans les autres réglages du module.
 
 ## Nom des patches
 
