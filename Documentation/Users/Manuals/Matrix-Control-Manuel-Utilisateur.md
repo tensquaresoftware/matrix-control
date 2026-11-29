@@ -226,11 +226,11 @@ Selon votre système, l’archive ZIP contient :
 - l’**application autonome** (Standalone)
 - le **plugin VST3** (macOS, Windows, Linux)
 - sur **macOS seulement** : le **plugin AU** (`.component`)
-- un dossier **Documentation/** (ce manuel et, pour le Matrix-1000, la liste [Oberheim Matrix-1000 – Factory Patch Names](Oberheim-Matrix-1000-Factory-Patch-Names.pdf) ; d’autres documents peuvent accompagner une livraison donnée)
+- un dossier **Documentation/** (contenant ce manuel utilisateur et, pour le Matrix-1000, la liste [Oberheim Matrix-1000 – Factory Patch Names](Oberheim-Matrix-1000-Factory-Patch-Names.pdf) ; d’autres documents peuvent accompagner l'archive ZIP)
 
 ## Installer sous macOS
 
-Où copier les fichiers (le signe `~` désigne votre dossier personnel, par ex. `/Users/VotreNom`) :
+Voici les emplacement où copier les fichiers (le signe `~` désigne votre dossier personnel, par ex. `/Users/VotreNom`) :
 
 | Fichier | Destination |
 |---------|-------------|
@@ -240,7 +240,9 @@ Où copier les fichiers (le signe `~` désigne votre dossier personnel, par ex. 
 
 Dans le Finder, le dossier `Library` de votre compte est souvent masqué : menu **Aller** → **Aller au dossier…**, puis collez le chemin voulu.
 
-**Lever le drapeau de quarantaine (souvent nécessaire).** Après un téléchargement (navigateur, GitHub…), macOS peut indiquer que l’application ou le plugin est « endommagé » / *damaged*. Dans ce cas, ouvrez **Terminal** (Spotlight → `Terminal`, ou Applications → Utilitaires), tapez `xattr -cr` suivi d’un espace, puis glissez-déposez depuis le Finder chacun des fichiers que vous avez copiés (`Matrix-Control.app`, `Matrix-Control.vst3`, `Matrix-Control.component`). Séparez-les par un espace, omettez ce que vous n’avez pas installé, puis validez avec Entrée. Si la commande réussit, le Terminal n’affiche en général rien de plus — c’est normal. Vous n’aurez plus besoin du Terminal pour la suite.
+### Lever le drapeau de quarantaine (souvent nécessaire)
+
+Après un téléchargement (navigateur, GitHub…), macOS peut indiquer que l’application ou le plugin est « endommagé » / *damaged*. Dans ce cas, ouvrez l'application **Terminal** du Mac (Spotlight → `Terminal`, ou Applications → Utilitaires), tapez `xattr -cr` suivi d’un espace sans valider, puis glissez-déposez depuis le Finder chacun des fichiers que vous avez copiés (`Matrix-Control.app`, `Matrix-Control.vst3`, `Matrix-Control.component`). Séparez-les par un espace, omettez ce que vous n’avez pas installé, puis validez avec Entrée. Si la commande réussit, le Terminal n’affiche en général rien de plus — c’est normal. Vous n’aurez plus besoin du Terminal pour la suite.
 
 Exemple de ligne (adaptez les chemins si besoin) :
 
@@ -250,7 +252,7 @@ xattr -cr /Applications/Matrix-Control.app \
   ~/Library/Audio/Plug-Ins/Components/Matrix-Control.component
 ```
 
-Quand vous ouvrirez l’application pour la première fois ([section 5](#5-lancer-le-matrix-control)), si macOS la bloque (développeur non identifié, ou message du type « Apple n’a pas pu vérifier… »), essayez d’abord de l’ouvrir une fois, puis allez dans **Réglages Système** → **Confidentialité et sécurité**, descendez jusqu’à la section **Sécurité**, et cliquez **Ouvrir quand même**. Ce bouton reste disponible pendant environ une heure après la tentative ; s’il a disparu, rouvrez l’application une fois, puis revenez dans ce panneau. Confirmez avec votre mot de passe ou Touch ID. Depuis **macOS Sequoia**, l’ancien contournement clic droit → **Ouvrir** ne suffit plus.
+Quand vous ouvrirez l’application Matrix-Control pour la première fois ([section 5](#5-lancer-le-matrix-control)), si macOS la bloque (développeur non identifié, ou message du type « Apple n’a pas pu vérifier… »), essayez d’abord de l’ouvrir une fois, puis allez dans **Réglages Système** → **Confidentialité et sécurité**, descendez jusqu’à la section **Sécurité**, et cliquez **Ouvrir quand même**. Ce bouton reste disponible pendant environ une heure après la tentative ; s’il a disparu, rouvrez l’application une fois, puis revenez dans ce panneau. Confirmez avec votre mot de passe ou Touch ID. Depuis **macOS Sequoia**, l’ancien contournement clic droit → **Ouvrir** ne suffit plus.
 
 ## Installer sous Windows
 
@@ -259,9 +261,9 @@ Quand vous ouvrirez l’application pour la première fois ([section 5](#5-lance
 | Plugin VST3 (`Matrix-Control.vst3`) | `C:\Program Files\Common Files\VST3\` (souvent réservé aux administrateurs) |
 | Application (`Matrix-Control.exe`) | L’emplacement de votre choix |
 
-Si Windows refuse la copie du VST3 (accès refusé / droits administrateur), ce n’est pas bloquant. Placez plutôt le fichier dans un dossier que vous contrôlez — par exemple `C:\Users\VotreNom\Documents\VST3\` — ou dans un dossier de plugins déjà utilisé par votre DAW, puis **ajoutez ce dossier** dans les préférences plugins du DAW avant de rescanner ([section 5](#rescanner-les-plugins-dans-le-daw)).
+Si Windows refuse la copie du VST3 (accès refusé / droits administrateur), ce n’est pas bloquant. Placez alors le fichier dans un dossier que vous contrôlez — par exemple `C:\Users\VotreNom\Documents\VST3\` — ou dans un dossier de plugins déjà utilisé par votre DAW, puis **ajoutez ce dossier** dans les préférences plugins du DAW avant de rescanner ([section 5](#rescanner-les-plugins-dans-le-daw)).
 
-Quand vous lancerez l’application pour la première fois ([section 5](#5-lancer-le-matrix-control)), **SmartScreen** peut afficher « Windows a protégé votre PC ». Cliquez **Informations complémentaires** (lien souvent discret en bas à gauche), puis **Exécuter quand même**. Acceptez une éventuelle confirmation administrateur.
+Quand vous lancerez l’application Matrix-Control pour la première fois ([section 5](#5-lancer-le-matrix-control)), **SmartScreen** peut afficher « Windows a protégé votre PC ». Cliquez **Informations complémentaires** (lien souvent discret en bas à gauche), puis **Exécuter quand même**. Acceptez une éventuelle confirmation administrateur.
 
 ## Installer sous Linux
 
@@ -270,7 +272,7 @@ Quand vous lancerez l’application pour la première fois ([section 5](#5-lance
 | Plugin VST3 (`Matrix-Control.vst3`) | `~/.vst3/` (dossier souvent masqué ; créez-le s’il n’existe pas) |
 | Application (binaire `Matrix-Control`) | L’emplacement de votre choix |
 
-Pour afficher les fichiers cachés dans le gestionnaire de fichiers (Nautilus sous Ubuntu) : Ctrl+H. Variante en ligne de commande : `mkdir -p ~/.vst3` puis copiez le `.vst3` dedans.
+Utilisez le raccourci clavier Ctrl+H pour afficher les fichiers cachés dans le gestionnaire de fichiers (Nautilus sous Ubuntu). Variante en ligne de commande : `mkdir -p ~/.vst3` puis copiez le `.vst3` dedans.
 
 Si Linux refuse de lancer l’application autonome (« Permission denied »), rendez le fichier exécutable une fois : dans le Terminal, tapez `chmod +x` suivi d’un espace, glissez-déposez le binaire `Matrix-Control`, puis Entrée.
 
