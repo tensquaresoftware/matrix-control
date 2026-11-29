@@ -582,15 +582,15 @@ Sur les banques **2–9** (mémoire d’usine en lecture seule), les boutons `IN
 
 # 11. Gérer les patches dans l’ordinateur
 
-Le module `COMPUTER PATCHES` gère les patches **comme fichiers** sur le disque — un patch à la fois. La mémoire du synthé reste du côté `INTERNAL PATCHES` ([section 10](#10-gérer-les-patches-dans-le-synthé)). `STORE` écrit dans la machine ; ici, `SAVE` et `SAVE AS` écrivent sur l’ordinateur.
+Le module `COMPUTER PATCHES` gère les patches **en tant que fichiers au format .syx** sur le disque — un patch par fichier. La mémoire du synthé reste du côté `INTERNAL PATCHES` ([section 10](#10-gérer-les-patches-dans-le-synthé)). `STORE` écrit dans la machine ; ici, `SAVE` et `SAVE AS` écrivent sur le disque de stockage.
 
-**Conseil.** Avant les gestes qui écrivent dans la machine — `STORE`, le `PATCH MUTATOR`, ou un `PASTE` / `IMPORT` de banque — sauvegardez d’abord sur l’ordinateur les patches que vous souhaitez conserver, avec `SAVE AS`.
+**Conseil.** Avant de manipuler les fonctions qui écrivent dans la machine — `STORE`, le `PATCH MUTATOR`, ou un `PASTE` / `IMPORT` de banque — sauvegardez d’abord sur l’ordinateur les patches que vous souhaitez conserver, avec `SAVE AS`.
 
 Pour donner le focus à ce module (titre en rouge, boutons `<` / `>` sur les fichiers du dossier ouvert), cliquez le **titre** `COMPUTER PATCHES` — voir [section 12](#12-basculer-entre-patches-internes-et-fichiers).
 
 ## Naviguer dans un dossier de patches
 
-`OPEN` choisit le dossier de patches (fichiers `.syx` et `.m1kp`). Quand le focus est sur `COMPUTER PATCHES`, les boutons `<` et `>` parcourent les fichiers de ce dossier.
+`OPEN` choisit le dossier de patches (fichiers `.syx` et `.m1kp`). Quand le focus de navigation est sur `COMPUTER PATCHES`, les boutons `<` et `>` parcourent les fichiers de patches contenus dans ce dossier.
 
 Pour une **banque entière**, utilisez `BANK UTILITY` ([section 9](#9-gérer-les-banques-transférer-des-patches)).
 
@@ -603,18 +603,17 @@ Pour une **banque entière**, utilisez `BANK UTILITY` ([section 9](#9-gérer-les
 
 `SAVE` / `SAVE AS` écrivent **toujours** un fichier `.syx` — y compris si vous aviez ouvert un `.m1kp` : dans ce cas, `SAVE` crée ou met à jour un `.syx` portant le même nom de base (avec confirmation s’il existe déjà), sans réécrire le `.m1kp` d’origine. Pour un `.m1kp`, le nom montré dans `PATCH NAME` est celui du fichier — voir [formats de fichiers](#formats-de-fichiers-pris-en-charge).
 
-Si vous renvoyez plus tard un `.syx` sauvé par le Matrix-Control avec un autre outil SysEx, le son arrive dans le **buffer d’édition** du synthé : pratique pour réécouter sans écraser tout de suite un emplacement mémoire. Les fichiers d’usine ou de la communauté dans d’autres formats restent acceptés à l’ouverture.
+Si vous renvoyez plus tard un `.syx` sauvé par le Matrix-Control avec un autre outil SysEx, le son arrive dans le **buffer d’édition** du synthé : pratique pour réécouter sans écraser tout de suite un emplacement mémoire. À l’ouverture, le Matrix-Control lit uniquement les patches `.syx` et les anciens `.m1kp` (rétrocompatibilité avec le *Matrix-1000 Editor*) — y compris les patches d’usine ou déjà partagés sous l’un de ces deux formats.
 
 ## Glisser-déposer un fichier de patch
 
-Vous pouvez **glisser-déposer** un `.syx` ou un `.m1kp` sur la fenêtre pour charger un patch dans l’éditeur. `OPEN` / `SAVE` portent sur un patch à la fois ; pour une banque entière, restez sur `BANK UTILITY`.
+Vous pouvez **glisser-déposer** un `.syx` ou un `.m1kp` sur la fenêtre principale pour charger un patch dans l’éditeur. Pendant le survol, l’afficheur `PATCH NAME` indique immédiatement si le dépôt sera accepté : le titre du module devient `LOAD PATCH`, la première ligne montre un aperçu du nom du patch, et `DROP TO LOAD` clignote en dessous. Pour plusieurs fichiers ou un dossier, l’afficheur montre `PATCHES...` avec le même `DROP TO LOAD`.
+
+Pour un fichier invalide (mauvaise extension, contenu illisible ou non reconnu comme patch compatible), l’afficheur montre `********` avec `BAD FILE` — ou `BAD FILES` lorsque plusieurs éléments sont invalides. Le dépôt est alors refusé, et un message en bas de fenêtre l’explique. `OPEN` / `SAVE` portent sur un patch à la fois ; pour une banque entière, restez sur `BANK UTILITY`.
 
 ## Nom de fichier et nom interne différents
 
-Parfois le nom **dans** le fichier `.syx` et le **nom du fichier** sur le disque ne coïncident pas. Au chargement, la boîte `Patch name mismatch` demande alors lequel utiliser : `Internal` garde le nom contenu dans le fichier, `Filename` prend le nom du fichier, et `Cancel` annule le chargement. Cela ne s’applique pas aux `.m1kp`. Le choix par défaut se règle dans `SETTINGS…` — voir [section 20](#20-préférences-du-logiciel).
-
-> **Capture d’écran — À placer ici**  
-> *Légende :* Module `COMPUTER PATCHES` avec `OPEN` / `SAVE AS` / `SAVE` (titre en rouge = focus de navigation).
+Parfois le nom du patch stocké **dans** les données du fichier `.syx` et le **nom du fichier** sur le disque ne coïncident pas. Au chargement, la boîte `Patch name mismatch` demande alors lequel utiliser : `Internal` garde le nom contenu dans le fichier, `Filename` prend le nom du fichier, et `Cancel` annule le chargement. Cela ne s’applique pas aux `.m1kp`. Le choix par défaut se règle dans `SETTINGS…` — voir [section 20](#20-préférences-du-logiciel).
 
 # 12. Basculer entre patches internes et fichiers
 
