@@ -280,13 +280,13 @@ Les fichiers sont en place. Passez à la [section 4](#4-connecter-le-synthé-ét
 
 # 4. Connecter le synthé, établir la communication MIDI
 
-C’est l’étape la plus importante côté matériel — à faire **avant** d’ouvrir le Matrix-Control pour éditer. Tant que le synthé n’est pas reconnu, une grande partie de l’éditeur reste indisponible (fenêtre grisée) ; et sans sortie audio branchée, vous n’entendrez pas vos changements. Vous pourrez encore peaufiner les ports pendant l’assistant `GETTING STARTED` ([section 6](#6-assistant-de-premier-lancement)).
+C’est l’étape la plus importante côté matériel — à faire **avant** d’ouvrir le Matrix-Control. Tant que le synthé n’est pas reconnu, une grande partie de l’éditeur reste indisponible (fenêtre grisée) ; et sans sortie audio branchée, vous n’entendrez pas vos changements. Vous pourrez encore peaufiner vos ports MIDI pendant l’assistant `GETTING STARTED` ([section 6](#6-assistant-de-premier-lancement)).
 
 ## Exemple de câblage
 
-Voici un exemple de branchement courant : le synthé échange le MIDI dans les **deux** sens avec une interface audio/MIDI, et renvoie son audio vers une entrée ligne de cette interface. L’ordinateur (DAW + Matrix-Control) dialogue en USB avec l’interface audio/MIDI et un éventuel clavier maître (facultatif), également connecté en USB à l’ordinateur.
+Voici un exemple de branchement courant : le synthé échange le MIDI dans les **deux** sens avec une interface audio/MIDI, et renvoie son audio vers une entrée ligne de cette interface. L’ordinateur (DAW + Matrix-Control) dialogue en USB avec l’interface audio/MIDI et un clavier maître ou contrôleur MIDI (facultatif), également connecté en USB à l’ordinateur.
 
-Les connecteurs et les boîtiers (interface audio/MIDI, interface MIDI dédiée, etc.) dépendent de votre installation ; le schéma ci-dessous indique le **sens** des liaisons à respecter.
+Les connecteurs et les boîtiers (interface audio/MIDI, interface MIDI dédiée, etc.) dépendent de votre installation ; le schéma ci-dessous indique surtout le **sens** des liaisons à respecter.
 
 ![Exemple de câblage MIDI et audio (clavier maître facultatif).](Screenshots/04-midi-audio-cabling.png){width=100%}
 
@@ -296,9 +296,9 @@ Dans l’ordre, côté matériel :
 2. **MIDI OUT** du synthé → **MIDI IN** de l’interface / de l’ordinateur (les **deux** sens sont obligatoires)
 3. **Sortie audio** du synthé → entrée de votre interface audio, table de mixage ou enceintes
 4. Allumez le synthé et votre interface audio/MIDI
-5. Vérifiez que le canal MIDI du synthé soit cohérent avec celui que vous utiliserez (sur Matrix-1000, vous pourrez aussi le régler dans `MASTER EDIT` → `MIDI` → `CHANNEL`)
+5. Vérifiez que le canal MIDI du synthé soit cohérent avec celui que vous utiliserez pour jouer et éditer (sur un Matrix-1000, vous pourrez aussi le régler depuis le Matrix-Control dans `MASTER EDIT` → `MIDI` → `CHANNEL`)
 
-Réservez une **paire de ports MIDI dédiée** au Matrix (entrée + sortie). Cela évite que d’autres appareils du home studio reçoivent les messages SysEx du synthé, et que le Matrix soit perturbé par le trafic MIDI d’une autre machine.
+Réservez une **paire de ports MIDI dédiée** au synthé (entrée + sortie). Cela évite que d’autres appareils du home studio reçoivent les messages SysEx du synthé, et que celui-ci soit perturbé par le trafic MIDI d’une autre machine.
 
 ## Sélection des ports MIDI
 
@@ -308,35 +308,35 @@ Vous réglerez ces ports dans l’assistant `GETTING STARTED` ([section 6](#6-as
 |---------|------|
 | `SYNTH FROM` | Port MIDI **depuis** le synthé (branché sur son MIDI OUT). Si rien n’est choisi : `NO INPUT` |
 | `SYNTH TO` | Port MIDI **vers** le synthé (branché sur son MIDI IN). Si rien n’est choisi : `NO OUTPUT` |
-| `KEYBOARD FROM` | En **application autonome** : port du clavier maître. Dans la **version plugin** : fixé à `HOST` (notes via le DAW) |
+| `KEYBOARD FROM` | En **application autonome** : port du clavier maître. Dans la **version plugin** : fixé à `HOST` (notes et CC via le DAW) |
 
 ## Témoins d'activité MIDI
 
 Dans le bandeau du haut (`HEADER`), le groupe `MIDI` comporte des **LEDs** `FROM SYNTH`, `TO SYNTH` et `FROM KEYBOARD` qui clignotent lorsque des messages MIDI circulent. Les mêmes voyants se retrouvent dans `SETTINGS…` → `MIDI & DEVICE` : ils aident à sélectionner les bons ports. Quand le Matrix-Control interroge le synthé à intervalle régulier et que celui-ci répond, ou lorsque vous jouez sur le clavier MIDI, le clignotement des LEDs confirme que les ports choisis correspondent au matériel branché.
 
-Dès que les ports sont ouverts, le Matrix-Control demande au synthé de s’identifier : le badge `DEVICE` (bas à droite) affiche alors le modèle — et, si possible, un indice sur l’EPROM. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 21](#21-application-autonome-vs-plugin).
+Dès que les ports sont ouverts, le Matrix-Control demande au synthé de s’identifier : le badge `DEVICE` (en bas à droite de la fenêtre) affiche alors le modèle — et, si possible, un indice sur la version de l'EPROM. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 21](#21-application-autonome-vs-plugin).
 
 ## Plusieurs instances du Matrix-Control
 
-Si vous possédez plusieurs machines — par exemple un **Matrix-1000** et un **Matrix-6R**, ou deux **Matrix-1000** — vous pouvez ouvrir **plusieurs instances du Matrix-Control, une par synthé**. Chaque instance doit alors gérer sa propre paire de ports `SYNTH FROM` / `SYNTH TO`, branchée sur **sa** machine. Deux synthés = deux jeux de ports distincts.
+Si vous possédez plusieurs machines — par exemple un **Matrix-1000** et un **Matrix-6R**, ou deux **Matrix-1000** — vous pouvez ouvrir **plusieurs instances du Matrix-Control, une par synthé**. Chaque instance doit alors gérer sa propre paire de ports `SYNTH FROM` / `SYNTH TO`, branchée sur **sa** machine. Deux synthés = deux jeux de ports MIDI distincts.
 
 ## Synthé non détecté
 
-Si aucun appareil n’est reconnu, le bas de fenêtre affiche un message du type :
+Si aucun appareil n’est reconnu, un message d'erreur s'affiche en bas à gauche de la fenêtre et indique :
 
 > *No synth detected - check MIDI cables, Settings > MIDI & DEVICE, and power-cycle your Matrix.*
 
-Les sections d’édition restent alors verrouillées (zone grisée dans la fenêtre principale). C’est voulu : le Matrix-Control n’envoie pas de modifications tant que le synthé n’est pas détecté.
+Les sections d’édition du Matrix-Control restent alors verrouillées (zone grisée dans la fenêtre principale). C’est voulu : le logiciel n’envoie pas de modifications tant que le synthé n’est pas détecté.
 
 ## Windows et ports MIDI déjà en service
 
-Sous Windows, un port MIDI est réservé à une seule application à la fois. Si un autre logiciel l’occupe déjà, fermez-le, ou utilisez un port MIDI virtuel (par exemple loopMIDI) pour partager le flux.
+Sous Windows, un port MIDI est en principe réservé à une seule application à la fois. Si un autre logiciel l’occupe déjà, fermez-le, ou utilisez un port MIDI virtuel (par exemple [loopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html)) pour partager le flux.
 
 Le câblage est prêt. Vous pouvez maintenant ouvrir le Matrix-Control — [section 5](#5-lancer-le-matrix-control).
 
 # 5. Lancer le Matrix-Control
 
-Une fois les fichiers installés ([section 3](#3-installer-le-matrix-control)) et le synthé branché ([section 4](#4-connecter-le-synthé-établir-la-communication-midi)), ouvrez le Matrix-Control — en **application autonome**, ou en **plugin** dans un DAW.
+Une fois les fichiers installés ([section 3](#3-installer-le-matrix-control)) et le synthé branché ([section 4](#4-connecter-le-synthé-établir-la-communication-midi)), ouvrez le Matrix-Control — en **application autonome**, ou en **plugin** dans votre DAW habituel.
 
 ## Application autonome
 
@@ -349,35 +349,35 @@ Sous macOS ou Windows, un avertissement de sécurité peut apparaître : suivez 
 ## DAW et plugin
 
 1. Créez une piste **MIDI / instrument**
-2. Chargez le **Matrix-Control** comme instrument virtuel (après le [rescan](#rescanner-les-plugins-dans-le-daw) si besoin)
+2. Chargez le **Matrix-Control** comme instrument virtuel (après le [rescan](#rescanner-les-plugins-dans-le-daw) des plugins, si besoin)
 3. Au premier lancement, l’assistant `GETTING STARTED` s’ouvre automatiquement — détail à la [section 6](#6-assistant-de-premier-lancement)
 4. Assurez-vous que la piste peut envoyer et recevoir du MIDI vers / depuis votre interface (selon votre DAW)
-5. Pour l’écoute : prévoyez aussi une **piste audio** séparée pour le retour du synthé — détail ci-dessous
+5. Pour l’écoute : prévoyez également une **piste audio** séparée pour le retour audio du synthé — détail ci-dessous
 
 ### Jouer et éditer le synthé depuis un DAW
 
 Dans la version plugin, le Matrix-Control se comporte comme un **instrument virtuel** : vous le chargez sur une piste MIDI / instrument, vous jouez depuis le clavier maître quand cette piste est **armée**, et `KEYBOARD FROM` reste sur `HOST`. Particularité importante : le plugin **ne sort pas le son** du synthé — celui-ci arrive sur une **piste audio séparée**, branchée sur la sortie de la machine via votre interface.
 
-Deux flux MIDI coexistent :
+Deux flux MIDI coexistent au sein du Matrix-Control :
 
-- **Jouer** — les notes (et autres messages de jeu tels que les contrôleurs continus ou « CC ») suivent l’armement de la piste Matrix-Control, comme pour un instrument virtuel classique
-- **Éditer** — la liaison `SYNTH FROM` / `SYNTH TO` avec le synthé reste **active en permanence**, que la piste soit armée ou non. Vous pouvez donc éditer à l’écran sans vous soucier de l’armement — très pratique au quotidien
+- **Jouer** — les notes MIDI (et autres messages de jeu tels que les contrôleurs continus ou « CC ») suivent l’armement de la piste Matrix-Control, comme pour un instrument virtuel classique
+- **Éditer** — la liaison `SYNTH FROM` / `SYNTH TO` avec le synthé reste **active en permanence**, que la piste MIDI soit armée ou non. Vous pouvez donc éditer à l’écran sans vous soucier de l’armement, ce qui s'avère très pratique au quotidien
 
 ### Exemple dans Ableton Live
 
-1. Créez une piste **MIDI** (ou Instrument) et chargez le **Matrix-Control**
-2. Armez la piste pour jouer (ou activez le monitoring MIDI)
+1. Créez une piste **MIDI** (ou Instrument) et chargez le plugin **Matrix-Control**
+2. Armez la piste (ou activez le monitoring MIDI) pour jouer le son du synthétique
 3. Choisissez votre clavier maître comme entrée MIDI, ou laissez « All Ins » si c’est votre unique clavier
-4. Créez une piste **audio** branchée sur la sortie du synthé via votre interface, et réglez **Monitor : In**
-5. Jouez quand la piste Matrix-Control est armée ; éditez à tout moment grâce à `SYNTH FROM` / `SYNTH TO`
+4. Créez une piste **audio** branchée sur la sortie du synthé via votre interface, et réglez l'option **Monitor** sur **In**
+5. Jouez quand la piste Matrix-Control est armée ; éditez à tout moment grâce à `SYNTH FROM` / `SYNTH TO` actifs en permanence
 
-Par prudence — en jeu live devant une audience, c’est indispensable — baissez le fader de la piste Matrix-Control à **-inf**. Le plugin est conçu pour être totalement silencieux en sortie. Cependant, fermer le fader offre une double sécurité et évite ainsi tout risque de bruit ou de routage malencontreux sur un gros système. Le son en provenance du synthé est géré dans la piste audio dédiée au monitoring.
+Par prudence — surtout en jeu live devant une audience, c’est indispensable ! — baissez le fader de la piste du Matrix-Control à **-inf**. Le plugin est conçu pour être totalement silencieux en sortie. Cependant, fermer le fader offre une double sécurité et évite ainsi tout risque de bruit ou de routage malencontreux sur un gros système de sonorisation. Le son en provenance du synthé est géré dans la piste audio dédiée au monitoring, vous en gardez le contrôle comme pour n'importe quelle autre piste du projet.
 
 ![Exemple dans Ableton Live : piste MIDI `Matrix-Control` (fader à **-inf**), piste audio du synthé avec **Monitor : In**.](Screenshots/05-matrix-control-in-daw.png){width=100%}
 
 ### Autres DAW
 
-Dans Logic Pro, Reason Studios, Bitwig Studio, Cubase, Reaper, etc., le principe est le même : piste MIDI / instrument pour le Matrix-Control (armée pour jouer), piste audio séparée pour le retour du synthé, et édition toujours active via `SYNTH FROM` / `SYNTH TO`. Cherchez l’équivalent de **Monitor : In** — l’écoute permanente de l’entrée (aussi appelée « input monitoring »). Si votre DAW n’offre pas cette option, maintenez la piste audio armée. Gardez aussi le fader de la piste Matrix-Control à **-inf**, en particulier en live.
+Dans Logic Pro, Reason Studios, Bitwig Studio, Cubase, Reaper, etc., le principe est le même : piste MIDI / instrument pour le Matrix-Control (armée pour jouer), piste audio séparée pour le retour du synthé, et édition toujours active via `SYNTH FROM` / `SYNTH TO`. Cherchez l’équivalent de **Monitor : In** — l’écoute permanente de l’entrée (aussi appelée « input monitoring »). Si votre DAW n’offre pas cette option, maintenez la piste audio armée. Gardez aussi le fader de la piste Matrix-Control à **-inf**, en particulier lors d'une performance live.
 
 ### Rescanner les plugins dans le DAW
 
