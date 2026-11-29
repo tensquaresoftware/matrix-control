@@ -385,9 +385,9 @@ Après la copie des fichiers ([section 3](#3-installer-le-matrix-control)), ouvr
 
 # 6. Assistant de premier lancement
 
-## Présentation
+## Une aide à la configuration du Matrix-Control
 
-Au premier lancement, le Matrix-Control ouvre automatiquement l’assistant **`GETTING STARTED`**. Il est organisé en plusieurs étapes et vous aide à configurer l’essentiel avant d’éditer votre synthé : taille de la fenêtre (`UI SCALE`), apparence graphique (`SKIN`), ports MIDI vers / depuis le synthé, clavier maître éventuel, et — en application autonome — chemin d’écoute audio. Rien n’est définitif : vous pourrez tout revoir ensuite dans `SETTINGS…`.
+Au premier lancement, le Matrix-Control ouvre automatiquement l’assistant **`GETTING STARTED`**. Celui-ci est organisé en plusieurs étapes et vous aide à configurer l’essentiel avant d’éditer votre synthé : taille de la fenêtre (`UI SCALE`), apparence graphique (`SKIN`), ports MIDI vers / depuis le synthé, clavier maître éventuel, et — en application autonome — chemin d’écoute audio. Rien n’est définitif : vous pourrez tout revoir par la suite dans la fenêtre `SETTINGS…`.
 
 ![Fenêtre `GETTING STARTED` à l’étape d’introduction.](Screenshots/06-getting-started-intro.png){width=100%}
 
@@ -406,14 +406,14 @@ Après l’étape d’introduction, naviguez avec `PREVIOUS` et `NEXT`, puis `FI
 
 ## Clavier maître MIDI
 
-- **Application autonome :** la liste `KEYBOARD FROM` sert à choisir le port MIDI correspondant à votre clavier maître. Si vous possédez un Matrix-6 et que vous jouez directement sur son clavier, ou si vous ne souhaitez pas utiliser de clavier maître, utilisez `SKIP`
-- **Version plugin :** les notes MIDI proviennent du DAW (`KEYBOARD FROM` est fixé à `HOST`). Des exemples de branchement figurent à la [section 5](#jouer-et-éditer-le-synthé-depuis-un-daw)
+- **Application autonome :** la liste `KEYBOARD FROM` sert à choisir le port MIDI correspondant à votre clavier maître. Si vous possédez un Matrix-6 et que vous jouez directement sur son clavier, ou si vous ne souhaitez pas utiliser de clavier maître, vous pouvez sauter cette étape en cliquant sur `SKIP`
+- **Version plugin :** les notes MIDI proviennent directement du DAW, il n'y a donc rien à régler ici (`KEYBOARD FROM` est fixé à `HOST`). Des exemples de branchement figurent à la [section 5](#jouer-et-éditer-le-synthé-depuis-un-daw)
 
 ## Monitoring audio
 
-- **Application autonome :** l’étape `AUDIO` demande de choisir une interface (`DRIVER TYPE` / périphérique) et les canaux d’écoute `AUDIO FROM` pour récupérer le son provenant du synthé. Vous pourrez revoir ces réglages — et le `INPUT GAIN` du bandeau — dans `SETTINGS…` → `AUDIO` ([section 20](#20-préférences-du-logiciel)).
+- **Application autonome :** l’étape `AUDIO` demande de choisir une interface (`DRIVER TYPE` / périphérique) et les canaux d’écoute `AUDIO FROM` pour récupérer le son provenant du synthé. Vous pourrez revoir ces réglages — et le `INPUT GAIN` du bandeau — dans la fenêtre `SETTINGS…` → `AUDIO` ([section 20](#20-préférences-du-logiciel)).
 
-  Vous pouvez **également** écouter le synthé en monitoring direct sur votre interface audio, lorsqu’elle dispose de cette fonction (souvent appelée « Direct Monitoring »). Le son arrive alors à latence nulle, sans passer par le Matrix-Control. Laissez `AUDIO FROM` sur `NO INPUT`, sinon vous entendriez le même signal deux fois — une fois en direct, une fois via le logiciel.
+  Vous pouvez **également** écouter le synthé en monitoring direct sur votre interface audio, lorsqu’elle dispose de cette fonction (souvent appelée « Direct Monitoring »). Le son arrive alors à latence nulle, sans passer par le Matrix-Control. Dans ce cas, laissez `AUDIO FROM` sur `NO INPUT`, sinon vous entendrez le même signal deux fois — une fois en direct sans latence, une fois via le logiciel avec une latence non nulle.
 
 - **Version plugin :** l’assistant s’arrête après l’étape Clavier maître ; il n’y a pas d’étape `AUDIO`. Le DAW gère l’audio de la session : écoutez le synthé sur une piste audio séparée — exemples à la [section 5](#jouer-et-éditer-le-synthé-depuis-un-daw)
 
@@ -429,51 +429,51 @@ Quand la configuration est en place, prenez un instant pour [vous repérer dans 
 
 ## Vue d'ensemble
 
-La fenêtre principale du logiciel s’articule en trois panneaux horizontaux. En haut se trouve le `HEADER`, au centre, le panneau principal `BODY` (structuré en trois colonnes d’édition) et en bas, le `FOOTER` (messages / aide et badge `DEVICE`). Le schéma ci-dessous en donne une vue d’ensemble.
+La fenêtre principale du logiciel s’articule en trois panneaux horizontaux. En haut se trouve le `HEADER`, au centre, le panneau principal `BODY` (structuré en trois grandes colonnes d’édition) et en bas, le `FOOTER` (messages / aide et badge `DEVICE`). Le schéma simplifié ci-dessous en donne une vue d’ensemble.
 
-Dans ce manuel, **section** désigne un grand bloc (`PATCH EDIT`, `MATRIX MODULATION`…), **module** un bloc fonctionnel (`DCO 1`, `BANK UTILITY`…), et **afficheur** une zone graphique (enveloppes, Track Generator, `PATCH NAME`). Le reste du vocabulaire est dans le [lexique](#lexique).
+Dans ce manuel, **Section** désigne un grand bloc (`PATCH EDIT`, `MATRIX MODULATION`…), **Module** un bloc fonctionnel (`DCO 1`, `BANK UTILITY`…), et **Afficheur** une zone graphique (enveloppes, Track Generator, `PATCH NAME`). Le reste du vocabulaire est dans le [lexique](#lexique).
 
 ```
-+--------------------------------------------------------------------+
-| Logo | UNDO/REDO | LEDs MIDI + PANIC | (Standalone: INPUT GAIN)     | <- HEADER
-+--------------------------------------------------------------------+
-|                     |                        |                     |
-| PATCH EDIT          | MATRIX MODULATION      | MASTER EDIT         |
-| - 10 modules son :  | (10 bus de modulation) | (Matrix-1000        |
-|   DCO, VCF, ENV…    |------------------------|  uniquement ; grisé |
-| - 5 afficheurs :    | PATCH MANAGER          |  sur Matrix-6/6R)   | <- BODY
-|   - 3 Enveloppes    | - INTERNAL PATCHES     |                     |
-|   - Track Generator | - COMPUTER PATCHES     |                     |
-|   - 1 PATCH NAME    | - BANK UTILITY         |                     |
-|                     | - PATCH MUTATOR        |                     |
-+--------------------------------------------------------------------+
-| Messages/aide utilisateur     Badge DEVICE (modèle + EPROM / état) | <- FOOTER
-+--------------------------------------------------------------------+
++--------------------------------------------------------------------------------+
+| Logo MATRIX-CONTROL | UNDO/REDO | LEDs MIDI + PANIC | (Standalone: INPUT GAIN) | <- HEADER
++--------------------------------------------------------------------------------+
+|                          |                              |                      |
+|    PATCH EDIT            |    MATRIX MODULATION         |    MASTER EDIT       |
+|    - 10 modules son :    |    (10 bus de modulation)    |    (Matrix-1000      |
+|      DCO, VCF, ENV…      |------------------------------|     uniquement ;     |
+|    - 5 afficheurs :      |    PATCH MANAGER             |     grisé sur        | <- BODY
+|      - 3 Enveloppes      |    - INTERNAL PATCHES        |     Matrix-6/6R)     |
+|      - Track Generator   |    - COMPUTER PATCHES        |                      |
+|      - 1 PATCH NAME      |    - BANK UTILITY            |                      |
+|                          |    - PATCH MUTATOR           |                      |
++--------------------------------------------------------------------------------+
+| Messages/aide utilisateur                 Badge DEVICE (modèle + EPROM / état) | <- FOOTER
++--------------------------------------------------------------------------------+
 ```
 
 ## Panneau HEADER
 
 - Logo `MATRIX-CONTROL` (clic → menu : `UI SCALE`, `SKIN`, `SETTINGS…`, `ABOUT…`)
 - Groupe `EDIT` avec boutons `UNDO` / `REDO` — détail à la [section 17](#17-annuler-rétablir-un-réglage)
-- Groupe `MIDI` avec LEDs `FROM SYNTH` / `TO SYNTH` / `FROM KEYBOARD`, et le bouton `PANIC` — détail à la [section 18](#18-couper-les-notes-midi-coincées)
+- Groupe `MIDI` avec LEDs `FROM SYNTH` / `TO SYNTH` / `FROM KEYBOARD` et bouton `PANIC` — détail à la [section 18](#18-couper-les-notes-midi-coincées)
 - En application autonome seulement : groupe `AUDIO` avec réglage `INPUT GAIN` et indicateur de niveau crête pour le monitoring audio du synthé (l’interface d’écoute se règle dans `SETTINGS…` → `AUDIO`)
 
 ## Panneau BODY
 
-Le panneau est structuré en trois colonnes d’édition :
+Le panneau est structuré en trois grandes colonnes d’édition :
 
 | Colonne | Contenu |
 |---------|---------|
-| **Gauche — `PATCH EDIT`** | Les modules de synthèse (DCO, VCF, ENV…) et les afficheurs (enveloppes, Track Generator, `PATCH NAME`) |
-| **Centre** | `MATRIX MODULATION` (dix bus) au-dessus de `PATCH MANAGER` (`INTERNAL PATCHES`, `COMPUTER PATCHES`, `BANK UTILITY`, `PATCH MUTATOR`) |
-| **Droite — `MASTER EDIT`** | Réglages globaux « Master » du Matrix-1000 (cette colonne est grisée sur Matrix-6/6R) |
+| **Gauche — `PATCH EDIT`** | Modules de synthèse (DCO, VCF, ENV…) et afficheurs interactifs (enveloppes, Track Generator, `PATCH NAME`) |
+| **Centre** | `MATRIX MODULATION` (dix bus de modulation) puis `PATCH MANAGER` (`INTERNAL PATCHES`, `COMPUTER PATCHES`, `BANK UTILITY`, `PATCH MUTATOR`) |
+| **Droite — `MASTER EDIT`** | Réglages globaux « Master » du Matrix-1000 (colonne grisée sur Matrix-6/6R) |
 
 ## Panneau FOOTER
 
-- **À gauche :** messages utilisateur et une aide contextuelle au survol d’un élément de l’interface
-- **À droite :** badge `DEVICE` — en cas de succès, le **modèle** du synthé (par ex. « Matrix-1000 ») et, quand le logiciel l’obtient, une indication d’**EPROM** ; sur Matrix-6 / Matrix-6R, le badge affiche `Matrix-6/6R` sans numéro de version ([section 1](#principe-de-base-du-matrix-control)) ; sinon un état de connexion (`NOT CONNECTED`, parfois `UNKNOWN`)
+- **À gauche :** messages utilisateur et une aide contextuelle (cette dernière apparaît au survol d’un élément de l’interface)
+- **À droite :** badge `DEVICE` — en cas de succès, le **modèle** du synthé (par ex. « Matrix-1000 ») et, quand le logiciel l’obtient, une indication sur la version de l’**EPROM** ; sur Matrix-6 et Matrix-6R, le badge affiche `Matrix-6/6R` sans numéro de version ([section 1](#principe-de-base-du-matrix-control)) ; sinon un état de connexion (`NOT CONNECTED`, parfois `UNKNOWN`)
 
-Si un appareil de la famille Matrix est bien branché mais **n’est pas un modèle pris en charge**, l’édition reste verrouillée et un message en bas de fenêtre l’explique. Changez alors les ports dans `SETTINGS…` → `MIDI & DEVICE`, ou branchez un Matrix-1000 / Matrix-6 / Matrix-6R.
+Si un appareil de la famille Oberheim « Matrix » est bien branché mais **n’est pas un modèle pris en charge**, l’édition reste verrouillée et un message en bas de fenêtre l’explique. Changez alors les ports dans `SETTINGS…` → `MIDI & DEVICE`, ou branchez un Matrix-1000 / Matrix-6 / Matrix-6R.
 
 # 8. Autoriser l’écriture dans le synthé
 
