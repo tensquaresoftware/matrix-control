@@ -747,9 +747,9 @@ Pour **réordonner** les bus, faites glisser verticalement le numéro `#` : le b
 
 # 15. Créer des variations de patch
 
-Le `PATCH MUTATOR` crée des variations aléatoires contrôlées du patch courant — utile pour explorer des timbres sans tout régler à la main. L’idée s’inspire du module **Mutator** du plugin Native Instruments Absynth : partir d’un son, le faire muter, comparer, recommencer.
+Le `PATCH MUTATOR` crée des variations aléatoires contrôlées du patch courant — utile pour explorer des timbres sans tout régler à la main. L’idée s’inspire du module **Mutator** du plugin Native Instruments Absynth : partir d’un son, le faire muter, réessayer, comparer, recommencer.
 
-`MUTATE` envoie la variation au synthé. Si le patch de départ vous importe, sauvegardez-le d’abord ([section 11](#11-gérer-les-patches-dans-lordinateur)).
+`MUTATE` envoie la variation au synthé. Dès le premier `MUTATE`, l’historique de session (menu déroulant `HISTORY`) conserve **d’abord** le patch de départ sous le libellé `INITIAL` : vous pouvez le rappeler à tout moment pendant la session, avant même les variations `M00`, `M00-R01`, etc.
 
 ## Réglages du Patch Mutator
 
@@ -761,7 +761,7 @@ Le `PATCH MUTATOR` crée des variations aléatoires contrôlées du patch couran
 | `PITCH` | Traitement des hauteurs (`KEEP`, `CONSONANT`, `DISSONANT`, `FREE`) ; sous `CONSONANT` / `DISSONANT`, une fenêtre d’octaves peut s’ajouter |
 | Commutateurs `D1` `D2` `F/A`… `MM` | Modules inclus dans la mutation |
 
-Au moins **un** commutateur de module doit être activé, sinon la mutation ne part pas. Dans l’historique de la session, chaque variation porte un libellé du type `M00` ou `M00-R01` : la lettre `M` désigne un `MUTATE`, et `R` un `RETRY`.
+Au moins **un** commutateur de module doit être activé, sinon la mutation ne part pas. Dans `HISTORY`, le patch de départ apparaît en `INITIAL` ; chaque variation porte ensuite un libellé du type `M00` ou `M00-R01` (`M` = `MUTATE`, `R` = `RETRY`).
 
 ## Actions du Patch Mutator
 
