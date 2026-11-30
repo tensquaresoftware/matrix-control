@@ -248,9 +248,10 @@ namespace TSS
                 ScaledDrawing::StrokeSnapPolicy::kRound)));
         const int flyoutX = juce::jmax(0, mainPopupWidth_ - borderOverlap);
         const int expandedW = flyoutX + flyoutW;
-        // Never grow taller than the main panel — TONES (15 rows) scrolls inside the flyout.
-        // Growing the modal host past the peer is what made Ableton dismiss on TONES hover.
-        const int expandedH = mainPopupHeight_;
+        // Prefer full flyout height (TONES = 15 rows). Do not clamp Y with this expanded height —
+        // that shove under the logo cursor was the Ableton / short-VST3 dismiss. Keep main-only
+        // Y clamp below; if the parent still clips, FamilyFlyout wheel-scroll remains the fallback.
+        const int expandedH = juce::jmax(mainPopupHeight_, flyoutH);
 
         auto bounds = getBounds().withSize(expandedW, expandedH);
         if (auto* parent = getParentComponent())
@@ -264,13 +265,14 @@ namespace TSS
             bounds.setY(juce::jlimit(parentBounds.getY(), maxTopForMain, bounds.getY()));
 
             const int maxW = juce::jmax(mainPopupWidth_, parentBounds.getRight() - bounds.getX());
+            const int maxH = juce::jmax(mainPopupHeight_, parentBounds.getBottom() - bounds.getY());
             bounds.setWidth(juce::jmin(bounds.getWidth(), maxW));
-            bounds.setHeight(mainPopupHeight_);
+            bounds.setHeight(juce::jmin(expandedH, maxH));
         }
         setBounds(bounds);
 
         const int fittedFlyoutW = juce::jmin(flyoutW, juce::jmax(0, getWidth() - flyoutX));
-        const int fittedFlyoutH = juce::jmin(flyoutH, mainPopupHeight_);
+        const int fittedFlyoutH = juce::jmin(flyoutH, getHeight());
         const int maxY = juce::jmax(0, getHeight() - fittedFlyoutH);
         familyFlyout_->setBounds(flyoutX, juce::jlimit(0, maxY, familyRowY),
                                  fittedFlyoutW, fittedFlyoutH);

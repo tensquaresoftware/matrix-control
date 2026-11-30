@@ -1,5 +1,20 @@
 # Deferred Work
 
+## Deferred from: oneshot review of spec-logo-tones-flyout-full-height.md (2026-11-30)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-logo-tones-flyout-full-height.md`
+  summary: Manual Ableton Live VST3 smoke — logo with a TONES look active, open Skin > TONES, confirm menu stays open and all fifteen tones are reachable.
+  evidence: Blind Hunter; prior height cap was a blunt Ableton guard; main-only Y clamp retained; needs DAW confirmation, not a code patch.
+- source_spec: `_bmad-output/implementation-artifacts/spec-logo-tones-flyout-full-height.md`
+  summary: Short editors with free space above the menu still clip below instead of growing upward.
+  evidence: Blind Hunter; upward grow would move main-panel Y and fight the Ableton clamp; wheel scroll remains fallback when parent clips.
+- source_spec: `_bmad-output/implementation-artifacts/spec-logo-tones-flyout-full-height.md`
+  summary: No scroll cue or keyboard fallback when the parent still clips a tall TONES flyout.
+  evidence: Blind Hunter; Intent keeps wheel-only as clipped fallback; scrollbar/cue is a separate UX polish.
+- source_spec: `_bmad-output/implementation-artifacts/spec-logo-tones-flyout-full-height.md`
+  summary: No automated layout tests for expandedH / maxH / fittedFlyoutH (tall with room, tall clipped, short family).
+  evidence: Blind Hunter; logo mount/clamp tests already deferred in spec-logo-popup-vst3.md.
+
 ## Deferred from: oneshot review of spec-contextual-help-control-names.md (2026-11-25)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-contextual-help-control-names.md`
