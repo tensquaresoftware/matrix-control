@@ -118,11 +118,14 @@ Révision: 29/11/2026
   - [Raccourcis clavier](#raccourcis-clavier)
 - [20. Préférences du logiciel](#20-préférences-du-logiciel)
   - [Onglets](#onglets)
-  - [Type d’EPROM](#type-deprom)
-  - [Noms affichés](#noms-affichés)
-  - [Avertissement de patch non sauvé](#avertissement-de-patch-non-sauvé)
-  - [Modèles INIT de Patch et Master](#modèles-init-de-patch-et-master)
-  - [Utilitaires Master](#utilitaires-master)
+    - [GETTING STARTED](#getting-started)
+    - [USER INTERFACE](#user-interface)
+    - [MIDI & DEVICE](#midi--device)
+    - [AUDIO](#audio)
+    - [PATCH](#patch)
+    - [MASTER](#master)
+    - [PATCH MUTATOR](#patch-mutator)
+    - [SUPPORT](#support)
 - [21. Application autonome vs Plugin](#21-application-autonome-vs-plugin)
   - [Différences à l’usage](#différences-à-lusage)
   - [Mémorisation des réglages](#mémorisation-des-réglages)
@@ -926,38 +929,47 @@ Les raccourcis 1–6 suivent l’ordre de la liste `SKIN` (menu du logo et `SETT
 
 # 20. Préférences du logiciel
 
-Les préférences sont regroupées par onglets. Ouvrez `SETTINGS…` depuis le menu du logo `MATRIX-CONTROL`, par un Shift + clic sur le logo, ou avec le raccourci clavier — voir [section 19](#19-skin-et-taille-de-la-fenêtre).
+Les préférences sont regroupées par onglets. Ouvrez `SETTINGS…` depuis le menu du logo `MATRIX-CONTROL`, par un Shift + clic sur le logo, ou avec le raccourci clavier Cmd+, (macOS) / Ctrl, (Windows/Linux) — voir [section 19](#19-skin-et-taille-de-la-fenêtre).
 
-## Onglets
+## Onglet GETTING STARTED
 
-L’onglet **`GETTING STARTED`** contient la ligne `SETUP WIZARD`, pour contrôler l’assistant de premier lancement (`SHOW WHEN INCOMPLETE`, `NEVER SHOW AT LAUNCH`, ou `RUN SETUP AGAIN`) — voir [section 6](#6-assistant-de-premier-lancement).
+La ligne `SETUP WIZARD` contrôle l’assistant de premier lancement (`SHOW WHEN INCOMPLETE`, `NEVER SHOW AT LAUNCH`, ou `RUN SETUP AGAIN`) — parcours détaillé à la [section 6](#6-assistant-de-premier-lancement).
 
-**`USER INTERFACE`** regroupe la taille de fenêtre (`UI SCALE`), l’apparence (`SKIN`), et les options d’aide à l’écran : `INFO MESSAGE` (messages d’information en bas de fenêtre) et `CONTEXTUAL HELP` (texte d’aide au survol des éléments).
+## Onglet USER INTERFACE
 
-**`MIDI & DEVICE`** sert à choisir les ports `SYNTH FROM` / `SYNTH TO`, le clavier maître (`KEYBOARD FROM` en application autonome), le badge `DEVICE`, et le type d’EPROM (`EPROM TYPE`). Dans la version plugin seulement, vous y trouvez aussi `HARDWARE LATENCY`. Les ports choisis sont mémorisés d’une session à l’autre — voir [section 21](#21-application-autonome-vs-plugin).
+Regroupe la taille de fenêtre (`UI SCALE`), l’apparence (`SKIN`), et les options d’aide à l’écran : `INFO MESSAGE` (messages d’information en bas de fenêtre) et `CONTEXTUAL HELP` (texte d’aide au survol des éléments).
 
-L’onglet **`AUDIO`** n’apparaît qu’en **application autonome**. Il permet de choisir l’interface et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (`AUDIO FROM`), la fréquence d’échantillonnage et la taille de buffer. Selon votre machine, ASIO (Windows) ou JACK (Linux) peuvent apparaître dans la liste des pilotes. Ces réglages sont mémorisés au prochain lancement — voir [Dans l’application autonome](#dans-lapplication-autonome).
+## Onglet MIDI & DEVICE
 
-**`PATCH`** regroupe l’affichage des noms, l’avertissement de patch non sauvé, et le modèle `INIT` du patch. **`MASTER`** regroupe les utilitaires Master et le modèle `INIT` du Master — détail ci-dessous.
+Choisissez ici les ports `SYNTH FROM` / `SYNTH TO` et, en application autonome, le clavier maître (`KEYBOARD FROM`). Leur mémorisation d’une session à l’autre est décrite à la [section 21](#21-application-autonome-vs-plugin).
 
-**`PATCH MUTATOR`** propose l’avertissement avant suppression dans l’historique (`DELETE WARNING`) et le compactage de cet historique (`MUTATION HISTORY`, bouton `DEFRAG`). **`SUPPORT`** donne accès aux journaux de diagnostic (`DIAGNOSTIC LOGGING`, `OPEN LOG FOLDER`).
+Le badge **`DEVICE`** (également présent en bas à droite de la fenêtre principale) montre ce que le Matrix-Control a **détecté** après interrogation MIDI du synthé — le modèle, et parfois un indice sur l’EPROM.
 
-## Type d’EPROM
+La liste **`EPROM TYPE`** indique au Matrix-Control quelle mémoire / firmware équipe votre synthé — EPROM d’usine (`FACTORY`) ou alternative (`GLIGLI`, `TAUNTEK`, `UNTERGEEK`…). Dès que le synthé répond à l’interrogation MIDI, le logiciel essaie de **déduire** ce type d'EPROM à partir de la version firmware renvoyée, et préremplit la liste en conséquence. Si vous ouvrez la liste, une étoile ` *` marque cette suggestion. Quand la version n’est pas reconnue, ou absente (comme souvent sur Matrix-6/6R), la valeur peut rester `UNKNOWN` : précisez alors le type vous-même.
 
-Dans `MIDI & DEVICE`, la liste **`EPROM TYPE`** indique quelle mémoire / firmware équipe votre Matrix — d’usine (`FACTORY`) ou alternative (`GLIGLI`, `TAUNTEK`, `UNTERGEEK`…). Quand le synthé est reconnu, le Matrix-Control propose la valeur adaptée. Si vous ouvrez la liste, une étoile ` *` marque cette suggestion : vous pouvez la confirmer ou en choisir une autre.
+Ce réglage a deux effets concrets. D’une part, il adapte le rythme des échanges SysEx : avec une EPROM alternative, l’édition est plus fluide qu’avec une EPROM d’usine. D’autre part, il conditionne ce qui est disponible dans la fenêtre principale : le curseur **`UNISON DETUNE`** (`MASTER EDIT` → `MISC`) n’est actif que si vous avez choisi `GLIGLI`, `TAUNTEK` ou `UNTERGEEK`. Avec `FACTORY` ou `UNKNOWN`, ce contrôle reste grisé.
 
-L’édition SysEx est **plus fluide** avec une EPROM alternative (par ex. TaunTek) qu’avec une EPROM d’usine : moins de ralentissements ou de blocages lors des échanges. Le Matrix-Control fonctionne aussi en `FACTORY` ; choisissez la valeur qui correspond à votre machine. Le remplacement d’EPROM est une opération technique (risque électrique) — consultez la documentation du fabricant de l’EPROM si vous envisagez une mise à jour matérielle.
+Le curseur **`HARDWARE LATENCY`** n’apparaît qu’en **version plugin**. Il ne change pas le son du synthé : il **indique au DAW** un délai en millisecondes (0 à 200 ms) pour compenser le trajet réel des échanges — messages MIDI vers le synthé, puis audio du synthé qui revient dans le DAW via votre interface — afin d’aligner cette piste audio avec le reste du projet. Ne le réglez ce curseur que si vous entendez un décalage entre le MIDI et le retour audio. En pratique : une piste instrument porte le plugin Matrix-Control ; une piste audio reçoit la sortie du synthé ; avec la compensation de latence du DAW activée, jouez ou enregistrez une note nette, puis ajustez `HARDWARE LATENCY` jusqu’à ce que l’audio tombe sur la grille MIDI. En application autonome, ce curseur est masqué : c’est normal.
 
-## Noms affichés
+## Onglet AUDIO
 
-Dans l’onglet **`PATCH`**, la liste **`MATRIX-1000 PATCHES`** choisit comment afficher le nom d’un patch chargé depuis la mémoire du synthé. Elle concerne le **Matrix-1000** ; sur Matrix-6/6R, ce réglage ne s’applique pas.
+Cet onglet n’apparaît qu’en **application autonome**. Il permet de choisir l’interface audio et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (`AUDIO FROM`), la fréquence d’échantillonnage et la taille de la mémoire tampon. Selon votre machine, CoreAudio (macOS), ASIO (Windows) ou JACK (Linux) peuvent apparaître dans la liste des pilotes. Ces réglages sont mémorisés au prochain lancement — voir [Dans l’application autonome](#dans-lapplication-autonome).
+
+Pour `AUDIO FROM`, adaptez le choix mono / stéréo au synthé branché :
+
+- **Matrix-1000** — la machine n’a qu’une sortie audio. Choisissez une **entrée mono** : si vous sélectionnez une paire stéréo alors qu’un seul câble arrive sur l’interface, le son n’est plus centré dans les enceintes ou le casque (un côté reste vide).
+- **Matrix-6 / Matrix-6R** — la machine propose les sorties **LEFT / MONO** et **RIGHT**. Si les **deux** sont reliées à l’interface audio, une **entrée stéréo** est recommandée : en mode **SPLIT**, avec le paramètre Master `STEREO` activé, le patch inférieur sort à gauche et le patch supérieur à droite. Une écoute en **mono** (câble sur LEFT / MONO seulement, ou une seule entrée dans `AUDIO FROM`) reste possible selon votre usage.
+
+## Onglet PATCH
+
+La liste **`MATRIX-1000 PATCHES`** choisit comment afficher le nom d’un patch chargé depuis la mémoire du synthé. Elle concerne le **Matrix-1000** uniquement ; sur un Matrix-6/6R, ce réglage ne s’applique pas.
 
 | Option | Effet |
 |--------|--------|
 | `DISPLAY MUSICAL NAMES` | (défaut) Privilégie un nom musical / d’usine quand il est disponible — utile sur les banques ROM 2–9 |
-| `DISPLAY HARDWARE NAMES` | Montre le nom tel qu’il est côté machine, ou un libellé du type `B0-P05` s’il n’y a pas de nom utilisable |
+| `DISPLAY HARDWARE NAMES` | Affiche dans `PATCH NAME` le nom renvoyé par le synthé — souvent un libellé d’emplacement du type `BNK0:05` quand la mémoire ne contient pas de vrai nom |
 
-La liste **`COMPUTER PATCHES`** concerne les fichiers sur le disque, lorsque le nom stocké dans le fichier et le nom du fichier ne correspondent pas :
+La liste **`COMPUTER PATCHES`** concerne les fichiers sur le disque, lorsque le nom stocké dans le fichier (8 premiers octets de données) et le nom du fichier .syx ne correspondent pas :
 
 | Option | Effet |
 |--------|--------|
@@ -967,31 +979,30 @@ La liste **`COMPUTER PATCHES`** concerne les fichiers sur le disque, lorsque le 
 
 Le lien entre nom de patch et nom de fichier est détaillé à la [section Nom des patches](#nom-des-patches).
 
-## Avertissement de patch non sauvé
-
-**`UNSAVED STATE`** contrôle la boîte `Unsaved patch` qui peut apparaître quand vous quittez le patch en cours alors que des modifications ne sont pas encore enregistrées — voir aussi [section 12](#patch-non-enregistré).
+**`UNSAVED STATE`** contrôle la boîte de dialogue `Unsaved patch` qui peut apparaître quand vous quittez le patch en cours alors que des modifications ne sont pas encore enregistrées — voir aussi [section 12](#patch-non-enregistré).
 
 | Option | Effet |
 |--------|--------|
-| `ALWAYS WARN` | (défaut) Affiche la boîte avant de basculer |
+| `ALWAYS WARN` | (défaut) Affiche la boîte de dialogue avant de basculer |
 | `NEVER WARN` | Bascule sans demander ; les modifications non enregistrées sont perdues |
 
-## Modèles INIT de Patch et Master
+La ligne **`INIT TEMPLATE`** propose `SAVE AS INIT` et `DELETE`. `SAVE AS INIT` enregistre le patch courant comme modèle système : un `INIT` dans `INTERNAL PATCHES` repart alors de ce modèle plutôt que des valeurs d’usine. Après un `INIT`, l’afficheur montre le libellé provisoire `* INIT *` — voir [Patch initialisé](#patch-initialisé). `DELETE` retire le modèle personnalisé (bouton actif seulement si un modèle existe). Ces fichiers vivent dans un dossier système géré par l’application : utilisez les boutons de `SETTINGS…` plutôt que d’éditer ces fichiers à la main.
 
-Chaque ligne **`INIT TEMPLATE`** — dans l’onglet **`PATCH`** pour le patch, dans l’onglet **`MASTER`** pour le Master — propose `SAVE AS INIT` et `DELETE`.
+## Onglet MASTER
 
-`SAVE AS INIT` enregistre le patch ou le Master courant comme modèle système. Ensuite, un `INIT` (dans `INTERNAL PATCHES`, ou via `UTILITY` → `INIT` pour le Master) repart de ce modèle plutôt que des valeurs d’usine intégrées. Après un `INIT` de patch, l’afficheur montre le libellé provisoire `* INIT *` — voir [Patch initialisé](#patch-initialisé).
+La ligne **`UTILITY`** propose `LOAD`, `SAVE AS` et `INIT` — chargement, glisser-déposer, enregistrement et Groupes sont décrits à la [section 16](#charger-un-master).
 
-`DELETE` retire le modèle personnalisé : le prochain `INIT` reprend alors les valeurs par défaut du Matrix-Control. Le bouton n’est actif que si un modèle a déjà été enregistré.
+La ligne **`INIT TEMPLATE`** propose `SAVE AS INIT` et `DELETE` pour le Master, sur le même principe que dans l’onglet `PATCH` : le modèle sert ensuite à `UTILITY` → `INIT`.
 
-Ces fichiers modèles vivent dans un dossier fixe géré par l’application. Utilisez les boutons de `SETTINGS…` plutôt que d’éditer à la main les fichiers dans le Finder ou l’Explorateur Windows.
+## Onglet PATCH MUTATOR
 
-## Utilitaires Master
+**`DELETE WARNING`** contrôle l’avertissement avant de supprimer une entrée de l’historique de mutations (`D`).
 
-Dans l’onglet **`MASTER`**, la ligne **`UTILITY`** propose `LOAD`, `SAVE AS` et `INIT` — le récit d’usage (chargement, glisser-déposer, enregistrement, Groupes) est à la [section 16](#charger-un-master).
+La ligne **`MUTATION HISTORY`** propose le bouton `DEFRAG`. Quand vous avez supprimé des variations, des « trous » restent dans la numérotation (`M00`, `M02`…), et l’historique peut se retrouver plein alors qu’il reste de la place utile. `DEFRAG` **compacte** la liste : les entrées encore présentes sont renumérotées à la suite, des emplacements se libèrent pour de nouveaux `MUTATE` / `RETRY`, et la sélection courante est conservée. Une confirmation `Defrag mutation history?` précède l’opération.
 
-> **Capture d’écran — À placer ici**  
-> *Légende :* Onglets `SETTINGS…` (`GETTING STARTED`, `USER INTERFACE`, `MIDI & DEVICE`, `AUDIO`, `PATCH`, `MASTER`…).
+## Onglet SUPPORT
+
+Donne accès aux journaux de diagnostic (`DIAGNOSTIC LOGGING`, `OPEN LOG FOLDER`).
 
 # 21. Application autonome vs Plugin
 
