@@ -82,7 +82,7 @@ sources:
 - `Tests/Unit/DeviceInquiryCaptureFilterTests.cpp` -- Pattern for filter unit tests.
 - `Tests/Unit/MasterPullOnConnectTests.cpp` -- Pattern for policy / sequence tests.
 - New `Tests/Unit/*Matrix6Master*Tests.cpp` (and/or inquiry-fallback sequence tests) -- Filter lengths + inquiry→fallback success/fail; Matrix-1000 success never arms fallback.
-- `_local/References/Oberheim/oberheim-matrix-6-6r-midi-sysex-implementation.md` -- From youngmonkey; Master `03H` / request `04H` type 3; packed 236; printed 477 vs parts 478 (editorial note); Alpes 479 cited.
+- Dropbox `Documents/References/Oberheim/oberheim-matrix-6-6r-midi-sysex-implementation.md` -- From youngmonkey; Master `03H` / request `04H` type 3; packed 236; printed 477 vs parts 478; Alpes + Matias (2026-11-27) 479; dual acceptance kept.
 - PR #36 `feat/m6r-master-discovery-fallback` -- Idea + structure only; rewrite (filter accepts 478 or 479; prefer 2 s timeout).
 
 ## Tasks & Acceptance
@@ -106,8 +106,9 @@ sources:
 
 ## Implementation Notes
 
-- 2026-10-28: Spec approved (continue in this session). Deferred project note: after hardware confirms Master dump length, update `_local/References/Oberheim/` Matrix-6/6R MD docs and align filter constants — tracked in `deferred-work.md`.
+- 2026-10-28: Spec approved (continue in this session). Deferred project note: after hardware confirms Master dump length, update Oberheim Matrix-6/6R MD docs (now under Dropbox `Documents/References/Oberheim/`) and align filter constants — tracked in `deferred-work.md`.
 - 2026-10-28: Implemented Inquiry-first Master fallback (lengths 478|479, `kDefaultTimeoutMs`, preserve EPROM, empty version, `kMatrix6` family). Filter + fallback policy unit-tested; no 6R hardware validation in this chat.
+- 2026-11-27: Matias (Matrix-6R) confirmed Master dump wire length **479**. Kept dual acceptance 478|479; dump file requested for lab archive only (not to challenge the count). Dropbox Oberheim implementation + guide de lecture notes updated.
 - 2026-10-28 review patches: invalidate Inquiry token when Master fallback starts; `onDeviceInquiryIdentityTimeout` test hook; MidiManager sequence tests; filter header/EOX rejects; version helper wired; packed-size-derived length constants.
 - 2026-10-28 code-review pass 2: Master-dump capture CAS-claims before callAsync (timeout race); `onMatrix6MasterFallbackTimeout` + MidiManager coverage for timeout failure, delay assert, M-1000 Inquiry smoke, port-pair force success, stale-timeout no-op.
 
@@ -116,9 +117,9 @@ sources:
 2. Confirm Universal Device Inquiry (`F0 7E 7F 06 01 F7`) stays silent (no identity reply).
 3. After Inquiry timeout (~2 s), plugin sends Master request (`F0 10 06 04 03 00 F7`); expect Master dump `F0 10 06 03…F7`.
 4. Footer: Matrix-6 detected, no firmware version string; editor unlocked.
-5. Optional: count Master dump byte length (478 vs 479) and note it for filter narrowing.
+5. Master dump byte length: Matias confirmed **479** (2026-11-27). Filter still accepts 478|479; optional lab ask = send the captured dump file for archive (not to re-count against his word).
 6. Regression: Matrix-1000 still detects via Inquiry only (no Master fallback on that path).
-7. Do not claim 6R hardware validated until this checklist is run on Matias’s unit.
+7. Discovery path validated on Matias’s 6R for length 479; keep dual acceptance until product decides otherwise.
 
 ## Spec Change Log
 
@@ -168,9 +169,10 @@ Rejected:
 - youngmonkey Appendix E (community transcription of Oberheim M-6 SysEx): `236` packed → `472` nybbles + `4` header + CS + EOX, but prints total **477** — the sum line is arithmetically wrong (`472+4+1+1=478`). This inconsistency is already in youngmonkey HTML; it was not introduced by the local markdown rebuild from PDF.
 - Corrected formula total = **478**. Opcode for Master dump remains **`03H`** (not `0BH`).
 - Alpes Machines Matrix Ctrlr docs state Matrix-6 Global size **479** (memory limit note vs M-1000 351).
-- PR #36 final constant **479** (after iteration); no counted byte length readable from the Pocket MIDI screenshot alone.
+- PR #36 final constant **479** (after iteration); early Pocket MIDI screenshot alone was not a reliable byte count.
 - Google AI “479” writeup is **not** usable: it invents opcode `0x0B`, a padding byte, and a 473-byte data block that contradict Oberheim/youngmonkey.
-- **Decision:** discovery filter accepts **478 or 479**. Matias counted capture may later narrow to one length.
+- **2026-11-27 hardware note:** Matias confirmed wire length **479** on his Matrix-6R (email + PR #5 / #36 notes).
+- **Decision (unchanged product policy):** discovery filter accepts **478 or 479**. Do not narrow to 479-only without an explicit later decision. Requested dump file is for lab archive / fixture work, not to second-guess the reported length.
 
 **EPROM / delay without version:** Skip `writeStoredTypeAfterInquirySuccess` on fallback; set delay with `SysExDelayProfile::fromSettings(eprom, kMatrix6Or6R)` (or equivalent from `deviceType`) so provisional Inquiry member bytes are not required as product truth.
 

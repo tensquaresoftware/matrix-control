@@ -13,6 +13,16 @@ Source complète : `CONVENTIONS.md` §5–§6.2, §9. Constitution BMad : `_bmad
 - Builds dans `Builds/` (`macOS/`, `Windows/`, `Linux/`) — **pas** `build/` à la racine
 - IDE / agent : **Cursor Pro+**
 
+## Docs / lab locaux (Dropbox, hors dépôt)
+
+L’ancien dossier `_local/` du dépôt a été retiré. Le matériel local partagé entre machines est dans Dropbox :
+
+- Racine : `/Users/Guillaume/Library/CloudStorage/Dropbox/Dev/Projects/JUCE/Matrix-Control`
+- Références Oberheim : `…/Documents/References/Oberheim/`
+  (ex. `oberheim-matrix-6-6r-midi-sysex-implementation.md`, guide de lecture)
+
+Quand une note protocolaire / lab doit être mise à jour (longueur SysEx, captures hardware, etc.), **éditer ces fichiers Dropbox**, pas un chemin `_local/` disparu.
+
 ## Git
 
 - Commits **uniquement sur demande explicite** de Guillaume — jamais de commit proactif
@@ -26,14 +36,14 @@ Source complète : `CONVENTIONS.md` §5–§6.2, §9. Constitution BMad : `_bmad
 - **Versionné** : `_bmad/` (config installer), `_bmad/custom/config.toml` (politique d’équipe), `_bmad-output/` (`project-context.md`, stories, `sprint-status.yaml`)
 - **Local / gitignored** : `.agents/` (cache skills Cursor, régénéré par l’installer BMad), `_bmad/custom/config.user.toml` (override perso)
 - **Pas de skills versionnés** dans le dépôt — après clone, relancer l’installer BMad (cible Cursor) pour recréer `.agents/`
-- Plans archivés : `Documentation/Development/Plans/<année>/<mois>/` (nom `YYYY-MM-DD-Titre-En-Anglais.md`)
+- Plans archivés : `Documentation/Devs/Plans/<année>/<mois>/` (nom `YYYY-MM-DD-Titre-En-Anglais.md`)
 
 ## Fichiers clés (lire avant d'implémenter)
 
 - `CONVENTIONS.md` — standards complets (autoritaire pour litiges de style) ; §3 = porte qualité chiffrée
 - `Scripts/quality/lint_touched.py` — analyseur sur fichiers C++ touchés sous `Source/`, `Tests/`, et **`Tools/SkinDesigner/`** (Skin Designer inclus dans la porte Clean Code ; critère de fin de tâche)
 - `.cursor/rules/clean-code.mdc` — guidance légère (pas always-on)
-- `Documentation/Development/software-development-quality-principles.md` — complete design principles reference
+- `Documentation/Devs/software-development-quality-principles.md` — complete design principles reference
 - `Source/Shared/Definitions/PluginDescriptors.h`
 - `Source/GUI/Factories/WidgetFactory.h`
 - `Source/GUI/Layout/ScaledLayout.h`

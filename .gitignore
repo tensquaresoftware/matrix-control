@@ -78,3 +78,7 @@ _local/
 *~
 *.bak
 *.swp
+
+# User manual — working DOCX from Pandoc (Template stays tracked; release PDF is separate)
+Documentation/Users/Manuals/Export/*.docx
+!Documentation/Users/Manuals/Export/Matrix-Control-User-Manual-Template.docx

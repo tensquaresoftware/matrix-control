@@ -37,7 +37,7 @@ SOMMAIRE
   (suite optionnelle pour un parcours complet)
   13. Gérer les patches et masters dans des fichiers informatiques
   14. Créer des variations de patch
-  15. Gérer les banques (Matrix-1000 uniquement)
+  15. Gérer les banques, transférer des patches (BANK UTILITY ; Matrix-6/6R : import/export)
   16. Réglages globaux du synthé (Matrix-1000 uniquement)
   17. Réglages du Matrix-Control
 
@@ -199,10 +199,10 @@ Au moins un synthétiseur Oberheim compatible avec le Matrix-Control :
 --------------------------------------------------------------------------------
 1.4. Logiciels
 --------------------------------------------------------------------------------
-[ ] Le fichier ZIP du Matrix-Control fourni pour la bêta (il n'y a pas
-    d'installateur : vous copierez les fichiers à la main — la section 4
-    explique comment). Le ZIP contient aussi une documentation et un
-    dossier de données de tests (Patches & Masters) — détail en section 4.1.
+[ ] Le fichier ZIP du Matrix-Control fourni pour la bêta (pas
+    d'installeur : copie manuelle — manuel utilisateur section 3 ;
+    checklist bêta en section 4). Le ZIP contient aussi une documentation
+    et un dossier Test-Data/ (Patches & Masters) — détail en section 4.1.
 [ ] Un éditeur de texte basique pour renseigner ce guide au fur et à mesure
 [ ] Soit un logiciel de MAO (DAW) pour tester le plugin VST3/AU
     (Ableton Live, Bitwig Studio, Logic Pro, Cubase, Reason, Reaper, etc.),
@@ -216,31 +216,27 @@ Ces points évitent de confondre des comportements voulus ou des messages
 habituels sous macOS / Windows, avec des bugs.
 
 --------------------------------------------------------------------------------
-2.1. Distribution en fichier ZIP
+2.1. Distribution en fichier ZIP et messages de sécurité
 --------------------------------------------------------------------------------
-Dans sa version bêta, le Matrix-Control est livré dans une archive ZIP,
-sans assistant d'installation. Vous extrayez le ZIP, puis vous copiez
-vous-même l'application et/ou les plugins aux endroits habituels de
-votre système (détail en section 4). Il n'y a donc pas encore d'assistant
-classique du type « Lancer > Suivant > Suivant > ... > Terminer » : ce n'est pas
-un oubli.
+Le Matrix-Control est mis gratuitement à disposition de la communauté et
+livré en archive ZIP, sans assistant d'installation : vous copiez les
+fichiers à la main. Il ne passe pas par la notarisation Apple ni la
+signature éditeur Windows (programmes payants qui permettraient un
+installeur officiel, une copie automatique aux bons emplacements et une
+certification des fichiers). macOS ou Windows peuvent donc afficher un
+avertissement de sécurité au premier lancement (développeur non
+identifié, fichier « endommagé », SmartScreen…) — c'est attendu.
+
+Le détail (chemins de copie, quarantaine macOS, SmartScreen, rescan DAW)
+figure dans le manuel utilisateur, section 3 :
+
+  Documentation/Users/Manuals/Matrix-Control-Manuel-Utilisateur.md
+
+La section 4 de ce guide ne reprend que la checklist de vérification pour
+la campagne bêta (y compris le dossier Test-Data/).
 
 --------------------------------------------------------------------------------
-2.2. Messages de sécurité de macOS ou Windows
---------------------------------------------------------------------------------
-Les fichiers exécutables de la bêta ne passent pas encore par la certification
-payante d'Apple (« notarisation ») ni par la signature éditeur Microsoft
-Windows.
-
-Résultat fréquent et NORMAL :
-- sous macOS : avertissement du type « développeur non identifié » ;
-- sous Windows : écran SmartScreen du type « Windows a protégé votre PC ».
-
-Ce n'est en général PAS un virus ni un bug du plugin. La section 4 explique
-comment continuer en confiance (par exemple clic droit → Ouvrir sous macOS).
-
---------------------------------------------------------------------------------
-2.3. Écoute audio dans l'application Standalone sous Windows (ASIO)
+2.2. Écoute audio dans l'application Standalone sous Windows (ASIO)
 --------------------------------------------------------------------------------
 En mode Standalone (application autonome, hors DAW), le Matrix-Control peut
 écouter le retour audio de votre synthé via l'interface audio connectée à votre
@@ -256,7 +252,7 @@ donc pas un bug : notez-le, et vérifiez surtout que l'écoute marche avec le
 pilote système. L'essentiel reste d'entendre le synthé et de pouvoir l'éditer.
 
 --------------------------------------------------------------------------------
-2.4. Protégez vos patches internes avant de démarrer les tests
+2.3. Protégez vos patches internes avant de démarrer les tests
 --------------------------------------------------------------------------------
 Certaines étapes écrivent dans la mémoire du synthé (STORE, variations du
 PATCH MUTATOR, transferts de banques). Si vous tenez à des patches déjà
@@ -343,19 +339,22 @@ arrêter et passer à la PARTIE C (bilan + envoi).
 4. INSTALLER LE MATRIX-CONTROL
 ================================================================================
 
-Dans sa version bêta, le Matrix-Control est fourni sans assistant
-d'installation. Vous devez donc extraire l'archive ZIP, copier les fichiers
-exécutables aux endroits indiqués, puis éventuellement demander à votre DAW de
-rescanner la liste des plugins.
+Suivez d'abord le manuel utilisateur, section 3 (« Installer le
+Matrix-Control ») : archive ZIP, copie manuelle, chemins macOS / Windows /
+Linux, quarantaine / SmartScreen, rescan DAW. Ne lancez pas encore pour
+éditer : câblage en section 4 du manuel, premier lancement en section 6.
 
-L'objectif ici est d'installer les fichiers et de vérifier que le logiciel peut
-s'ouvrir (messages de sécurité compris).
+  Documentation/Users/Manuals/Matrix-Control-Manuel-Utilisateur.md
 
-Si l'assistant GETTING STARTED du Matrix-Control s'ouvre déjà :
-choisissez CONFIGURE LATER, puis continuez l'installation.
+L'objectif ici est de vérifier que l'installation est faite et que le
+logiciel peut s'ouvrir, puis de repérer le dossier Test-Data/ fourni pour
+la campagne.
+
+Si l'assistant GETTING STARTED du Matrix-Control s'ouvre déjà pendant
+l'installation : choisissez CONFIGURE LATER, puis continuez.
 
 --------------------------------------------------------------------------------
-4.1. Contenu de l'archive ZIP
+4.1. Contenu de l'archive ZIP (contrôle bêta)
 --------------------------------------------------------------------------------
 Selon votre système, vous devriez trouver au moins :
 
@@ -364,259 +363,33 @@ Selon votre système, vous devriez trouver au moins :
 [ ] L'application autonome (Standalone)
 [ ] Le plugin VST3
 [ ] Sur macOS seulement : le plugin AU
-[ ] Un dossier Documentation/ (ce guide de tests ; Matrix-Control-Comment-
-    signaler-un-bug-FR.txt pour les bugs hors campagne ; éventuellement un
-    manuel)
+[ ] Un dossier Documentation/ (ce guide ; documents d'accompagnement ;
+    éventuellement le manuel utilisateur)
 [ ] Un dossier Test-Data/ avec des fichiers de test prêts à l'emploi :
       Test-Data/Patches/syx/     — patches .syx (+ invalid-*.syx)
       Test-Data/Patches/m1kp/    — patches .m1kp (+ invalid-*.m1kp)
       Test-Data/Masters/syx/     — Masters .syx (+ invalid-*.syx)
       Test-Data/Masters/m1km/    — Masters .m1km (+ invalid-*.m1km)
     Les fichiers dont le nom commence par « invalid- » sont volontairement
-    incorrects : ils servent aux tests de refus / message « N valid,
-    M invalid » (section 13). Ces dossiers servent surtout à partir de
-    la section 13.
+    incorrects : ils servent aux tests de refus (surtout à partir de la
+    section 13).
 
 Si quelque chose manque, notez le nom exact du fichier ZIP et ce qui est absent.
 
 --------------------------------------------------------------------------------
-4.2. Tester sous macOS
+4.2. Vérification après installation
 --------------------------------------------------------------------------------
-
-Cette section concerne macOS sur processeur Apple Silicon ou Intel.
-
-4.2.1. Copier les fichiers
---------------------------
-Où copier (le signe ~ désigne votre dossier personnel, ex. /Users/VotreNom) :
-
-  Plugin AU   →  ~/Library/Audio/Plug-Ins/Components/
-  Plugin VST3 →  ~/Library/Audio/Plug-Ins/VST3/
-  Application →  /Applications/
-                 (ou à côté du ZIP, si vous préférez)
-
-Dans le Finder, le dossier Library de votre compte est souvent masqué :
-menu Aller → Aller au dossier…, puis collez le chemin ci-dessus.
-
-[ ] Extraire le ZIP
-[ ] Copier Matrix-Control.component dans Components
-[ ] Copier Matrix-Control.vst3 dans VST3
-[ ] (Optionnel) Copier Matrix-Control.app dans Applications
-
-4.2.2. Lever le drapeau de quarantaine (Terminal)
--------------------------------------------------
-Après un téléchargement navigateur / GitHub, macOS peut afficher que l'app
-ou le plugin est « endommagé » / « damaged ». Il faut alors lever le
-« drapeau de quarantaine » une fois, avec le Terminal :
-
-1. Ouvrir « Terminal » :
-   - Raccourci : Commande (⌘) + barre d'espace → Spotlight → taper
-     Terminal → Entrée.
-   - Ou : Finder → Applications → Utilitaires → Terminal.
-2. Dans le Terminal, taper exactement ceci, puis un espace (ne validez
-   pas encore) :
-
-     xattr -cr
-
-3. Dans le Finder, glisser-déposer sur la fenêtre Terminal chacun des
-   fichiers copiés (Matrix-Control.app, Matrix-Control.vst3,
-   Matrix-Control.component). macOS écrit le chemin tout seul. Séparez
-   les fichiers par un espace. Omettez ce que vous n'avez pas installé.
-4. Quand la ligne ressemble à ceci (vos chemins peuvent différer) :
-
-     xattr -cr /Applications/Matrix-Control.app \
-               ~/Library/Audio/Plug-Ins/VST3/Matrix-Control.vst3 \
-               ~/Library/Audio/Plug-Ins/Components/Matrix-Control.component
-
-   appuyez sur Entrée. En général, le Terminal n'affiche rien de plus si
-   la commande a réussi — c'est normal.
-5. Quitter le Terminal : menu Terminal → Quitter Terminal, ou ⌘Q.
-   Vous n'en aurez plus besoin pour la suite de ce guide.
-
-Variante sans glisser-déposer : copier la commande d'exemple (⌘C), coller
-dans Terminal (⌘V), adapter les chemins, puis Entrée.
-
-[ ] La commande xattr a été exécutée sans message d'erreur
-
-4.2.3. Premier lancement et rescan dans le DAW
-----------------------------------------------
-[ ] Premier lancement : si macOS dit « développeur non identifié »,
-    clic droit → Ouvrir, ou autoriser dans Réglages Système.
-    C'est attendu pour cette bêta. Ce n'est pas un bug.
-[ ] Lancer le Standalone : la fenêtre s'ouvre
-    Si GETTING STARTED apparaît : CONFIGURE LATER
-[ ] Dans le DAW : ouvrez les préférences / réglages, section Plugins /
-    Audio Units / VST (le nom varie selon le logiciel). Lancez un rescan
-    ou une actualisation de la liste (bouton du type « Rescan », « Scan »,
-    « Actualiser » ou « Reset & Rescan »). Sans cette étape, le plugin
-    peut être bien copié sur le disque mais invisible dans la liste.
-[ ] Le Matrix-Control apparaît en AU et/ou VST3
-[ ] Charger le plugin sur une piste instrument / MIDI
-
-Ce qui est normal :
-- l'appli et les plugins démarrent ;
-- après xattr, plus de message « endommagé » / « damaged » en principe ;
-- un avertissement « développeur non identifié » peut encore apparaître :
-  clic droit → Ouvrir.
-
-Notes personnelles :
-
---------------------------------------------------------------------------------
-4.3. Tester sous Windows
---------------------------------------------------------------------------------
-
-Cette section concerne Windows 10 ou Windows 11.
-
-4.3.1. Copier les fichiers
---------------------------
-Où copier les fichiers :
-
-  Plugin VST3 →  C:\Program Files\Common Files\VST3\
-                 (emplacement souvent réservé aux administrateurs)
-  Standalone  →  Matrix-Control.exe (où vous voulez)
-
-[ ] Extraire le ZIP
-[ ] Copier Matrix-Control.vst3 vers le dossier VST3 indiqué plus haut
-    (C:\Program Files\Common Files\VST3\).
-
-    Si Windows refuse la copie (message du type « vous devez être
-    administrateur » ou « accès refusé »), ce n'est pas bloquant.
-    Choisissez l'une de ces alternatives :
-
-    A. Dossier VST3 de votre compte utilisateur — créez par exemple :
-
-         C:\Users\VotreNom\Documents\VST3\
-
-       (remplacez VotreNom par le nom de votre session Windows), puis
-       copiez Matrix-Control.vst3 dedans.
-
-    B. Un dossier « plugins » déjà utilisé par votre DAW — certains
-       logiciels (Ableton Live, Bitwig Studio, Cubase, Reason, Reaper,
-       etc.) ont leur propre dossier de plugins, ou permettent d'en
-       ajouter un dans leurs préférences.
-
-4.3.2. Premier lancement et SmartScreen
----------------------------------------
-[ ] Lancer Matrix-Control.exe (double-clic) : la fenêtre s'ouvre.
-    Si GETTING STARTED apparaît : choisissez CONFIGURE LATER
-[ ] Si Windows affiche SmartScreen (« Windows a protégé votre PC ») :
-
-    C'est attendu pour cette bêta : le fichier n'a pas encore la signature
-    payante d'un éditeur Windows. Ce n'est en général PAS un virus.
-
-    1. Sur l'écran bleu / sombre SmartScreen, cliquez
-       « Informations complémentaires » (lien souvent en bas à gauche,
-       facile à manquer).
-    2. Un bouton « Exécuter quand même » apparaît : cliquez dessus.
-    3. Si Windows demande une confirmation administrateur, acceptez.
-
-    Si vous ne voyez que « Ne pas exécuter » sans le lien supplémentaire,
-    agrandissez la fenêtre ou cherchez « Informations complémentaires »
-    avant d'abandonner.
-
-4.3.3. Rescan dans le DAW
--------------------------
-[ ] Ouvrez les préférences / options du DAW, section Plugins / VST /
-    VST3. Si vous avez choisi le dossier A ou B ci-dessus, ajoutez-le
-    s'il n'y est pas déjà. Lancez un rescan (bouton du type « Rescan »,
-    « Scan » ou « Actualiser »). Sans cette étape, le Matrix-Control
-    peut être bien copié sur le disque mais invisible dans la liste.
-[ ] Charger le Matrix-Control sur une piste instrument / MIDI
-
-Sous Windows, un port MIDI est souvent réservé à une seule application à
-la fois. Si le port refuse de s'ouvrir plus tard, voyez la section 7.3.
-
-Ce qui est normal :
-- Standalone et VST3 démarrent ;
-- le plugin apparaît après un rescan dans le DAW ;
-- SmartScreen peut réapparaître au premier lancement : même procédure.
-
-Notes personnelles :
-
---------------------------------------------------------------------------------
-4.4. Tester sous Linux
---------------------------------------------------------------------------------
-
-Cette section concerne Linux, en pratique Ubuntu 24 / 26 ou une distribution
-proche.
-
-4.4.1. Copier les fichiers
---------------------------
-Où copier les fichiers :
-
-  Plugin VST3 →  ~/.vst3/
-                 (dossier « .vst3 » dans votre dossier personnel ; le ~
-                 = dossier personnel ; le point au début signifie qu'il
-                 est souvent masqué dans le gestionnaire de fichiers)
-  Standalone  →  binaire nommé Matrix-Control (ou proche) fourni dans le ZIP
-                 — placez-le où vous voulez (Bureau, Applications, etc.)
-
-[ ] Extraire le ZIP (clic droit → Extraire ici, ou double-clic selon
-    votre gestionnaire d'archives)
-[ ] Créer le dossier du plugin s'il n'existe pas encore, puis y copier
-    Matrix-Control.vst3.
-
-    Méthode avec le gestionnaire de fichiers (Nautilus sous Ubuntu) :
-    1. Ouvrez votre dossier personnel (Maison / Home).
-    2. Affichez les fichiers cachés : Ctrl+H (ou menu Affichage →
-       Afficher les fichiers cachés).
-    3. Si le dossier « .vst3 » n'existe pas : clic droit → Nouveau dossier,
-       nommez-le exactement .vst3 (avec le point).
-    4. Copiez Matrix-Control.vst3 depuis le ZIP extrait vers ce dossier
-       .vst3.
-
-    Variante en ligne de commande (si vous préférez) : ouvrir le Terminal
-    (touche Super / Windows, taper Terminal, Entrée), puis :
-
-      mkdir -p ~/.vst3
-      cp /chemin/vers/Matrix-Control.vst3 ~/.vst3/
-
-    Remplacez /chemin/vers/… en glissant le fichier .vst3 depuis le
-    gestionnaire de fichiers vers le Terminal après avoir tapé « cp »
-    et un espace.
-
-4.4.2. Rendre le Standalone exécutable
---------------------------------------
-[ ] Si Linux refuse de lancer le Standalone (« Permission denied »,
-    icône grisée, ou rien ne se passe) :
-
-    1. Ouvrir le Terminal.
-    2. Taper exactement ceci, puis un espace (ne validez pas encore) :
-
-         chmod +x
-
-    3. Glisser-déposer le fichier Matrix-Control (Standalone) depuis le
-       gestionnaire de fichiers vers le Terminal : le chemin s'écrit
-       tout seul.
-    4. Appuyer sur Entrée. En général, rien ne s'affiche si la commande
-       a réussi — c'est normal.
-    5. Quitter le Terminal (fermer la fenêtre suffit).
-
-4.4.3. Premier lancement, rescan DAW et audio
----------------------------------------------
-[ ] Lancer le Standalone :
-    - double-clic sur le fichier dans le gestionnaire de fichiers, ou
-    - depuis le Terminal, pour voir d'éventuels messages d'erreur :
-
-         /chemin/vers/Matrix-Control
-
-      (glisser le fichier dans le Terminal après avoir préparé la ligne,
-      puis Entrée)
-    Si GETTING STARTED apparaît : CONFIGURE LATER
-[ ] Dans le DAW : ouvrez les préférences, section Plugins / VST3, lancez
-    un rescan / actualisation. Le Matrix-Control doit apparaître.
-    Chargez-le sur une piste instrument / MIDI.
-[ ] Ouvrir SETTINGS → AUDIO et noter ce qui est proposé (noms de
-    périphériques, pilotes système type ALSA / PulseAudio / PipeWire,
-    éventuellement JACK). Pas besoin de tout comprendre : l'idée est de
-    savoir quel chemin audio Linux vous propose, pour le noter dans la
-    fiche de session (section 3) si un problème audio apparaît plus tard.
-
-Ce qui est normal :
-- le Standalone et le VST3 démarrent ;
-- aucun message bloquant du type « bibliothèque manquante »
-  (shared library / .so introuvable) ;
-- si un tel message apparaît quand même, copiez-le mot pour mot dans
-  les notes — c'est utile pour le développeur.
+[ ] Les fichiers ont été copiés selon le manuel (section 3)
+[ ] Sous macOS : quarantaine levée si besoin (xattr) ; l'app ou le plugin
+    s'ouvre
+[ ] Sous Windows : SmartScreen contourné si besoin ; Standalone et/ou VST3
+    démarrent
+[ ] Sous Linux : chmod +x sur le Standalone si besoin ; Standalone et/ou
+    VST3 démarrent
+[ ] Dans le DAW : rescan effectué ; le Matrix-Control apparaît (AU et/ou
+    VST3 selon la plateforme)
+[ ] Si GETTING STARTED s'est ouvert : CONFIGURE LATER a été choisi pour
+    poursuivre les tests d'installation
 
 Notes personnelles :
 
@@ -705,11 +478,13 @@ l'aveugle ».
 --------------------------------------------------------------------------------
 7.1. Choisir ou confirmer les ports MIDI
 --------------------------------------------------------------------------------
-[ ] Réglez ou vérifiez SYNTH FROM et SYNTH TO (bandeau FROM SYNTH /
-    TO SYNTH, ou SETTINGS → MIDI & DEVICE)
-[ ] Quand du MIDI circule, les LEDs à côté des listes clignotent
-[ ] En bas à droite, le badge DEVICE affiche Matrix-1000, Matrix-6, etc.
-    (un Matrix-6R peut apparaître comme Matrix-6 : notez-le si c'est le cas)
+[ ] Réglez ou vérifiez SYNTH FROM et SYNTH TO (SETTINGS → MIDI & DEVICE,
+    ou l’assistant GETTING STARTED — pas de listes de ports dans le HEADER)
+[ ] Quand du MIDI circule, les LEDs FROM SYNTH / TO SYNTH / FROM KEYBOARD
+    du HEADER clignotent
+[ ] En bas à droite, le badge DEVICE affiche Matrix-1000, ou Matrix-6/6R
+    (Matrix-6 et Matrix-6R : le badge affiche Matrix-6/6R, sans numéro de
+    version — notez ce que vous voyez)
 [ ] Si NOT CONNECTED : suivez le message en bas de fenêtre
     (câbles — section 5 —, ports, éteindre/rallumer le synthé)
 
@@ -743,11 +518,11 @@ renvoyée. Notez ce qui s'affiche — surtout si cela diffère de ce que vous
 pensiez avoir. Si la liste indique UNKNOWN, notez-le aussi.
 
 Sur un Matrix-6/6R : en pratique, cette interrogation de version n'est en
-général pas disponible. Le logiciel peut quand même reconnaître la famille
-Matrix-6 via un autre échange MIDI, sans obtenir le type d'EPROM.
-Choisissez alors EPROM TYPE vous-même si besoin, ou laissez UNKNOWN si
-vous n'êtes pas sûr — et notez ce que vous voyez.
-(Rappel : un Matrix-6R peut s'afficher comme Matrix-6 — voir section 7.1.)
+général pas disponible. Le logiciel peut quand même reconnaître la machine
+et afficher Matrix-6/6R sur le badge DEVICE, sans obtenir le type d'EPROM
+ni un numéro de version. Choisissez alors EPROM TYPE vous-même si besoin,
+ou laissez UNKNOWN si vous n'êtes pas sûr — et notez ce que vous voyez.
+(Rappel : badge DEVICE = Matrix-6/6R pour ces deux modèles — section 7.1.)
 
 Version testée du Matrix-Control :
 (logo MATRIX-CONTROL → ABOUT…, ou message / page du téléchargement)
@@ -787,7 +562,7 @@ Le Matrix-Control peut s'utiliser de deux façons :
 8.3. Écoute audio sous Windows (Standalone)
 --------------------------------------------------------------------------------
 
-Contexte ASIO / WASAPI : voir section 2.3. Ici, on vérifie seulement
+Contexte ASIO / WASAPI : voir section 2.2. Ici, on vérifie seulement
 l'écoute pendant les tests.
 
 [ ] Avec le pilote système (souvent WASAPI) : l'entrée est audible et la
@@ -1634,7 +1409,8 @@ Certains comportements surprennent. Confirmez ce que vous voyez.
 [ ] Sur un Matrix-6/6R : MASTER EDIT et BANK UTILITY sont grisés (voulu)
 [ ] Avertissements macOS / Windows au lancement : souvent normaux
     (section 2)
-[ ] Un Matrix-6R peut s'afficher comme « Matrix-6 » (section 7.1)
+[ ] Sur Matrix-6 / Matrix-6R : le badge DEVICE affiche Matrix-6/6R, sans
+    numéro de version (section 7.1)
 [ ] ASIO peut manquer : contexte en section 2.3, test d'écoute en 8.3
 
 Notes personnelles :
@@ -1683,7 +1459,7 @@ ne peut pas tirer parti de votre session.
    L'email avec le .txt joint reste la voie la plus simple.
 
 Pour un bug ou une question hors campagne de tests bêta, utilisez plutôt
-le document Matrix-Control-Comment-signaler-un-bug-FR.txt (fourni dans
+le document Matrix-Control-Comment-signaler-un-bug.txt (fourni dans
 Documentation/ du ZIP de la bêta).
 
 Inutile d'envoyer mots de passe, licences, ou une copie entière du disque.

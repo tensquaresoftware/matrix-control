@@ -8,7 +8,8 @@ namespace Core
 {
 // True for an Oberheim Matrix-6/6R Master Parameter dump used as discovery proof.
 // Accepts wire length 478 or 479 only — rejects Matrix-1000 Master (351) and the
-// youngmonkey printed total 477 alone. Discovery does not decode the payload.
+// youngmonkey printed total 477 alone. Matias confirmed 479 on Matrix-6R hardware
+// (2026-11-27); 478 stays accepted. Discovery does not decode the payload.
 inline bool isMatrix6MasterParameterDump(const juce::MemoryBlock& sysex) noexcept
 {
     const auto size = sysex.getSize();
