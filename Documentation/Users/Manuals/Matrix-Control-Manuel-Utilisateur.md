@@ -322,7 +322,7 @@ Si vous possédez plusieurs machines — par exemple un **Matrix-1000** et un **
 
 ## Synthé non détecté
 
-Si aucun appareil n’est reconnu, un message d'erreur s'affiche en bas à gauche de la fenêtre et indique :
+Si aucun synthé n’est reconnu, un message d'erreur s'affiche en bas à gauche de la fenêtre et indique :
 
 > *No synth detected - check MIDI cables, Settings > MIDI & DEVICE, and power-cycle your Matrix.*
 
@@ -473,7 +473,7 @@ Le panneau est structuré en trois grandes colonnes d’édition :
 - **À gauche :** messages utilisateur et une aide contextuelle (cette dernière apparaît au survol d’un élément de l’interface)
 - **À droite :** badge `DEVICE` — en cas de succès, le **modèle** du synthé (par ex. « Matrix-1000 ») et, quand le logiciel l’obtient, une indication sur la version de l’**EPROM** ; sur Matrix-6 et Matrix-6R, le badge affiche `Matrix-6/6R` sans numéro de version ([section 1](#principe-de-base-du-matrix-control)) ; sinon un état de connexion (`NOT CONNECTED`, parfois `UNKNOWN`)
 
-Si un appareil de la famille Oberheim « Matrix » est bien branché mais **n’est pas un modèle pris en charge**, l’édition reste verrouillée et un message en bas de fenêtre l’explique. Changez alors les ports dans `SETTINGS…` → `MIDI & DEVICE`, ou branchez un Matrix-1000 / Matrix-6 / Matrix-6R.
+Si une machine de la famille Oberheim « Matrix » est bien branchée mais **n’est pas un modèle pris en charge**, l’édition reste verrouillée et un message en bas de fenêtre l’explique. Changez alors les ports dans `SETTINGS…` → `MIDI & DEVICE`, ou branchez un Matrix-1000 / Matrix-6 / Matrix-6R.
 
 # 8. Autoriser l’écriture dans le synthé
 
@@ -560,7 +560,7 @@ Sur Matrix-1000, le numéro de **banque** est affiché ici pour information. Pou
 
 ## Initialiser le patch courant
 
-`INIT` réinitialise le patch à ses valeurs par défaut (ou au modèle `INIT` que vous avez enregistré dans `SETTINGS…` — [section 20](#modèles-init)).
+`INIT` réinitialise le patch à ses valeurs par défaut (ou au modèle `INIT` que vous avez enregistré dans `SETTINGS…` — [section 20](#patch)).
 
 Après un `INIT`, l’afficheur `PATCH NAME` montre le libellé provisoire `* INIT *`. Remplacez-le par un vrai nom (double-clic dans `PATCH NAME`) avant d’enregistrer : ni `STORE` ni `SAVE` / `SAVE AS` n’acceptent de se lancer tant que ce libellé est encore affiché — `SAVE AS` ne suffit pas à lui seul pour renommer. Le détail est à la [section Nom des patches](#nom-des-patches).
 
@@ -642,7 +642,7 @@ Quand vous changez de patch, de banque, de fichier, ou de source (`INTERNAL PATC
 - `Discard` — abandonne les changements
 - `Store`, `Save` ou `Save As` — enregistrent selon le contexte (mémoire du synthé ou fichier sur l’ordinateur)
 
-Ce comportement se règle dans `SETTINGS…` (`UNSAVED STATE` — [section 20](#avertissement-de-patch-non-sauvé)). Ensuite seulement, l’éditeur bascule sur le nouvel emplacement et charge le patch correspondant — il ne l’écrit pas automatiquement juste après cette lecture.
+Ce comportement se règle dans `SETTINGS…` (`UNSAVED STATE` — [section 20](#patch)). Ensuite seulement, l’éditeur bascule sur le nouvel emplacement et charge le patch correspondant — il ne l’écrit pas automatiquement juste après cette lecture.
 
 # 13. Éditer un patch
 
@@ -854,7 +854,7 @@ Après certaines manipulations Master (Groupes ou autres), le Matrix-1000 peut s
 
 # 17. Annuler / rétablir un réglage
 
-Les boutons `UNDO` / `REDO` du bandeau `EDIT`, et les raccourcis clavier associés, permettent de revenir sur un **réglage** — dans `PATCH EDIT`, `MATRIX MODULATION` ou `MASTER EDIT`. Ce n’est pas un historique général de tout ce que fait le Matrix-Control : un chargement de patch, un `STORE` ou un import de banque ne s’annulent pas ainsi.
+Dans le `HEADER`, les boutons `UNDO` / `REDO` du groupe `EDIT`, et les raccourcis clavier associés, permettent de revenir sur un **réglage** — dans `PATCH EDIT`, `MATRIX MODULATION` ou `MASTER EDIT`. Ce n’est pas un historique général de tout ce que fait le Matrix-Control : un chargement de patch, un `STORE` ou un import de banque ne s’annulent pas ainsi.
 
 | Action | Raccourci clavier macOS | Raccourci clavier Windows / Linux |
 |--------|-------|-----------------|
@@ -873,9 +873,9 @@ En revanche, si vous chargez un autre patch, importez une banque, collez un patc
 
 # 18. Couper les notes MIDI coincées
 
-Le bouton `PANIC` se trouve dans le bandeau `MIDI` (en haut de la fenêtre). Il coupe les notes qui restent accrochées et remet les contrôleurs MIDI dans un état neutre (Note Off des notes tenues, *All Notes Off*, *Reset Controllers*).
+Le bouton `PANIC` situé dans le groupe `MIDI` du `HEADER` coupe les notes MIDI qui peuvent parfois restent coincées avec les Matrix-1000/6/6R ; il réinitialise également les contrôleurs MIDI dans un état neutre (Note Off des notes tenues, *All Notes Off*, *Reset Controllers*).
 
-Utilisez-le si une note reste coincée, ou si le bas de fenêtre signale une saturation MIDI et invite à cliquer `PANIC` — le bouton peut alors passer en rouge pour attirer l’œil. Après un gros échange SysEx, si le synthé semble figé, `PANIC` peut aussi aider ; sinon éteignez puis rallumez la machine — voir aussi le [guide de dépannage](#22-guide-de-dépannage) et [Si le synthé ne répond plus](#si-le-synthé-ne-répond-plus).
+Utilisez-le si une note reste bloquée, ou si le bas de fenêtre signale une saturation MIDI et invite à cliquer `PANIC` — le bouton peut alors passer en rouge pour attirer votre attention. Après un gros échange SysEx, si le synthé semble figé, `PANIC` peut aussi aider ; sinon éteignez puis rallumez la machine — voir aussi le [guide de dépannage](#22-guide-de-dépannage) et [Si le synthé ne répond plus](#si-le-synthé-ne-répond-plus).
 
 Le bouton reste grisé tant qu’aucun port `SYNTH TO` n’est choisi : sans sortie MIDI vers le synthé, la commande n’aurait nulle part où partir.
 
