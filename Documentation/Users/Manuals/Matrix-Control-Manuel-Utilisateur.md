@@ -5,7 +5,7 @@ Projet: Matrix-Control
 Titre: Matrix-Control — Manuel utilisateur
 Version: 1.0
 Version-Produit: 1.0.0-alpha.9
-Révision: 30/11/2026 (relecture orthographe / cohérence UI)
+Révision: 30/11/2026 (relecture orthographe / cohérence UI / préférences)
 ---
 
 # Matrix-Control — Manuel utilisateur
@@ -400,9 +400,11 @@ L’écran d’accueil de l’assistant propose un bouton `CONTINUE` pour démar
 | Étape | À l’écran | Ce que vous faites |
 |-------|-----------|--------------------|
 | 1 | `USER INTERFACE` | Choisir une taille de fenêtre (`UI SCALE`) et une apparence graphique (`SKIN`) |
-| 2 | `SYNTH COMMUNICATION` | Sélectionter les ports MIDI pour une communication bidirectionnelle avec le synthé (`SYNTH FROM` / `SYNTH TO`) |
+| 2 | `SYNTH COMMUNICATION` | Sélectionner les ports MIDI pour une communication bidirectionnelle avec le synthé (`SYNTH FROM` / `SYNTH TO`), puis indiquer le type d’EPROM installée dans la machine (`EPROM TYPE`) |
 | 3 | `MIDI KEYBOARD` | Sélectionner un clavier maître MIDI (facultatif, détail ci-dessous) |
 | 4 | `AUDIO` | Écoute du synthé (application autonome seulement — détail ci-dessous) |
+
+Le type d’EPROM conditionne la fluidité des échanges SysEx et, sur Matrix-1000, l’accès à certains contrôles Master. Vous pourrez le revoir à tout moment dans `SETTINGS…` → `MIDI & DEVICE` — détail à la [section 20](#onglet-midi--device).
 
 Après l’étape d’introduction, naviguez avec `PREVIOUS` et `NEXT`, puis `FINISH` à la dernière étape. Vous pouvez avancer même si le synthé n’est pas encore reconnu : vérifiez le câblage de la [section 4](#4-connecter-le-synthé-établir-la-communication-midi) si besoin, et réglez les ports ici ou dans `SETTINGS…`.
 
@@ -413,7 +415,7 @@ Après l’étape d’introduction, naviguez avec `PREVIOUS` et `NEXT`, puis `FI
 
 ## Monitoring audio
 
-- **Application autonome :** l’étape `AUDIO` demande de choisir une interface (`DRIVER TYPE` / périphérique) et les canaux d’écoute `AUDIO FROM` pour récupérer le son provenant du synthé. Vous pourrez revoir ces réglages — et le `INPUT GAIN` du bandeau — dans la fenêtre `SETTINGS…` → `AUDIO` ([section 20](#20-préférences-du-logiciel)).
+- **Application autonome :** l’étape `AUDIO` demande de choisir une interface (`DRIVER TYPE` / périphérique) et les canaux d’écoute `AUDIO FROM` pour récupérer le son provenant du synthé. Vous pourrez revoir ces réglages — et le `INPUT GAIN` du bandeau — dans la fenêtre `SETTINGS…` → `AUDIO` ([section 20](#onglet-audio)). Le bouton `PLAY TEST TONE` de cet onglet envoie un court signal de test dans vos enceintes ou votre casque : il sert à vérifier rapidement que la chaîne d’écoute de l’application autonome fonctionne, indépendamment du synthé.
 
   Vous pouvez **également** écouter le synthé en monitoring direct sur votre interface audio, lorsqu’elle dispose de cette fonction (souvent appelée « Direct Monitoring »). Le son arrive alors à latence nulle, sans passer par le Matrix-Control. Dans ce cas, laissez `AUDIO FROM` sur `NO INPUT`, sinon vous entendrez le même signal deux fois — une fois en direct sans latence, une fois via le logiciel avec une latence non nulle.
 
@@ -935,7 +937,11 @@ La ligne `SETUP WIZARD` contrôle l’assistant de premier lancement (`SHOW WHEN
 
 ## Onglet USER INTERFACE
 
-Regroupe la taille de fenêtre (`UI SCALE`), l’apparence (`SKIN`), et les options d’aide à l’écran : `INFO MESSAGE` (messages d’information en bas de fenêtre) et `CONTEXTUAL HELP` (texte d’aide au survol des éléments).
+Cet onglet regroupe la taille de fenêtre (`UI SCALE`), l’apparence (`SKIN`), et deux options qui pilotent l’aide affichée en bas de fenêtre.
+
+**`INFO MESSAGE`** concerne les messages d’information du `FOOTER` (par exemple une confirmation après un `STORE` ou un export). Avec `KEEP`, le dernier message reste affiché jusqu’à ce qu’un nouveau le remplace. Avec `AUTO CLEAR`, le message disparaît tout seul après un court délai.
+
+**`CONTEXTUAL HELP`** concerne le texte d’aide qui apparaît au survol d’un élément de l’interface. `SHOW` active cette aide ; `HIDE` la masque si vous préférez un bas de fenêtre plus calme.
 
 ## Onglet MIDI & DEVICE
 
@@ -943,15 +949,19 @@ Choisissez ici les ports `SYNTH FROM` / `SYNTH TO` et, en application autonome, 
 
 Le badge **`DEVICE`** (également présent en bas à droite de la fenêtre principale) montre ce que le Matrix-Control a **détecté** après interrogation MIDI du synthé — le modèle, et parfois un indice sur l’EPROM.
 
-La liste **`EPROM TYPE`** indique au Matrix-Control quelle mémoire / firmware équipe votre synthé — EPROM d’usine (`FACTORY`) ou alternative (`GLIGLI`, `TAUNTEK`, `UNTERGEEK`…). Dès que le synthé répond à l’interrogation MIDI, le logiciel essaie de **déduire** ce type d’EPROM à partir de la version firmware renvoyée, et préremplit la liste en conséquence. Si vous ouvrez la liste, une étoile ` *` marque cette suggestion. Quand la version n’est pas reconnue, ou absente (comme souvent sur Matrix-6/6R), la valeur peut rester `UNKNOWN` : précisez alors le type vous-même.
+La liste **`EPROM TYPE`** indique au Matrix-Control quelle mémoire / firmware équipe votre synthé — EPROM d’usine (`FACTORY`) ou alternative (`GLIGLI`, `TAUNTEK`, `UNTERGEEK`…). Dès que le synthé répond à l’interrogation MIDI, le logiciel essaie de **déduire** ce type d’EPROM à partir de la version firmware renvoyée, et préremplit la liste en conséquence. Si vous ouvrez la liste, une étoile ` *` marque cette suggestion. Quand la version n’est pas reconnue, ou absente (comme souvent sur Matrix-6/6R), la valeur peut rester `UNKNOWN` : précisez alors le type vous-même. Si vous avez choisi `SPECIFY LATER` dans une boîte `DEVICE SETUP`, ou si le type n’est pas encore tranché, revenez ici pour le fixer.
 
 Ce réglage a deux effets concrets. D’une part, il adapte le rythme des échanges SysEx : avec une EPROM alternative, l’édition est plus fluide qu’avec une EPROM d’usine. D’autre part, il conditionne ce qui est disponible dans la fenêtre principale : le curseur **`UNISON DETUNE`** (`MASTER EDIT` → `MISC`) n’est actif que si vous avez choisi `GLIGLI`, `TAUNTEK` ou `UNTERGEEK`. Avec `FACTORY` ou `UNKNOWN`, ce contrôle reste grisé.
+
+La liste **`PRESENCE CHECK`** règle la fréquence à laquelle le Matrix-Control revérifie que le synthé répond encore. `ONCE ON CONNECT` interroge la machine une fois à la connexion, puis s’arrête. Les autres options (`EVERY 5 SECONDS`, `EVERY 15 SECONDS`, `EVERY 30 SECONDS`) relancent cette vérification à intervalle régulier. Sur un **Matrix-6** ou **Matrix-6R**, chaque contrôle peut provoquer le renvoi d’un Master complet : si l’édition devient moins fluide, passez à `ONCE ON CONNECT`.
 
 Le curseur **`HARDWARE LATENCY`** n’apparaît qu’en **version plugin**. Il ne change pas le son du synthé : il **indique au DAW** un délai en millisecondes (0 à 200 ms) pour compenser le trajet réel des échanges — messages MIDI vers le synthé, puis audio du synthé qui revient dans le DAW via votre interface — afin d’aligner cette piste audio avec le reste du projet. Ne réglez ce curseur que si vous entendez un décalage entre le MIDI et le retour audio. En pratique : une piste instrument porte le plugin Matrix-Control ; une piste audio reçoit la sortie du synthé ; avec la compensation de latence du DAW activée, jouez ou enregistrez une note nette, puis ajustez `HARDWARE LATENCY` jusqu’à ce que l’audio tombe sur la grille MIDI. En application autonome, ce curseur est masqué : c’est normal.
 
 ## Onglet AUDIO
 
 Cet onglet n’apparaît qu’en **application autonome**. Il permet de choisir l’interface audio et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (`AUDIO FROM`), la fréquence d’échantillonnage et la taille de la mémoire tampon. Selon votre machine, CoreAudio (macOS), ASIO (Windows) ou JACK (Linux) peuvent apparaître dans la liste des pilotes. Ces réglages sont mémorisés au prochain lancement — voir [Dans l’application autonome](#dans-lapplication-autonome).
+
+Le bouton **`PLAY TEST TONE`** envoie un court signal de test dans la sortie audio choisie. Utilisez-le pour vérifier que l’application autonome joue bien vers vos enceintes ou votre casque, avant de chercher un problème côté synthé ou câblage MIDI.
 
 Pour `AUDIO FROM`, adaptez le choix mono / stéréo au synthé branché :
 
@@ -994,7 +1004,7 @@ La ligne **`INIT TEMPLATE`** propose `SAVE AS INIT` et `DELETE` pour le Master, 
 
 ## Onglet PATCH MUTATOR
 
-**`DELETE WARNING`** contrôle l’avertissement avant de supprimer une entrée de l’historique de mutations (`D`).
+**`DELETE WARNING`** contrôle l’avertissement avant de supprimer une entrée de l’historique de mutations avec le bouton `D`. `ALWAYS WARN` affiche la confirmation à chaque suppression ; `NEVER WARN` la désactive. Dans la boîte de confirmation elle-même, la case `Don't ask again` bascule également ce réglage vers `NEVER WARN`.
 
 La ligne **`MUTATION HISTORY`** propose le bouton `DEFRAG`. Quand vous avez supprimé des variations, des « trous » restent dans la numérotation (`M00`, `M02`…), et l’historique peut se retrouver plein alors qu’il reste de la place utile. `DEFRAG` **compacte** la liste : les entrées encore présentes sont renumérotées à la suite, des emplacements se libèrent pour de nouveaux `MUTATE` / `RETRY`, et la sélection courante est conservée. Une confirmation `Defrag mutation history?` précède l’opération.
 
@@ -1069,7 +1079,7 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
 | Windows : SmartScreen (« Windows a protégé votre PC ») | Cliquez **Informations complémentaires**, puis **Exécuter quand même**. Voir [section 3](#installer-sous-windows). |
 | Pas de notes MIDI dans la version plugin | Armez la piste Matrix-Control et routez le clavier maître vers cette dernière ([exemples](#exemple-dans-ableton-live)). `KEYBOARD FROM` reste sur `HOST`. |
 | Assistant `GETTING STARTED` ne s’ouvre plus | Dans `SETTINGS…` → `GETTING STARTED` → `SETUP WIZARD`, choisissez `SHOW WHEN INCOMPLETE` ou cliquez `RUN SETUP AGAIN`. |
-| Pas de son en application autonome | Vérifiez `SETTINGS…` → `AUDIO` : type de pilote (`DRIVER TYPE`), interface, entrée, et canaux d’écoute `AUDIO FROM`. Contrôlez également le câblage vers l’interface audio. |
+| Pas de son en application autonome | Vérifiez `SETTINGS…` → `AUDIO` : type de pilote (`DRIVER TYPE`), interface, entrée, et canaux d’écoute `AUDIO FROM`. Utilisez `PLAY TEST TONE` pour tester la chaîne d’écoute de l’application. Contrôlez également le câblage vers l’interface audio. |
 | Interface VST3 floue dans Ableton Live (Windows) | Désactivez l’option **Auto-Scale Plugin Window** (clic droit sur la barre du device **en bas**, dans la vue Device), puis rechargez le device. Le réglage `UI SCALE` du Matrix-Control est indépendant de ce réglage Ableton Live. Sur la même machine, l’application autonome reste nette. |
 | Deux instances entrent en conflit (détection / édition instable ou incohérente) | Ne partagez pas les mêmes ports MIDI : attribuez une paire `SYNTH FROM` / `SYNTH TO` distincte à chaque instance (et à chaque machine si vous en avez plusieurs). Voir [section 4](#4-connecter-le-synthé-établir-la-communication-midi). |
 | Audio en retard dans le DAW | En version plugin, ajustez `HARDWARE LATENCY` dans `SETTINGS…` → `MIDI & DEVICE`. Vérifiez également la taille de buffer du DAW et de l’interface audio. |
@@ -1113,7 +1123,9 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
 | **Patch** | Ensemble des réglages qui définissent un timbre mémorisé (vocabulaire Oberheim). |
 | **`PATCH NAME`** | Afficheur du nom de patch (8 caractères). Renommable par double-clic lorsque le contexte l’autorise (voir [section 13](#nom-des-patches)). |
 | **Plugin** / **version plugin** | Le Matrix-Control ouvert *dans* un DAW (par opposition à l’application autonome). |
+| **`PLAY TEST TONE`** | Bouton de `SETTINGS…` → `AUDIO` (application autonome) : envoie un court signal de test pour vérifier la chaîne d’écoute. Voir [section 20](#onglet-audio). |
 | **Portamento** | Glissando de hauteur entre deux notes. |
+| **`PRESENCE CHECK`** | Dans `SETTINGS…` → `MIDI & DEVICE` : fréquence de revérification de la présence du synthé. Sur Matrix-6/6R, `ONCE ON CONNECT` évite des échanges Master trop fréquents. Voir [section 20](#onglet-midi--device). |
 | **Presse-papiers** | Mémoire temporaire Copy / Paste *interne* au Matrix-Control (modules ou patches). |
 | **Ramp** | Montée progressive utilisable comme source de modulation. |
 | **RAM** | Mémoire en lecture/écriture (*Random Access Memory*) dans laquelle on peut stocker ses propres données puis les relire. |
