@@ -830,6 +830,8 @@ La section est organisée en trois modules : `MIDI`, `VIBRATO` et `MISC`. Chacun
 
 Curseurs et menus se manipulent comme dans `PATCH EDIT` — flèches, Shift + flèches, double-clic, ⌘ / Ctrl + clic : voir [section 13](#ajuster-un-curseur).
 
+L’édition du Master est toutefois un peu particulière : **chaque** modification de curseur ou de menu déroulant renvoie le **Master complet** au synthé, et non un seul paramètre. C’est une limitation imposée par le Matrix-1000.
+
 ## Rappel concernant la protections mémoire
 
 Les interrupteurs `MEMORY PROTECT` et `BANK LOCK` se trouvent dans `MISC`. Leur effet sur `STORE` et le changement de banque — y compris le cas Matrix-6/6R (interrupteur à l’arrière) et l’équivalent façade du Matrix-1000 — est décrit en [section 8](#8-autoriser-lécriture-dans-le-synthé).
@@ -840,11 +842,11 @@ Deux façons de **charger** un fichier Master (`.syx` ou `.m1km`) : depuis `SETT
 
 ### Via la fenêtre SETTINGS…
 
-Dans l’onglet **`MASTER`** de `SETTINGS…`, la ligne **`UTILITY`** propose le bouton `LOAD` : il ouvre un fichier Master et l’applique à la machine. Le détail des onglets figure à la [section 20](#utilitaires-master).
+Dans l’onglet **`MASTER`** de `SETTINGS…`, la ligne **`UTILITY`** propose le bouton `LOAD` : il ouvre un fichier Master et l’applique à la machine. Le rappel des utilitaires figure à la [section 20](#master).
 
 ### Par glisser-déposer
 
-Vous pouvez aussi **glisser-déposer** un fichier Master (`.syx` ou `.m1km`) sur la fenêtre : le Matrix-Control le reconnaît comme Master et propose de le **charger** — même résultat qu’avec `LOAD`, pas un enregistrement. Pour un `.m1km` qui contient aussi des données Groupes / cascade, la même boîte de choix s’applique qu’avec `LOAD` (voir [Groupes](#groupes-matrix-1000)).
+Vous pouvez aussi **glisser-déposer** un fichier Master (`.syx` ou `.m1km`) sur la fenêtre : le Matrix-Control le reconnaît comme Master et propose de le **charger** — même résultat qu’avec `LOAD`, pas un enregistrement. Pendant le survol, l’afficheur `PATCH NAME` confirme le dépôt : le titre du module devient `LOAD MASTER`, la première ligne montre `MASTER`, et `DROP TO LOAD` clignote en dessous. Pour un fichier invalide, l’afficheur montre `********` avec `BAD FILE` : le dépôt est refusé, et un message en bas de fenêtre l’explique. Pour un `.m1km` qui contient aussi des données Groupes / cascade, la même boîte de choix s’applique qu’avec `LOAD` (voir [Groupes](#groupes-matrix-1000)).
 
 ## Enregistrer ou réinitialiser un Master
 
@@ -866,9 +868,6 @@ Lorsque vous chargez un `.m1km` (via `SETTINGS…` → `LOAD`, ou par glisser-d�
 ## Si le synthé ne répond plus
 
 Après certaines manipulations Master (Groupes ou autres), le Matrix-1000 peut sembler « figé » face à l’éditeur. Commencez par sauvegarder le Master si besoin (`SAVE AS` dans `SETTINGS…`), puis utilisez `INIT` Master — depuis `SETTINGS…`, ou avec le bouton `I` sur les modules concernés. Attention : vous perdrez les réglages Master non sauvés. Si le contrôle ne revient pas, éteignez le synthé, maintenez **ENTER** enfoncé à la mise sous tension (procédure Oberheim ; quelques secondes), puis rouvrez les ports MIDI.
-
-> **Capture d’écran — À placer ici**  
-> *Légende :* Section `MASTER EDIT` (modules `MIDI`, `VIBRATO`, `MISC`) sur Matrix-1000.
 
 # 17. Annuler / rétablir un réglage
 
