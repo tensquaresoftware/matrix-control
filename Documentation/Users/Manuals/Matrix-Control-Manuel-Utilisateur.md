@@ -900,14 +900,14 @@ Le bouton reste grisé tant qu’aucun port `SYNTH TO` n’est choisi : sans sor
 
 ## Menu du logo MATRIX-CONTROL
 
-Un clic sur le logo `MATRIX-CONTROL` (en haut à gauche) ouvre :
+Un clic sur le logo `MATRIX-CONTROL` (en haut à gauche de la fenêtre principale) ouvre :
 
 | Entrée | Contenu |
 |--------|---------|
-| `UI SCALE` | Taille de l’interface (50 % à 200 %) |
-| `SKIN` | Familles `BLACK`, `CREAM` et `TONES` |
+| `UI SCALE` | Taille de l’interface (50 %, 75 %, 100 %, 125 %, 150 %, 175 %, 200 %) |
+| `SKIN` | Familles `BLACK` (sombres), `CREAM` (clairs) et `TONES` (teintés) |
 | `SETTINGS…` | Préférences — détail à la [section 20](#20-préférences-du-logiciel) |
-| `ABOUT…` | Version, crédits, liens |
+| `ABOUT…` | Version du logiciel, crédits, liens |
 
 Sur le logo, un double-clic ramène `UI SCALE` à 100 %. Un Shift + clic ouvre `SETTINGS…`. La touche **Échap** ferme `SETTINGS…`, `ABOUT…` et certains dialogues (dont `GETTING STARTED`).
 
@@ -922,8 +922,7 @@ Sur le logo, un double-clic ramène `UI SCALE` à 100 %. Un Shift + clic ouvre `
 
 Les raccourcis 1–6 suivent l’ordre de la liste `SKIN` (menu du logo et `SETTINGS…` → `USER INTERFACE`). La famille `TONES` (quinze variantes) se choisit dans le sous-menu, ou via les cycles de flèches.
 
-> **Capture d’écran — À placer ici**  
-> *Légende :* Menu du logo `MATRIX-CONTROL` (`UI SCALE`, `SKIN`, six variantes de base + `TONES`).
+![Fenêtre principale du Matrix-Control avec le Skin `Kigee` (famille `TONES`).](Screenshots/19-skin-kigee.png){width=100%}
 
 # 20. Préférences du logiciel
 
