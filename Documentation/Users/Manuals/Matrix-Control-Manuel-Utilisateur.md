@@ -132,7 +132,6 @@ Révision: 29/11/2026
     - [Dans l’application autonome](#dans-lapplication-autonome)
     - [Dans le plugin](#dans-le-plugin)
   - [Ce qui n’est pas restauré](#ce-qui-nest-pas-restauré)
-  - [Renvoi — lancer en DAW et plugin](#renvoi-lancer-en-daw-et-plugin)
 - [22. Guide de dépannage](#22-guide-de-dépannage)
 - [Lexique](#lexique)
 
@@ -1006,21 +1005,21 @@ Donne accès aux journaux de diagnostic (`DIAGNOSTIC LOGGING`, `OPEN LOG FOLDER`
 
 # 21. Application autonome vs Plugin
 
-Le Matrix-Control s’utilise de deux façons : en **application autonome**, ou en **plugin** dans un DAW. L’édition du synthé reste la même ; ce qui change, c’est surtout d’où viennent les notes MIDI et CC, comment on écoute le retour audio, et quels réglages apparaissent à l’écran.
+Le Matrix-Control s’utilise de deux façons : en **application autonome**, ou en **plugin** dans un DAW. L’édition du synthé reste la même ; ce qui change, c’est surtout d’où viennent les notes MIDI et CC, comment on écoute le retour audio du synthé, et quels réglages apparaissent à l’écran. Pour charger le plugin, jouer depuis le DAW et écouter le retour audio (exemple Ableton Live), voir [section 5](#daw-et-plugin).
 
 ## Différences à l’usage
 
 | Fonction | Application autonome | Version plugin dans le DAW |
 |----------|----------------------|--------------------|
-| Assistant `GETTING STARTED` | Inclut l’étape Audio | Pas d’étape Audio ; notes via le DAW |
+| Assistant `GETTING STARTED` | Inclut l’étape Audio | Pas d’étape Audio |
 | `KEYBOARD FROM` | Choix d’un port MIDI (ou `SKIP`) | Fixé à `HOST` ([exemples](#jouer-et-éditer-le-synthé-depuis-un-daw)) |
 | Notes jouées | Port `KEYBOARD FROM` | DAW / clavier vers la piste armée |
-| Édition MIDI ↔ synthé | Toujours via `SYNTH FROM` / `SYNTH TO` | Idem — indépendante de l’armement de la piste |
-| Écoute du synthé | `SETTINGS…` → `AUDIO` + monitoring dans l’app | Piste audio séparée (ex. Monitor : In sous Live) |
+| Édition MIDI ↔ synthé | Toujours via `SYNTH FROM` / `SYNTH TO` | Idem mais indépendante de l’armement de la piste MIDI du DAW |
+| Écoute du synthé | `SETTINGS…` → `AUDIO` + monitoring dans l’app | Piste audio séparée (ex. Option Monitor : In sous Ableton Live) |
 | `INPUT GAIN` / monitoring bandeau | Visibles | Masqués |
 | `HARDWARE LATENCY` | Masqué | Visible (`SETTINGS…` → `MIDI & DEVICE`) |
 
-Le Matrix-Control mémorise surtout **comment** vous travaillez (ports, préférences, apparence) — pas le patch affiché à l’écran. **Où** cela est stocké dépend de la version. Les ports et le type d’EPROM se choisissent dans `SETTINGS…` → `MIDI & DEVICE` — voir [section 20](#20-préférences-du-logiciel).
+Le Matrix-Control mémorise surtout **comment** vous travaillez — ports MIDI, préférences, apparence — et non le patch affiché à l’écran. En application autonome, ces réglages reviennent au prochain lancement ; en plugin, ils sont enregistrés **dans le projet du DAW**.
 
 ## Mémorisation des réglages
 
@@ -1028,11 +1027,11 @@ Le Matrix-Control mémorise surtout **comment** vous travaillez (ports, préfér
 
 Au prochain démarrage, le Matrix-Control retrouve les ports MIDI (même logique de réouverture et d’identification `DEVICE`), l’apparence et la taille de fenêtre, et les autres préférences de `SETTINGS…`.
 
-Il mémorise aussi les **réglages audio** : interface, canaux d’écoute (`AUDIO FROM`), fréquence d’échantillonnage, taille de buffer et `INPUT GAIN`. Si l’interface mémorisée est absente (éteinte ou débranchée), aucune entrée / sortie n’est ouverte à sa place ; dès que vous la resélectionnez dans `SETTINGS…` → `AUDIO`, les réglages associés sont rétablis.
+Il mémorise également les **réglages audio** : type de pilote, interface audio, canaux d’écoute (`AUDIO FROM`), fréquence d’échantillonnage, taille de mémoire tampon et `INPUT GAIN`. Si l’interface mémorisée est absente (éteinte ou débranchée), aucune entrée / sortie n’est ouverte à sa place ; dès que vous la resélectionnez dans `SETTINGS…` → `AUDIO`, les réglages associés sont rétablis.
 
 ### Dans le plugin
 
-Quand vous enregistrez le projet de votre DAW (Ableton Live, Logic Pro, Bitwig, Cubase, Reaper…), le Matrix-Control y joint ses réglages de session. À la réouverture de ce projet, vous retrouvez notamment :
+Quand vous enregistrez le projet de votre DAW (Ableton Live, Logic Pro, Bitwig Studio, Cubase, Reaper…), le Matrix-Control y joint ses réglages de session. À la réouverture de ce projet, vous retrouvez notamment :
 
 - les ports `SYNTH FROM` / `SYNTH TO` — le Matrix-Control tente de les rouvrir, puis demande au synthé de s’identifier (`DEVICE` en bas à droite)
 - l’apparence (Skin, échelle d’interface) et la taille de fenêtre
@@ -1047,11 +1046,9 @@ L’audio de session, lui, reste du ressort du DAW : pas d’onglet `AUDIO` ni d
 
 Ni le projet DAW ni le prochain lancement de l’application autonome ne restaurent le **patch tel que vous l’aviez sous les yeux**. Dès que les ports MIDI sont de nouveau ouverts, l’éditeur se **resynchronise avec le patch courant du synthé**. L’historique du `PATCH MUTATOR` et l’état Compare repartent aussi à zéro à la fermeture.
 
+Ce choix est volontaire. Entre deux sessions, l’état de la machine peut avoir changé — par exemple si vous avez joué ou édité le synthé sans le Matrix-Control, changé de patch en façade, ou simplement rallumé la machine sur un autre emplacement. Reprendre automatiquement l’ancien écran de l’éditeur risquerait d’afficher un patch qui n’est plus celui du synthé. La resynchronisation évite cet écart.
+
 Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `SAVE` / `SAVE AS` (fichier sur l’ordinateur) — voir les [sections 10](#10-gérer-les-patches-dans-le-synthé) et [11](#11-gérer-les-patches-dans-lordinateur).
-
-## Renvoi — lancer en DAW et plugin
-
-Pour charger le plugin, jouer depuis le DAW et écouter le retour audio du synthé (exemple Ableton Live), voir [section 5](#daw-et-plugin).
 
 # 22. Guide de dépannage
 
