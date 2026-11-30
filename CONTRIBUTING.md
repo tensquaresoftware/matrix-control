@@ -113,7 +113,7 @@ Matrix-Control is primarily maintained by a **solo developer on macOS**. The def
 
 1. **Local gate (before every commit):** configure and build with the macOS Debug preset, run `Matrix-Control_Tests` (see [Reproduce CI locally](#reproduce-ci-locally) below).
 2. **Push directly to `main`** — no PR required for routine story work.
-3. **CI runs asynchronously** on `main` (full 3-OS matrix, ~12 min). Results are **informational** — they do not block pushes or merges.
+3. **CI runs asynchronously** on `main` (full 3-OS matrix for code changes, ~12 min; docs-only skips compile). Results are **informational** — they do not block pushes or merges.
 4. **Fix cross-platform breaks** when CI reports them (batch fixes are fine between stories or before a release).
 5. **Release gate (unchanged):** tag and publish only from a commit where CI is green on all three OS legs.
 
@@ -125,11 +125,15 @@ Use a PR when it helps — external contributions, large refactors, or CMake/too
 
 | Trigger | Jobs | Typical duration |
 |---------|------|------------------|
-| **Draft PR** — `opened`, `synchronize`, `reopened` while draft | `release-script-tests` + macOS Debug build/tests | ~5 min |
-| **Ready for review** — non-draft PR, `ready_for_review`, or label **`ci-full`** | `release-script-tests` + full 3-OS matrix | ~12 min |
-| **Push to `main`** | Always full 3-OS matrix | ~12 min |
+| **Docs-only** — every changed path is documentation / non-build (see below), and no **`ci-full`** label on the PR | `release-script-tests` + `quality-gate` + `ci-success` (no compile) | ~1–2 min |
+| **Draft PR** — code changes while draft (no `ci-full`) | `release-script-tests` + macOS Debug build/tests | ~5 min |
+| **Ready for review** — non-draft PR with code, `ready_for_review`, or label **`ci-full`** | `release-script-tests` + full 3-OS matrix | ~12 min |
+| **Push to `main`** — code changes | Full 3-OS matrix | ~12 min |
+| **Push to `main`** — docs-only | Same as docs-only row (no compile) | ~1–2 min |
 
-Open PRs as **draft** during active review to use the fast tier. Mark **ready for review** or add the **`ci-full`** label when you want the full cross-platform matrix on a PR.
+**Docs-only paths** (allowlist; one non-matching file leaves this tier): `Documentation/**`, root `README*` / `CHANGELOG*` / `LICENSE*` (case-sensitive), `CONVENTIONS.md`, `CONTRIBUTING.md`, `_bmad/**`, `_bmad-output/**`, `.cursor/**`. Source of truth: `Scripts/ci/resolve_ci_tier.py`. An empty or unreadable path list never uses docs (fail-closed). Paths under `Source/`, `Tests/`, `Tools/`, `Scripts/`, `CMake*`, `.github/workflows/**`, etc. always use fast/full. Label **`ci-full`** is PR-only (ignored on push to `main`).
+
+Open PRs as **draft** during active code work to use the fast tier. Mark **ready for review** or add the **`ci-full`** label when you want the full cross-platform matrix. Add **`ci-full`** on a docs PR only if you intentionally want a compile.
 
 The aggregate job **`ci-success`** (and the three matrix leg names) are informational. They are **not** required status checks on `main`.
 
@@ -313,7 +317,7 @@ When in doubt, look at existing `Source/Core` code and `CONVENTIONS.md`.
 
 CI runs two early jobs on every push to `main` and on every PR: **quality-gate**
 (`lint_touched.py`, ~seconds) and **release-script-tests** (pytest on
-`Scripts/release/tests/` + `Scripts/quality/tests/`, ~1 s).
+`Scripts/release/tests/` + `Scripts/quality/tests/` + `Scripts/ci/tests/`, ~1 s).
 To catch **both** failures **before** `git push`, install the opt-in pre-push hook once:
 
 ```bash

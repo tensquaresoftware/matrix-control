@@ -34,7 +34,10 @@ def test_shared_runner_runs_script_tests_after_lint():
 def test_script_tests_runner_mirrors_ci_pytest_command():
     text = RUN_SCRIPT_TESTS.read_text(encoding="utf-8")
     assert RUN_SCRIPT_TESTS.is_file()
-    assert "python3 -m pytest Scripts/release/tests/ Scripts/quality/tests/ -q" in text
+    assert (
+        "python3 -m pytest Scripts/release/tests/ Scripts/quality/tests/ Scripts/ci/tests/ -q"
+        in text
+    )
     assert "import pytest" in text
     assert "Scripts/release/requirements-test.txt" in text
 
