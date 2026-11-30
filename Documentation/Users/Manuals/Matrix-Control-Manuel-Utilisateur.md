@@ -97,6 +97,7 @@ Révision: 29/11/2026
   - [Initialiser / copier / coller](#initialiser-copier-coller)
   - [Réordonner les bus](#réordonner-les-bus)
 - [15. Créer des variations de patch](#15-créer-des-variations-de-patch)
+  - [Commutateurs de modules](#commutateurs-de-modules)
   - [Réglages du Patch Mutator](#réglages-du-patch-mutator)
   - [Actions du Patch Mutator](#actions-du-patch-mutator)
   - [Mode Compare et verrouillage de l’édition](#mode-compare-et-verrouillage-de-lédition)
@@ -749,7 +750,27 @@ Pour **réordonner** les bus, faites glisser verticalement le numéro `#` : le b
 
 Le `PATCH MUTATOR` crée des variations aléatoires contrôlées du patch courant — utile pour explorer des timbres sans tout régler à la main. L’idée s’inspire du module **Mutator** du plugin Native Instruments Absynth : partir d’un son, le faire muter, réessayer, comparer, recommencer.
 
-`MUTATE` envoie la variation au synthé. Dès le premier `MUTATE`, l’historique de session (menu déroulant `HISTORY`) conserve **d’abord** le patch de départ sous le libellé `INITIAL` : vous pouvez le rappeler à tout moment pendant la session, avant même les variations `M00`, `M00-R01`, etc.
+`MUTATE` envoie la variation au synthé. Dès le premier `MUTATE`, l’historique de session (menu déroulant `HISTORY`) conserve **d’abord** le patch de départ sous le libellé `INITIAL` : vous pouvez le rappeler à tout moment pendant la session, aux côtés des variations `M00`, `M01`, etc. et des réessais `M00-R01`, `M00-R02`, etc. présents également dans l'historique de session.
+
+## Commutateurs de modules
+
+Les commutateurs du `PATCH MUTATOR` choisissent **quels modules** entrent dans la mutation. Seuls les modules activés sont touchés ; les autres restent inchangés.
+
+| Commutateur | Module inclus |
+|-------------|---------------|
+| `D1` | `DCO 1` |
+| `D2` | `DCO 2` |
+| `F/A` | `VCF/VCA` |
+| `F/T` | `FM/TRACK` |
+| `R/P` | `RAMP/PORTAMENTO` |
+| `E1` | `ENV 1` |
+| `E2` | `ENV 2` |
+| `E3` | `ENV 3` |
+| `L1` | `LFO 1` |
+| `L2` | `LFO 2` |
+| `MM` | `MATRIX MODULATION` |
+
+Au moins **un** commutateur doit être activé pour lancer une variation, sinon le bouton `MUTATE` est grisé.
 
 ## Réglages du Patch Mutator
 
@@ -757,11 +778,11 @@ Le `PATCH MUTATOR` crée des variations aléatoires contrôlées du patch couran
 |----------|------|
 | `AMOUNT` | Intensité de la variation (1–100 %) |
 | `RANDOM` | Degré d’aléatoire (1–100 %) |
-| `MODE` | Style de mutation (`KINDRED`, `DRIFT`, `WARP`, `WILD`) — du plus proche au plus audacieux |
+| `MODE` | Style de mutation (`KINDRED`, `DRIFT`, `WARP`, `WILD`) — du plus subtile au plus audacieux |
 | `PITCH` | Traitement des hauteurs (`KEEP`, `CONSONANT`, `DISSONANT`, `FREE`) ; sous `CONSONANT` / `DISSONANT`, une fenêtre d’octaves peut s’ajouter |
-| Commutateurs `D1` `D2` `F/A`… `MM` | Modules inclus dans la mutation |
+| Commutateurs `D1` … `MM` | Modules inclus dans la mutation — voir [Commutateurs de modules](#commutateurs-de-modules) |
 
-Au moins **un** commutateur de module doit être activé, sinon la mutation ne part pas. Dans `HISTORY`, le patch de départ apparaît en `INITIAL` ; chaque variation porte ensuite un libellé du type `M00` ou `M00-R01` (`M` = `MUTATE`, `R` = `RETRY`).
+Dans `HISTORY`, le patch de départ apparaît en `INITIAL` ; chaque variation porte ensuite un libellé du type `M00` ou `M00-R01` (`M` = `MUTATE`, `R` = `RETRY`).
 
 ## Actions du Patch Mutator
 
@@ -772,7 +793,7 @@ Au moins **un** commutateur de module doit être activé, sinon la mutation ne p
 | `HISTORY` + `<` / `>` | Parcourt l’historique de la session |
 | `C` (Compare) | Alterne entre la variation et le patch de départ |
 | `D` | Supprime l’entrée courante de l’historique |
-| `F` | Vide tout l’historique de la session |
+| `F` | Vide l'intégralité de l’historique de la session |
 | `E` | Exporte la session en fichiers `.syx` |
 
 ## Mode Compare et verrouillage de l’édition
@@ -798,9 +819,6 @@ Vous les rouvrez ensuite un par un via `COMPUTER PATCHES` → `OPEN` (ou par gli
 Si un dossier de session du même nom existe déjà, la boîte `Export folder exists` propose `OVERWRITE` (écraser), `KEEP BOTH` (créer un dossier voisin du type `…-2`, `…-3`, …) ou `CANCEL`.
 
 Une autre boîte peut aussi apparaître quand l’historique est plein, ou quand vous changez de patch sans avoir exporté.
-
-> **Capture d’écran — À placer ici**  
-> *Légende :* Module `PATCH MUTATOR` avec `AMOUNT`, `RANDOM`, commutateurs de modules et boutons `MUTATE` / `RETRY` / `HISTORY`.
 
 # 16. Gérer les paramètres Master du synthé
 
