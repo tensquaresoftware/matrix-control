@@ -5,7 +5,7 @@ Projet: Matrix-Control
 Titre: Matrix-Control — Manuel utilisateur
 Version: 1.0
 Version-Produit: 1.0.0-alpha.9
-Révision: 30/11/2026 (relecture orthographe / cohérence UI / préférences)
+Révision: 01/12/2026
 ---
 
 # Matrix-Control — Manuel utilisateur
