@@ -154,7 +154,7 @@ document a dated, motivated exception (`NOLINT` or comment) rather than obscure 
 `pip install -r Scripts/release/requirements-test.txt`).
 It runs the same `lint_touched.py` logic as CI **plus** the
 `release-script-tests` pytest mirror (`Scripts/release/tests/` +
-`Scripts/quality/tests/`, ~1 s) before `git push`; bypass with
+`Scripts/quality/tests/` + `Scripts/ci/tests/`, ~1 s) before `git push`; bypass with
 `SKIP_QUALITY_GATE=1 git push` or `git push --no-verify`. See `CONTRIBUTING.md`.
 
 ### 3.3 Warning signs - Indicators of bad design

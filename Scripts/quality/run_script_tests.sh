@@ -40,5 +40,5 @@ if ! python3 -c "import yaml" 2>/dev/null; then
   exit 2
 fi
 
-echo "Running release + quality script tests (CI release-script-tests mirror)…"
-python3 -m pytest Scripts/release/tests/ Scripts/quality/tests/ -q
+echo "Running release + quality + ci script tests (CI release-script-tests mirror)…"
+python3 -m pytest Scripts/release/tests/ Scripts/quality/tests/ Scripts/ci/tests/ -q

@@ -77,6 +77,7 @@ def test_build_and_test_workflow_structure():
         "quality-gate",
         "resolve-ci-tier",
     ]
+    assert build_job.get("if") == "needs.resolve-ci-tier.outputs.tier != 'docs'"
     assert "fromJSON(needs.resolve-ci-tier.outputs.matrix)" in str(
         build_job["strategy"]["matrix"]
     )
@@ -92,6 +93,8 @@ def test_build_and_test_workflow_structure():
     ]
     assert "needs.quality-gate.result == 'success'" in ci_success["if"]
     assert "needs.build-and-test.result == 'success'" in ci_success["if"]
+    assert "needs.build-and-test.result == 'skipped'" in ci_success["if"]
+    assert "needs.resolve-ci-tier.outputs.tier == 'docs'" in ci_success["if"]
 
     assert "macos-debug-arm64" in workflow_text
     assert "windows-debug" in workflow_text
@@ -119,8 +122,24 @@ def test_release_workflow_tag_only_and_unsigned():
 def test_resolve_tier_logic_documented_in_workflow():
     workflow_text = BUILD_AND_TEST_WORKFLOW.read_text(encoding="utf-8")
     assert "ci-full" in workflow_text
-    assert 'tier="fast"' in workflow_text or "tier=fast" in workflow_text
     assert "ready_for_review" in workflow_text
     assert "gh pr view" in workflow_text
     assert "GH_TOKEN" in workflow_text
     assert 'any(. == "ci-full")' in workflow_text
+    assert "Scripts/ci/resolve_ci_tier.py" in workflow_text
+    assert "Docs-only tier" in workflow_text or "docs-only" in workflow_text.lower()
+    assert "git diff --name-only" in workflow_text
+    assert "--paths-file" in workflow_text
+    assert "BEFORE_SHA" in workflow_text
+    assert "BASE_REF" in workflow_text
+    assert "Resolved CI tier:" in workflow_text
+
+
+def test_resolve_ci_tier_script_exists():
+    script = PROJECT_ROOT / "Scripts" / "ci" / "resolve_ci_tier.py"
+    assert script.is_file()
+    text = script.read_text(encoding="utf-8")
+    assert "Documentation/" in text
+    assert "CONTRIBUTING.md" in text
+    assert 'return "docs"' in text
+    assert "fail-closed" in text or "fail closed" in text.lower()

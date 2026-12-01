@@ -1,5 +1,10 @@
 # Multi-platform build + Core unit tests (Story 11.1).
 # Story 11.3: draft PR fast tier (macOS only) + ci-success merge gate.
+# Docs-only tier: path allowlist → skip build-and-test (no 3-OS / no macOS compile).
+#   Allowlist SSOT: Scripts/ci/resolve_ci_tier.py (Documentation/**, README*, CHANGELOG*,
+#   LICENSE*, CONVENTIONS.md, CONTRIBUTING.md, _bmad/**, _bmad-output/**, .cursor/**).
+#   Empty/unknown path list fails closed to fast/full (never docs).
+#   Override: label ci-full always forces full. Mixed doc+code → fast/full as before.
 # Quality gate: lint_touched.py on PR/push diff (anti-drift; no full-tree Boy Scout).
 # release-script-tests: shared Scripts/quality/run_script_tests.sh (also used by local pre-push).
 #
@@ -80,6 +85,11 @@ jobs:
       matrix: ${{ steps.resolve.outputs.matrix }}
       tier: ${{ steps.resolve.outputs.tier }}
     steps:
+      - name: Checkout Matrix-Control
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
       - id: resolve
         env:
           GH_TOKEN: ${{ github.token }}
@@ -87,6 +97,8 @@ jobs:
           ACTION: ${{ github.event.action }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
         shell: bash
         run: |
           set -euo pipefail
@@ -95,28 +107,54 @@ jobs:
           windows='{"os":"windows-latest","preset":"windows-debug","build_config":"--config Debug","test_binary":"Builds/Windows/Matrix-Control_Tests_artefacts/Debug/Matrix-Control_Tests.exe"}'
           linux='{"os":"ubuntu-latest","preset":"linux-debug","build_config":"","test_binary":"Builds/Linux/Debug/Matrix-Control_Tests_artefacts/Debug/Matrix-Control_Tests"}'
 
-          tier="full"
+          paths_file="$(mktemp)"
+          is_draft="false"
+          has_ci_full="false"
+
           if [ "$EVENT_NAME" = "pull_request" ]; then
             pr_json="$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json isDraft,labels)"
             is_draft="$(echo "$pr_json" | jq -r '.isDraft')"
             has_ci_full="$(echo "$pr_json" | jq -r '[.labels[].name] | any(. == "ci-full")')"
 
-            if [ "$is_draft" = "true" ] && [ "$ACTION" != "ready_for_review" ] && [ "$has_ci_full" != "true" ]; then
-              tier="fast"
+            git fetch origin "$BASE_REF" --depth=1
+            git rev-parse --verify "origin/${BASE_REF}" >/dev/null
+            git diff --name-only "origin/${BASE_REF}...HEAD" > "$paths_file"
+          else
+            if [ -n "${BEFORE_SHA:-}" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] \
+              && git rev-parse --verify "$BEFORE_SHA" >/dev/null 2>&1; then
+              git diff --name-only "$BEFORE_SHA" HEAD > "$paths_file"
+            else
+              git diff --name-only HEAD~1 HEAD > "$paths_file"
             fi
           fi
 
-          if [ "$tier" = "fast" ]; then
-            matrix="{\"include\":[${macos}]}"
-          else
+          echo "Changed paths ($(wc -l < "$paths_file" | tr -d ' ')):"
+          cat "$paths_file"
+
+          python3 Scripts/ci/resolve_ci_tier.py \
+            --paths-file "$paths_file" \
+            --event "$EVENT_NAME" \
+            --draft "$is_draft" \
+            --action "${ACTION:-}" \
+            --ci-full "$has_ci_full" \
+            --github-output "$GITHUB_OUTPUT"
+
+          tier="$(grep '^tier=' "$GITHUB_OUTPUT" | tail -n1 | cut -d= -f2-)"
+          echo "Resolved CI tier: ${tier}"
+
+          # Matrix unused when tier=docs (job skipped) but must stay valid JSON.
+          # docs and fast both emit macOS-only JSON so a regressing if: cannot expand 3 OS for docs.
+          if [ "$tier" = "full" ]; then
             matrix="{\"include\":[${macos},${windows},${linux}]}"
+          else
+            matrix="{\"include\":[${macos}]}"
           fi
 
-          echo "tier=${tier}" >> "$GITHUB_OUTPUT"
           echo "matrix=${matrix}" >> "$GITHUB_OUTPUT"
 
   build-and-test:
     needs: [release-script-tests, quality-gate, resolve-ci-tier]
+    if: needs.resolve-ci-tier.outputs.tier != 'docs'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:
@@ -200,7 +238,9 @@ jobs:
       needs.release-script-tests.result == 'success' &&
       needs.quality-gate.result == 'success' &&
       needs.resolve-ci-tier.result == 'success' &&
-      needs.build-and-test.result == 'success'
+      (needs.build-and-test.result == 'success' ||
+       (needs.build-and-test.result == 'skipped' &&
+        needs.resolve-ci-tier.outputs.tier == 'docs'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
