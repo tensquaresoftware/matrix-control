@@ -5,7 +5,7 @@ Project: Matrix-Control
 Title: Matrix-Control — User Manual
 Version: 1.0
 Product-Version: 1.0.0-alpha.9
-Revision: 2026-12-01 (English edition, translated from the French manual of 2026-11-30)
+Revision: 2026-12-01
 ---
 
 # Matrix-Control — User Manual
