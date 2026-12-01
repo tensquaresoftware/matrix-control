@@ -153,8 +153,10 @@ Useful vocabulary (aligned with the user manual):
 - Dialog = small confirmation/choice box (UNSAVED PATCH,
   RESET MASTER MODULE?, PATCH MUTATOR alerts, etc.)
 
-A more detailed user manual will ship with Matrix-Control in due course;
-this test guide does not replace it.
+The full English user manual is the file:
+  Documentation/Users/Manuals/Matrix-Control-User-Manual.md
+(path from the repository root; in the release ZIP, look in the
+Documentation/ folder). This test guide does not replace it.
 
 ================================================================================
 1. WHAT YOU WILL NEED TO TEST MATRIX-CONTROL

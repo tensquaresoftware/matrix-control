@@ -1,12 +1,17 @@
 # Manuel utilisateur Matrix-Control — conventions de rédaction (SSOT)
 
-**Public de ce document :** agents BMad, en particulier **Paige** (Technical Writer), et tout agent qui met à jour `Documentation/Users/Manuals/Matrix-Control-Manuel-Utilisateur.md`.
+**Public de ce document :** agents BMad, en particulier **Paige** (Technical Writer), et tout agent qui met à jour `Documentation/Users/Manuals/Matrix-Control-Manuel-Utilisateur.md` (FR) ou `Documentation/Users/Manuals/Matrix-Control-User-Manual.md` (EN).
 
 **Public du manuel lui-même :** utilisateurs débutants en MAO qui découvrent aussi le Matrix-1000 et le Matrix-6/6R — **pas** des développeurs.
 
-**Fichier cible (unique) :** `Documentation/Users/Manuals/Matrix-Control-Manuel-Utilisateur.md`
+**Fichiers cibles (jumeaux FR + EN) :**
 
-**Langue du manuel :** français.  
+- `Documentation/Users/Manuals/Matrix-Control-Manuel-Utilisateur.md` — manuel français (source de référence pour le parcours et la numérotation)
+- `Documentation/Users/Manuals/Matrix-Control-User-Manual.md` — manuel anglais (même parcours, mêmes chapitres, mêmes captures `Screenshots/`, légendes en anglais)
+
+**Règle des jumeaux :** toute évolution produit se reporte dans **les deux** fichiers dans le même mouvement. Le manuel EN traduit la prose, garde les libellés d’écran tels quels (backticks), l’orthographe américaine, un lexique trié A–Z sur les termes anglais, et ne diverge pas du FR sur le fond. Les conventions ci-dessous (§1–§10) sont rédigées pour le français ; en EN, on applique leur **esprit** (ton professionnel, public débutant, affirmations directes, libellés UI exacts, pas de `---` entre sections `##`, listes avec majuscule et sans ponctuation finale).
+
+**Langue des manuels :** français (FR) et anglais (EN).  
 **Langue de l’UI du produit :** anglais (libellés d’écran conservés tels quels, souvent en `backticks`).
 
 Ce document capture les exigences de Guillaume pour un manuel **utilisable**, **honnête** (aligné sur le code) et **agréable à lire**. À appliquer à chaque évolution du produit : le manuel évolue **en synchro** avec le code.
@@ -303,6 +308,8 @@ Les phrases hors liste gardent une ponctuation normale.
 | Fichier | Rôle |
 |---------|------|
 | `Documentation/Users/Manuals/Matrix-Control-Manuel-Utilisateur.md` | Manuel utilisateur FR (livrable) |
+| `Documentation/Users/Manuals/Matrix-Control-User-Manual.md` | Manuel utilisateur EN (livrable, jumeau du FR) |
+| `Documentation/Users/Manuals/Export/export-user-manual-docx.sh` | Export Pandoc : EN → `Matrix-Control-User-Manual.docx`, FR → `Matrix-Control-Manuel-Utilisateur.docx` |
 | `_bmad/custom/manuel-utilisateur-redaction-fr.md` | Ce SSOT (conventions de rédaction) |
 | `_bmad/custom/bmad-agent-tech-writer.toml` | Charge ce SSOT pour Paige à l’activation |
 | `Source/Shared/Definitions/PluginDisplayNames.h` | Libellés UI (référence) |

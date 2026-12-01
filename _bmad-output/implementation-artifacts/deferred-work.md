@@ -3517,3 +3517,15 @@ Original review bullets below remain for history; status for U-10-owned residual
 - source_spec: `_bmad-output/implementation-artifacts/spec-audio-from-label.md`
   summary: Beta guide session/notes checklists still record MIDI SYNTH FROM/TO only and omit Standalone AUDIO FROM listen choice for reproduction notes.
   evidence: Blind Hunter; optional enrichment outside rename oneshot.
+
+## Deferred from: spec-manual-en-user-manual.md (2026-12-01)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-manual-en-user-manual.md`
+  summary: Modulation-bus drag start color is “blue” in FR+EN manuals while redaction SSOT says gray — reconcile against live Look colors.
+  evidence: Blind Hunter / Verification Gap; mirrored FR wording intentionally left for a product/docs pass.
+- source_spec: `_bmad-output/implementation-artifacts/spec-manual-en-user-manual.md`
+  summary: Content gaps shared with FR (Matrix-6/6R MIDI channel guidance, Master utilities on 6/6R, ENTER power-on reset warnings, loopMIDI/port-sharing precision, quarantine H3 missing from TOC, banks 0/1 naming nuance).
+  evidence: Blind Hunter; EN twin Build did not expand beyond FR parity.
+- source_spec: `_bmad-output/implementation-artifacts/spec-manual-en-user-manual.md`
+  summary: Verify Pandoc DOCX internal bookmarks vs GitHub-style `#` anchors for EN/FR manuals after export.
+  evidence: Edge Case Hunter maybe-false; settle by clicking TOC/cross-links in the generated DOCX files.
