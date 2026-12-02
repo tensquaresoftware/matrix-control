@@ -1,9 +1,50 @@
 ================================================================================
 MATRIX-CONTROL — README
 ================================================================================
-Version : {{VERSION}}
+Version: {{VERSION}}
 Ten Square Software — Guillaume DUPONT
 https://github.com/tensquaresoftware/matrix-control
+
+--------------------------------------------------------------------------------
+ENGLISH
+--------------------------------------------------------------------------------
+A French version is available further down in this file.
+
+What is Matrix-Control?
+-----------------------
+Matrix-Control is a modern MIDI editor for the Oberheim Matrix-1000, Matrix-6,
+and Matrix-6R synthesizers. Edit patches, manage banks, and drive the machine
+from a standalone application or a plugin in your DAW (VST3; AU on macOS).
+
+What is this version?
+---------------------
+This is a public BETA. It exists to gather your feedback before the final
+release. Please report bugs, blockers, and anything unclear — your help
+really matters.
+
+What this version is NOT
+------------------------
+This is NOT yet the final, stabilized release. That release is planned for
+Christmas 2026.
+
+On Windows, the standalone application does not yet include the ASIO audio
+driver (written Steinberg licence agreement pending). Monitoring works via
+the system driver (WASAPI). ASIO will arrive in a later beta: watch GitHub
+Releases to be notified.
+
+  https://github.com/tensquaresoftware/matrix-control/releases
+
+Getting started
+---------------
+1. Unzip this archive.
+2. Install the application and/or plugin for your system
+   (details in the user manual).
+3. Connect your Matrix, launch the software, and follow the
+   GETTING STARTED assistant.
+
+Contact
+-------
+tensquaresoftware@gmail.com
 
 --------------------------------------------------------------------------------
 FRANÇAIS
@@ -41,46 +82,6 @@ Comment démarrer
    (détails dans le manuel utilisateur).
 3. Brancher votre Matrix, lancer le logiciel, suivre l'assistant
    GETTING STARTED.
-
-Contact
--------
-tensquaresoftware@gmail.com
-
---------------------------------------------------------------------------------
-ENGLISH
---------------------------------------------------------------------------------
-
-What is Matrix-Control?
------------------------
-Matrix-Control is a modern MIDI editor for the Oberheim Matrix-1000, Matrix-6,
-and Matrix-6R synthesizers. Edit patches, manage banks, and drive the machine
-from a standalone application or a plugin in your DAW (VST3; AU on macOS).
-
-What is this version?
----------------------
-This is a public BETA. It exists to gather your feedback before the final
-release. Please report bugs, blockers, and anything unclear — your help
-really matters.
-
-What this version is NOT
-------------------------
-This is NOT yet the final, stabilized release. That release is planned for
-Christmas 2026.
-
-On Windows, the standalone application does not yet include the ASIO audio
-driver (written Steinberg licence agreement pending). Monitoring works via
-the system driver (WASAPI). ASIO will arrive in a later beta: watch GitHub
-Releases to be notified.
-
-  https://github.com/tensquaresoftware/matrix-control/releases
-
-Getting started
----------------
-1. Unzip this archive.
-2. Install the application and/or plugin for your system
-   (details in the user manual).
-3. Connect your Matrix, launch the software, and follow the
-   GETTING STARTED assistant.
 
 Contact
 -------

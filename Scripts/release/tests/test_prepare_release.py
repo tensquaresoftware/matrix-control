@@ -168,8 +168,10 @@ def test_pack_platform_keeps_distinct_macos_bundle_roots(prepare_release, tmp_pa
     with zipfile.ZipFile(archive) as zf:
         names = set(zf.namelist())
         readme = zf.read("README.txt").decode("utf-8")
+        license_txt = zf.read("LICENSE.txt").decode("utf-8")
 
     assert "README.txt" in names
+    assert "LICENSE.txt" in names
     assert "Matrix-Control.vst3/Contents/MacOS/plugin" in names
     assert "Matrix-Control.component/Contents/MacOS/plugin" in names
     assert "Matrix-Control.app/Contents/MacOS/Matrix-Control" in names
@@ -179,9 +181,16 @@ def test_pack_platform_keeps_distinct_macos_bundle_roots(prepare_release, tmp_pa
     assert "1.0.0-alpha.3" in readme
     assert "FRANÇAIS" in readme
     assert "ENGLISH" in readme
+    assert readme.index("ENGLISH") < readme.index("FRANÇAIS")
+    assert "French version is available further down" in readme
     assert "Noël 2026" in readme or "Noel 2026" in readme
     assert "Christmas 2026" in readme
     assert "ASIO" in readme
+    assert license_txt.index("ENGLISH") < license_txt.index("FRANÇAIS")
+    assert "French version is available further down" in license_txt
+    assert "PolyForm Noncommercial" in license_txt
+    assert "Additional End-User Grant" in license_txt
+    assert "Concession supplémentaire" in license_txt
 
 
 def test_pack_platform_keeps_windows_vst3_bundle_root(prepare_release, tmp_path):

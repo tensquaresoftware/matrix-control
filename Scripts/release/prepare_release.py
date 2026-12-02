@@ -23,6 +23,8 @@ CHECKSUM_FILE = "SHA256SUMS.txt"
 NOTES_FILE = "RELEASE_NOTES.md"
 README_ZIP_NAME = "README.txt"
 README_ZIP_TEMPLATE = "README_ZIP.template.txt"
+LICENSE_ZIP_NAME = "LICENSE.txt"
+LICENSE_ZIP_TEMPLATE = "LICENSE_ZIP.template.txt"
 NOTES_TEMPLATE = "RELEASE_NOTES.template.md"
 PRODUCT_NAME = "Matrix-Control"
 
@@ -253,6 +255,10 @@ def pack_platform(
         zf.writestr(
             README_ZIP_NAME,
             render_template(README_ZIP_TEMPLATE, paths.version),
+        )
+        zf.writestr(
+            LICENSE_ZIP_NAME,
+            render_template(LICENSE_ZIP_TEMPLATE, paths.version),
         )
         _add_path_to_zip(zf, artefacts.vst3)
         if artefacts.au is not None:
