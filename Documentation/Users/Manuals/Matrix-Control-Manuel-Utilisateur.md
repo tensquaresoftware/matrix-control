@@ -4,8 +4,8 @@ Auteur: Guillaume DUPONT
 Projet: Matrix-Control
 Titre: Matrix-Control — Manuel utilisateur
 Version: 1.0
-Version-Produit: 1.0.0-alpha.9
-Révision: 01/12/2026
+Version-Produit: 1.0.0-beta.1
+Révision: 02/12/2026
 ---
 
 # Matrix-Control — Manuel utilisateur
@@ -959,7 +959,7 @@ Le curseur **`HARDWARE LATENCY`** n’apparaît qu’en **version plugin**. Il n
 
 ## Onglet AUDIO
 
-Cet onglet n’apparaît qu’en **application autonome**. Il permet de choisir l’interface audio et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (`AUDIO FROM`), la fréquence d’échantillonnage et la taille de la mémoire tampon. Selon votre machine, CoreAudio (macOS), ASIO (Windows) ou JACK (Linux) peuvent apparaître dans la liste des pilotes. Ces réglages sont mémorisés au prochain lancement — voir [Dans l’application autonome](#dans-lapplication-autonome).
+Cet onglet n’apparaît qu’en **application autonome**. Il permet de choisir l’interface audio et le type de pilote (`DRIVER TYPE`), les entrées / sorties, les canaux d’écoute du retour audio (`AUDIO FROM`), la fréquence d’échantillonnage et la taille de la mémoire tampon. Selon votre machine, CoreAudio (macOS) ou JACK (Linux) peuvent apparaître dans la liste des pilotes. Sous Windows, l’application autonome utilise pour l’instant le pilote audio système (souvent appelé WASAPI) : le type ASIO, courant en MAO pour une latence plus faible, sera proposé dans une prochaine version, dès que le développeur aura reçu l’accord écrit de Steinberg pour la licence ASIO. En attendant, l’écoute du synthé fonctionne déjà via le pilote système. Pour être prévenu dès qu’une version avec ASIO est disponible, vous pouvez vous abonner aux publications du projet sur GitHub : [page Releases](https://github.com/tensquaresoftware/matrix-control/releases) (sur la page du dépôt : Watch → Custom → cocher Releases). Ces réglages sont mémorisés au prochain lancement — voir [Dans l’application autonome](#dans-lapplication-autonome).
 
 Le bouton **`PLAY TEST TONE`** envoie un court signal de test dans la sortie audio choisie. Utilisez-le pour vérifier que l’application autonome joue bien vers vos enceintes ou votre casque, avant de chercher un problème côté synthé ou câblage MIDI.
 
@@ -1091,14 +1091,14 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
 | **Afficheur** | Région graphique ou panneau d’affichage : enveloppes multi-segments DADSR et Track Generator (courbes éditables à la souris) ; `PATCH NAME` (renommable par double-clic quand l’édition est autorisée — voir [section 13](#nom-des-patches)). |
 | **Application autonome** | Logiciel Matrix-Control utilisé sans DAW (*Standalone*). |
 | **Standalone** | Voir *Application autonome*. |
-| **ASIO** | Sous Windows, type de pilote audio courant en MAO (basse latence). Peut apparaître dans `SETTINGS…` → `AUDIO` → `DRIVER TYPE` en application autonome, selon votre installation. |
+| **ASIO** | Sous Windows, type de pilote audio courant en MAO (basse latence). Pas encore proposé dans `SETTINGS…` → `AUDIO` → `DRIVER TYPE` de l’application autonome : il arrivera dans une prochaine version, après accord écrit de Steinberg pour la licence. En attendant, utilisez le pilote système (WASAPI). Pour être prévenu : [publications GitHub](https://github.com/tensquaresoftware/matrix-control/releases). |
 | **AU** | Format de plugin sur macOS (*Audio Unit*). |
 | **CoreAudio** | Sous macOS, type de pilote audio système. Peut apparaître dans `SETTINGS…` → `AUDIO` → `DRIVER TYPE` en application autonome. |
 | **`AUDIO FROM`** | Canaux d’écoute du retour audio du synthé dans `SETTINGS…` → `AUDIO` (application autonome) et à l’étape Audio de l’assistant. |
 | **Banque (Bank)** | Sur le Matrix-1000 : regroupement de 100 patches. Il y a 10 banques (0–9). Les Matrix-6 et Matrix-6R ne possèdent pas de banques. |
 | **BANK LOCK** | Dans `MASTER EDIT` → `MISC` : verrouille le changement de banque côté Matrix-1000. |
 | **MEMORY PROTECT** | Dans `MASTER EDIT` → `MISC` (Matrix-1000) : empêche d’écrire des patches dans la mémoire du synthé. Sur un Matrix-6/6R, l’équivalent se règle à l’arrière de la machine. Sur un Matrix-1000, un équivalent façade existe également (*Ext Funct* / `Pon`–`Pof`). Voir [section 8](#8-autoriser-lécriture-dans-le-synthé). |
-| **DRIVER TYPE** | Dans `SETTINGS…` → `AUDIO` (application autonome) : liste du type de pilote / interface audio (CoreAudio, ASIO, JACK… selon le système d’exploitation de l’ordinateur). |
+| **DRIVER TYPE** | Dans `SETTINGS…` → `AUDIO` (application autonome) : liste du type de pilote / interface audio (CoreAudio sous macOS, pilote système / WASAPI sous Windows, JACK sous Linux…). ASIO sous Windows : voir l’entrée *ASIO* de ce lexique. |
 | **Bus de modulation** | Une des dix voies de la section `MATRIX MODULATION` (source, intensité, destination). |
 | **DAW** | Digital Audio Workstation — ou STAN en français, pour Station de Travail Audio Numérique : un séquenceur audio & MIDI / studio logiciel (Live, Logic, Reason, Reaper…). On dit *un* DAW. |
 | **`DEVICE`** | Badge en bas à droite : modèle du synthé détecté et, si disponible, indice d’EPROM ; sur un Matrix-6 ou Matrix-6R : `Matrix-6/6R` sans numéro de version ([section 1](#principe-de-base-du-matrix-control)) ; sinon état de connexion (`NOT CONNECTED`, parfois `UNKNOWN`). Voir [section 7](#panneau-footer). |

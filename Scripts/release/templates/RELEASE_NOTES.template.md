@@ -1,6 +1,10 @@
 # Matrix-Control {{VERSION}}
 
+Public beta — not the final Christmas 2026 release. Each platform zip includes a short bilingual `README.txt` (what this beta is / is not).
+
 Download the zip for your platform below. Verify checksums with `SHA256SUMS.txt`.
+
+**Windows standalone:** ASIO is not included in this beta (Steinberg written licence pending). Use the system driver (WASAPI). Watch [Releases](https://github.com/tensquaresoftware/matrix-control/releases) for a later beta with ASIO.
 
 ## Install
 

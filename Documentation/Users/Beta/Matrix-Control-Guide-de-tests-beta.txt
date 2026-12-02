@@ -5,9 +5,9 @@ Organisation : Ten Square Software
 Auteur : Guillaume DUPONT
 Email : tensquaresoftware@gmail.com
 Produit : Matrix-Control
-Version du produit : 1.0.0-alpha.9
+Version du produit : 1.0.0-beta.1
 Version du guide : 1.0
-Date de révision : 28/11/2026
+Date de révision : 02/12/2026
 
 --------------------------------------------------------------------------------
 SOMMAIRE
@@ -240,16 +240,25 @@ la campagne bêta (y compris le dossier Test-Data/).
 --------------------------------------------------------------------------------
 En mode Standalone (application autonome, hors DAW), le Matrix-Control peut
 écouter le retour audio de votre synthé via l'interface audio connectée à votre
-ordinateur. Sous Windows, cela passe souvent par le pilote audio du système
-(parfois appelé WASAPI).
+ordinateur. Sous Windows, cela passe par le pilote audio du système
+(souvent appelé WASAPI).
 
-À terme, le Matrix-Control devrait également proposer l'ASIO : un pilote très
-utilisé en MAO, en général plus réactif (latence plus faible). Pour l'instant,
-l'ASIO peut encore être absent des premières versions bêta : le développeur
-attend un accord de licence avec Steinberg, l'éditeur et propriétaire de
-cette technologie. Si vous ne voyez pas ASIO dans la liste audio, ce n'est
-donc pas un bug : notez-le, et vérifiez surtout que l'écoute marche avec le
-pilote système. L'essentiel reste d'entendre le synthé et de pouvoir l'éditer.
+Dans cette première bêta publique, l'ASIO n'est pas proposé : c'est un pilote
+très utilisé en MAO, en général plus réactif (latence plus faible). Le
+développeur attend un accord écrit de Steinberg, l'éditeur et propriétaire de
+cette technologie, avant de l'activer. L'ASIO arrivera dans une prochaine
+bêta dès que cet accord sera reçu. Si vous ne voyez pas ASIO dans la liste
+audio, ce n'est donc pas un bug : notez-le, et vérifiez surtout que l'écoute
+marche avec le pilote système. L'essentiel reste d'entendre le synthé et de
+pouvoir l'éditer.
+
+Pour être informé dès qu'une bêta avec ASIO (ou toute autre nouveauté) est
+disponible, vous pouvez vous abonner aux publications (Releases) du projet
+sur GitHub :
+
+  https://github.com/tensquaresoftware/matrix-control/releases
+
+  Sur la page du dépôt : Watch → Custom → cocher Releases.
 
 --------------------------------------------------------------------------------
 2.3. Protégez vos patches internes avant de démarrer les tests
@@ -567,13 +576,11 @@ l'écoute pendant les tests.
 
 [ ] Avec le pilote système (souvent WASAPI) : l'entrée est audible et la
     latence est acceptable pour éditer
-[ ] Si ASIO apparaît dans la liste : le périphérique est sélectionnable et
-    l'audio fonctionne
-[ ] Si ASIO n'apparaît pas : notez-le et continuez avec le pilote système
-    — ce n'est pas forcément un échec pour cette première bêta (section 2.3)
+[ ] ASIO absent de la liste : attendu pour cette bêta (section 2.2) —
+    ce n'est pas un échec ; continuez avec le pilote système
 
 [ ] Résultat attendu : plugin et Standalone utilisables ; au minimum, écoute
-    Standalone via les pilotes système.
+    Standalone via le pilote système.
 
 --------------------------------------------------------------------------------
 8.4. Parité AU et VST3 (macOS seulement)
@@ -1411,7 +1418,8 @@ Certains comportements surprennent. Confirmez ce que vous voyez.
     (section 2)
 [ ] Sur Matrix-6 / Matrix-6R : le badge DEVICE affiche Matrix-6/6R, sans
     numéro de version (section 7.1)
-[ ] ASIO peut manquer : contexte en section 2.3, test d'écoute en 8.3
+[ ] ASIO absent sous Windows Standalone : attendu pour cette bêta
+    (contexte section 2.2, test d'écoute en 8.3)
 
 Notes personnelles :
 

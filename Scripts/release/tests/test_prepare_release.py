@@ -167,6 +167,7 @@ def test_pack_platform_keeps_distinct_macos_bundle_roots(prepare_release, tmp_pa
 
     with zipfile.ZipFile(archive) as zf:
         names = set(zf.namelist())
+        readme = zf.read("README.txt").decode("utf-8")
 
     assert "README.txt" in names
     assert "Matrix-Control.vst3/Contents/MacOS/plugin" in names
@@ -175,6 +176,12 @@ def test_pack_platform_keeps_distinct_macos_bundle_roots(prepare_release, tmp_pa
     # Flattened Contents/ collision must not occur.
     assert "Contents/MacOS/plugin" not in names
     assert "Contents/MacOS/Matrix-Control" not in names
+    assert "1.0.0-alpha.3" in readme
+    assert "FRANÇAIS" in readme
+    assert "ENGLISH" in readme
+    assert "Noël 2026" in readme or "Noel 2026" in readme
+    assert "Christmas 2026" in readme
+    assert "ASIO" in readme
 
 
 def test_pack_platform_keeps_windows_vst3_bundle_root(prepare_release, tmp_path):

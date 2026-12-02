@@ -21,6 +21,9 @@ GITHUB_REPO = "tensquaresoftware/matrix-control"
 RELEASES_ROOT = PROJECT_ROOT / "_local" / "releases"
 CHECKSUM_FILE = "SHA256SUMS.txt"
 NOTES_FILE = "RELEASE_NOTES.md"
+README_ZIP_NAME = "README.txt"
+README_ZIP_TEMPLATE = "README_ZIP.template.txt"
+NOTES_TEMPLATE = "RELEASE_NOTES.template.md"
 PRODUCT_NAME = "Matrix-Control"
 
 TAG_PATTERN = re.compile(
@@ -247,7 +250,10 @@ def pack_platform(
 
     print(f"Packing {platform} -> {archive.name}")
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("README.txt", render_template("RELEASE_NOTES.template.md", paths.version))
+        zf.writestr(
+            README_ZIP_NAME,
+            render_template(README_ZIP_TEMPLATE, paths.version),
+        )
         _add_path_to_zip(zf, artefacts.vst3)
         if artefacts.au is not None:
             _add_path_to_zip(zf, artefacts.au)
@@ -296,7 +302,7 @@ def write_release_notes(paths: ReleasePaths, *, force: bool = False) -> None:
         return
     ensure_release_dir(paths)
     paths.notes.write_text(
-        render_template("RELEASE_NOTES.template.md", paths.version),
+        render_template(NOTES_TEMPLATE, paths.version),
         encoding="utf-8",
     )
     print(f"Created {paths.notes.name}")

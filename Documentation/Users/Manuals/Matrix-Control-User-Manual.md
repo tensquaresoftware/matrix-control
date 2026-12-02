@@ -4,8 +4,8 @@ Author: Guillaume DUPONT
 Project: Matrix-Control
 Title: Matrix-Control — User Manual
 Version: 1.0
-Product-Version: 1.0.0-alpha.9
-Revision: 2026-12-01
+Product-Version: 1.0.0-beta.1
+Revision: 2026-12-02
 ---
 
 # Matrix-Control — User Manual
@@ -958,7 +958,7 @@ The **`HARDWARE LATENCY`** slider appears only in the **plugin version**. It doe
 
 ## AUDIO tab
 
-This tab appears only in the **standalone application**. It lets you choose the audio interface and the driver type (`DRIVER TYPE`), the inputs / outputs, the listening channels for the audio return (`AUDIO FROM`), the sample rate, and the buffer size. Depending on your machine, CoreAudio (macOS), ASIO (Windows), or JACK (Linux) may appear in the driver list. These settings are remembered at the next launch — see [In the standalone application](#in-the-standalone-application).
+This tab appears only in the **standalone application**. It lets you choose the audio interface and the driver type (`DRIVER TYPE`), the inputs / outputs, the listening channels for the audio return (`AUDIO FROM`), the sample rate, and the buffer size. Depending on your machine, CoreAudio (macOS) or JACK (Linux) may appear in the driver list. Under Windows, the standalone application currently uses the system audio driver (often called WASAPI): the ASIO type, common in music production for lower latency, will be offered in a later version once the developer has received written agreement from Steinberg for the ASIO licence. In the meantime, synth monitoring already works through the system driver. To be notified as soon as a version with ASIO is available, you can watch the project's publications on GitHub: [Releases page](https://github.com/tensquaresoftware/matrix-control/releases) (on the repository page: Watch → Custom → check Releases). These settings are remembered at the next launch — see [In the standalone application](#in-the-standalone-application).
 
 The **`PLAY TEST TONE`** button sends a short test signal to the chosen audio output. Use it to check that the standalone application plays properly to your speakers or headphones, before looking for a problem on the synth or MIDI cabling side.
 
@@ -1087,7 +1087,7 @@ To keep your patch work, use `STORE` (synth memory) or `SAVE` / `SAVE AS` (file 
 
 | Term | Definition |
 |------|------------|
-| **ASIO** | On Windows, a common audio driver type in music production (low latency). May appear in `SETTINGS…` → `AUDIO` → `DRIVER TYPE` in the standalone application, depending on your installation. |
+| **ASIO** | On Windows, a common audio driver type in music production (low latency). Not yet offered in `SETTINGS…` → `AUDIO` → `DRIVER TYPE` in the standalone application: it will arrive in a later version, after written agreement from Steinberg for the licence. Until then, use the system driver (WASAPI). To be notified: [GitHub Releases](https://github.com/tensquaresoftware/matrix-control/releases). |
 | **AU** | Plugin format on macOS (*Audio Unit*). |
 | **`AUDIO FROM`** | Listening channels for the synth's audio return in `SETTINGS…` → `AUDIO` (standalone application) and in the Audio step of the assistant. |
 | **Bank** | On the Matrix-1000: a group of 100 patches. There are 10 banks (0–9). The Matrix-6 and Matrix-6R do not have banks. |
@@ -1100,7 +1100,7 @@ To keep your patch work, use `STORE` (synth memory) or `SAVE` / `SAVE AS` (file 
 | **`DCO 2 \| DCO 1 MIX`** | Slider of the `VCF/VCA` module that sets the blend between the two oscillators (on-screen label). |
 | **`DEVICE`** | Badge at the bottom right: model of the detected synth and, if available, an EPROM hint; on a Matrix-6 or Matrix-6R: `Matrix-6/6R` without a version number ([section 1](#matrix-control-basics)); otherwise the connection state (`NOT CONNECTED`, sometimes `UNKNOWN`). See [section 7](#footer-panel). |
 | **Display** | Graphical region or display panel: multi-segment DADSR envelopes and the Track Generator (curves editable with the mouse); `PATCH NAME` (renamable by double-click when editing is allowed — see [section 13](#patch-names)). |
-| **`DRIVER TYPE`** | In `SETTINGS…` → `AUDIO` (standalone application): list of the driver type / audio interface (CoreAudio, ASIO, JACK, etc., depending on the computer's operating system). |
+| **`DRIVER TYPE`** | In `SETTINGS…` → `AUDIO` (standalone application): list of the driver type / audio interface (CoreAudio on macOS, system driver / WASAPI on Windows, JACK on Linux, etc.). ASIO on Windows: see the *ASIO* entry in this glossary. |
 | **ENV** | Envelope — Oberheim DADSR envelope (Delay, Attack, Decay, Sustain, Release) that shapes how the patch evolves over time. |
 | **FM** | Frequency modulation of the filter by the oscillator, for richer or more metallic tones. |
 | **`GETTING STARTED`** | First-launch assistant: Skin and window size, MIDI ports to / from the synth, optional master keyboard, and audio listening in the standalone application. Opens on first launch; relaunch it from `SETTINGS…` → `GETTING STARTED` → `SETUP WIZARD`. See [section 6](#6-first-launch-assistant). |

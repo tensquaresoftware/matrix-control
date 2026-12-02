@@ -5,9 +5,9 @@ Organisation: Ten Square Software
 Author: Guillaume DUPONT
 Email: tensquaresoftware@gmail.com
 Product: Matrix-Control
-Product version: 1.0.0-alpha.9
+Product version: 1.0.0-beta.1
 Guide version: 1.0
-Revision date: 2026-11-28
+Revision date: 2026-12-02
 
 --------------------------------------------------------------------------------
 CONTENTS
@@ -244,16 +244,24 @@ Gatekeeper).
 --------------------------------------------------------------------------------
 In Standalone mode (standalone application, outside a DAW), Matrix-Control
 can monitor the synth's audio return via the audio interface connected to
-your computer. Under Windows, that often uses the system audio driver
-(sometimes called WASAPI).
+your computer. Under Windows, that uses the system audio driver
+(often called WASAPI).
 
-In time, Matrix-Control should also offer ASIO: a driver widely used in
-music production, usually more responsive (lower latency). For now, ASIO
-may still be missing from early beta builds: the developer is waiting for
-a licence agreement with Steinberg, the owner of that technology. If you
-do not see ASIO in the audio list, that is not a bug: note it, and mainly
-check that monitoring works with the system driver. The essential point
-is to hear the synth and be able to edit it.
+In this first public beta, ASIO is not offered: it is a driver widely used
+in music production, usually more responsive (lower latency). The developer
+is waiting for a written licence agreement from Steinberg, the owner of
+that technology, before enabling it. ASIO will arrive in a later beta once
+that agreement is received. If you do not see ASIO in the audio list, that
+is not a bug: note it, and mainly check that monitoring works with the
+system driver. The essential point is to hear the synth and be able to
+edit it.
+
+To be notified as soon as a beta with ASIO (or any other update) is
+available, you can watch the project's Releases on GitHub:
+
+  https://github.com/tensquaresoftware/matrix-control/releases
+
+  On the repository page: Watch → Custom → check Releases.
 
 --------------------------------------------------------------------------------
 2.4. Protect your internal patches before starting the tests
@@ -784,14 +792,11 @@ during the tests.
 
 [ ] With the system driver (often WASAPI): the input is audible and
     latency is acceptable for editing
-[ ] If ASIO appears in the list: the device is selectable and audio
-    works
-[ ] If ASIO does not appear: note it and continue with the system
-    driver — that is not necessarily a failure for this first beta
-    (section 2.3)
+[ ] ASIO missing from the list: expected for this beta (section 2.3) —
+    that is not a failure; continue with the system driver
 
 [ ] Expected result: plugin and Standalone usable; at minimum, Standalone
-    monitoring via system drivers.
+    monitoring via the system driver.
 
 --------------------------------------------------------------------------------
 8.4. AU and VST3 parity (macOS only)
@@ -1614,7 +1619,8 @@ Some behaviors surprise people. Confirm what you see.
 [ ] macOS / Windows launch warnings: often normal (section 2)
 [ ] On Matrix-6 / Matrix-6R: the DEVICE badge shows Matrix-6/6R, with no
     version number (section 7.1)
-[ ] ASIO may be missing: context in section 2.3, monitoring test in 8.3
+[ ] ASIO absent under Windows Standalone: expected for this beta
+    (context in section 2.3, monitoring test in 8.3)
 
 Personal notes:
 
