@@ -69,7 +69,7 @@ Cliquez sur le logo `MATRIX-CONTROL` puis le menu `ABOUT…`. La version du Matr
 
 - Un synthétiseur Oberheim #strong[Matrix-1000], #strong[Matrix-6] ou #strong[Matrix-6R]
 - Une interface MIDI : boîtier USB-MIDI dédié, ou interface audio équipée de connecteurs MIDI au format DIN 5 broches, selon votre installation
-- #strong[Deux câbles MIDI] au format #strong[DIN 5 broches] pour une communication #strong[bidirectionnelle] (ordinateur ⬄ synthé) :
+- #strong[Deux câbles MIDI] au format #strong[DIN 5 broches] pour une communication #strong[bidirectionnelle] (ordinateur ↔ synthé) :
 - De l’ordinateur #strong[vers] le synthé (pour transmettre les patches et les réglages globaux « Master »)
 - Du synthé #strong[vers] l’ordinateur (afin que le Matrix-Control puisse reconnaître la machine, lire le patch courant, etc.)
 - Un #strong[chemin audio] : sortie du synthé vers une entrée d’interface audio, une table de mixage ou des enceintes (schéma et réglages à la #link(<4-connecter-le-synthé-établir-la-communication-midi>)[section 4])
@@ -668,11 +668,11 @@ Les curseurs — dans `PATCH EDIT` (DCO, filtre, enveloppes numériques, LFO, et
     columns: (auto, 1fr),
     table.header([Geste], [Effet]),
     [Clic + glisser (vertical)], [Ajuste la valeur en continu],
-    [Flèches ↑ / → ou ↓ / ←], [Incrémente ou décrémente d’#strong[un pas]],
-    [Shift + flèches], [Incrémente ou décrémente de #strong[dix pas]],
-    [Double-clic], [Ouvre la saisie directe de la valeur ; #strong[Entrée] valide, #strong[Échap] annule],
-    [⌘ + clic (macOS)], [Rétablit la #strong[valeur par défaut] du paramètre],
-    [Ctrl + clic (Windows / Linux)], [Rétablit la #strong[valeur par défaut] du paramètre],
+    [`↑` / `→` ou `↓` / `←`], [Incrémente ou décrémente d’#strong[un pas]],
+    [`shift` + `←`/`→`/`↑`/`↓`], [Incrémente ou décrémente de #strong[dix pas]],
+    [Double-clic], [Ouvre la saisie directe de la valeur ; `Entrée` valide, `Échap` annule],
+    [`command` + clic (macOS)], [Rétablit la #strong[valeur par défaut] du paramètre],
+    [`Ctrl` + clic (Windows / Linux)], [Rétablit la #strong[valeur par défaut] du paramètre],
   ),
   kind: table,
 )
@@ -704,7 +704,7 @@ Dans plusieurs modules, l’en-tête propose les boutons `I` / `C` / `P` :
 
 `P` n’est actif que si le presse-papiers contient des réglages compatibles avec le module sur lequel vous voulez coller (par exemple, un LFO vers un LFO), sinon le bouton reste grisé ; un clic affiche alors un message en bas de fenêtre.
 
-Entre deux modules du même type (`DCO 1` ⬄ `DCO 2`, `ENV 1` ⬄ `ENV 2` ⬄ `ENV 3`, `LFO 1` ⬄ `LFO 2`), le collage tient uniquement compte des réglages partagés. Les paramètres qui n’existent que sur l’un des deux modules (par ex. `SYNC` sur `DCO 1`, `DETUNE` / `NOISE` sur `DCO 2`, ou certaines modulations locales des LFO) restent inchangés sur la cible — sans message particulier. Un collage #strong[dans le même module] reprend tous ses paramètres.
+Entre deux modules du même type (`DCO 1` ↔ `DCO 2`, `ENV 1` ↔ `ENV 2` ↔ `ENV 3`, `LFO 1` ↔ `LFO 2`), le collage tient uniquement compte des réglages partagés. Les paramètres qui n’existent que sur l’un des deux modules (par ex. `SYNC` sur `DCO 1`, `DETUNE` / `NOISE` sur `DCO 2`, ou certaines modulations locales des LFO) restent inchangés sur la cible — sans message particulier. Un collage #strong[dans le même module] reprend tous ses paramètres.
 
 Sur les enveloppes (`ENV 1`, `ENV 2`, `ENV 3`), maintenir #strong[Alt] (Option sur macOS) en cliquant sur `C` copie uniquement les valeurs #strong[DADSR] (Delay, Attack, Decay, Sustain, Release) — c’est-à-dire la forme de l’enveloppe — vers le presse-papiers. Un `P` ensuite colle alors seulement cette forme vers l’enveloppe de destination, sans les autres réglages du module.
 
@@ -870,7 +870,7 @@ Une autre boîte peut également apparaître quand l’historique est plein, ou 
 
 La section est organisée en trois modules : `MIDI`, `VIBRATO` et `MISC`. Chacun dispose d’un bouton `I` pour le réinitialiser ; une confirmation `RESET MASTER MODULE?` précède l’opération. Vous y trouvez notamment le canal MIDI, le vibrato, l’accordage, la transposition, et la protection mémoire.
 
-Curseurs et menus se manipulent comme dans `PATCH EDIT` — flèches, Shift + flèches, double-clic, ⌘ / Ctrl + clic : voir #link(<ajuster-un-curseur>)[section 13].
+Curseurs et menus se manipulent comme dans `PATCH EDIT` — `←`/`→`/`↑`/`↓`, `shift` + `←`/`→`/`↑`/`↓`, double-clic, `command` / `Ctrl` + clic : voir #link(<ajuster-un-curseur>)[section 13].
 
 L’édition du Master est toutefois un peu particulière : #strong[chaque] modification de curseur ou de menu déroulant renvoie le #strong[Master complet] au synthé, et non un seul paramètre. C’est une limitation imposée par le Matrix-1000.
 
@@ -929,24 +929,32 @@ Après certaines manipulations Master (Groupes ou autres), le Matrix-1000 peut s
 Dans le `HEADER`, les boutons `UNDO` / `REDO` du groupe `EDIT`, et les raccourcis clavier associés, permettent de revenir sur un #strong[réglage] — dans `PATCH EDIT`, `MATRIX MODULATION` ou `MASTER EDIT`. Ce n’est pas un historique général de tout ce que fait le Matrix-Control : un chargement de patch, un `STORE` ou un import de banque ne s’annulent pas ainsi.
 
 #figure(
-  table(
-    columns: (1fr, auto, auto),
-    table.header([Action], [Raccourci macOS], [Raccourci Windows / Linux]),
-    [Annuler le dernier réglage], [⌘Z], [Ctrl+Z],
-    [Rétablir le réglage annulé], [⌘⇧Z], [Ctrl+Shift+Z],
-  ),
+  {
+    // Cols 2–3 share the same width (sized to the longer shortcut header);
+    // column 1 takes the remaining space.
+    let shortcut-header = [Raccourci clavier Windows / Linux]
+    context {
+      let shortcut-w = measure(text(size: 9pt, weight: "bold", shortcut-header)).width + 16pt
+      table(
+        columns: (1fr, shortcut-w, shortcut-w),
+        table.header([Action], [Raccourci clavier macOS], shortcut-header),
+        [Annuler le dernier réglage], [`command` + `Z`], [`Ctrl` + `Z`],
+        [Rétablir le réglage annulé], [`command` + `shift` + `Z`], [`Ctrl` + `Shift` + `Z`],
+      )
+    }
+  },
   kind: table,
 )
 
 Ces raccourcis ne remplacent ni l’historique du `PATCH MUTATOR`, ni le bouton `C` (Compare) — voir #link(<15-créer-des-variations-de-patch>)[section 15].
 
-En pratique, une #strong[étape] d’annulation correspond à #strong[un geste d’édition], pas à chaque valeur intermédiaire. Par exemple : faire glisser un curseur du début à la fin, dessiner un segment d’enveloppe ou du Track Generator, cliquer `I` / `P` sur un module, ou réordonner un bus de Matrix Modulation — tout cela compte comme #strong[une] seule étape. Un ⌘Z / Ctrl+Z ramène donc le réglage à l’état d’#strong[avant] ce geste, et non à chaque cran du mouvement.
+En pratique, une #strong[étape] d’annulation correspond à #strong[un geste d’édition], pas à chaque valeur intermédiaire. Par exemple : faire glisser un curseur du début à la fin, dessiner un segment d’enveloppe ou du Track Generator, cliquer `I` / `P` sur un module, ou réordonner un bus de Matrix Modulation — tout cela compte comme #strong[une] seule étape. Un `command` + `Z` / `Ctrl` + `Z` ramène donc le réglage à l’état d’#strong[avant] ce geste, et non à chaque cran du mouvement.
 
 Ce choix est volontaire. Annuler chaque micro-changement enverrait au synthé une avalanche de messages SysEx : les Matrix supportent mal ce flot dense (latences, saccades, voire blocages). Regrouper par geste limite ce trafic et rend l’annulation plus naturelle — revenir sur « le réglage que je viens de faire », plutôt que de défaire un curseur cran par cran.
 
 En revanche, si vous chargez un autre patch, importez une banque, collez un patch complet, ou lancez `MUTATE` / `RETRY`, l’historique d’annulation repart à zéro : vous ne pourrez plus revenir aux réglages d’avant ce geste.
 
-`STORE`, `SAVE` / `SAVE AS`, l’import / export de banque et le simple changement de patch avec `<` / `>` ne s’annulent pas non plus avec ⌘Z / Ctrl+Z. Pour conserver un travail important, enregistrez-le (`STORE` ou `SAVE` / `SAVE AS`), ou utilisez Compare dans le `PATCH MUTATOR`.
+`STORE`, `SAVE` / `SAVE AS`, l’import / export de banque et le simple changement de patch avec `<` / `>` ne s’annulent pas non plus avec `command` + `Z` / `Ctrl` + `Z`. Pour conserver un travail important, enregistrez-le (`STORE` ou `SAVE` / `SAVE AS`), ou utilisez Compare dans le `PATCH MUTATOR`.
 
 = 18. Couper les notes MIDI coincées
 <18-couper-les-notes-midi-coincées>
@@ -969,7 +977,7 @@ Un clic sur le logo `MATRIX-CONTROL` (en haut à gauche de la fenêtre principal
   table(
     columns: (auto, 1fr),
     table.header([Entrée], [Contenu]),
-    [`UI SCALE`], [Taille de l’interface (50 %, 75 %, 100 %, 125 %, 150 %, 175 %, 200 %)],
+    [`UI SCALE`], [Taille de l’interface (`50 %`, `75 %`, `100 %`, `125 %`, `150 %`, `175 %`, `200 %`)],
     [`SKIN`], [Familles `BLACK` (sombres), `CREAM` (clairs) et `TONES` (teintés)],
     [`SETTINGS…`], [Préférences — détail à la #link(<20-préférences-du-logiciel>)[section 20]],
     [`ABOUT…`], [Version du logiciel, crédits, liens],
@@ -977,7 +985,7 @@ Un clic sur le logo `MATRIX-CONTROL` (en haut à gauche de la fenêtre principal
   kind: table,
 )
 
-Sur le logo, un double-clic ramène `UI SCALE` à 100 %. Un Shift + clic ouvre `SETTINGS…`. La touche #strong[Échap] ferme `SETTINGS…`, `ABOUT…` et certains dialogues (dont `GETTING STARTED`).
+Sur le logo, un double-clic ramène `UI SCALE` à `100 %`. Un `shift` + clic ouvre `SETTINGS…`. La touche `Échap` ferme `SETTINGS…`, `ABOUT…` et certains dialogues (dont `GETTING STARTED`).
 
 == Raccourcis clavier
 <raccourcis-clavier>
@@ -986,13 +994,13 @@ Sur le logo, un double-clic ramène `UI SCALE` à 100 %. Un Shift + clic ouvre `
   table(
     columns: (1fr, auto, auto),
     table.header([Action], [macOS], [Windows / Linux]),
-    [Ouvrir / ramener `SETTINGS`], [⌘ ,], [Ctrl+,],
-    [`UI SCALE` plus grand], [⌘+], [Ctrl+Plus],
-    [`UI SCALE` plus petit], [⌘-], [Ctrl+-],
-    [`UI SCALE` 100 %], [⌘0], [Ctrl+0],
-    [Skins de base `BLACK` et `CREAM`], [⌘1 … ⌘6], [Ctrl+1 … Ctrl+6],
-    [Cycle dans la famille de skins], [⌘ + flèches], [Ctrl+flèches],
-    [Cycle dans toutes les skins], [⌘⇧ + flèches], [Ctrl+Shift+flèches],
+    [Ouvrir / ramener `SETTINGS`], [`command` + `,`], [`Ctrl` + `,`],
+    [`UI SCALE` plus grand], [`command` + `+`], [`Ctrl` + `+`],
+    [`UI SCALE` plus petit], [`command` + `-`], [`Ctrl` + `-`],
+    [`UI SCALE` 100 %], [`command` + `0`], [`Ctrl` + `0`],
+    [Skins de base `BLACK` et `CREAM`], [`command` + `1` … `command` + `6`], [`Ctrl` + `1` … `Ctrl` + `6`],
+    [Cycle dans la famille de skins], [`command` + `←`/`→`/`↑`/`↓`], [`Ctrl` + `←`/`→`/`↑`/`↓`],
+    [Cycle dans toutes les skins], [`command` + `shift` + `←`/`→`/`↑`/`↓`], [`Ctrl` + `Shift` + `←`/`→`/`↑`/`↓`],
   ),
   kind: table,
 )
@@ -1006,7 +1014,7 @@ Les raccourcis 1–6 suivent l’ordre de la liste `SKIN` (menu du logo et `SETT
 = 20. Préférences du logiciel
 <20-préférences-du-logiciel>
 
-Les préférences sont regroupées par onglets. Ouvrez `SETTINGS…` depuis le menu du logo `MATRIX-CONTROL`, par un Shift + clic sur le logo, ou avec le raccourci clavier ⌘, (macOS) / Ctrl+, (Windows / Linux) — voir #link(<19-skin-et-taille-de-la-fenêtre>)[section 19].
+Les préférences sont regroupées par onglets. Ouvrez `SETTINGS…` depuis le menu du logo `MATRIX-CONTROL`, par un `shift` + clic sur le logo, ou avec le raccourci `command` + `,` (macOS) / `Ctrl` + `,` (Windows / Linux) — voir #link(<19-skin-et-taille-de-la-fenêtre>)[section 19].
 
 == Onglet GETTING STARTED
 <onglet-getting-started>
@@ -1127,7 +1135,7 @@ Le Matrix-Control s’utilise de deux façons : en #strong[application autonome]
     [Assistant `GETTING STARTED`], [Inclut l’étape Audio], [Pas d’étape Audio],
     [`KEYBOARD FROM`], [Choix d’un port MIDI (ou `SKIP`)], [Fixé à `HOST` (#link(<jouer-et-éditer-le-synthé-depuis-un-daw>)[exemples])],
     [Notes jouées], [Port `KEYBOARD FROM`], [DAW / clavier vers la piste armée],
-    [Édition MIDI ⬄ synthé], [Toujours via `SYNTH FROM` / `SYNTH TO`], [Idem mais indépendante de l’armement de la piste MIDI du DAW],
+    [Édition MIDI ↔ synthé], [Toujours via `SYNTH FROM` / `SYNTH TO`], [Idem mais indépendante de l’armement de la piste MIDI du DAW],
     [Écoute du synthé], [`SETTINGS…` → `AUDIO` + monitoring dans l’app], [Piste audio séparée (ex. Option Monitor : In sous Ableton Live)],
     [`INPUT GAIN`], [Visibles], [Masqués],
     [`HARDWARE LATENCY`], [Masqué], [Visible (`SETTINGS…` → `MIDI & DEVICE`)],
