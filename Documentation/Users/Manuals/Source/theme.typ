@@ -24,8 +24,9 @@
 #let link-blue = rgb("#1a5f9e")
 
 #let manual-version = "1.0"
-#let product-version = "1.0.0-beta.1"
-#let revision-date = "03/12/2026"
+// Prefer compile-fr.sh --input (CMake VERSION + PRERELEASE_SUFFIX + today).
+#let product-version = sys.inputs.at("product-version", default: "1.0.0-beta.1")
+#let revision-date = sys.inputs.at("revision-date", default: "03/12/2026")
 
 // --- Spacing tokens (em = body 10pt; resolved before heading face size) -----
 // Body block weak above/below. 1.8em so para→list ink gap ≈ space-body intent:
@@ -105,6 +106,11 @@
   )
 
   set text(font: "Lato", size: 10pt, lang: "fr", fill: ink)
+  // French typography: thin no-break space before ; ! ? : » and after « ;
+  // also between a digit and %. Raw chips keep their own glyphs.
+  show regex(" ([;!?:»])"): it => sym.space.narrow + it.text.slice(1)
+  show regex("« "): [«#sym.space.narrow]
+  show regex("(\d) %"): it => it.text.first() + sym.space.narrow + "%"
   // Paragraph bottom rhythm = space-body (same token as other body blocks).
   set par(justify: true, leading: 0.78em, spacing: space-body)
   set heading(numbering: none)
