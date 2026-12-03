@@ -325,7 +325,7 @@ L’écran d’accueil de l’assistant propose un bouton `CONTINUE` pour démar
 
 #figure(
   table(
-    columns: (auto, 1.15fr, 1.55fr),
+    columns: (auto, auto, 1fr),
     table.header([Étape], [À l’écran], [Ce que vous faites]),
     [1], [`USER INTERFACE`], [Choisir une taille de fenêtre (`UI SCALE`) et une apparence graphique (`SKIN`)],
     [2], [`SYNTH COMMUNICATION`], [Sélectionner les ports MIDI pour une communication bidirectionnelle avec le synthé (`SYNTH FROM` / `SYNTH TO`), puis indiquer le type d’EPROM installée dans la machine (`EPROM TYPE`)],
@@ -373,21 +373,21 @@ La fenêtre principale du logiciel s’articule en trois panneaux horizontaux. E
 
 Dans ce manuel, #strong[Section] désigne un grand bloc (`PATCH EDIT`, `MATRIX MODULATION`…), #strong[Module] un bloc fonctionnel (`DCO 1`, `BANK UTILITY`…), et #strong[Afficheur] une zone graphique (enveloppes, Track Generator, `PATCH NAME`). Le reste du vocabulaire est dans le #link(<lexique>)[lexique].
 
-#raw(block: true, lang: "", "    +--------------------------------------------------------------------------------+
-    | Logo MATRIX-CONTROL | UNDO/REDO | LEDs MIDI + PANIC | (Standalone: INPUT GAIN) | <- HEADER
-    +--------------------------------------------------------------------------------+
-    |                          |                              |                      |
-    |    PATCH EDIT            |    MATRIX MODULATION         |    MASTER EDIT       |
-    |    - 10 modules son :    |    (10 bus de modulation)    |    (Matrix-1000      |
-    |      DCO, VCF, ENV…      |------------------------------|     uniquement ;     |
-    |    - 5 afficheurs :      |    PATCH MANAGER             |     grisé sur        | <- BODY
-    |      - 3 Enveloppes      |    - INTERNAL PATCHES        |     Matrix-6/6R)     |
-    |      - Track Generator   |    - COMPUTER PATCHES        |                      |
-    |      - 1 PATCH NAME      |    - BANK UTILITY            |                      |
-    |                          |    - PATCH MUTATOR           |                      |
-    +--------------------------------------------------------------------------------+
-    | Messages/aide utilisateur                 Badge DEVICE (modèle + EPROM / état) | <- FOOTER
-    +--------------------------------------------------------------------------------+")
+#raw(block: true, lang: "", " +--------------------------------------------------------------------------------+
+ | Logo MATRIX-CONTROL | UNDO/REDO | LEDs MIDI + PANIC | (Standalone: INPUT GAIN) | <- HEADER
+ +--------------------------------------------------------------------------------+
+ |                          |                              |                      |
+ |    PATCH EDIT            |    MATRIX MODULATION         |    MASTER EDIT       |
+ |    - 10 modules son :    |    (10 bus de modulation)    |    (Matrix-1000      |
+ |      DCO, VCF, ENV…      |------------------------------|     uniquement ;     |
+ |    - 5 afficheurs :      |    PATCH MANAGER             |     grisé sur        | <- BODY
+ |      - 3 Enveloppes      |    - INTERNAL PATCHES        |     Matrix-6/6R)     |
+ |      - Track Generator   |    - COMPUTER PATCHES        |                      |
+ |      - 1 PATCH NAME      |    - BANK UTILITY            |                      |
+ |                          |    - PATCH MUTATOR           |                      |
+ +--------------------------------------------------------------------------------+
+ | Messages/aide utilisateur                 Badge DEVICE (modèle + EPROM / état) | <- FOOTER
+ +--------------------------------------------------------------------------------+")
 
 == Panneau HEADER
 <panneau-header>
