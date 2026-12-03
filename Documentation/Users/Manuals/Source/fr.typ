@@ -316,7 +316,7 @@ Après la copie des fichiers (#link(<3-installer-le-matrix-control>)[section 3])
 
 Au premier lancement, le Matrix-Control ouvre automatiquement l’assistant `GETTING STARTED`. Celui-ci est organisé en plusieurs étapes et vous aide à configurer l’essentiel avant d’éditer votre synthé : taille de la fenêtre (`UI SCALE`), apparence graphique (`SKIN`), ports MIDI vers / depuis le synthé, clavier maître éventuel, et — en application autonome — chemin d’écoute audio. Rien n’est définitif : vous pourrez tout revoir par la suite dans la fenêtre `SETTINGS…`.
 
-#shot("06-getting-started-intro.png", [Fenêtre `GETTING STARTED` à l’étape d’introduction.])
+#shot("06-getting-started-intro.png", [Fenêtre `GETTING STARTED` à l’étape d’introduction.], width: 50%)
 
 == Étapes de configuration
 <étapes-de-configuration>
@@ -367,7 +367,7 @@ L’assistant s’arrête après l’étape Clavier maître ; il n’y a pas d�
 
 `CONFIGURE LATER` ferme l’assistant : vous terminez la configuration dans `SETTINGS…` (ports MIDI, apparence, écoute audio en application autonome — #link(<20-préférences-du-logiciel>)[section 20]). Le Matrix-Control peut rappeler l’assistant #strong[une fois] au prochain lancement ; ensuite il ne s’ouvre plus automatiquement.
 
-Pour le relancer, ou pour empêcher qu’il s’ouvre tout seul au démarrage, ouvrez `SETTINGS…`, allez dans l’onglet `GETTING STARTED`, puis utilisez la ligne `SETUP WIZARD` (`SHOW WHEN INCOMPLETE`, `NEVER SHOW AT LAUNCH`, ou `RUN SETUP AGAIN`). Les réglages d’apparence se retrouvent également dans le menu du logo `MATRIX-CONTROL` (#link(<19-skin-et-taille-de-la-fenêtre>)[section 19]) ; le détail des onglets `SETTINGS…` est à la #link(<20-préférences-du-logiciel>)[section 20].
+Pour le relancer ou empêcher l’ouverture au démarrage : `SETTINGS…` → `GETTING STARTED` → `SETUP WIZARD` (`SHOW WHEN INCOMPLETE`, `NEVER SHOW AT LAUNCH`, ou `RUN SETUP AGAIN`). L’apparence se règle aussi via le menu du logo (#link(<19-skin-et-taille-de-la-fenêtre>)[section 19]) ; le détail des onglets est à la #link(<20-préférences-du-logiciel>)[section 20].
 
 Quand la configuration est en place, prenez un instant pour #link(<7-fenêtre-principale-du-matrix-control>)[vous repérer dans la fenêtre principale].
 
@@ -476,9 +476,7 @@ Les banques #strong[2–9] (patches d’usine) sont en lecture seule : `INIT`, `
 == Matrix-6 / Matrix-6R
 <matrix-6-matrix-6r>
 
-Mettez l’interrupteur #strong[Memory Protect] à l’arrière de la machine sur #strong[Off] pour pouvoir écrire les patches en mémoire avec `STORE`. La colonne `MASTER EDIT` est grisée sur ces modèles : canal MIDI, Memory Protect et autres réglages globaux se font #strong[uniquement sur la machine] (voir le manuel Oberheim).
-
-En mode #strong[SPLIT] (ou Dual), la machine joue deux patches (parties inférieure et supérieure), alors que le Matrix-Control n’édite que le #strong[patch courant] affiché. Pour travailler l’autre partie, changez de patch / de partie #strong[en façade], puis resynchronisez l’éditeur en cliquant le titre `INTERNAL PATCHES` (recharge le patch courant de la machine).
+Mettez l’interrupteur #strong[Memory Protect] à l’arrière sur #strong[Off] pour pouvoir `STORE`. `MASTER EDIT` est grisé : canal MIDI et réglages globaux se font #strong[sur la machine] (manuel Oberheim). En mode #strong[SPLIT] (ou Dual), la machine joue deux patches, mais le Matrix-Control n’édite que le #strong[patch courant] : changez de partie #strong[en façade], puis cliquez le titre `INTERNAL PATCHES` pour resynchroniser.
 
 = 9. Gérer les banques, transférer des patches
 <9-gérer-les-banques-transférer-des-patches>
@@ -553,12 +551,10 @@ Après un `INIT`, l’afficheur `PATCH NAME` montre le libellé provisoire `* IN
 == Si l’enregistrement échoue
 <si-lenregistrement-échoue>
 
-Si vous cliquez `STORE` et que rien ne semble s’enregistrer : sur Matrix-1000, vérifiez d’abord `MEMORY PROTECT` et `BANK LOCK` dans `MASTER EDIT` → `MISC` — voir #link(<8-autoriser-lécriture-dans-le-synthé>)[section 8]. Sur Matrix-6/6R, mettez l’interrupteur #strong[Memory Protect] à l’arrière de la machine sur Off.
+Si `STORE` ne semble rien enregistrer : sur Matrix-1000, vérifiez `MEMORY PROTECT` et `BANK LOCK` (#link(<8-autoriser-lécriture-dans-le-synthé>)[section 8]) ; sur Matrix-6/6R, passez #strong[Memory Protect] sur Off à l’arrière.
 
-== Cas des banques 2 à 9 (Matrix-1000)
+Sur les banques #strong[2–9] (Matrix-1000), `INIT`, `PASTE` et `STORE` sont grisés — #link(<banques-dusine-2-9>)[section 8]. Pour garder un patch d’usine retouché : `SAVE AS` vers un `.syx`, passez en banque `0` ou `1`, rouvrez via `COMPUTER PATCHES`, puis `STORE`.
 <cas-des-banques-2-à-9-matrix-1000>
-
-Sur les banques #strong[2–9], `INIT`, `PASTE` et `STORE` sont grisés — rappel : #link(<banques-dusine-2-9>)[section 8]. Pour garder un patch d’usine retouché : `SAVE AS` vers un `.syx`, passez en banque `0` ou `1`, rouvrez le fichier via `COMPUTER PATCHES`, puis `STORE`.
 
 = 11. Gérer les patches dans l’ordinateur
 <11-gérer-les-patches-dans-lordinateur>
