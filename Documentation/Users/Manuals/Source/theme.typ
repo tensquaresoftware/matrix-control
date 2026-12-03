@@ -202,7 +202,7 @@
   // Size matches body; vertical padding via outset so the baseline stays
   // aligned with surrounding text (inset-y was shifting chips downward).
   show raw.where(block: false): it => {
-    set text(font: "Source Code Pro", size: 1em, weight: 400, fill: ink)
+    set text(font: "Source Code Pro", size: 1em, weight: "semibold", fill: ink)
     box(
       fill: rgb("#e4e8ec"),
       inset: (x: 3.2pt, y: 0pt),
