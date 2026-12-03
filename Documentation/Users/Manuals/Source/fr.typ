@@ -327,10 +327,10 @@ L’écran d’accueil de l’assistant propose un bouton `CONTINUE` pour démar
   table(
     columns: (auto, auto, 1fr),
     table.header([Étape], [À l’écran], [Ce que vous faites]),
-    [1], [`USER INTERFACE`], [Choisir une taille de fenêtre (`UI SCALE`) et une apparence graphique (`SKIN`)],
-    [2], [`SYNTH COMMUNICATION`], [Sélectionner les ports MIDI pour une communication bidirectionnelle avec le synthé (`SYNTH FROM` / `SYNTH TO`), puis indiquer le type d’EPROM installée dans la machine (`EPROM TYPE`)],
-    [3], [`MIDI KEYBOARD`], [Sélectionner un clavier maître MIDI (facultatif, détail ci-dessous)],
-    [4], [`AUDIO`], [Écoute du synthé (application autonome seulement — détail ci-dessous)],
+    [`STEP 1`], [`USER INTERFACE`], [Choisir une taille de fenêtre (`UI SCALE`) et une apparence graphique (`SKIN`)],
+    [`STEP 2`], [`SYNTH COMMUNICATION`], [Sélectionner les ports MIDI pour une communication bidirectionnelle avec le synthé (`SYNTH FROM` / `SYNTH TO`), puis indiquer le type d’EPROM installée dans la machine (`EPROM TYPE`)],
+    [`STEP 3`], [`MIDI KEYBOARD`], [Sélectionner un clavier maître MIDI (facultatif, détail ci-dessous)],
+    [`STEP 4`], [`AUDIO`], [Écoute du synthé (application autonome seulement — détail ci-dessous)],
   ),
   kind: table,
 )
@@ -348,11 +348,17 @@ Après l’étape d’introduction, naviguez avec `PREVIOUS` et `NEXT`, puis `FI
 == Monitoring audio
 <monitoring-audio>
 
-- #strong[Application autonome :] l’étape `AUDIO` demande de choisir une interface (`DRIVER TYPE` / périphérique) et les canaux d’écoute `AUDIO FROM` pour récupérer le son provenant du synthé. Vous pourrez revoir ces réglages — et le `INPUT GAIN` du bandeau — dans la fenêtre `SETTINGS…` → `AUDIO` (#link(<onglet-audio>)[section 20]). Le bouton `PLAY TEST TONE` de cet onglet envoie un court signal de test dans vos enceintes ou votre casque : il sert à vérifier rapidement que la chaîne d’écoute de l’application autonome fonctionne, indépendamment du synthé.
+=== Application autonome
+<monitoring-audio-application-autonome>
+
+L’étape `AUDIO` demande de choisir une interface (`DRIVER TYPE` / périphérique) et les canaux d’écoute `AUDIO FROM` pour récupérer le son provenant du synthé. Vous pourrez revoir ces réglages — et le `INPUT GAIN` du bandeau — dans la fenêtre `SETTINGS…` → `AUDIO` (#link(<onglet-audio>)[section 20]). Le bouton `PLAY TEST TONE` de cet onglet envoie un court signal de test dans vos enceintes ou votre casque : il sert à vérifier rapidement que la chaîne d’écoute de l’application autonome fonctionne, indépendamment du synthé.
 
 Vous pouvez #strong[également] écouter le synthé en monitoring direct sur votre interface audio, lorsqu’elle dispose de cette fonction (souvent appelée « Direct Monitoring »). Le son arrive alors à latence nulle, sans passer par le Matrix-Control. Dans ce cas, laissez `AUDIO FROM` sur `NO INPUT`, sinon vous entendrez le même signal deux fois — une fois en direct sans latence, une fois via le logiciel avec une latence non nulle.
 
-- #strong[Version plugin :] l’assistant s’arrête après l’étape Clavier maître ; il n’y a pas d’étape `AUDIO`. Le DAW gère l’audio de la session : écoutez le synthé sur une piste audio séparée — exemples à la #link(<jouer-et-éditer-le-synthé-depuis-un-daw>)[section 5]
+=== Version plugin
+<monitoring-audio-version-plugin>
+
+L’assistant s’arrête après l’étape Clavier maître ; il n’y a pas d’étape `AUDIO`. Le DAW gère l’audio de la session : écoutez le synthé sur une piste audio séparée — exemples à la #link(<jouer-et-éditer-le-synthé-depuis-un-daw>)[section 5]
 
 == Terminer / relancer l’assistant
 <terminer-relancer-lassistant>
