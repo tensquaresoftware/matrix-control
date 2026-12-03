@@ -79,6 +79,12 @@ _local/
 *.bak
 *.swp
 
-# User manual — working DOCX from Pandoc (Template stays tracked; release PDF is separate)
-Documentation/Users/Manuals/Export/*.docx
-!Documentation/Users/Manuals/Export/Matrix-Control-User-Manual-Template.docx
+# User manuals — generated Typst PDF (compile with Documentation/Users/Manuals/compile-fr.sh)
+Documentation/Users/Manuals/PDF/Matrix-Control-Manuel-Utilisateur.pdf
+Documentation/Users/Manuals/PDF/Matrix-Control-User-Manual.pdf
+Documentation/Users/Manuals/Matrix-Control-Manuel-Utilisateur.pdf
+Documentation/Users/Manuals/Matrix-Control-User-Manual.pdf
+
+# Legacy Word/Pandoc working DOCX (archived under Manuals/Archives/Word-Pandoc/)
+Documentation/Users/Manuals/Archives/Word-Pandoc/*.docx
+!Documentation/Users/Manuals/Archives/Word-Pandoc/reference.docx
