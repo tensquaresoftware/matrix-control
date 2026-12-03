@@ -406,9 +406,9 @@ Le panneau est structuré en trois grandes colonnes d’édition :
   table(
     columns: (auto, 1fr),
     table.header([Colonne], [Contenu]),
-    [#strong[Gauche :]\<br\>`PATCH EDIT`], [Modules de synthèse (DCO, VCF, ENV…) et afficheurs interactifs (enveloppes, Track Generator, `PATCH NAME`)],
-    [#strong[Centre :]\<br\>`MATRIX MODULATION`\<br\>`PATCH MANAGER`], [`MATRIX MODULATION` (dix bus de modulation) puis `PATCH MANAGER` (`INTERNAL PATCHES`, `COMPUTER PATCHES`, `BANK UTILITY`, `PATCH MUTATOR`)],
-    [#strong[Droite :]\<br\>`MASTER EDIT`], [Réglages globaux « Master » du Matrix-1000 (colonne grisée sur Matrix-6/6R)],
+    [#strong[Gauche :]#linebreak()`PATCH EDIT`], [Modules de synthèse (DCO, VCF, ENV…) et afficheurs interactifs (enveloppes, Track Generator, `PATCH NAME`)],
+    [#strong[Centre :]#linebreak()`MATRIX MODULATION`#linebreak()`PATCH MANAGER`], [`MATRIX MODULATION` (dix bus de modulation) puis `PATCH MANAGER` (`INTERNAL PATCHES`, `COMPUTER PATCHES`, `BANK UTILITY`, `PATCH MUTATOR`)],
+    [#strong[Droite :]#linebreak()`MASTER EDIT`], [Réglages globaux « Master » du Matrix-1000 (colonne grisée sur Matrix-6/6R)],
   ),
   kind: table,
 )
