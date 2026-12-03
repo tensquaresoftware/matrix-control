@@ -70,8 +70,8 @@ Cliquez sur le logo `MATRIX-CONTROL` puis le menu `ABOUT…`. La version du Matr
 - Un synthétiseur Oberheim #strong[Matrix-1000], #strong[Matrix-6] ou #strong[Matrix-6R]
 - Une interface MIDI : boîtier USB-MIDI dédié, ou interface audio équipée de connecteurs MIDI au format DIN 5 broches, selon votre installation
 - #strong[Deux câbles MIDI] au format #strong[DIN 5 broches] pour une communication #strong[bidirectionnelle] (ordinateur ↔ synthé) :
-- De l’ordinateur #strong[vers] le synthé (pour transmettre les patches et les réglages globaux « Master »)
-- Du synthé #strong[vers] l’ordinateur (afin que le Matrix-Control puisse reconnaître la machine, lire le patch courant, etc.)
+  - De l’ordinateur #strong[vers] le synthé (pour transmettre les patches et les réglages globaux « Master »)
+  - Du synthé #strong[vers] l’ordinateur (afin que le Matrix-Control puisse reconnaître la machine, lire le patch courant, etc.)
 - Un #strong[chemin audio] : sortie du synthé vers une entrée d’interface audio, une table de mixage ou des enceintes (schéma et réglages à la #link(<4-connecter-le-synthé-établir-la-communication-midi>)[section 4])
 
 == Ordinateur
@@ -91,9 +91,9 @@ Cliquez sur le logo `MATRIX-CONTROL` puis le menu `ABOUT…`. La version du Matr
 == Logiciels
 <logiciels>
 
-- Le Matrix-Control (application autonome et / ou plugins fournis lors du téléchargement)
-- #strong[Soit] uniquement l’application autonome — un DAW n’est alors #strong[pas] nécessaire
-- #strong[Soit] un DAW (Ableton Live, Bitwig Studio, Logic Pro, Cubase, Reason, Reaper, GarageBand, etc.) si vous voulez utiliser le plugin VST3 ou AU
+- Le Matrix-Control (application autonome et / ou plugins fournis lors du téléchargement) :
+  - #strong[Soit] uniquement l’application autonome — un DAW n’est alors #strong[pas] nécessaire
+  - #strong[Soit] un DAW (Ableton Live, Bitwig Studio, Logic Pro, Cubase, Reason, Reaper, GarageBand, etc.) si vous voulez utiliser le plugin VST3 ou AU
 
 L’interface du Matrix-Control est exclusivement en #strong[anglais] : ce manuel traduit et explique chaque section au fil de la lecture.
 
@@ -117,7 +117,7 @@ Selon votre système, l’archive ZIP contient :
 - l’#strong[application autonome] (Standalone)
 - le #strong[plugin VST3] (macOS, Windows, Linux)
 - sur #strong[macOS seulement] : le #strong[plugin AU] (`.component`)
-- un dossier #strong[Documentation/] (contenant ce manuel utilisateur et, pour le Matrix-1000, la liste #link("Oberheim-Matrix-1000-Factory-Patch-Names.pdf")[Oberheim Matrix-1000 – Factory Patch Names] ; d’autres documents peuvent accompagner l’archive ZIP)
+- un dossier #strong[Documentation/] (ce manuel utilisateur et, pour le Matrix-1000, le PDF #emph[Oberheim Matrix-1000 – Factory Patch Names], fourni avec le manuel et les exécutables dans l’archive ZIP ; d’autres documents peuvent aussi l’accompagner)
 
 == Installer sous macOS
 <installer-sous-macos>
@@ -592,7 +592,7 @@ Si vous renvoyez plus tard un `.syx` sauvé par le Matrix-Control avec un autre 
 == Glisser-déposer un fichier de patch
 <glisser-déposer-un-fichier-de-patch>
 
-Vous pouvez #strong[glisser-déposer] un `.syx` ou un `.m1kp` sur la fenêtre principale pour charger un patch dans l’éditeur. Pendant le survol, l’afficheur `PATCH NAME` indique immédiatement si le dépôt sera accepté : le titre du module devient `LOAD PATCH`, la première ligne montre un aperçu du nom du patch, et `DROP TO LOAD` clignote en dessous. Pour plusieurs fichiers ou un dossier, l’afficheur montre `PATCHES...` avec le même `DROP TO LOAD`.
+Vous pouvez #strong[glisser-déposer] un `.syx` ou un `.m1kp` sur la fenêtre principale pour charger un patch dans l’éditeur. Pendant le survol, l’afficheur `PATCH NAME` indique immédiatement si le dépôt sera accepté : le titre du module devient `LOAD PATCH`, la première ligne montre un aperçu du nom du patch, et `DROP TO LOAD` clignote en dessous. Pour plusieurs fichiers ou un dossier, l’afficheur montre `PATCHES…` avec le même `DROP TO LOAD`.
 
 Pour un fichier invalide (mauvaise extension, contenu illisible ou non reconnu comme patch compatible), l’afficheur montre `********` avec `BAD FILE` — ou `BAD FILES` lorsque plusieurs éléments sont invalides. Le dépôt est alors refusé, et un message en bas de fenêtre l’explique. `OPEN` / `SAVE` portent sur un patch à la fois ; pour une banque entière, restez sur `BANK UTILITY`.
 
@@ -721,7 +721,7 @@ Quand vous renommez un patch (double-clic dans `PATCH NAME`), le nouveau nom s�
 === Patches d’usine
 <patches-dusine>
 
-Sur un Matrix-1000, les banques #strong[2 à 9] (patches d’usine) affichent les noms Oberheim d’origine. La liste complète figure dans le document #link("Oberheim-Matrix-1000-Factory-Patch-Names.pdf")[Oberheim Matrix-1000 – Factory Patch Names], fourni avec ce manuel. Les banques #strong[0] et #strong[1] (utilisateur) n’ont pas de noms mémorisés dans la machine : l’éditeur peut afficher un libellé générique du type `BNK0:77` selon le réglage d’affichage des noms.
+Sur un Matrix-1000, les banques #strong[2 à 9] (patches d’usine) affichent les noms Oberheim d’origine. La liste complète figure dans le PDF #emph[Oberheim Matrix-1000 – Factory Patch Names], fourni avec ce manuel utilisateur et les exécutables. Les banques #strong[0] et #strong[1] (utilisateur) n’ont pas de noms mémorisés dans la machine : l’éditeur peut afficher un libellé générique du type `BNK0:77` selon le réglage d’affichage des noms.
 
 === Patches .syx
 <patches-syx>
@@ -1011,7 +1011,7 @@ Les raccourcis 1–6 suivent l’ordre de la liste `SKIN` (menu du logo et `SETT
 
 #v(2em)
 
-#shot("19-skin-kigee.png", [Fenêtre principale du Matrix-Control avec le Skin `Kigee` (famille `TONES`).])
+#shot("19-skin-kigee.png", [Fenêtre principale du Matrix-Control avec le Skin `TONES/KIGEE`.])
 
 = 20. Préférences du logiciel
 <20-préférences-du-logiciel>
@@ -1121,7 +1121,7 @@ La ligne `INIT TEMPLATE` propose `SAVE AS INIT` et `DELETE` pour le Master, sur 
 == Onglet PATCH MUTATOR
 <onglet-patch-mutator>
 
-`DELETE WARNING` contrôle l’avertissement avant de supprimer une entrée de l’historique de mutations avec le bouton `D`. `ALWAYS WARN` affiche la confirmation à chaque suppression ; `NEVER WARN` la désactive. Dans la boîte de confirmation elle-même, la case `Don't ask again` bascule également ce réglage vers `NEVER WARN`.
+`DELETE WARNING` contrôle l’avertissement avant de supprimer une entrée de l’historique de mutations avec le bouton `D`. `ALWAYS WARN` affiche la confirmation à chaque suppression ; `NEVER WARN` la désactive. Dans la boîte de confirmation elle-même, la case #raw("Don't ask again") bascule également ce réglage vers `NEVER WARN`.
 
 La ligne `MUTATION HISTORY` propose le bouton `DEFRAG`. Quand vous avez supprimé des variations, des « trous » restent dans la numérotation (`M00`, `M02`…), et l’historique peut se retrouver plein alors qu’il reste de la place utile. `DEFRAG` #strong[compacte] la liste : les entrées encore présentes sont renumérotées à la suite, des emplacements se libèrent pour de nouveaux `MUTATE` / `RETRY`, et la sélection courante est conservée. Une confirmation `Defrag mutation history?` précède l’opération.
 
@@ -1235,23 +1235,24 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
     [`AUDIO FROM`], [Canaux d’écoute du retour audio du synthé dans `SETTINGS…` → `AUDIO` (application autonome) et à l’étape Audio de l’assistant.],
     [#strong[Banque (Bank)]], [Sur le Matrix-1000 : regroupement de 100 patches. Il y a 10 banques (0–9). Les Matrix-6 et Matrix-6R ne possèdent pas de banques.],
     [#strong[BANK LOCK]], [Dans `MASTER EDIT` → `MISC` : verrouille le changement de banque côté Matrix-1000.],
-    [#strong[MEMORY PROTECT]], [Dans `MASTER EDIT` → `MISC` (Matrix-1000) : empêche d’écrire des patches dans la mémoire du synthé. Sur un Matrix-6/6R, l’équivalent se règle à l’arrière de la machine. Sur un Matrix-1000, un équivalent façade existe également (#emph[Ext Funct] / `Pon`–`Pof`). Voir #link(<8-autoriser-lécriture-dans-le-synthé>)[section 8].],
-    [#strong[DRIVER TYPE]], [Dans `SETTINGS…` → `AUDIO` (application autonome) : liste du type de pilote / interface audio (CoreAudio sous macOS, pilote système / WASAPI sous Windows, JACK sous Linux…). ASIO sous Windows : voir l’entrée #emph[ASIO] de ce lexique.],
     [#strong[Bus de modulation]], [Une des dix voies de la section `MATRIX MODULATION` (source, intensité, destination).],
     [#strong[DAW]], [Digital Audio Workstation — ou STAN en français, pour Station de Travail Audio Numérique : un séquenceur audio & MIDI / studio logiciel (Live, Logic, Reason, Reaper…). On dit #emph[un] DAW.],
     [`DEVICE`], [Badge en bas à droite : modèle du synthé détecté et, si disponible, indice d’EPROM ; sur un Matrix-6 ou Matrix-6R : `Matrix-6/6R` sans numéro de version (#link(<principe-de-base-du-matrix-control>)[section 1]) ; sinon état de connexion (`NOT CONNECTED`, parfois `UNKNOWN`). Voir #link(<panneau-footer>)[section 7].],
     [#strong[DCO]], [Oscillateur : source qui produit la forme d’onde de base du patch.],
     [`DCO 2 | DCO 1 MIX`], [Curseur du module `VCF/VCA` qui dose le mélange entre les deux oscillateurs (libellé à l’écran).],
+    [`DRIVER TYPE`], [Dans `SETTINGS…` → `AUDIO` (application autonome) : liste du type de pilote / interface audio (CoreAudio sous macOS, pilote système / WASAPI sous Windows, JACK sous Linux…). ASIO sous Windows : voir l’entrée #emph[ASIO] de ce lexique.],
     [#strong[ENV]], [Envelope — enveloppe DADSR Oberheim (Delay, Attack, Decay, Sustain, Release) qui façonne l’évolution du patch dans le temps.],
+    [#strong[EPROM]], [Mémoire du firmware du synthé. Sur un Matrix-1000, le type (`FACTORY`, `GLIGLI`, `TAUNTEK`, `UNTERGEEK`…) se choisit dans l’assistant et dans `SETTINGS…` → `MIDI & DEVICE` → `EPROM TYPE` : il conditionne la fluidité SysEx et l’accès à certains contrôles Master. Sur Matrix-6/6R, le badge reste souvent `UNKNOWN` — voir #link(<onglet-midi-device>)[section 20].],
     [#strong[Focus de navigation]], [Dans `PATCH MANAGER` : laquelle des deux sources (`INTERNAL PATCHES` ou `COMPUTER PATCHES`) pilote les boutons `<` / `>` — une seule à la fois ; titre du module en rouge. Voir #link(<12-basculer-entre-patches-internes-et-fichiers-syx>)[section 12].],
     [#strong[FM]], [Modulation de fréquence du filtre par l’oscillateur, pour des timbres plus riches ou métalliques.],
-    [#strong[GETTING STARTED]], [Assistant de premier lancement : Skin et taille de fenêtre, ports MIDI vers / depuis le synthé, clavier maître éventuel, et écoute audio en application autonome. S’ouvre au premier lancement ; se relance depuis `SETTINGS…` → `GETTING STARTED` → `SETUP WIZARD`. Voir #link(<6-assistant-de-premier-lancement>)[section 6].],
-    [#strong[Groupe] (UI)], [Sous-partie d’un module de l’interface (`BROWSER`, `MEMORY`, `STORAGE`, etc.).],
+    [`GETTING STARTED`], [Assistant de premier lancement : Skin et taille de fenêtre, ports MIDI depuis / vers le synthé, clavier maître éventuel, et écoute audio en application autonome. S’ouvre au premier lancement ; se relance depuis `SETTINGS…` → `GETTING STARTED` → `SETUP WIZARD`. Voir #link(<6-assistant-de-premier-lancement>)[section 6].],
+    [#strong[Groupe] (UI)], [Sous-partie d’un module de l’interface — par ex. `BROWSER` / `MEMORY` dans `INTERNAL PATCHES`, ou `BROWSER` / `STORAGE` dans `COMPUTER PATCHES`.],
     [#strong[Groupes] (Master)], [Fonction du Matrix-1000 reliant plusieurs unités / patches. Pas encore éditables dans le Matrix-Control ; pris en charge à l’import d’un `.m1km` (`MASTER SETTINGS ONLY` / `FULL MASTER`) — voir #link(<groupes-matrix-1000>)[section 16].],
     [#strong[JACK]], [Sous Linux, serveur / pilote audio courant en MAO. Peut apparaître dans `SETTINGS…` → `AUDIO` → `DRIVER TYPE` en application autonome, selon votre installation.],
     [#strong[LFO]], [Oscillateur basse fréquence : utilisé comme modulateur cyclique, il fait vibrer, trembler ou balayer un paramètre.],
     [#strong[MASTER]], [Réglages globaux de la machine (canal MIDI, vibrato, accordage…), distincts d’un patch.],
     [#strong[Matrice de modulation]], [Centre nerveux du synthé : tableau de « câbles virtuels » reliant sources et destinations.],
+    [`MEMORY PROTECT`], [Dans `MASTER EDIT` → `MISC` (Matrix-1000) : empêche d’écrire des patches dans la mémoire du synthé. Sur un Matrix-6/6R, l’équivalent se règle à l’arrière de la machine. Sur un Matrix-1000, un équivalent façade existe également (#emph[Ext Funct] / `Pon`–`Pof`). Voir #link(<8-autoriser-lécriture-dans-le-synthé>)[section 8].],
     [#strong[MIDI]], [Protocole qui permet aux instruments et à l’ordinateur de communiquer (notes, commandes, messages détaillés…).],
     [#strong[Module]], [Bloc fonctionnel de l’interface (`DCO 1`, `BANK UTILITY`, `PATCH MUTATOR`, etc.).],
     [#strong[Modulation]], [Faire évoluer automatiquement un paramètre (filtre, volume, hauteur…) à partir d’une source.],
@@ -1271,7 +1272,7 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
     [#strong[Section]], [Grand ensemble de l’interface (`PATCH EDIT`, `MATRIX MODULATION`, `PATCH MANAGER`, `MASTER EDIT`).],
     [`SKIN`], [Apparence visuelle de l’interface du Matrix-Control (six variantes de base `BLACK/…` et `CREAM/…`, plus la famille `TONES/…` — menu logo et `SETTINGS…` → `USER INTERFACE`).],
     [#strong[STORE]], [Enregistrer le patch courant dans la mémoire du synthé.],
-    [#strong[SYNTH FROM / SYNTH TO]], [Ports MIDI vers / depuis le synthé, dans `SETTINGS…` → `MIDI & DEVICE`. Dans le `HEADER`, `FROM SYNTH` / `TO SYNTH` désignent les #strong[voyants] d’activité MIDI.],
+    [`SYNTH FROM` / `SYNTH TO`], [Ports MIDI #strong[depuis] / #strong[vers] le synthé, dans `SETTINGS…` → `MIDI & DEVICE` (`SYNTH FROM` = depuis le MIDI OUT du synthé ; `SYNTH TO` = vers son MIDI IN). Dans le `HEADER`, `FROM SYNTH` / `TO SYNTH` désignent les #strong[voyants] d’activité MIDI.],
     [#strong[SysEx]], [Messages MIDI détaillés propres à une marque / un modèle (#emph[System Exclusive]), utilisés pour éditer le synthé en profondeur.],
     [`.m1kp`], [Ancien fichier de patch hérité du #emph[Matrix-1000 Editor], pris en charge pour rétrocompatibilité. Chargement via `COMPUTER PATCHES` / glisser-déposer ; la sauvegarde produit un `.syx` — voir #link(<formats-de-fichiers-pris-en-charge>)[formats de fichiers].],
     [`.m1km`], [Ancien fichier Master hérité du #emph[Matrix-1000 Editor], pris en charge pour rétrocompatibilité ; peut inclure des données Groupes / cascade. Chargement via `SETTINGS…` → utilitaires Master → `LOAD`, ou glisser-déposer — voir #link(<formats-de-fichiers-pris-en-charge>)[formats de fichiers] et #link(<charger-un-master>)[section 16].],
