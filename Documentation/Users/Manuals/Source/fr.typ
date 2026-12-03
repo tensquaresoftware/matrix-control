@@ -234,7 +234,7 @@ Dès que les ports sont ouverts, le Matrix-Control demande au synthé de s’ide
 == Plusieurs instances du Matrix-Control
 <plusieurs-instances-du-matrix-control>
 
-Si vous possédez plusieurs machines — par exemple un #strong[Matrix-1000] et un #strong[Matrix-6R], ou deux #strong[Matrix-1000] — vous pouvez ouvrir #strong[plusieurs instances du Matrix-Control, une par synthé]. Chaque instance doit alors gérer sa propre paire de ports `SYNTH FROM` / `SYNTH TO`, branchée sur #strong[sa] machine. Deux synthés = deux jeux de ports MIDI distincts.
+Si vous avez plusieurs machines (par ex. un #strong[Matrix-1000] et un #strong[Matrix-6R], ou deux #strong[Matrix-1000]), ouvrez #strong[une instance du Matrix-Control par synthé], chacune avec sa propre paire `SYNTH FROM` / `SYNTH TO`. Deux synthés = deux jeux de ports MIDI distincts.
 
 == Synthé non détecté
 <synthé-non-détecté>

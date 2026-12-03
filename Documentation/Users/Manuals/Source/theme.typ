@@ -31,11 +31,12 @@
 // Body block weak above/below. 1.8em so para→list ink gap ≈ space-body intent:
 // line boxes eat ~0.5em vs a hard edge (table rule), so 1.2em read as ~0.7em.
 #let space-body = 1.8em
-#let space-after-h1 = 1.5em // H1 → following content (1em = body 10pt)
+#let space-after-h1 = 2em // H1 → following content (1em = body 10pt)
 #let space-after-h2 = 1.5em // H2 → following content
 #let space-after-h3 = 1.5em // H3 → following content
 #let space-before-h2 = 2.4em // body → H2 (skipped after Hx / at page top)
 #let space-before-h3 = 2.4em // body → H3 (skipped after Hx / at page top)
+#let space-figure-gap = 1.15em // image/table body → caption (Typst default ~0.65em)
 
 // True just after a heading (next H2/H3 must not add space-before).
 #let after-heading = state("after-heading", false)
@@ -228,6 +229,8 @@
   }
 
   show link: set text(fill: link-blue)
+
+  set figure(gap: space-figure-gap)
 
   show figure: it => {
     set align(center)
