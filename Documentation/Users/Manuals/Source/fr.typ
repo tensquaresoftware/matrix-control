@@ -1,5 +1,5 @@
 // Bootstrapped from Archives/Markdown — maintain this Typst source going forward.
-#import "theme.typ": callout, shot
+#import "theme.typ": callout, h1-keep-with-previous, shot
 
 = 1. Bienvenue dans le Matrix-Control
 <1-bienvenue-dans-le-matrix-control>
@@ -1194,7 +1194,7 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
 #figure(
   table(
     columns: (0.85fr, 1.15fr),
-    table.header([Symptôme], [Que faire]),
+    table.header(repeat: true, [Symptôme], [Que faire]),
     [`NOT CONNECTED` / éditeur verrouillé], [Vérifiez le sens des câbles MIDI, les ports `SYNTH FROM` / `SYNTH TO` dans `SETTINGS…` → `MIDI & DEVICE`, et que le synthé soit allumé. Si rien ne change, éteignez-le puis rallumez-le. Sous Windows, assurez-vous qu’aucune autre application n’occupe les ports MIDI choisis.],
     [Badge `DEVICE` sur `UNKNOWN`, ou message « Matrix device is not supported »], [Si le badge affiche `UNKNOWN`, la machine répond mal ou de façon incomplète : revérifiez les ports MIDI et rallumez le synthé. Si le message indique que le synthé n’est pas pris en charge, l’édition reste verrouillée — branchez un Matrix-1000, Matrix-6 ou Matrix-6R, ou changez les ports MIDI.],
     [Note coincée / message invitant à cliquer `PANIC` (bouton éventuellement rouge)], [Cliquez sur `PANIC` dans le groupe `MIDI` et vérifiez que le port `SYNTH TO` est correct. Si le synthé reste figé après un gros transfert SysEx, éteignez-le puis rallumez-le, puis recliquez sur `PANIC` si besoin. Voir #link(<18-couper-les-notes-midi-coincées>)[section 18].],
@@ -1284,4 +1284,10 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
   kind: table,
 )
 
-#emph[Vous avez repéré une incohérence entre ce que vous voyez à l’écran et ce manuel utilisateur ? Écrivez-moi à #link("mailto:tensquaresoftware@gmail.com?subject=Matrix-Control%20%E2%80%94%20%C3%80%20propos%20du%20manuel%20utilisateur")[tensquaresoftware\@gmail.com] — vos remarques aident à corriger le document et, si besoin, le logiciel. Merci pour votre contribution ! 😊]
+#h1-keep-with-previous()
+= Signaler une erreur
+<signaler-une-erreur>
+
+Vous avez repéré une incohérence entre ce que vous voyez à l’écran et ce manuel utilisateur ? Écrivez-moi à #link("mailto:tensquaresoftware@gmail.com?subject=Matrix-Control%20%E2%80%94%20%C3%80%20propos%20du%20manuel%20utilisateur")[tensquaresoftware\@gmail.com] — vos remarques aident à corriger le document et, si besoin, le logiciel.
+
+Merci pour votre contribution ! :-)

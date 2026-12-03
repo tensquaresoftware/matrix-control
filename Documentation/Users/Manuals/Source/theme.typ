@@ -43,6 +43,11 @@
 #let mark-body() = after-heading.update(false)
 #let mark-heading() = after-heading.update(true)
 
+// H1s insert a weak pagebreak by default. Call once before an H1 that must
+// stay on the same page as the preceding content (exceptional closers only).
+#let h1-pagebreak = state("h1-pagebreak", true)
+#let h1-keep-with-previous() = h1-pagebreak.update(false)
+
 /// Body flow wrapper: weak above/below = space-body (collapses with neighbors).
 #let body-block(it) = {
   mark-body()
@@ -130,13 +135,17 @@
     it
   }
 
-  show heading.where(level: 1): it => {
-    pagebreak(weak: true)
+  show heading.where(level: 1): it => context {
+    if h1-pagebreak.get() {
+      pagebreak(weak: true)
+    }
     // Resolve em against body size (10pt), not the heading face size.
     let below-len = space-after-h1
+    // Mid-page keepers need a little air above; page-top H1s stay at 0.
+    let above-len = if h1-pagebreak.get() { 0pt } else { space-before-h2 }
     block(
       width: 100%,
-      above: 0pt,
+      above: above-len,
       below: below-len,
       {
         set text(
@@ -150,6 +159,7 @@
       },
     )
     mark-heading()
+    h1-pagebreak.update(true)
   }
 
   show heading.where(level: 2): it => context {
@@ -231,6 +241,11 @@
   show link: set text(fill: link-blue)
 
   set figure(gap: space-figure-gap)
+
+  // Table figures are unbreakable by default, so a long table (troubleshooting,
+  // lexicon, …) would jump past its section title onto the next page. Allow
+  // splits; `table.header` then repeats on each page (repeat: true by default).
+  show figure.where(kind: table): set block(breakable: true)
 
   show figure: it => {
     set align(center)
