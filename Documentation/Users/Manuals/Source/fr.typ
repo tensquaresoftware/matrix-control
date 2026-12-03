@@ -1009,6 +1009,8 @@ Les raccourcis 1–6 suivent l’ordre de la liste `SKIN` (menu du logo et `SETT
 
 #shot("19-skin-cream-chroma.png", [Fenêtre principale du Matrix-Control avec le Skin `CREAM/CHROMA`.])
 
+#v(2em)
+
 #shot("19-skin-kigee.png", [Fenêtre principale du Matrix-Control avec le Skin `Kigee` (famille `TONES`).])
 
 = 20. Préférences du logiciel
@@ -1062,42 +1064,50 @@ Pour `AUDIO FROM`, adaptez le choix mono / stéréo au synthé branché :
 
 La liste `MATRIX-1000 PATCHES` choisit comment afficher le nom d’un patch chargé depuis la mémoire du synthé. Elle concerne le #strong[Matrix-1000] uniquement ; sur un Matrix-6/6R, ce réglage ne s’applique pas.
 
-#figure(
-  table(
-    columns: (auto, 1fr),
-    table.header([Option], [Effet]),
-    [`DISPLAY MUSICAL NAMES`], [(défaut) Privilégie un nom musical / d’usine quand il est disponible — utile sur les banques ROM 2–9],
-    [`DISPLAY HARDWARE NAMES`], [Affiche dans `PATCH NAME` le nom renvoyé par le synthé — souvent un libellé d’emplacement du type `BNK0:05` quand la mémoire ne contient pas de vrai nom],
-  ),
-  kind: table,
-)
+// Same Option-column width for all three tables (= first table’s widest chip).
+#context {
+  let patch-option-w = calc.max(
+    measure(text(size: 9pt)[`DISPLAY MUSICAL NAMES`]).width,
+    measure(text(size: 9pt)[`DISPLAY HARDWARE NAMES`]).width,
+  ) + 16pt
 
-La liste `COMPUTER PATCHES` concerne les fichiers sur le disque, lorsque le nom stocké dans le fichier (8 premiers octets de données) et le nom du fichier .syx ne correspondent pas :
+  [#figure(
+    table(
+      columns: (patch-option-w, 1fr),
+      table.header([Option], [Effet]),
+      [`DISPLAY MUSICAL NAMES`], [(défaut) Privilégie un nom musical / d’usine quand il est disponible — utile sur les banques ROM 2–9],
+      [`DISPLAY HARDWARE NAMES`], [Affiche dans `PATCH NAME` le nom renvoyé par le synthé — souvent un libellé d’emplacement du type `BNK0:05` quand la mémoire ne contient pas de vrai nom],
+    ),
+    kind: table,
+  )
 
-#figure(
-  table(
-    columns: (auto, 1fr),
-    table.header([Option], [Effet]),
-    [`DISPLAY SYSEX NAMES`], [(défaut) Conserve le nom interne du patch (celui décodé depuis le fichier)],
-    [`DISPLAY FILE NAMES`], [Affiche un nom calqué sur le nom du fichier],
-    [`ASK ONCE PER LOAD`], [Demande à chaque chargement concerné lequel des deux noms utiliser],
-  ),
-  kind: table,
-)
+  La liste `COMPUTER PATCHES` concerne les fichiers sur le disque, lorsque le nom stocké dans le fichier (8 premiers octets de données) et le nom du fichier .syx ne correspondent pas :
 
-Le lien entre nom de patch et nom de fichier est détaillé à la #link(<nom-des-patches>)[section Nom des patches].
+  #figure(
+    table(
+      columns: (patch-option-w, 1fr),
+      table.header([Option], [Effet]),
+      [`DISPLAY SYSEX NAMES`], [(défaut) Conserve le nom interne du patch (celui décodé depuis le fichier)],
+      [`DISPLAY FILE NAMES`], [Affiche un nom calqué sur le nom du fichier],
+      [`ASK ONCE PER LOAD`], [Demande à chaque chargement concerné lequel des deux noms utiliser],
+    ),
+    kind: table,
+  )
 
-`UNSAVED STATE` contrôle la boîte de dialogue `Unsaved patch` qui peut apparaître quand vous quittez le patch en cours alors que des modifications ne sont pas encore enregistrées — voir également #link(<patch-non-enregistré>)[section 12].
+  Le lien entre nom de patch et nom de fichier est détaillé à la #link(<nom-des-patches>)[section Nom des patches].
 
-#figure(
-  table(
-    columns: (auto, 1fr),
-    table.header([Option], [Effet]),
-    [`ALWAYS WARN`], [(défaut) Affiche la boîte de dialogue avant de basculer],
-    [`NEVER WARN`], [Bascule sans demander ; les modifications non enregistrées sont perdues],
-  ),
-  kind: table,
-)
+  `UNSAVED STATE` contrôle la boîte de dialogue `Unsaved patch` qui peut apparaître quand vous quittez le patch en cours alors que des modifications ne sont pas encore enregistrées — voir également #link(<patch-non-enregistré>)[section 12].
+
+  #figure(
+    table(
+      columns: (patch-option-w, 1fr),
+      table.header([Option], [Effet]),
+      [`ALWAYS WARN`], [(défaut) Affiche la boîte de dialogue avant de basculer],
+      [`NEVER WARN`], [Bascule sans demander ; les modifications non enregistrées sont perdues],
+    ),
+    kind: table,
+  )]
+}
 
 La ligne `INIT TEMPLATE` propose `SAVE AS INIT` et `DELETE`. `SAVE AS INIT` enregistre le patch courant comme modèle système : un `INIT` dans `INTERNAL PATCHES` repart alors de ce modèle plutôt que des valeurs d’usine. Après un `INIT`, l’afficheur montre le libellé provisoire `* INIT *` — voir #link(<patch-initialisé>)[Patch initialisé]. `DELETE` retire le modèle personnalisé (bouton actif seulement si un modèle existe). Ces fichiers vivent dans un dossier système géré par l’application : utilisez les boutons de `SETTINGS…` plutôt que d’éditer ces fichiers à la main.
 
