@@ -1241,7 +1241,7 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
     [#strong[DAW]], [Digital Audio Workstation — ou STAN en français, pour Station de Travail Audio Numérique : un séquenceur audio & MIDI / studio logiciel (Live, Logic, Reason, Reaper…). On dit #emph[un] DAW.],
     [`DEVICE`], [Badge en bas à droite : modèle du synthé détecté et, si disponible, indice d’EPROM ; sur un Matrix-6 ou Matrix-6R : `Matrix-6/6R` sans numéro de version (#link(<principe-de-base-du-matrix-control>)[section 1]) ; sinon état de connexion (`NOT CONNECTED`, parfois `UNKNOWN`). Voir #link(<panneau-footer>)[section 7].],
     [#strong[DCO]], [Oscillateur : source qui produit la forme d’onde de base du patch.],
-    [\*\*\`DCO 2 \\], [DCO 1 MIX\`\*\*],
+    [`DCO 2 | DCO 1 MIX`], [Curseur du module `VCF/VCA` qui dose le mélange entre les deux oscillateurs (libellé à l’écran).],
     [#strong[ENV]], [Envelope — enveloppe DADSR Oberheim (Delay, Attack, Decay, Sustain, Release) qui façonne l’évolution du patch dans le temps.],
     [#strong[Focus de navigation]], [Dans `PATCH MANAGER` : laquelle des deux sources (`INTERNAL PATCHES` ou `COMPUTER PATCHES`) pilote les boutons `<` / `>` — une seule à la fois ; titre du module en rouge. Voir #link(<12-basculer-entre-patches-internes-et-fichiers-syx>)[section 12].],
     [#strong[FM]], [Modulation de fréquence du filtre par l’oscillateur, pour des timbres plus riches ou métalliques.],
