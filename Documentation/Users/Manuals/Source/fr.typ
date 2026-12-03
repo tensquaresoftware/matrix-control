@@ -1,5 +1,5 @@
 // Bootstrapped from Archives/Markdown — maintain this Typst source going forward.
-#import "theme.typ": callout, h1-keep-with-previous, shot
+#import "theme.typ": callout, shot
 
 = 1. Bienvenue dans le Matrix-Control
 <1-bienvenue-dans-le-matrix-control>
@@ -1228,7 +1228,7 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
   kind: table,
 )
 
-= Lexique
+= 23. Lexique
 <lexique>
 
 #figure(
@@ -1294,8 +1294,7 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
   kind: table,
 )
 
-#h1-keep-with-previous()
-= Signaler une erreur
+= 24. Signaler une erreur
 <signaler-une-erreur>
 
 Vous avez repéré une incohérence entre ce que vous voyez à l’écran et ce manuel utilisateur ? Écrivez-moi à #link("mailto:tensquaresoftware@gmail.com?subject=Matrix-Control%20%E2%80%94%20%C3%80%20propos%20du%20manuel%20utilisateur")[tensquaresoftware\@gmail.com] — vos remarques aident à corriger le document et, si besoin, le logiciel.
