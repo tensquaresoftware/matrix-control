@@ -179,8 +179,8 @@ At least one Oberheim synthesizer compatible with Matrix-Control:
 1.2. Computer
 --------------------------------------------------------------------------------
 [ ] A computer running one of the supported operating systems:
-    macOS (Apple Silicon or Intel), Windows 10 or 11, or Linux
-    (Ubuntu 24.x / 26.x or close)
+    macOS 11 (Big Sur) or later (Apple Silicon or Intel), Windows 10 or 11,
+    or Linux (Ubuntu 24.x / 26.x or close)
 
 --------------------------------------------------------------------------------
 1.3. Accessories

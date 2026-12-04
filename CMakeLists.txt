@@ -8,6 +8,12 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 if(APPLE)
     # Real host arch (uname -m): reliable on Apple Silicon even when CMake runs under Rosetta
     execute_process(COMMAND uname -m OUTPUT_VARIABLE HOST_ARCH OUTPUT_STRIP_TRAILING_WHITESPACE)
+    # End-user floor: macOS 11 Big Sur (must be set before project()). Xcode 27 SDK
+    # documents 12.0 as MinimumDeploymentTarget; 11.0 is intentional for older Intel Macs
+    # and still accepted by the current clang. Revisit if a future Xcode rejects it.
+    if(NOT CMAKE_OSX_DEPLOYMENT_TARGET)
+        set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version (Big Sur)")
+    endif()
     # Architecture is set per-preset in CMakeUserPresets.json (arm64 for Apple Silicon, x86_64 for Intel)
     if(NOT CMAKE_OSX_ARCHITECTURES)
         set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "Build architectures for macOS (arm64 or x86_64)")
