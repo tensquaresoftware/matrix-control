@@ -5,4 +5,4 @@
 | `Markdown/` | Former FR/EN Markdown sources (pre-Typst) |
 | `Word-Pandoc/` | DOCX/PDF exports, `reference.docx`, Pandoc export script, recovery extracts |
 
-Kept for reference and comparison. Active French source: `../Source/Matrix-Control-Manuel-Utilisateur.typ`.
+Kept for reference and comparison. Active sources: `../Source/Matrix-Control-Manuel-Utilisateur.typ` (FR) and `../Source/Matrix-Control-User-Manual.typ` (EN).

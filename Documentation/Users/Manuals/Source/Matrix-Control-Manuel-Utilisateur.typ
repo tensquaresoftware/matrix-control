@@ -1,7 +1,7 @@
 // Matrix-Control — Manuel utilisateur (source Typst)
 // Compile: ../compile-fr.sh
 
-#import "theme.typ": apply-theme, callout, cover, sommaire, shot
+#import "theme.typ": apply-theme, callout, cover, dedication, sommaire, shot
 
 #show: apply-theme
 
@@ -22,6 +22,13 @@
 
 #v(1.1em)
 #sommaire()
+
+#dedication[
+  À mes proches, qui ont toujours cru en moi.#linebreak()
+  À Régine, ma grande sœur, qui a toujours su entendre et encourager
+  ma musique,#linebreak()
+  et lui donna, un jour, son premier souffle.
+]
 
 #pagebreak()
 

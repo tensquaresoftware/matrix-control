@@ -55,10 +55,34 @@
   block(width: 100%, above: space-body, below: space-body, it)
 }
 
-/// Document-wide show rule: `#show: apply-theme`
-#let apply-theme(body) = {
+/// Document-wide show rule: `#show: apply-theme` or `#show: apply-theme.with(lang: "en")`.
+/// `lang` is `"fr"` (default) or `"en"`. French thin spaces apply only for `"fr"`.
+#let apply-theme(lang: "fr", body) = {
+  let is-fr = lang == "fr"
+  let doc-title = if is-fr {
+    "Matrix-Control — Manuel utilisateur"
+  } else {
+    "Matrix-Control — User Manual"
+  }
+  let header-manual = if is-fr { [Manuel Utilisateur] } else { [User Manual] }
+  let footer-manual = if is-fr {
+    [Version du manuel : #manual-version]
+  } else {
+    [Manual version: #manual-version]
+  }
+  let footer-product = if is-fr {
+    [Version du logiciel : #product-version]
+  } else {
+    [Software version: #product-version]
+  }
+  let footer-rev = if is-fr {
+    [Révision : #revision-date]
+  } else {
+    [Revision: #revision-date]
+  }
+
   set document(
-    title: "Matrix-Control — Manuel utilisateur",
+    title: doc-title,
     author: "Guillaume DUPONT / Ten Square Software",
   )
 
@@ -79,7 +103,7 @@
           grid(
             columns: (1fr, 1fr),
             align(left)[Matrix-Control],
-            align(right)[Manuel Utilisateur],
+            align(right, header-manual),
           ),
           line(length: 100%, stroke: 0.4pt + rule),
         )
@@ -91,9 +115,9 @@
       if p == 1 {
         grid(
           columns: (1fr, 1fr, 1fr),
-          align(left)[Version du manuel : #manual-version],
-          align(center)[Version du logiciel : #product-version],
-          align(right)[Révision : #revision-date],
+          align(left, footer-manual),
+          align(center, footer-product),
+          align(right, footer-rev),
         )
       } else {
         grid(
@@ -105,12 +129,14 @@
     },
   )
 
-  set text(font: "Lato", size: 10pt, lang: "fr", fill: ink)
-  // French typography: thin no-break space before ; ! ? : » and after « ;
+  set text(font: "Lato", size: 10pt, lang: lang, fill: ink)
+  // French typography only: thin no-break space before ; ! ? : » and after « ;
   // also between a digit and %. Raw chips keep their own glyphs.
-  show regex(" ([;!?:»])"): it => sym.space.narrow + it.text.slice(1)
-  show regex("« "): [«#sym.space.narrow]
-  show regex("(\d) %"): it => it.text.first() + sym.space.narrow + "%"
+  if is-fr {
+    show regex(" ([;!?:»])"): it => sym.space.narrow + it.text.slice(1)
+    show regex("« "): [«#sym.space.narrow]
+    show regex("(\d) %"): it => it.text.first() + sym.space.narrow + "%"
+  }
   // Paragraph bottom rhythm = space-body (same token as other body blocks).
   set par(justify: true, leading: 0.78em, spacing: space-body)
   set heading(numbering: none)
@@ -350,19 +376,30 @@
   caption: caption,
 )
 
-/// Sommaire title + outline (levels 1–3). Title matches H1 style.
-#let sommaire() = {
+/// Contents / Sommaire title + outline (levels 1–3). Title matches H1 style.
+#let sommaire(title: "Sommaire") = {
   text(
     font: "PT Sans",
     stretch: 75%,
     size: 24pt,
     weight: "bold",
     fill: brand-blue,
-  )[Sommaire]
+  )[#title]
   v(space-after-h1)
   outline(
     title: none,
     depth: 3,
     indent: n => (n - 1) * 1.1em,
   )
+}
+
+/// Dedication in the empty space under the contents (italic, centered).
+#let dedication(body) = {
+  v(1fr)
+  align(center)[
+    #set text(font: "Lato", size: 10pt, style: "italic", fill: muted)
+    #set par(justify: false, leading: 0.85em)
+    #block(width: 85%, body)
+  ]
+  v(0.55fr)
 }
