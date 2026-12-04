@@ -115,6 +115,54 @@ def test_verify_release_requires_all_platform_archives(prepare_release, tmp_path
 
     captured = capsys.readouterr()
     assert "Missing required platform archives" in captured.out
+    assert "macOS-arm64" in captured.out
+    assert "macOS-x86_64" in captured.out
+
+
+def test_required_archive_names_include_both_macos_arches(prepare_release, tmp_path):
+    paths = prepare_release.ReleasePaths(version="1.0.0", release_dir=tmp_path)
+    names = paths.required_archive_names()
+    assert names == {
+        "Matrix-Control-v1.0.0-Linux.zip",
+        "Matrix-Control-v1.0.0-Windows.zip",
+        "Matrix-Control-v1.0.0-macOS-arm64.zip",
+        "Matrix-Control-v1.0.0-macOS-x86_64.zip",
+    }
+
+
+def test_verify_release_fails_when_intel_macos_zip_missing(
+    prepare_release, tmp_path, capsys
+):
+    release_dir = tmp_path / "1.0.0"
+    release_dir.mkdir()
+    paths = prepare_release.ReleasePaths(version="1.0.0", release_dir=release_dir)
+    for suffix in ("macOS-arm64", "Windows", "Linux"):
+        (release_dir / f"Matrix-Control-v1.0.0-{suffix}.zip").write_bytes(b"zip")
+    (release_dir / "RELEASE_NOTES.md").write_text("# Notes", encoding="utf-8")
+    lines = []
+    for path in sorted(release_dir.glob("*.zip")):
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        lines.append(f"{digest}  {path.name}")
+    (release_dir / "SHA256SUMS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    with pytest.raises(SystemExit):
+        prepare_release.verify_release(paths)
+
+    captured = capsys.readouterr()
+    assert "macOS-x86_64" in captured.out
+
+
+def test_status_lists_both_macos_archives(prepare_release, tmp_path, capsys):
+    release_dir = tmp_path / "1.0.0"
+    release_dir.mkdir()
+    paths = prepare_release.ReleasePaths(version="1.0.0", release_dir=release_dir)
+    (release_dir / "Matrix-Control-v1.0.0-macOS-arm64.zip").write_bytes(b"arm")
+    prepare_release.status(paths)
+    captured = capsys.readouterr()
+    assert "macOS-arm64" in captured.out
+    assert "macOS-x86_64" in captured.out
+    assert "[OK]" in captured.out
+    assert "[ ]" in captured.out
 
 
 def test_discover_artefact_paths_rejects_empty_bundle(prepare_release, tmp_path):
@@ -429,7 +477,7 @@ def test_publish_ci_reuploads_when_release_exists(prepare_release, tmp_path):
     release_dir.mkdir()
     paths = prepare_release.ReleasePaths(version="1.0.0-rc1", release_dir=release_dir)
 
-    for suffix in ("macOS-arm64", "Windows", "Linux"):
+    for suffix in ("macOS-arm64", "macOS-x86_64", "Windows", "Linux"):
         (release_dir / f"Matrix-Control-v1.0.0-rc1-{suffix}.zip").write_bytes(b"zip")
 
     (release_dir / "RELEASE_NOTES.md").write_text("# Notes", encoding="utf-8")
@@ -458,7 +506,7 @@ def test_publish_ci_invokes_gh_not_git(prepare_release, tmp_path):
     release_dir.mkdir()
     paths = prepare_release.ReleasePaths(version="1.0.0-rc1", release_dir=release_dir)
 
-    for suffix in ("macOS-arm64", "Windows", "Linux"):
+    for suffix in ("macOS-arm64", "macOS-x86_64", "Windows", "Linux"):
         (release_dir / f"Matrix-Control-v1.0.0-rc1-{suffix}.zip").write_bytes(b"zip")
 
     (release_dir / "RELEASE_NOTES.md").write_text("# Notes", encoding="utf-8")
@@ -486,7 +534,7 @@ def test_publish_ci_stable_release_omits_prerelease_flag(prepare_release, tmp_pa
     release_dir.mkdir()
     paths = prepare_release.ReleasePaths(version="1.0.0", release_dir=release_dir)
 
-    for suffix in ("macOS-arm64", "Windows", "Linux"):
+    for suffix in ("macOS-arm64", "macOS-x86_64", "Windows", "Linux"):
         (release_dir / f"Matrix-Control-v1.0.0-{suffix}.zip").write_bytes(b"zip")
     (release_dir / "RELEASE_NOTES.md").write_text("# Notes", encoding="utf-8")
     (release_dir / "SHA256SUMS.txt").write_text("deadbeef  fake\n", encoding="utf-8")
@@ -544,6 +592,7 @@ def test_release_workflow_structure():
 
     build_yaml = yaml.dump(jobs["build"])
     assert "macos-release-arm64" in build_yaml
+    assert "macos-release-x86_64" in build_yaml
     assert "windows-release" in build_yaml
     assert "linux-release" in build_yaml
     assert "prepare_release.py" in build_yaml
@@ -551,6 +600,11 @@ def test_release_workflow_structure():
     assert "macos-latest" in build_yaml
     assert "windows-latest" in build_yaml
     assert "ubuntu-latest" in build_yaml
+    assert "macos-arm64-archive" in build_yaml
+    assert "macos-x86_64-archive" in build_yaml
+    assert "macOS-x86_64" in build_yaml
+    assert "--arch x86_64" in workflow_text
+    assert "Builds/macOS/Intel/Release" in workflow_text
     assert "MC_BUILD_TESTS=ON" in workflow_text
     assert "USER_COPY_TO_SYSTEM_FOLDERS=OFF" in workflow_text
     assert "USER_COPY_TO_ARTEFACTS_DIR=OFF" in workflow_text
@@ -601,6 +655,14 @@ def test_release_workflow_structure():
     assert "prepare_release.py" in publish_yaml
     assert "finalize" in publish_yaml
     assert "publish-ci --yes" in publish_yaml
+    publish_run = next(
+        step.get("run", "")
+        for step in jobs["publish"]["steps"]
+        if step.get("name") == "Assemble release directory"
+    )
+    assert "macOS-arm64.zip" in publish_run
+    assert "macOS-x86_64.zip" in publish_run
+    assert 'artifacts/*-archive/Matrix-Control-v"${VERSION}"-*.zip' in publish_run
 
     validate_yaml = yaml.dump(jobs["validate-tag"])
     assert "validate-tag" in validate_yaml

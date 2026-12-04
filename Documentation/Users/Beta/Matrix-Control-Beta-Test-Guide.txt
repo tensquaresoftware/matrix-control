@@ -197,8 +197,14 @@ At least one Oberheim synthesizer compatible with Matrix-Control:
 --------------------------------------------------------------------------------
 [ ] The Matrix-Control ZIP file provided for the beta (there is no
     installer: you will copy files by hand — section 4 explains how).
-    The ZIP also includes documentation and a test-data folder
-    (Patches & Masters) — detail in section 4.1.
+    On macOS, GitHub Releases ship two separate archives — download the
+    one that matches your Mac:
+      • Apple Silicon → …-macOS-arm64.zip
+      • Intel         → …-macOS-x86_64.zip
+    Tip: Apple menu → About This Mac — Chip (or Processor) shows Apple
+    or Intel. Windows and Linux each have a single ZIP. The archive also
+    includes documentation and a test-data folder (Patches & Masters) —
+    detail in section 4.1.
 [ ] A basic text editor to fill in this guide as you go
 [ ] Either a DAW to test the VST3/AU plugin (Ableton Live, Bitwig Studio,
     Logic Pro, Cubase, Reason, Reaper, etc.), or only the Matrix-Control
@@ -360,7 +366,9 @@ choose CONFIGURE LATER, then continue the install.
 --------------------------------------------------------------------------------
 4.1. ZIP archive contents
 --------------------------------------------------------------------------------
-Depending on your system, you should find at least:
+On macOS, first confirm the downloaded file suffix (macOS-arm64 for
+Apple Silicon, macOS-x86_64 for Intel). Depending on your system, you
+should find at least:
 
 [ ] An executables folder (standalone application + plugins), according
     to your operating system
@@ -389,7 +397,9 @@ If something is missing, note the exact ZIP file name and what is absent.
 4.2. Testing on macOS
 --------------------------------------------------------------------------------
 
-This section covers macOS on Apple Silicon or Intel.
+This section covers macOS on Apple Silicon or Intel. Confirm you
+downloaded the matching ZIP suffix (macOS-arm64 vs macOS-x86_64) before
+extracting.
 
 4.2.1. Copy the files
 ---------------------

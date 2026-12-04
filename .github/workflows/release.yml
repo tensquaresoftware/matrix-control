@@ -2,9 +2,10 @@
 # macOS artefacts are shipped unsigned (free / source-available distribution — no Apple Developer Program).
 #
 # Preset choices (CMakeUserPresets.json):
-#   macOS  — macos-release-arm64   (Apple Silicon runner = macos-latest)
-#   Windows — windows-release        (VS 2026)
-#   Linux  — linux-release          (Ninja)
+#   macOS arm64  — macos-release-arm64   (native on macos-latest Apple Silicon)
+#   macOS x86_64 — macos-release-x86_64  (cross-compile on macos-latest; Rosetta for tests)
+#   Windows      — windows-release       (VS 2026)
+#   Linux        — linux-release         (Ninja)
 #
 # CI overrides:
 #   -DMC_BUILD_TESTS=ON
@@ -76,14 +77,25 @@ jobs:
             build_config: ""
             archive_suffix: macOS-arm64
             pack_extra: --arch arm64
+            artifact_name: macos-arm64-archive
             test_binary: Builds/macOS/ARM/Release/Matrix-Control_Tests_artefacts/Release/Matrix-Control_Tests
             artefacts_root: Builds/macOS/ARM/Release/Matrix-Control_artefacts/Release
+          - os: macos-latest
+            platform: macos
+            preset: macos-release-x86_64
+            build_config: ""
+            archive_suffix: macOS-x86_64
+            pack_extra: --arch x86_64
+            artifact_name: macos-x86_64-archive
+            test_binary: Builds/macOS/Intel/Release/Matrix-Control_Tests_artefacts/Release/Matrix-Control_Tests
+            artefacts_root: Builds/macOS/Intel/Release/Matrix-Control_artefacts/Release
           - os: windows-latest
             platform: windows
             preset: windows-release
             build_config: --config Release
             archive_suffix: Windows
             pack_extra: ""
+            artifact_name: windows-archive
             test_binary: Builds/Windows/Matrix-Control_Tests_artefacts/Release/Matrix-Control_Tests.exe
             artefacts_root: Builds/Windows/Matrix-Control_artefacts/Release
           - os: ubuntu-latest
@@ -92,6 +104,7 @@ jobs:
             build_config: ""
             archive_suffix: Linux
             pack_extra: ""
+            artifact_name: linux-archive
             test_binary: Builds/Linux/Release/Matrix-Control_Tests_artefacts/Release/Matrix-Control_Tests
             artefacts_root: Builds/Linux/Release/Matrix-Control_artefacts/Release
 
@@ -166,6 +179,11 @@ jobs:
             --target "${targets[@]}" \
             ${{ matrix.build_config }}
 
+      - name: Install Rosetta (Intel tests on Apple Silicon runners)
+        if: matrix.preset == 'macos-release-x86_64'
+        shell: bash
+        run: softwareupdate --install-rosetta --agree-to-license
+
       - name: Run unit tests
         shell: bash
         run: |
@@ -217,7 +235,7 @@ jobs:
       - name: Upload platform archive
         uses: actions/upload-artifact@v6
         with:
-          name: ${{ matrix.platform }}-archive
+          name: ${{ matrix.artifact_name }}
           path: _local/releases/${{ needs.validate-tag.outputs.version }}/Matrix-Control-v${{ needs.validate-tag.outputs.version }}-${{ matrix.archive_suffix }}.zip
           retention-days: 7
 
@@ -243,13 +261,27 @@ jobs:
         run: |
           RELEASE_DIR="_local/releases/${VERSION}"
           mkdir -p "$RELEASE_DIR"
-          for platform in linux macos windows; do
-            src=$(find "artifacts/${platform}-archive" -maxdepth 1 -name "Matrix-Control-v${VERSION}-*.zip" -print -quit)
-            if [ -z "$src" ] || [ ! -f "$src" ]; then
-              echo "Missing platform archive for ${platform}: expected Matrix-Control-v${VERSION}-*.zip"
+          # Unique artifact names per matrix leg (two macOS ZIPs: arm64 + x86_64).
+          shopt -s nullglob
+          found=(artifacts/*-archive/Matrix-Control-v"${VERSION}"-*.zip)
+          if [ "${#found[@]}" -eq 0 ]; then
+            echo "No platform archives downloaded under artifacts/*-archive/"
+            exit 1
+          fi
+          for src in "${found[@]}"; do
+            cp "$src" "$RELEASE_DIR/"
+          done
+          required=(
+            "Matrix-Control-v${VERSION}-Linux.zip"
+            "Matrix-Control-v${VERSION}-Windows.zip"
+            "Matrix-Control-v${VERSION}-macOS-arm64.zip"
+            "Matrix-Control-v${VERSION}-macOS-x86_64.zip"
+          )
+          for name in "${required[@]}"; do
+            if [ ! -f "${RELEASE_DIR}/${name}" ]; then
+              echo "Missing required platform archive: ${name}"
               exit 1
             fi
-            cp "$src" "$RELEASE_DIR/"
           done
           ls -la "$RELEASE_DIR"
 

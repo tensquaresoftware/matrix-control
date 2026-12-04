@@ -258,7 +258,7 @@ Public downloads are published via **GitHub Releases**, triggered by pushing a s
    - RC: `git tag -a v1.0.0-rc1 -m "Matrix-Control 1.0.0-rc1"`
 5. Push the tag: `git push origin v1.0.0-beta.1`
 
-The [Release](https://github.com/tensquaresoftware/matrix-control/actions/workflows/release.yml) workflow validates the tag against `CMakeLists.txt`, builds **Release** binaries on macOS / Windows / Linux, runs unit tests, packages per-OS zips, and publishes a GitHub Release.
+The [Release](https://github.com/tensquaresoftware/matrix-control/actions/workflows/release.yml) workflow validates the tag against `CMakeLists.txt`, builds **Release** binaries on macOS / Windows / Linux, runs unit tests, packages per-OS zips, and publishes a GitHub Release. macOS ships **two** architecture ZIPs (`macOS-arm64` and `macOS-x86_64`); both must be present before `verify` / publish.
 
 ### Recommended flow (RC → stable)
 
@@ -277,7 +277,7 @@ After download, clear quarantine with `xattr -cr` on the extracted bundles. Firs
 
 ### Local packaging (fallback)
 
-If CI is unavailable, build Release locally and pack with:
+If CI is unavailable, build Release locally and pack. Apple Silicon:
 
 ```bash
 cmake --preset macos-release-arm64 \
@@ -288,6 +288,20 @@ cmake --preset macos-release-arm64 \
 cmake --build --preset macos-release-arm64 --target Matrix-Control
 python3 Scripts/release/prepare_release.py --tag v1.0.0 pack macos --arch arm64
 ```
+
+Intel (`x86_64`) — same flags, Intel Release preset (cross-compile on Apple Silicon is fine):
+
+```bash
+cmake --preset macos-release-x86_64 \
+  -DMC_BUILD_TESTS=ON \
+  -DUSER_COPY_TO_SYSTEM_FOLDERS=OFF \
+  -DUSER_COPY_TO_ARTEFACTS_DIR=OFF \
+  -DMATRIX_CONTROL_PRERELEASE_SUFFIX=""
+cmake --build --preset macos-release-x86_64 --target Matrix-Control
+python3 Scripts/release/prepare_release.py --tag v1.0.0 pack macos --arch x86_64
+```
+
+A complete release needs **both** macOS archives (`…-macOS-arm64.zip` and `…-macOS-x86_64.zip`) plus Linux and Windows before `verify` / `publish-ci`.
 
 Release + quality script unit tests (same command as CI `release-script-tests`):
 

@@ -108,6 +108,8 @@ Inspired by Native Instruments’ Absynth mutator workflow:
 
 AU / VST3 / Standalone as listed above; multi-platform **CI** (build + unit tests) and tag-triggered **[GitHub Releases](https://github.com/tensquaresoftware/matrix-control/releases)** for official binaries.
 
+Each GitHub Release ships **four** platform ZIPs: Linux, Windows, **macOS-arm64** (Apple Silicon), and **macOS-x86_64** (Intel). Pick the macOS archive that matches your Mac — they are separate downloads, not a universal binary. Official macOS binaries follow the same OS floor as the build toolchain (current macOS / Tahoe-class); an Intel ZIP does **not** mean older releases such as Big Sur are supported.
+
 ---
 
 ## Current status
@@ -271,10 +273,12 @@ This is **source-available**, not OSI open source. Third-party fonts remain unde
 
 ## Fonts
 
-Matrix-Control uses **PT Sans Narrow** (Regular and Bold) for its user interface. These fonts are licensed under the [SIL Open Font License (OFL) 1.1](https://openfontlicense.org).
+Matrix-Control embeds fonts licensed under the [SIL Open Font License (OFL) 1.1](https://openfontlicense.org). Product UI use:
 
-- **Copyright:** © 2010, [ParaType Ltd.](https://www.paratype.com/public), with Reserved Font Names "PT Sans" and "ParaType".
-- **License:** [OFL 1.1](https://scripts.sil.org/OFL) — free for use, modification, and redistribution. Full license text is available in `Assets/Fonts/OFL.txt`.
+- **PT Sans Narrow** (Regular and Bold) — general UI text. © 2010, [ParaType Ltd.](https://www.paratype.com/public), with Reserved Font Names "PT Sans" and "ParaType".
+- **Orbitron** — brand / display UI accents. Copyright 2018 The Orbitron Project Authors, with Reserved Font Name "Orbitron".
+
+Additional OFL families ship in `Assets/Fonts/` (Montserrat, Inter, JetBrains Mono) for tooling and future UI use. Full license text and copyright notices: `Assets/Fonts/OFL.txt`.
 
 ---
 
