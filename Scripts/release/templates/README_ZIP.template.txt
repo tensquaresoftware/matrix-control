@@ -34,13 +34,28 @@ Releases to be notified.
 
   https://github.com/tensquaresoftware/matrix-control/releases
 
+What is in this archive
+-----------------------
+- The application and plugin(s) for your system.
+- "Matrix-Control - User Manual.pdf" (English) and
+  "Matrix-Control - Manuel Utilisateur.pdf" (French).
+- "Matrix-Control - Beta Test Guide.txt" (English) and
+  "Matrix-Control - Guide de tests bêta.txt" (French): the beta test
+  checklists.
+- "Oberheim Matrix-1000 - Factory Patch Names.pdf": the Matrix-1000
+  factory patch names.
+- The Test-Data/ folder: ready-to-use patches and Masters (including
+  deliberately invalid files) used by the beta test guide.
+
 Getting started
 ---------------
 1. Unzip this archive.
 2. Install the application and/or plugin for your system
-   (details in the user manual).
+   (details in the user manual PDF).
 3. Connect your Matrix, launch the software, and follow the
    GETTING STARTED assistant.
+4. To help test this beta, follow the Beta Test Guide and use the files
+   in Test-Data/.
 
 Contact
 -------
@@ -75,13 +90,28 @@ GitHub pour être prévenu.
 
   https://github.com/tensquaresoftware/matrix-control/releases
 
+Contenu de cette archive
+------------------------
+- L'application et le ou les plugins pour votre système.
+- « Matrix-Control - Manuel Utilisateur.pdf » (français) et
+  « Matrix-Control - User Manual.pdf » (anglais).
+- « Matrix-Control - Guide de tests bêta.txt » (français) et
+  « Matrix-Control - Beta Test Guide.txt » (anglais) : les listes de
+  vérification pour la bêta.
+- « Oberheim Matrix-1000 - Factory Patch Names.pdf » : les noms des
+  patches d'usine du Matrix-1000.
+- Le dossier Test-Data/ : patches et Masters prêts à l'emploi (dont des
+  fichiers volontairement invalides) utilisés par le guide de tests.
+
 Comment démarrer
 ----------------
 1. Extraire cette archive ZIP.
 2. Installer l'application et/ou le plugin selon votre système
-   (détails dans le manuel utilisateur).
+   (détails dans le manuel utilisateur PDF).
 3. Brancher votre Matrix, lancer le logiciel, suivre l'assistant
    GETTING STARTED.
+4. Pour aider à tester cette bêta, suivre le guide de tests et utiliser
+   les fichiers de Test-Data/.
 
 Contact
 -------

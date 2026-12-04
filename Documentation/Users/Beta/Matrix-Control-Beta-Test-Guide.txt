@@ -153,10 +153,9 @@ Useful vocabulary (aligned with the user manual):
 - Dialog = small confirmation/choice box (UNSAVED PATCH,
   RESET MASTER MODULE?, PATCH MUTATOR alerts, etc.)
 
-The full English user manual is the file:
-  Documentation/Users/Manuals/Matrix-Control-User-Manual.md
-(path from the repository root; in the release ZIP, look in the
-Documentation/ folder). This test guide does not replace it.
+The full English user manual ships in the release ZIP as:
+  Matrix-Control - User Manual.pdf
+(at the ZIP root, next to this guide). This test guide does not replace it.
 
 ================================================================================
 1. WHAT YOU WILL NEED TO TEST MATRIX-CONTROL
@@ -368,9 +367,13 @@ Depending on your system, you should find at least:
 [ ] The standalone application (Standalone)
 [ ] The VST3 plugin
 [ ] On macOS only: the AU plugin
-[ ] A Documentation/ folder (this test guide; Matrix-Control-How-to-
-    report-a-bug.txt for bugs outside the test campaign; possibly a
-    manual)
+[ ] At the ZIP root — documentation files (pleasant names):
+      Matrix-Control - Beta Test Guide.txt          (this guide)
+      Matrix-Control - Guide de tests bêta.txt      (French guide)
+      Matrix-Control - User Manual.pdf
+      Matrix-Control - Manuel Utilisateur.pdf
+      Oberheim Matrix-1000 - Factory Patch Names.pdf
+      README.txt and LICENSE.txt
 [ ] A Test-Data/ folder with ready-to-use test files:
       Test-Data/Patches/syx/     — .syx patches (+ invalid-*.syx)
       Test-Data/Patches/m1kp/    — .m1kp patches (+ invalid-*.m1kp)
@@ -1667,9 +1670,8 @@ cannot make use of your session.
 
    Email with the .txt attached remains the simplest path.
 
-For a bug or question outside a beta test campaign, prefer the document
-Matrix-Control-How-to-report-a-bug.txt (included in the beta ZIP
-Documentation/ folder).
+For a bug or question outside a beta test campaign, email
+tensquaresoftware@gmail.com or open a GitHub issue (link above).
 
 Do not send passwords, licences, or a full disk copy.
 

@@ -228,9 +228,9 @@ avertissement de sécurité au premier lancement (développeur non
 identifié, fichier « endommagé », SmartScreen…) — c'est attendu.
 
 Le détail (chemins de copie, quarantaine macOS, SmartScreen, rescan DAW)
-figure dans le manuel utilisateur, section 3 :
+figure dans le manuel utilisateur, section 3 — fichier fourni dans le ZIP :
 
-  Documentation/Users/Manuals/Matrix-Control-Manuel-Utilisateur.md
+  Matrix-Control - Manuel Utilisateur.pdf
 
 La section 4 de ce guide ne reprend que la checklist de vérification pour
 la campagne bêta (y compris le dossier Test-Data/).
@@ -353,7 +353,7 @@ Matrix-Control ») : archive ZIP, copie manuelle, chemins macOS / Windows /
 Linux, quarantaine / SmartScreen, rescan DAW. Ne lancez pas encore pour
 éditer : câblage en section 4 du manuel, premier lancement en section 6.
 
-  Documentation/Users/Manuals/Matrix-Control-Manuel-Utilisateur.md
+  Matrix-Control - Manuel Utilisateur.pdf
 
 L'objectif ici est de vérifier que l'installation est faite et que le
 logiciel peut s'ouvrir, puis de repérer le dossier Test-Data/ fourni pour
@@ -372,8 +372,13 @@ Selon votre système, vous devriez trouver au moins :
 [ ] L'application autonome (Standalone)
 [ ] Le plugin VST3
 [ ] Sur macOS seulement : le plugin AU
-[ ] Un dossier Documentation/ (ce guide ; documents d'accompagnement ;
-    éventuellement le manuel utilisateur)
+[ ] À la racine du ZIP — fichiers de documentation (noms agréables) :
+      Matrix-Control - Guide de tests bêta.txt      (ce guide)
+      Matrix-Control - Beta Test Guide.txt          (guide anglais)
+      Matrix-Control - Manuel Utilisateur.pdf
+      Matrix-Control - User Manual.pdf
+      Oberheim Matrix-1000 - Factory Patch Names.pdf
+      README.txt et LICENSE.txt
 [ ] Un dossier Test-Data/ avec des fichiers de test prêts à l'emploi :
       Test-Data/Patches/syx/     — patches .syx (+ invalid-*.syx)
       Test-Data/Patches/m1kp/    — patches .m1kp (+ invalid-*.m1kp)
@@ -1466,9 +1471,8 @@ ne peut pas tirer parti de votre session.
 
    L'email avec le .txt joint reste la voie la plus simple.
 
-Pour un bug ou une question hors campagne de tests bêta, utilisez plutôt
-le document Matrix-Control-Comment-signaler-un-bug.txt (fourni dans
-Documentation/ du ZIP de la bêta).
+Pour un bug ou une question hors campagne de tests bêta, écrivez à
+tensquaresoftware@gmail.com ou ouvrez une issue GitHub (lien ci-dessus).
 
 Inutile d'envoyer mots de passe, licences, ou une copie entière du disque.
 
