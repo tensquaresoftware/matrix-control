@@ -112,13 +112,13 @@ AU / VST3 / Standalone as listed above; multi-platform **CI** (build + unit test
 
 ## Current status
 
-**`1.0.0-alpha.6`** — Five shipping skins (**BLACK/GREEN**, **BLACK/CHROMA**, **BLACK/MINIMAL**, **CREAM/GREEN**, **CREAM/MINIMAL**) plus Skin Designer palette polish, on top of alpha.5 Standalone **ASIO** (Windows) / **JACK** (Linux), alpha.4 Matrix-6/6R interrogation, and the earlier patch/master editing, Patch Mutator, Computer Patches, Bank Utility, Getting Started, contextual HELP, and CI/CD feature set.
+**`1.0.0-beta.1`** — First public beta. Five shipping skins (**BLACK/GREEN**, **BLACK/CHROMA**, **BLACK/MINIMAL**, **CREAM/GREEN**, **CREAM/MINIMAL**), Matrix-6/6R interrogation, patch/master editing, Patch Mutator, Computer Patches, Bank Utility, Getting Started, contextual HELP, and CI/CD. Standalone **JACK** on Linux; Windows Standalone ships **without ASIO** in this beta (Steinberg written licence pending). Release zips include user manuals, beta test guides, and Test-Data.
 
 User manuals: Typst FR/EN under `Documentation/Users/Manuals/Source/` — see `Documentation/Users/Manuals/README.md`.
 
 Still evolving toward a polished `1.0`:
 
-- 🔄 Broader DAW / hardware validation and polish based on alpha feedback
+- 🔄 Broader DAW / hardware validation and polish based on beta feedback
 - 🔜 Additional skins and further UX refinements
 
 Binary builds: [GitHub Releases](https://github.com/tensquaresoftware/matrix-control/releases).
