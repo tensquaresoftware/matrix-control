@@ -3550,3 +3550,9 @@ Original review bullets below remain for history; status for U-10-owned residual
 - source_spec: `_bmad-output/implementation-artifacts/spec-release-zip-user-docs.md`
   summary: Confirm Typst compile scripts on the Windows Release runner (Git Bash path conversion to typst.exe).
   evidence: Edge Case Hunter maybe-false (would be high if true); settle on a controlled tag/Release Windows leg or a Windows dry-run of compile-fr/en.
+
+## Deferred from: spec-readme-version-sync.md (2026-12-04)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-readme-version-sync.md`
+  summary: README top badge still says Work in Progress while Current status announces the first public beta.
+  evidence: Blind Hunter; pre-existing product messaging mismatch outside the version-token sync scope.
