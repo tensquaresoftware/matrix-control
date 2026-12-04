@@ -21,6 +21,11 @@ GITHUB_REPO = "tensquaresoftware/matrix-control"
 RELEASES_ROOT = PROJECT_ROOT / "_local" / "releases"
 CHECKSUM_FILE = "SHA256SUMS.txt"
 NOTES_FILE = "RELEASE_NOTES.md"
+README_ZIP_NAME = "README.txt"
+README_ZIP_TEMPLATE = "README_ZIP.template.txt"
+LICENSE_ZIP_NAME = "LICENSE.txt"
+LICENSE_ZIP_TEMPLATE = "LICENSE_ZIP.template.txt"
+NOTES_TEMPLATE = "RELEASE_NOTES.template.md"
 PRODUCT_NAME = "Matrix-Control"
 
 TAG_PATTERN = re.compile(
@@ -36,6 +41,40 @@ CMAKE_SUFFIX_PATTERN = re.compile(
 )
 
 PLATFORM_ASSETS = ("macos", "windows", "linux")
+
+# Source path (relative to the project root) -> archive name at the ZIP root.
+# Renaming happens at ZIP write time only; tracked sources keep their names.
+RELEASE_DOCS: tuple[tuple[str, str], ...] = (
+    (
+        "Documentation/Users/Beta/Matrix-Control-Guide-de-tests-beta.txt",
+        "Matrix-Control - Guide de tests bêta.txt",
+    ),
+    (
+        "Documentation/Users/Beta/Matrix-Control-Beta-Test-Guide.txt",
+        "Matrix-Control - Beta Test Guide.txt",
+    ),
+    (
+        "Documentation/Users/Manuals/PDF/Matrix-Control-Manuel-Utilisateur.pdf",
+        "Matrix-Control - Manuel Utilisateur.pdf",
+    ),
+    (
+        "Documentation/Users/Manuals/PDF/Matrix-Control-User-Manual.pdf",
+        "Matrix-Control - User Manual.pdf",
+    ),
+    (
+        "Documentation/Users/Manuals/PDF/Oberheim-Matrix-1000-Factory-Patch-Names.pdf",
+        "Oberheim Matrix-1000 - Factory Patch Names.pdf",
+    ),
+)
+TEST_DATA_SOURCE = "Documentation/Users/Beta/Test-Data"
+TEST_DATA_ARC_PREFIX = "Test-Data"
+# Relative folder prefixes that must each contain at least one real file.
+TEST_DATA_REQUIRED_PREFIXES: tuple[str, ...] = (
+    "Patches/syx",
+    "Patches/m1kp",
+    "Masters/syx",
+    "Masters/m1km",
+)
 
 
 @dataclass(frozen=True)
@@ -228,6 +267,52 @@ def _add_path_to_zip(zf: zipfile.ZipFile, source: Path) -> None:
         zf.write(source, arcname=source.name)
 
 
+@dataclass(frozen=True)
+class ReleaseDocs:
+    docs: tuple[tuple[Path, str], ...]
+    test_data: tuple[tuple[Path, str], ...]
+
+
+def collect_release_docs(project_root: Path = PROJECT_ROOT) -> ReleaseDocs:
+    """Resolve the user docs and Test-Data tree to ship; fail loudly if incomplete."""
+    missing: list[str] = []
+
+    docs: list[tuple[Path, str]] = []
+    for relative, arcname in RELEASE_DOCS:
+        source = project_root / relative
+        if source.is_file() and source.stat().st_size > 0:
+            docs.append((source, arcname))
+        else:
+            missing.append(f"Documentation: {source}")
+
+    test_data_root = project_root / TEST_DATA_SOURCE
+    test_data: list[tuple[Path, str]] = []
+    if test_data_root.is_dir():
+        for item in sorted(test_data_root.rglob("*")):
+            if not item.is_file():
+                continue
+            relative_path = item.relative_to(test_data_root)
+            # Skip OS metadata such as .DS_Store; real fixtures never start with a dot.
+            if any(part.startswith(".") for part in relative_path.parts):
+                continue
+            arcname = (Path(TEST_DATA_ARC_PREFIX) / relative_path).as_posix()
+            test_data.append((item, arcname))
+    if not test_data:
+        missing.append(f"Test-Data (absent or empty): {test_data_root}")
+    else:
+        for prefix in TEST_DATA_REQUIRED_PREFIXES:
+            needle = f"{TEST_DATA_ARC_PREFIX}/{prefix}/"
+            if not any(arc.startswith(needle) for _, arc in test_data):
+                missing.append(f"Test-Data missing folder: {prefix}/")
+
+    if missing:
+        raise SystemExit(
+            "Missing release documentation:\n  " + "\n  ".join(missing)
+        )
+
+    return ReleaseDocs(docs=tuple(docs), test_data=tuple(test_data))
+
+
 def pack_platform(
     paths: ReleasePaths,
     platform: str,
@@ -235,23 +320,39 @@ def pack_platform(
     artefacts_root: Path | None = None,
     arch: str = "arm64",
     force: bool = False,
+    project_root: Path = PROJECT_ROOT,
 ) -> Path:
     archive = paths.platform_archive(platform, arch=arch)
     if archive.is_file() and not force:
         raise SystemExit(f"Archive already exists: {archive}\nUse --force to overwrite.")
 
     artefacts = discover_artefact_paths(platform, artefacts_root=artefacts_root)
+    release_docs = collect_release_docs(project_root)
     ensure_release_dir(paths)
     if archive.is_file():
         archive.unlink()
 
     print(f"Packing {platform} -> {archive.name}")
-    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("README.txt", render_template("RELEASE_NOTES.template.md", paths.version))
-        _add_path_to_zip(zf, artefacts.vst3)
-        if artefacts.au is not None:
-            _add_path_to_zip(zf, artefacts.au)
-        _add_path_to_zip(zf, artefacts.standalone)
+    try:
+        with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr(
+                README_ZIP_NAME,
+                render_template(README_ZIP_TEMPLATE, paths.version),
+            )
+            zf.writestr(
+                LICENSE_ZIP_NAME,
+                render_template(LICENSE_ZIP_TEMPLATE, paths.version),
+            )
+            _add_path_to_zip(zf, artefacts.vst3)
+            if artefacts.au is not None:
+                _add_path_to_zip(zf, artefacts.au)
+            _add_path_to_zip(zf, artefacts.standalone)
+            for source, arcname in (*release_docs.docs, *release_docs.test_data):
+                zf.write(source, arcname=arcname)
+    except Exception:
+        if archive.is_file():
+            archive.unlink()
+        raise
 
     size_mb = archive.stat().st_size / (1024 * 1024)
     print(f"  Created {archive} ({size_mb:.1f} MiB)")
@@ -296,7 +397,7 @@ def write_release_notes(paths: ReleasePaths, *, force: bool = False) -> None:
         return
     ensure_release_dir(paths)
     paths.notes.write_text(
-        render_template("RELEASE_NOTES.template.md", paths.version),
+        render_template(NOTES_TEMPLATE, paths.version),
         encoding="utf-8",
     )
     print(f"Created {paths.notes.name}")

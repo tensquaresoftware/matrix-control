@@ -1,0 +1,305 @@
+================================================================================
+MATRIX-CONTROL — LICENSE
+================================================================================
+Ten Square Software — https://tensquaresoftware.com
+https://github.com/tensquaresoftware/matrix-control
+
+--------------------------------------------------------------------------------
+ENGLISH
+--------------------------------------------------------------------------------
+A French version is available further down in this file.
+In case of conflict between the English and French texts, the English text
+prevails.
+
+PolyForm Noncommercial License 1.0.0
+
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Required Notice:
+Copyright 2026 Ten Square Software (https://tensquaresoftware.com)
+
+Additional End-User Grant (Matrix-Control binaries)
+---------------------------------------------------
+Notwithstanding the Noncommercial Purposes limitation in the terms below,
+Ten Square Software grants you a perpetual, worldwide, royalty-free license to
+use the official Matrix-Control application binaries distributed by
+Ten Square Software (including builds published on the project website and
+GitHub Releases) for any purpose, including commercial music production,
+performance, teaching, and content creation.
+
+This additional grant does not permit:
+
+- commercial redistribution of the software or of modified versions;
+- selling, relicensing, or offering the software (or a derivative) as a product
+  or service;
+- removing or altering Required Notices.
+
+For any commercial use of the source code, or any commercial redistribution
+or competing product based on this software, contact Ten Square Software to
+obtain a separate commercial license.
+
+Acceptance
+----------
+In order to get any license under these terms, you must agree to them as both
+strict obligations and conditions to all your licenses.
+
+Copyright License
+-----------------
+The licensor grants you a copyright license for the software to do everything
+you might do with the software that would otherwise infringe the licensor's
+copyright in it for any permitted purpose. However, you may only distribute
+the software according to Distribution License and make changes and new works
+based on the software according to Changes and New Works License.
+
+Distribution License
+--------------------
+The licensor grants you an additional copyright license to distribute copies
+of the software. Your license to distribute covers distributing the software
+with changes and new works permitted by Changes and New Works License.
+
+Notices
+-------
+You must ensure that anyone who gets a copy of any part of the software from
+you also gets a copy of these terms or the URL for them above, as well as
+copies of any plain-text lines beginning with "Required Notice:" that the
+licensor provided with the software. For example:
+
+  Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
+
+Changes and New Works License
+-----------------------------
+The licensor grants you an additional copyright license to make changes and
+new works based on the software for any permitted purpose.
+
+Patent License
+--------------
+The licensor grants you a patent license for the software that covers patent
+claims the licensor can license, or becomes able to license, that you would
+infringe by using the software.
+
+Noncommercial Purposes
+----------------------
+Any noncommercial purpose is a permitted purpose.
+
+Personal Uses
+-------------
+Personal use for research, experiment, and testing for the benefit of public
+knowledge, personal study, private entertainment, hobby projects, amateur
+pursuits, or religious observance, without any anticipated commercial
+application, is use for a permitted purpose.
+
+Noncommercial Organizations
+---------------------------
+Use by any charitable organization, educational institution, public research
+organization, public safety or health organization, environmental protection
+organization, or government institution is use for a permitted purpose
+regardless of the source of funding or obligations resulting from the funding.
+
+Fair Use
+--------
+You may have "fair use" rights for the software under the law. These terms do
+not limit them.
+
+No Other Rights
+---------------
+These terms do not allow you to sublicense or transfer any of your licenses to
+anyone else, or prevent the licensor from granting licenses to anyone else.
+These terms do not imply any other licenses.
+
+Patent Defense
+--------------
+If you make any written claim that the software infringes or contributes to
+infringement of any patent, your patent license for the software granted under
+these terms ends immediately. If your company makes such a claim, your patent
+license ends immediately for work on behalf of your company.
+
+Violations
+----------
+The first time you are notified in writing that you have violated any of these
+terms, or done anything with the software not covered by your licenses, your
+licenses can nonetheless continue if you come into full compliance with these
+terms, and take practical steps to correct past violations, within 32 days of
+receiving notice. Otherwise, all your licenses end immediately.
+
+No Liability
+------------
+As far as the law allows, the software comes as is, without any warranty or
+condition, and the licensor will not be liable to you for any damages arising
+out of these terms or the use or nature of the software, under any kind of
+legal claim.
+
+Definitions
+-----------
+The licensor is the individual or entity offering these terms, and the
+software is the software the licensor makes available under these terms.
+
+You refers to the individual or entity agreeing to these terms.
+
+Your company is any legal entity, sole proprietorship, or other kind of
+organization that you work for, plus all organizations that have control over,
+are under the control of, or are under common control with that organization.
+Control means ownership of substantially all the assets of an entity, or
+the power to direct its management and policies by vote, contract, or
+otherwise. Control can be direct or indirect.
+
+Your licenses are all the licenses granted to you for the software under
+these terms.
+
+Use means anything you do with the software requiring one of your licenses.
+
+--------------------------------------------------------------------------------
+FRANÇAIS
+--------------------------------------------------------------------------------
+En cas de divergence entre les textes anglais et français, le texte anglais
+fait foi.
+
+Licence PolyForm Noncommercial 1.0.0
+
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Avis requis :
+Copyright 2026 Ten Square Software (https://tensquaresoftware.com)
+
+Concession supplémentaire à l'utilisateur final (binaires Matrix-Control)
+------------------------------------------------------------------------
+Nonobstant la limitation aux fins non commerciales dans les conditions
+ci-dessous, Ten Square Software vous concède une licence perpétuelle,
+mondiale et libre de redevance pour utiliser les binaires officiels de
+l'application Matrix-Control distribués par Ten Square Software (y compris
+les builds publiés sur le site du projet et sur GitHub Releases), à toute
+fin, y compris la production musicale commerciale, la performance,
+l'enseignement et la création de contenus.
+
+Cette concession supplémentaire ne permet pas :
+
+- la redistribution commerciale du logiciel ou de versions modifiées ;
+- la vente, la relicence, ou l'offre du logiciel (ou d'un dérivé) en tant
+  que produit ou service ;
+- la suppression ou la modification des avis requis (Required Notices).
+
+Pour toute utilisation commerciale du code source, ou toute redistribution
+commerciale ou produit concurrent fondé sur ce logiciel, contactez
+Ten Square Software afin d'obtenir une licence commerciale séparée.
+
+Acceptation
+-----------
+Pour obtenir une licence selon ces conditions, vous devez les accepter à la
+fois comme obligations strictes et comme conditions de toutes vos licences.
+
+Licence de droit d'auteur
+-------------------------
+Le concédant vous accorde une licence de droit d'auteur sur le logiciel pour
+tout ce que vous pourriez faire avec le logiciel qui, autrement, porterait
+atteinte au droit d'auteur du concédant, pour toute fin autorisée. Toutefois,
+vous ne pouvez distribuer le logiciel que selon la Licence de distribution,
+et apporter des modifications et créer de nouvelles œuvres fondées sur le
+logiciel que selon la Licence de modifications et de nouvelles œuvres.
+
+Licence de distribution
+-----------------------
+Le concédant vous accorde une licence de droit d'auteur supplémentaire pour
+distribuer des copies du logiciel. Votre licence de distribution couvre la
+distribution du logiciel avec les modifications et nouvelles œuvres autorisées
+par la Licence de modifications et de nouvelles œuvres.
+
+Avis
+----
+Vous devez vous assurer que quiconque obtient de votre part une copie d'une
+partie quelconque du logiciel obtient également une copie de ces conditions
+ou de l'URL indiquée ci-dessus, ainsi que des copies de toute ligne en texte
+brut commençant par "Required Notice :" fournie avec le logiciel par le
+concédant. Par exemple :
+
+  Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
+
+Licence de modifications et de nouvelles œuvres
+-----------------------------------------------
+Le concédant vous accorde une licence de droit d'auteur supplémentaire pour
+apporter des modifications et créer de nouvelles œuvres fondées sur le
+logiciel, pour toute fin autorisée.
+
+Licence de brevet
+-----------------
+Le concédant vous accorde une licence de brevet sur le logiciel qui couvre
+les revendications de brevet que le concédant peut concéder, ou devient en
+mesure de concéder, et que vous enfreindriez en utilisant le logiciel.
+
+Fins non commerciales
+---------------------
+Toute fin non commerciale est une fin autorisée.
+
+Usages personnels
+-----------------
+L'usage personnel pour la recherche, l'expérimentation et les tests au
+bénéfice de la connaissance publique, l'étude personnelle, le divertissement
+privé, les projets de loisir, les activités amateurs ou l'observance
+religieuse, sans application commerciale anticipée, constitue un usage pour
+une fin autorisée.
+
+Organisations non commerciales
+------------------------------
+L'usage par toute organisation caritative, établissement d'enseignement,
+organisme de recherche public, organisation de sécurité ou de santé
+publique, organisation de protection de l'environnement ou institution
+gouvernementale constitue un usage pour une fin autorisée, quelle que soit
+la source de financement ou les obligations résultant de ce financement.
+
+Usage loyal (fair use)
+----------------------
+Vous pouvez disposer de droits d'« usage loyal » (fair use) sur le logiciel
+en vertu de la loi. Ces conditions ne les limitent pas.
+
+Aucun autre droit
+-----------------
+Ces conditions ne vous permettent pas de sous-licencier ou de céder vos
+licences à quiconque, ni n'empêchent le concédant d'accorder des licences
+à quiconque. Ces conditions n'impliquent aucune autre licence.
+
+Défense en matière de brevets
+-----------------------------
+Si vous formulez par écrit une réclamation selon laquelle le logiciel
+contrefait ou contribue à la contrefaçon d'un brevet, votre licence de
+brevet sur le logiciel accordée selon ces conditions prend fin
+immédiatement. Si votre société formule une telle réclamation, votre
+licence de brevet prend fin immédiatement pour le travail effectué pour
+le compte de votre société.
+
+Violations
+----------
+La première fois que vous êtes informé par écrit que vous avez violé l'une
+de ces conditions, ou fait quoi que ce soit avec le logiciel non couvert
+par vos licences, vos licences peuvent néanmoins se poursuivre si vous
+vous mettez en pleine conformité avec ces conditions et prenez des mesures
+pratiques pour corriger les violations passées, dans les 32 jours suivant
+la réception de l'avis. Sinon, toutes vos licences prennent fin
+immédiatement.
+
+Absence de responsabilité
+-------------------------
+Dans la mesure permise par la loi, le logiciel est fourni en l'état, sans
+aucune garantie ni condition, et le concédant ne sera pas responsable
+envers vous de tout dommage découlant de ces conditions ou de l'usage ou
+de la nature du logiciel, au titre de quelque type de réclamation que ce
+soit.
+
+Définitions
+-----------
+Le concédant est la personne physique ou morale proposant ces conditions,
+et le logiciel est le logiciel que le concédant met à disposition selon
+ces conditions.
+
+Vous désigne la personne physique ou morale acceptant ces conditions.
+
+Votre société désigne toute entité juridique, entreprise individuelle ou
+autre forme d'organisation pour laquelle vous travaillez, plus toutes les
+organisations qui contrôlent, sont contrôlées par, ou sont sous contrôle
+commun avec cette organisation. Contrôle signifie la propriété de
+substantiellement tous les actifs d'une entité, ou le pouvoir de diriger
+sa gestion et ses politiques par vote, contrat ou autrement. Le contrôle
+peut être direct ou indirect.
+
+Vos licences sont toutes les licences qui vous sont accordées pour le
+logiciel selon ces conditions.
+
+Utiliser signifie tout ce que vous faites avec le logiciel nécessitant
+l'une de vos licences.

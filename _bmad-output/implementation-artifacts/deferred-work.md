@@ -3017,8 +3017,8 @@ Original review bullets below remain for history; status for U-10-owned residual
 ## Deferred from: spec-gh-36-m6r-master-discovery-fallback (2026-10-28)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-gh-36-m6r-master-discovery-fallback.md`
-  summary: Matias confirmed Matrix-6R Master dump wire length **479** by email (2026-11-27). Product decision: keep discovery acceptance **478 or 479** (formula 478 + hardware 479). Oberheim reference MDs updated in Dropbox (`Documents/References/Oberheim/`). When a Master dump file arrives for the lab archive, store it there and keep dual acceptance unless a later product decision drops 478.
-  evidence: Verbal/hardware confirmation from Matias; dump capture still requested for lab only; filter + SysExConstants + Dropbox Oberheim notes already record 479 confirmed while dual acceptance remains. Dropbox root: `/Users/Guillaume/Library/CloudStorage/Dropbox/Dev/Projects/JUCE/Matrix-Control`.
+  summary: Matias confirmed Matrix-6R Master dump wire length **479** by email (2026-11-27). Product decision: keep discovery acceptance **478 or 479**. Lab dump archived 2026-12-04 in Dropbox `TestLab/SysEx Data/Matrix-6R/2026-12-01-matias-pecile-matrix-6r-tauntek-master-dump.syx` (479 bytes measured; Tauntek firmware; hypothesis that Tauntek enum vs stock boolean explains +1 byte — unproven). Dual acceptance stays unless a later product decision drops 478; no beta.1 code change.
+  evidence: Email + Pocket MIDI capture reconstructed to `.syx`; Dropbox Oberheim notes + `TestLab/SysEx Data/Matrix-6R/README.md` updated 2026-12-04. Dropbox root: `/Users/Guillaume/Library/CloudStorage/Dropbox/Dev/Projects/JUCE/Matrix-Control`.
 - source_spec: `_bmad-output/implementation-artifacts/spec-gh-36-m6r-master-discovery-fallback.md`
   summary: No MidiManager fixture asserts that `sendSysExWithDelay` pulses editor/outbound activity LEDs after the direct-send notifyActivity wiring.
   evidence: Verification-gap review; MidiActivityTrackerTests cover the tracker alone; optional UX visibility for Inquiry/fallback, cheap only if an existing MidiManager send harness appears.
@@ -3544,3 +3544,9 @@ Original review bullets below remain for history; status for U-10-owned residual
 - source_spec: `_bmad-output/implementation-artifacts/spec-manual-en-user-manual.md`
   summary: Verify Pandoc DOCX internal bookmarks vs GitHub-style `#` anchors for EN/FR manuals after export.
   evidence: Edge Case Hunter maybe-false; settle by clicking TOC/cross-links in the generated DOCX files.
+
+## Deferred from: spec-release-zip-user-docs.md (2026-12-04)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-release-zip-user-docs.md`
+  summary: Confirm Typst compile scripts on the Windows Release runner (Git Bash path conversion to typst.exe).
+  evidence: Edge Case Hunter maybe-false (would be high if true); settle on a controlled tag/Release Windows leg or a Windows dry-run of compile-fr/en.

@@ -109,6 +109,7 @@ sources:
 - 2026-10-28: Spec approved (continue in this session). Deferred project note: after hardware confirms Master dump length, update Oberheim Matrix-6/6R MD docs (now under Dropbox `Documents/References/Oberheim/`) and align filter constants — tracked in `deferred-work.md`.
 - 2026-10-28: Implemented Inquiry-first Master fallback (lengths 478|479, `kDefaultTimeoutMs`, preserve EPROM, empty version, `kMatrix6` family). Filter + fallback policy unit-tested; no 6R hardware validation in this chat.
 - 2026-11-27: Matias (Matrix-6R) confirmed Master dump wire length **479**. Kept dual acceptance 478|479; dump file requested for lab archive only (not to challenge the count). Dropbox Oberheim implementation + guide de lecture notes updated.
+- 2026-12-04: Lab archive closed — reconstructed `.syx` (479 bytes) + Pocket MIDI source under Dropbox `TestLab/SysEx Data/Matrix-6R/`; Tauntek firmware + enum-vs-boolean hypothesis noted; dual acceptance unchanged; no beta.1 change.
 - 2026-10-28 review patches: invalidate Inquiry token when Master fallback starts; `onDeviceInquiryIdentityTimeout` test hook; MidiManager sequence tests; filter header/EOX rejects; version helper wired; packed-size-derived length constants.
 - 2026-10-28 code-review pass 2: Master-dump capture CAS-claims before callAsync (timeout race); `onMatrix6MasterFallbackTimeout` + MidiManager coverage for timeout failure, delay assert, M-1000 Inquiry smoke, port-pair force success, stale-timeout no-op.
 
@@ -117,7 +118,7 @@ sources:
 2. Confirm Universal Device Inquiry (`F0 7E 7F 06 01 F7`) stays silent (no identity reply).
 3. After Inquiry timeout (~2 s), plugin sends Master request (`F0 10 06 04 03 00 F7`); expect Master dump `F0 10 06 03…F7`.
 4. Footer: Matrix-6 detected, no firmware version string; editor unlocked.
-5. Master dump byte length: Matias confirmed **479** (2026-11-27). Filter still accepts 478|479; optional lab ask = send the captured dump file for archive (not to re-count against his word).
+5. Master dump byte length: Matias confirmed **479** (2026-11-27); lab `.syx` archived 2026-12-04 (`TestLab/SysEx Data/Matrix-6R/…tauntek-master-dump.syx`). Filter still accepts 478|479.
 6. Regression: Matrix-1000 still detects via Inquiry only (no Master fallback on that path).
 7. Discovery path validated on Matias’s 6R for length 479; keep dual acceptance until product decides otherwise.
 

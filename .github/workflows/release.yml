@@ -189,6 +189,21 @@ jobs:
           python3 Scripts/release/adhoc_sign_macos_bundles.py \
             --artefacts-root "${{ matrix.artefacts_root }}"
 
+      # The two Typst manual PDFs are gitignored: compile them here so every
+      # platform ZIP ships them (pack fails if they are missing).
+      - name: Install Typst
+        uses: typst-community/setup-typst@v5
+        with:
+          typst-version: "0.15.1"
+
+      - name: Compile user manuals (FR + EN)
+        shell: bash
+        run: |
+          bash Documentation/Users/Manuals/compile-fr.sh
+          bash Documentation/Users/Manuals/compile-en.sh
+          test -s Documentation/Users/Manuals/PDF/Matrix-Control-Manuel-Utilisateur.pdf
+          test -s Documentation/Users/Manuals/PDF/Matrix-Control-User-Manual.pdf
+
       - name: Pack platform release archive
         shell: bash
         run: |

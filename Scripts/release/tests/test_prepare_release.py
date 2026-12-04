@@ -144,6 +144,49 @@ def test_discover_artefact_paths_rejects_macos_shell_without_binaries(
         prepare_release.discover_artefact_paths("macos", artefacts_root=root)
 
 
+def _make_docs_project(root: Path, *, skip: str | None = None) -> Path:
+    """Create a stub project tree with the release docs and a tiny Test-Data tree."""
+    project = root / "project"
+    for relative, _arcname in _load_prepare_release().RELEASE_DOCS:
+        if relative == skip:
+            continue
+        path = project / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(f"doc:{relative}".encode("utf-8"))
+    test_data = project / "Documentation/Users/Beta/Test-Data"
+    for relative in (
+        "Patches/m1kp/Pad 001.m1kp",
+        "Patches/syx/ALIVE.syx",
+        "Masters/syx/Master 1.syx",
+        "Masters/m1km/Master 1.m1km",
+        ".DS_Store",
+    ):
+        path = test_data / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"data")
+    return project
+
+
+EXPECTED_DOC_ARCNAMES = (
+    "Matrix-Control - Guide de tests bêta.txt",
+    "Matrix-Control - Beta Test Guide.txt",
+    "Matrix-Control - Manuel Utilisateur.pdf",
+    "Matrix-Control - User Manual.pdf",
+    "Oberheim Matrix-1000 - Factory Patch Names.pdf",
+)
+
+
+def _make_windows_artefacts(root: Path) -> Path:
+    artefacts = root / "artefacts"
+    vst3_bin = artefacts / "VST3" / "Matrix-Control.vst3" / "Contents" / "x86_64-win" / "Matrix-Control.vst3"
+    vst3_bin.parent.mkdir(parents=True)
+    vst3_bin.write_bytes(b"win-vst3")
+    exe = artefacts / "Standalone" / "Matrix-Control.exe"
+    exe.parent.mkdir(parents=True)
+    exe.write_bytes(b"win-exe")
+    return artefacts
+
+
 def test_pack_platform_keeps_distinct_macos_bundle_roots(prepare_release, tmp_path):
     """AU / VST3 / Standalone all have Contents/; zip must keep each bundle name."""
     import zipfile
@@ -162,19 +205,40 @@ def test_pack_platform_keeps_distinct_macos_bundle_roots(prepare_release, tmp_pa
     release_dir = tmp_path / "1.0.0-alpha.3"
     paths = prepare_release.ReleasePaths(version="1.0.0-alpha.3", release_dir=release_dir)
     archive = prepare_release.pack_platform(
-        paths, "macos", artefacts_root=root, arch="arm64", force=True
+        paths,
+        "macos",
+        artefacts_root=root,
+        arch="arm64",
+        force=True,
+        project_root=_make_docs_project(tmp_path),
     )
 
     with zipfile.ZipFile(archive) as zf:
         names = set(zf.namelist())
+        readme = zf.read("README.txt").decode("utf-8")
+        license_txt = zf.read("LICENSE.txt").decode("utf-8")
 
     assert "README.txt" in names
+    assert "LICENSE.txt" in names
     assert "Matrix-Control.vst3/Contents/MacOS/plugin" in names
     assert "Matrix-Control.component/Contents/MacOS/plugin" in names
     assert "Matrix-Control.app/Contents/MacOS/Matrix-Control" in names
     # Flattened Contents/ collision must not occur.
     assert "Contents/MacOS/plugin" not in names
     assert "Contents/MacOS/Matrix-Control" not in names
+    assert "1.0.0-alpha.3" in readme
+    assert "FRANÇAIS" in readme
+    assert "ENGLISH" in readme
+    assert readme.index("ENGLISH") < readme.index("FRANÇAIS")
+    assert "French version is available further down" in readme
+    assert "Noël 2026" in readme or "Noel 2026" in readme
+    assert "Christmas 2026" in readme
+    assert "ASIO" in readme
+    assert license_txt.index("ENGLISH") < license_txt.index("FRANÇAIS")
+    assert "French version is available further down" in license_txt
+    assert "PolyForm Noncommercial" in license_txt
+    assert "Additional End-User Grant" in license_txt
+    assert "Concession supplémentaire" in license_txt
 
 
 def test_pack_platform_keeps_windows_vst3_bundle_root(prepare_release, tmp_path):
@@ -191,7 +255,11 @@ def test_pack_platform_keeps_windows_vst3_bundle_root(prepare_release, tmp_path)
     release_dir = tmp_path / "1.0.0-alpha.3"
     paths = prepare_release.ReleasePaths(version="1.0.0-alpha.3", release_dir=release_dir)
     archive = prepare_release.pack_platform(
-        paths, "windows", artefacts_root=root, force=True
+        paths,
+        "windows",
+        artefacts_root=root,
+        force=True,
+        project_root=_make_docs_project(tmp_path),
     )
 
     with zipfile.ZipFile(archive) as zf:
@@ -200,6 +268,160 @@ def test_pack_platform_keeps_windows_vst3_bundle_root(prepare_release, tmp_path)
     assert "Matrix-Control.vst3/Contents/x86_64-win/Matrix-Control.vst3" in names
     assert "Matrix-Control.exe" in names
     assert "Contents/x86_64-win/Matrix-Control.vst3" not in names
+
+
+def test_pack_platform_includes_docs_and_test_data(prepare_release, tmp_path):
+    import zipfile
+
+    artefacts = _make_windows_artefacts(tmp_path)
+    project = _make_docs_project(tmp_path)
+    release_dir = tmp_path / "1.0.0-beta.1"
+    paths = prepare_release.ReleasePaths(version="1.0.0-beta.1", release_dir=release_dir)
+    archive = prepare_release.pack_platform(
+        paths, "windows", artefacts_root=artefacts, force=True, project_root=project
+    )
+
+    assert archive.name == "Matrix-Control-v1.0.0-beta.1-Windows.zip"
+    with zipfile.ZipFile(archive) as zf:
+        names = set(zf.namelist())
+
+    for arcname in EXPECTED_DOC_ARCNAMES:
+        assert arcname in names
+    assert "README.txt" in names
+    assert "LICENSE.txt" in names
+    assert "Matrix-Control.exe" in names
+    assert "Test-Data/Patches/m1kp/Pad 001.m1kp" in names
+    assert "Test-Data/Patches/syx/ALIVE.syx" in names
+    assert "Test-Data/Masters/syx/Master 1.syx" in names
+    assert "Test-Data/Masters/m1km/Master 1.m1km" in names
+    assert not any(".DS_Store" in name for name in names)
+    assert not any(name.endswith(".template.txt") for name in names)
+    # Source file names must not leak into the archive root.
+    assert "Matrix-Control-Guide-de-tests-beta.txt" not in names
+
+
+@pytest.mark.parametrize(
+    "missing_relative",
+    [relative for relative, _ in _load_prepare_release().RELEASE_DOCS],
+)
+def test_pack_platform_fails_when_doc_missing(prepare_release, tmp_path, missing_relative):
+    artefacts = _make_windows_artefacts(tmp_path)
+    project = _make_docs_project(tmp_path, skip=missing_relative)
+    release_dir = tmp_path / "1.0.0"
+    paths = prepare_release.ReleasePaths(version="1.0.0", release_dir=release_dir)
+
+    with pytest.raises(SystemExit, match="Missing release documentation"):
+        prepare_release.pack_platform(
+            paths, "windows", artefacts_root=artefacts, force=True, project_root=project
+        )
+    assert not paths.platform_archive("windows").exists()
+
+
+@pytest.mark.parametrize("variant", ["absent", "empty", "only-hidden"])
+def test_pack_platform_fails_when_test_data_missing(prepare_release, tmp_path, variant):
+    import shutil
+
+    artefacts = _make_windows_artefacts(tmp_path)
+    project = _make_docs_project(tmp_path)
+    test_data = project / "Documentation/Users/Beta/Test-Data"
+    shutil.rmtree(test_data)
+    if variant == "empty":
+        (test_data / "Patches").mkdir(parents=True)
+    elif variant == "only-hidden":
+        test_data.mkdir(parents=True)
+        (test_data / ".DS_Store").write_bytes(b"x")
+
+    paths = prepare_release.ReleasePaths(version="1.0.0", release_dir=tmp_path / "1.0.0")
+    with pytest.raises(SystemExit, match="Test-Data"):
+        prepare_release.pack_platform(
+            paths, "windows", artefacts_root=artefacts, force=True, project_root=project
+        )
+    assert not paths.platform_archive("windows").exists()
+
+
+def test_pack_platform_fails_when_doc_empty(prepare_release, tmp_path):
+    artefacts = _make_windows_artefacts(tmp_path)
+    project = _make_docs_project(tmp_path)
+    empty_rel = "Documentation/Users/Manuals/PDF/Matrix-Control-User-Manual.pdf"
+    (project / empty_rel).write_bytes(b"")
+    paths = prepare_release.ReleasePaths(version="1.0.0", release_dir=tmp_path / "1.0.0")
+    with pytest.raises(SystemExit, match="Missing release documentation"):
+        prepare_release.pack_platform(
+            paths, "windows", artefacts_root=artefacts, force=True, project_root=project
+        )
+    assert not paths.platform_archive("windows").exists()
+
+
+def test_pack_platform_fails_when_test_data_subfolder_missing(prepare_release, tmp_path):
+    import shutil
+
+    artefacts = _make_windows_artefacts(tmp_path)
+    project = _make_docs_project(tmp_path)
+    shutil.rmtree(project / "Documentation/Users/Beta/Test-Data/Masters/m1km")
+    paths = prepare_release.ReleasePaths(version="1.0.0", release_dir=tmp_path / "1.0.0")
+    with pytest.raises(SystemExit, match="Test-Data missing folder"):
+        prepare_release.pack_platform(
+            paths, "windows", artefacts_root=artefacts, force=True, project_root=project
+        )
+    assert not paths.platform_archive("windows").exists()
+
+
+def test_release_docs_sources_exist_in_repo(prepare_release):
+    """Tracked sources must exist; gitignored Typst PDFs are generated in CI."""
+    generated = {
+        "Documentation/Users/Manuals/PDF/Matrix-Control-Manuel-Utilisateur.pdf",
+        "Documentation/Users/Manuals/PDF/Matrix-Control-User-Manual.pdf",
+    }
+    for relative, _arcname in prepare_release.RELEASE_DOCS:
+        if relative in generated:
+            continue
+        path = PROJECT_ROOT / relative
+        assert path.is_file() and path.stat().st_size > 0, relative
+    test_data = PROJECT_ROOT / prepare_release.TEST_DATA_SOURCE
+    real_files = [
+        p
+        for p in test_data.rglob("*")
+        if p.is_file() and not any(part.startswith(".") for part in p.relative_to(test_data).parts)
+    ]
+    assert real_files
+    for prefix in prepare_release.TEST_DATA_REQUIRED_PREFIXES:
+        assert any(
+            str(p.relative_to(test_data)).replace("\\", "/").startswith(prefix + "/")
+            for p in real_files
+        ), prefix
+
+
+def test_compile_scripts_match_release_docs_pdf_paths(prepare_release):
+    """Typst compile OUT= paths must match the generated RELEASE_DOCS entries."""
+    import re
+
+    generated = {
+        "Documentation/Users/Manuals/PDF/Matrix-Control-Manuel-Utilisateur.pdf":
+            PROJECT_ROOT / "Documentation/Users/Manuals/compile-fr.sh",
+        "Documentation/Users/Manuals/PDF/Matrix-Control-User-Manual.pdf":
+            PROJECT_ROOT / "Documentation/Users/Manuals/compile-en.sh",
+    }
+    release_sources = {relative for relative, _ in prepare_release.RELEASE_DOCS}
+    assert generated.keys() <= release_sources
+    out_re = re.compile(r'^OUT="\$\{OUT_DIR\}/([^"]+)"\s*$', re.MULTILINE)
+    for relative, script in generated.items():
+        text = script.read_text(encoding="utf-8")
+        match = out_re.search(text)
+        assert match, script
+        expected_name = Path(relative).name
+        assert match.group(1) == expected_name
+
+
+def test_templates_mention_zip_docs(prepare_release):
+    readme = prepare_release.render_template("README_ZIP.template.txt", "1.0.0")
+    notes = prepare_release.render_template("RELEASE_NOTES.template.md", "1.0.0")
+    for arcname in EXPECTED_DOC_ARCNAMES:
+        assert arcname in readme
+    assert "Test-Data/" in readme
+    assert "Test-Data/" in notes
+    assert "Oberheim" in notes
+    assert "manuals" in notes.lower()
+    assert "beta test guides" in notes.lower()
 
 
 def test_publish_ci_reuploads_when_release_exists(prepare_release, tmp_path):
@@ -341,6 +563,39 @@ def test_release_workflow_structure():
     adhoc_idx = workflow_text.index("adhoc_sign_macos_bundles.py")
     pack_idx = workflow_text.index('pack "${{ matrix.platform }}"')
     assert hygiene_idx < adhoc_idx < pack_idx
+
+    # Gitignored Typst manuals: Install Typst + compile must live in build steps,
+    # with no `if:`, shell bash, before pack — not merely as YAML text somewhere.
+    build_steps = jobs["build"]["steps"]
+    step_names = [step.get("name") for step in build_steps]
+
+    def _step_index(name: str) -> int:
+        assert name in step_names, name
+        return step_names.index(name)
+
+    adhoc_step_idx = _step_index("Ad-hoc codesign macOS bundles")
+    typst_step_idx = _step_index("Install Typst")
+    compile_step_idx = _step_index("Compile user manuals (FR + EN)")
+    pack_step_idx = _step_index("Pack platform release archive")
+    assert adhoc_step_idx < typst_step_idx < compile_step_idx < pack_step_idx
+
+    typst_step = build_steps[typst_step_idx]
+    assert "if" not in typst_step
+    assert typst_step.get("uses", "").startswith("typst-community/setup-typst@")
+    assert typst_step.get("with", {}).get("typst-version") == "0.15.1"
+
+    compile_step = build_steps[compile_step_idx]
+    assert "if" not in compile_step
+    assert compile_step.get("shell") == "bash"
+    compile_run = compile_step.get("run", "")
+    assert "compile-fr.sh" in compile_run
+    assert "compile-en.sh" in compile_run
+    assert "test -s Documentation/Users/Manuals/PDF/Matrix-Control-Manuel-Utilisateur.pdf" in compile_run
+    assert "test -s Documentation/Users/Manuals/PDF/Matrix-Control-User-Manual.pdf" in compile_run
+
+    pack_step = build_steps[pack_step_idx]
+    assert "if" not in pack_step
+    assert pack_step.get("shell") == "bash"
 
     publish_yaml = yaml.dump(jobs["publish"])
     assert "prepare_release.py" in publish_yaml
