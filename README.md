@@ -108,7 +108,7 @@ Inspired by Native Instruments’ Absynth mutator workflow:
 
 AU / VST3 / Standalone as listed above; multi-platform **CI** (build + unit tests) and tag-triggered **[GitHub Releases](https://github.com/tensquaresoftware/matrix-control/releases)** for official binaries.
 
-Each GitHub Release ships **four** platform ZIPs: Linux, Windows, **macOS-arm64** (Apple Silicon), and **macOS-x86_64** (Intel). Pick the macOS archive that matches your Mac — they are separate downloads, not a universal binary. Official macOS binaries follow the same OS floor as the build toolchain (current macOS / Tahoe-class); an Intel ZIP does **not** mean older releases such as Big Sur are supported.
+Each GitHub Release ships **four** platform ZIPs: Linux, Windows, **macOS-arm64** (Apple Silicon), and **macOS-x86_64** (Intel). Pick the macOS archive that matches your Mac — they are separate downloads, not a universal binary. Official macOS binaries target **macOS 11 (Big Sur) or later**.
 
 ---
 
@@ -143,7 +143,7 @@ Also see **[Luthier](https://github.com/tensquaresoftware/luthier)** — a Proju
 
 #### macOS
 
-- macOS Tahoe or later
+- macOS 11 (Big Sur) or later (to *run* official binaries; building from source needs a current Xcode / SDK)
 - **Cursor** or **VS Code** (with the CMake Tools and C/C++ extensions)
 - CMake 3.22+
 - Ninja build system

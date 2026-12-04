@@ -181,8 +181,8 @@ Au moins un synthétiseur Oberheim compatible avec le Matrix-Control :
 1.2. Ordinateur
 --------------------------------------------------------------------------------
 [ ] Un ordinateur équipé de l'un des systèmes d'exploitation supportés :
-    macOS (Apple Silicon ou Intel), Windows 10 ou 11, ou Linux
-    (Ubuntu 24.x / 26.x ou proche)
+    macOS 11 (Big Sur) ou plus récent (Apple Silicon ou Intel), Windows 10
+    ou 11, ou Linux (Ubuntu 24.x / 26.x ou proche)
 
 --------------------------------------------------------------------------------
 1.3. Accessoires
