@@ -13,7 +13,6 @@
 | `Screenshots/` | Manual screenshots |
 | `PDF/` | Compiled manuals (+ factory patch-names PDF) |
 | `compile-fr.sh` / `compile-en.sh` | Typst → PDF (version from CMake) |
-| `Archives/` | Previous Markdown + Word/Pandoc pipeline |
 
 ## Compile
 

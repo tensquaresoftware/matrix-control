@@ -114,7 +114,7 @@ AU / VST3 / Standalone as listed above; multi-platform **CI** (build + unit test
 
 **`1.0.0-alpha.6`** — Five shipping skins (**BLACK/GREEN**, **BLACK/CHROMA**, **BLACK/MINIMAL**, **CREAM/GREEN**, **CREAM/MINIMAL**) plus Skin Designer palette polish, on top of alpha.5 Standalone **ASIO** (Windows) / **JACK** (Linux), alpha.4 Matrix-6/6R interrogation, and the earlier patch/master editing, Patch Mutator, Computer Patches, Bank Utility, Getting Started, contextual HELP, and CI/CD feature set.
 
-User manuals: French source is Typst (`Documentation/Users/Manuals/Source/` — see `Documentation/Users/Manuals/README.md`). English Markdown and the former Word/Pandoc pipeline live under `Documentation/Users/Manuals/Archives/`.
+User manuals: Typst FR/EN under `Documentation/Users/Manuals/Source/` — see `Documentation/Users/Manuals/README.md`.
 
 Still evolving toward a polished `1.0`:
 

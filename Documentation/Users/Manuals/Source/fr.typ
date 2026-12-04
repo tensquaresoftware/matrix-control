@@ -1,4 +1,4 @@
-// Bootstrapped from Archives/Markdown — maintain this Typst source going forward.
+// Typst French body — canonical user-manual source.
 #import "theme.typ": callout, shot
 
 = 1. Bienvenue dans le Matrix-Control
