@@ -201,8 +201,15 @@ Au moins un synthétiseur Oberheim compatible avec le Matrix-Control :
 --------------------------------------------------------------------------------
 [ ] Le fichier ZIP du Matrix-Control fourni pour la bêta (pas
     d'installeur : copie manuelle — manuel utilisateur section 3 ;
-    checklist bêta en section 4). Le ZIP contient aussi une documentation
-    et un dossier Test-Data/ (Patches & Masters) — détail en section 4.1.
+    checklist bêta en section 4). Sous macOS, les GitHub Releases
+    proposent deux archives distinctes — téléchargez celle qui
+    correspond à votre Mac :
+      • Apple Silicon → …-macOS-arm64.zip
+      • Intel         → …-macOS-x86_64.zip
+    Astuce : menu Pomme → À propos de ce Mac — Puce (ou Processeur)
+    indique Apple ou Intel. Windows et Linux ont chacun un seul ZIP.
+    L'archive contient aussi une documentation et un dossier Test-Data/
+    (Patches & Masters) — détail en section 4.1.
 [ ] Un éditeur de texte basique pour renseigner ce guide au fur et à mesure
 [ ] Soit un logiciel de MAO (DAW) pour tester le plugin VST3/AU
     (Ableton Live, Bitwig Studio, Logic Pro, Cubase, Reason, Reaper, etc.),
@@ -365,7 +372,9 @@ l'installation : choisissez CONFIGURE LATER, puis continuez.
 --------------------------------------------------------------------------------
 4.1. Contenu de l'archive ZIP (contrôle bêta)
 --------------------------------------------------------------------------------
-Selon votre système, vous devriez trouver au moins :
+Sous macOS, vérifiez d'abord le suffixe du fichier téléchargé
+(macOS-arm64 pour Apple Silicon, macOS-x86_64 pour Intel). Selon votre
+système, vous devriez trouver au moins :
 
 [ ] Un dossier d'exécutables (application autonome + plugins), selon votre
     système d'exploitation

@@ -41,6 +41,8 @@ CMAKE_SUFFIX_PATTERN = re.compile(
 )
 
 PLATFORM_ASSETS = ("macos", "windows", "linux")
+# Shipping set for macOS: separate arm64 and Intel ZIPs (not a universal binary).
+MACOS_REQUIRED_ARCHES = ("arm64", "x86_64")
 
 # Source path (relative to the project root) -> archive name at the ZIP root.
 # Renaming happens at ZIP write time only; tracked sources keep their names.
@@ -124,6 +126,17 @@ class ReleasePaths:
             for path in sorted(self.release_dir.glob(f"{PRODUCT_NAME}-v{self.version}-*.zip"))
             if path.is_file()
         )
+
+    def required_archive_names(self) -> set[str]:
+        """Full shipping set: Linux, Windows, macOS-arm64, and macOS-x86_64."""
+        names: set[str] = set()
+        for platform in PLATFORM_ASSETS:
+            if platform == "macos":
+                for arch in MACOS_REQUIRED_ARCHES:
+                    names.add(self.platform_archive(platform, arch=arch).name)
+            else:
+                names.add(self.platform_archive(platform).name)
+        return names
 
 
 @dataclass(frozen=True)
@@ -420,9 +433,7 @@ def verify_release(paths: ReleasePaths) -> None:
     if not archives:
         errors.append("No platform archives found")
 
-    required_archives = {
-        paths.platform_archive(platform).name for platform in PLATFORM_ASSETS
-    }
+    required_archives = paths.required_archive_names()
     present_archives = {path.name for path in archives}
     missing_archives = sorted(required_archives - present_archives)
     if missing_archives:
@@ -477,18 +488,21 @@ def status(paths: ReleasePaths) -> None:
     print(f"Version    : {paths.version}")
     print(f"Release dir: {paths.release_dir}")
     print()
-    for platform in PLATFORM_ASSETS:
-        path = paths.platform_archive(platform)
+    for name in sorted(paths.required_archive_names()):
+        path = paths.release_dir / name
+        label = name.removeprefix(f"{PRODUCT_NAME}-v{paths.version}-").removesuffix(
+            ".zip"
+        )
         if path.is_file():
             size = path.stat().st_size / (1024 * 1024)
-            print(f"  [OK] {platform:7} {path.name} ({size:.1f} MiB)")
+            print(f"  [OK] {label:12} {path.name} ({size:.1f} MiB)")
         else:
-            print(f"  [ ] {platform:7} {path.name}")
+            print(f"  [ ] {label:12} {path.name}")
     for label, path in (("Checksums", paths.checksums), ("Notes", paths.notes)):
         if path.is_file():
-            print(f"  [OK] {label:7} {path.name}")
+            print(f"  [OK] {label:12} {path.name}")
         else:
-            print(f"  [ ] {label:7} {path.name}")
+            print(f"  [ ] {label:12} {path.name}")
 
 
 def _run(cmd: list[str], *, cwd: Path | None = None) -> None:

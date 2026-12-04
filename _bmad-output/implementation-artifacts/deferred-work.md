@@ -1,5 +1,17 @@
 # Deferred Work
 
+## Deferred from: review of spec-ci-macos-intel-release-and-docs.md (2026-12-04)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-ci-macos-intel-release-and-docs.md`
+  summary: GitHub Release notes template still describes a single undifferentiated macOS install block (no macOS-arm64 vs macOS-x86_64 download guidance).
+  evidence: Blind Hunter; dual ZIP shipping makes the gap user-visible, but frozen Decisions closed docs list omitted RELEASE_NOTES.template.md / README_ZIP.template.txt.
+- source_spec: `_bmad-output/implementation-artifacts/spec-ci-macos-intel-release-and-docs.md`
+  summary: CONTRIBUTING local packaging examples still build only target Matrix-Control and omit ad-hoc codesign before pack.
+  evidence: Blind Hunter; pre-existing arm64 example pattern that the new Intel block copied; CI path remains the shippable truth.
+- source_spec: `_bmad-output/implementation-artifacts/spec-ci-macos-intel-release-and-docs.md`
+  summary: Release publish assemble hardcodes the four required ZIP basenames also listed in prepare_release.required_archive_names().
+  evidence: Blind Hunter; pre-existing YAML vs Python dual listing; drift risk if a fifth shipping asset is added.
+
 ## Deferred from: oneshot review of spec-logo-tones-flyout-full-height.md (2026-11-30)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-logo-tones-flyout-full-height.md`
@@ -617,7 +629,7 @@ Original review bullets below remain for history; status for U-10-owned residual
 
 - **Dry-run E2E (push tag réel + assets GitHub Release)** — post-merge maintainer après configuration des secrets ; déjà documenté story L187.
 - **Windows Authenticode non signé pour v1** — choix spec ; documenté CONTRIBUTING comme acceptable pour distribution gratuite / source-available.
-- **macOS arm64-only en CI (pas universal)** — décision spec Dev Notes ; universal optionnel documenté.
+- **macOS arm64-only en CI (pas universal)** — **superseded** by `spec-ci-macos-intel-release-and-docs.md` (2026-12-04): Release CI now ships a **second** ZIP (`macOS-x86_64`) alongside `macOS-arm64`; still not a universal binary. PR `build-and-test.yml` remains arm64-only.
 - **Pins pytest/PyYAML sans borne supérieure** — dette mineure reproductibilité locale/CI.
 
 ## Deferred from: code review of 7-5-bank-utility-ui-wiring (2026-07-11)
