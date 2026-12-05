@@ -38,6 +38,9 @@ def resolve_mod():
         ("README.md", True),
         ("CHANGELOG.md", True),
         ("LICENSE", True),
+        ("matrix-control.png", True),
+        ("hero.JPG", False),  # root globs are case-sensitive
+        ("Assets/shot.png", False),
         ("Source/Core/PluginProcessor.cpp", False),
         ("Tests/Core/Foo.cpp", False),
         ("Scripts/quality/lint_touched.py", False),
@@ -159,6 +162,19 @@ def test_push_docs_is_docs(resolve_mod):
     assert (
         resolve_mod.resolve_tier(
             paths=["Documentation/Devs/notes.md"],
+            event_name="push",
+            is_draft=False,
+            action="",
+            has_ci_full=False,
+        )
+        == "docs"
+    )
+
+
+def test_push_root_png_is_docs(resolve_mod):
+    assert (
+        resolve_mod.resolve_tier(
+            paths=["matrix-control.png"],
             event_name="push",
             is_draft=False,
             action="",

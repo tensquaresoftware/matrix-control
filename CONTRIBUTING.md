@@ -131,7 +131,7 @@ Use a PR when it helps — external contributions, large refactors, or CMake/too
 | **Push to `main`** — code changes | Full 3-OS matrix | ~12 min |
 | **Push to `main`** — docs-only | Same as docs-only row (no compile) | ~1–2 min |
 
-**Docs-only paths** (allowlist; one non-matching file leaves this tier): `Documentation/**`, root `README*` / `CHANGELOG*` / `LICENSE*` (case-sensitive), `CONVENTIONS.md`, `CONTRIBUTING.md`, `_bmad/**`, `_bmad-output/**`, `.cursor/**`. Source of truth: `Scripts/ci/resolve_ci_tier.py`. An empty or unreadable path list never uses docs (fail-closed). Paths under `Source/`, `Tests/`, `Tools/`, `Scripts/`, `CMake*`, `.github/workflows/**`, etc. always use fast/full. Label **`ci-full`** is PR-only (ignored on push to `main`).
+**Docs-only paths** (allowlist; one non-matching file leaves this tier): `Documentation/**`, root `README*` / `CHANGELOG*` / `LICENSE*` (case-sensitive), root announcement/hero images (`*.png`, `*.jpg`, `*.jpeg`, `*.webp`, `*.gif`), `CONVENTIONS.md`, `CONTRIBUTING.md`, `_bmad/**`, `_bmad-output/**`, `.cursor/**`. Source of truth: `Scripts/ci/resolve_ci_tier.py`. An empty or unreadable path list never uses docs (fail-closed). Paths under `Source/`, `Tests/`, `Tools/`, `Scripts/`, `CMake*`, `.github/workflows/**`, etc. always use fast/full. Label **`ci-full`** is PR-only (ignored on push to `main`).
 
 Open PRs as **draft** during active code work to use the fast tier. Mark **ready for review** or add the **`ci-full`** label when you want the full cross-platform matrix. Add **`ci-full`** on a docs PR only if you intentionally want a compile.
 

@@ -9,6 +9,7 @@ Tiers:
 Docs allowlist (every changed path must match; otherwise not docs):
   Documentation/**
   README* / CHANGELOG* / LICENSE* at repository root (case-sensitive)
+  Root announcement / hero images (*.png, *.jpg, *.jpeg, *.webp, *.gif)
   CONVENTIONS.md, CONTRIBUTING.md
   _bmad/**
   _bmad-output/**
@@ -44,6 +45,12 @@ DOCS_ROOT_GLOBS: tuple[str, ...] = (
     "README*",
     "CHANGELOG*",
     "LICENSE*",
+    # README / forum announcement assets at repo root (e.g. matrix-control.png)
+    "*.png",
+    "*.jpg",
+    "*.jpeg",
+    "*.webp",
+    "*.gif",
 )
 
 

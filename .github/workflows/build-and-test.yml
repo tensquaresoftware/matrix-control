@@ -2,7 +2,8 @@
 # Story 11.3: draft PR fast tier (macOS only) + ci-success merge gate.
 # Docs-only tier: path allowlist → skip build-and-test (no 3-OS / no macOS compile).
 #   Allowlist SSOT: Scripts/ci/resolve_ci_tier.py (Documentation/**, README*, CHANGELOG*,
-#   LICENSE*, CONVENTIONS.md, CONTRIBUTING.md, _bmad/**, _bmad-output/**, .cursor/**).
+#   LICENSE*, root image assets *.png/*.jpg/…, CONVENTIONS.md, CONTRIBUTING.md,
+#   _bmad/**, _bmad-output/**, .cursor/**).
 #   Empty/unknown path list fails closed to fast/full (never docs).
 #   Override: label ci-full always forces full. Mixed doc+code → fast/full as before.
 # Quality gate: lint_touched.py on PR/push diff (anti-drift; no full-tree Boy Scout).
