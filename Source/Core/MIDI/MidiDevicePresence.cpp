@@ -67,6 +67,90 @@ namespace Core
                 appendUniqueIdToken(deviceIds, device);
         }
 
+        bool isEndpointObjectType(MIDIObjectType type) noexcept
+        {
+            return type == kMIDIObjectType_ExternalSource
+                || type == kMIDIObjectType_ExternalDestination
+                || type == kMIDIObjectType_Source
+                || type == kMIDIObjectType_Destination;
+        }
+
+        bool isDeviceObjectType(MIDIObjectType type) noexcept
+        {
+            return type == kMIDIObjectType_ExternalDevice
+                || type == kMIDIObjectType_Device;
+        }
+
+        void appendResolvedConnectionObject(LiveMidiIdSets& ids,
+                                            MIDIObjectRef connObject,
+                                            MIDIObjectType connObjectType)
+        {
+            appendUniqueIdToken(ids.endpointIds, connObject);
+
+            if (isEndpointObjectType(connObjectType))
+            {
+                const auto connectedEndpoint = static_cast<MIDIEndpointRef>(connObject);
+
+                MIDIEntityRef entity = 0;
+                if (MIDIEndpointGetEntity(connectedEndpoint, &entity) == noErr && entity != 0)
+                    appendUniqueIdToken(ids.endpointIds, entity);
+
+                appendLiveDeviceIdForEndpoint(ids.deviceIdsWithLiveEndpoint, connectedEndpoint);
+                return;
+            }
+
+            if (isDeviceObjectType(connObjectType))
+                appendUniqueIdToken(ids.deviceIdsWithLiveEndpoint, connObject);
+        }
+
+        void appendOneConnectionUniqueId(LiveMidiIdSets& ids, MIDIUniqueID connectionId)
+        {
+            ids.endpointIds.addIfNotAlreadyThere(juce::String(static_cast<int>(connectionId)));
+
+            MIDIObjectRef connObject = 0;
+            MIDIObjectType connObjectType = kMIDIObjectType_Other;
+            if (MIDIObjectFindByUniqueID(connectionId, &connObject, &connObjectType) != noErr
+                || connObject == 0)
+            {
+                return;
+            }
+
+            appendResolvedConnectionObject(ids, connObject, connObjectType);
+        }
+
+        /** Mirror JUCE getConnectedEndpointInfo: AMS/external cabling rewrites MidiDeviceInfo
+            identifiers to connection UniqueIDs. Collect those IDs from live driver endpoints
+            so filterLiveMidi* keeps the JUCE-enumerated port visible. */
+        void appendConnectedExternalIds(LiveMidiIdSets& ids, MIDIEndpointRef endpoint)
+        {
+            CFDataRef connections = nullptr;
+            if (MIDIObjectGetDataProperty(endpoint, kMIDIPropertyConnectionUniqueID, &connections) != noErr
+                || connections == nullptr)
+            {
+                return;
+            }
+
+            const auto numConnections = static_cast<int>(CFDataGetLength(connections))
+                                        / static_cast<int>(sizeof(MIDIUniqueID));
+
+            if (numConnections <= 0)
+            {
+                CFRelease(connections);
+                return;
+            }
+
+            auto* pid = reinterpret_cast<const SInt32*>(CFDataGetBytePtr(connections));
+
+            for (int i = 0; i < numConnections; ++i, ++pid)
+            {
+                const auto connectionId = static_cast<MIDIUniqueID>(
+                    juce::ByteOrder::swapIfLittleEndian(static_cast<juce::uint32>(*pid)));
+                appendOneConnectionUniqueId(ids, connectionId);
+            }
+
+            CFRelease(connections);
+        }
+
         LiveMidiIdSets collectLiveMidiIdSets(bool isInput)
         {
             LiveMidiIdSets ids;
@@ -82,6 +166,7 @@ namespace Core
 
                 appendUniqueIdToken(ids.endpointIds, endpoint);
                 appendLiveDeviceIdForEndpoint(ids.deviceIdsWithLiveEndpoint, endpoint);
+                appendConnectedExternalIds(ids, endpoint);
             }
 
             return ids;

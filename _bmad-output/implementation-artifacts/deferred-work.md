@@ -3568,3 +3568,12 @@ Original review bullets below remain for history; status for U-10-owned residual
 - source_spec: `_bmad-output/implementation-artifacts/spec-readme-version-sync.md`
   summary: README top badge still says Work in Progress while Current status announces the first public beta.
   evidence: Blind Hunter; pre-existing product messaging mismatch outside the version-token sync scope.
+
+## Deferred from: spec-ams-external-midi-port-visibility.md (2026-03-08)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-ams-external-midi-port-visibility.md`
+  summary: Beta guide revision dates / AMS external-port smoke checklist not expanded for beta.2.
+  evidence: Blind Hunter; product-version lines updated; longer guide content out of this oneshot.
+- source_spec: `_bmad-output/implementation-artifacts/spec-ams-external-midi-port-visibility.md`
+  summary: No unit seam for appendConnectedExternalIds CoreMIDI collection (matching covered; collection needs injectable CFData/IDs).
+  evidence: Blind Hunter coverage gap; would need a testable extraction of connection-ID parsing without live CoreMIDI.
