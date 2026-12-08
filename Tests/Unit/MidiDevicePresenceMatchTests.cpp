@@ -12,6 +12,7 @@ public:
         testEmptyAndExactEndpoint();
         testSingleTokenDeviceUniqueId();
         testMultiTokenMatchesEndpointOrDevice();
+        testExternalConnectionStyleIdentifiers();
     }
 
 private:
@@ -51,6 +52,22 @@ private:
         expect(Core::identifierMatchesLiveIds("ep-1, other", ids));
         expect(Core::identifierMatchesLiveIds("noise,dev-9", ids));
         expect(! Core::identifierMatchesLiveIds("a, b", ids));
+    }
+
+    void testExternalConnectionStyleIdentifiers()
+    {
+        beginTest("identifierMatchesLiveIds - AMS/external JUCE connection-style ids");
+
+        // JUCE getEndpointInfo(external, true) often yields "deviceId endpointId".
+        Core::LiveMidiIdSets ids;
+        ids.endpointIds.add("driver-ep-1");
+        ids.endpointIds.add("ext-ep-42");
+        ids.deviceIdsWithLiveEndpoint.add("ext-dev-7");
+
+        expect(Core::identifierMatchesLiveIds("ext-dev-7 ext-ep-42", ids));
+        expect(Core::identifierMatchesLiveIds("ext-ep-42", ids));
+        expect(Core::identifierMatchesLiveIds("noise,ext-dev-7", ids));
+        expect(! Core::identifierMatchesLiveIds("offline-ext offline-ep", ids));
     }
 };
 
