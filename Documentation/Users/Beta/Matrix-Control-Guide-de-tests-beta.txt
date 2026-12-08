@@ -6,8 +6,8 @@ Auteur : Guillaume DUPONT
 Email : tensquaresoftware@gmail.com
 Produit : Matrix-Control
 Version du produit : 1.0.0-beta.2
-Version du guide : 1.0
-Date de révision : 02/12/2026
+Version du guide : 1.1
+Date de révision : 08/12/2026
 
 --------------------------------------------------------------------------------
 SOMMAIRE
