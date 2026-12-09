@@ -1,6 +1,6 @@
 # Contributing to Matrix-Control
 
-Thank you for your interest in Matrix-Control! Whether you are a JUCE developer, a Matrix-1000 owner, or simply someone who appreciates clean code and vintage synthesizers, your input is welcome.
+Thank you for your interest in Matrix-Control! Whether you are a JUCE developer, a Matrix-1000/6/6R owner, or simply someone who appreciates clean code and vintage synthesizers, your input is welcome.
 
 ------
 
@@ -26,7 +26,7 @@ You do not need to write code to contribute. Here are several ways you can help:
 - **Report a bug** — unexpected behaviour, crashes, or incorrect MIDI output
 - **Suggest a feature** — something that would make Matrix-Control more useful or enjoyable
 - **Improve documentation** — typos, unclear explanations, missing build instructions
-- **Test on hardware** — if you own a Matrix-1000 (or a Matrix-6/6R), your feedback on real-hardware behaviour is invaluable
+- **Test on hardware** — if you own a Matrix-1000, Matrix-6, or Matrix-6R, your feedback on real-hardware behaviour is invaluable
 - **Contribute code** — bug fixes, new features, performance improvements
 - **Sponsor the project** — see [Supporting the Project](https://claude.ai/chat/16b5619a-506c-4e52-9a86-10a1574ec048#supporting-the-project)
 
@@ -57,9 +57,9 @@ Please describe:
 
 - The problem you are trying to solve, or the workflow you have in mind
 - How you imagine the feature working in the context of the plugin
-- Any relevant reference (e.g. behaviour of another editor, Matrix-1000 SysEx spec detail)
+- Any relevant reference (e.g. behaviour of another editor, Matrix-1000 / Matrix-6 / Matrix-6R SysEx spec detail)
 
-Note that Matrix-Control is primarily designed for the **Matrix-1000**. Features specific to the Matrix-6 or Matrix-6R may be considered if they are architecturally compatible.
+Note that Matrix-Control targets the **Matrix-1000** first, with **Matrix-6 / Matrix-6R** support for patch editing and device discovery. Features that exist only on the 6/6R may be considered when they fit the shared architecture.
 
 ------
 
@@ -79,7 +79,7 @@ Familiarity with the following is recommended:
 - **C++17**
 - **JUCE 9** framework (particularly `AudioProcessor`, `AudioProcessorValueTreeState`, MIDI I/O)
 - **CMake** as a build system
-- Basic knowledge of **MIDI SysEx** and the Matrix-1000 parameter model is a plus
+- Basic knowledge of **MIDI SysEx** and the Matrix-1000 / Matrix-6 / Matrix-6R parameter model is a plus
 
 ### Getting Started
 
@@ -113,7 +113,7 @@ Matrix-Control is primarily maintained by a **solo developer on macOS**. The def
 
 1. **Local gate (before every commit):** configure and build with the macOS Debug preset, run `Matrix-Control_Tests` (see [Reproduce CI locally](#reproduce-ci-locally) below).
 2. **Push directly to `main`** — no PR required for routine story work.
-3. **CI runs asynchronously** on `main` (full 3-OS matrix for code changes, ~12 min; docs-only skips compile). Results are **informational** — they do not block pushes or merges.
+3. **CI runs asynchronously** on `main` (full 3-OS matrix for code changes, typically ~20–25 min; docs-only skips compile). Results are **informational** — they do not block pushes or merges.
 4. **Fix cross-platform breaks** when CI reports them (batch fixes are fine between stories or before a release).
 5. **Release gate (unchanged):** tag and publish only from a commit where CI is green on all three OS legs.
 
@@ -126,9 +126,9 @@ Use a PR when it helps — external contributions, large refactors, or CMake/too
 | Trigger | Jobs | Typical duration |
 |---------|------|------------------|
 | **Docs-only** — every changed path is documentation / non-build (see below), and no **`ci-full`** label on the PR | `release-script-tests` + `quality-gate` + `ci-success` (no compile) | ~1–2 min |
-| **Draft PR** — code changes while draft (no `ci-full`) | `release-script-tests` + macOS Debug build/tests | ~5 min |
-| **Ready for review** — non-draft PR with code, `ready_for_review`, or label **`ci-full`** | `release-script-tests` + full 3-OS matrix | ~12 min |
-| **Push to `main`** — code changes | Full 3-OS matrix | ~12 min |
+| **Draft PR** — code changes while draft (no `ci-full`) | `release-script-tests` + macOS Debug build/tests (Apple Silicon) | ~5–15 min |
+| **Ready for review** — non-draft PR with code, `ready_for_review`, or label **`ci-full`** | `release-script-tests` + full 3-OS matrix | ~20–25 min |
+| **Push to `main`** — code changes | Full 3-OS matrix | ~20–25 min |
 | **Push to `main`** — docs-only | Same as docs-only row (no compile) | ~1–2 min |
 
 **Docs-only paths** (allowlist; one non-matching file leaves this tier): `Documentation/**`, root `README*` / `CHANGELOG*` / `LICENSE*` (case-sensitive), root announcement/hero images (`*.png`, `*.jpg`, `*.jpeg`, `*.webp`, `*.gif`), `CONVENTIONS.md`, `CONTRIBUTING.md`, `_bmad/**`, `_bmad-output/**`, `.cursor/**`. Source of truth: `Scripts/ci/resolve_ci_tier.py`. An empty or unreadable path list never uses docs (fail-closed). Paths under `Source/`, `Tests/`, `Tools/`, `Scripts/`, `CMake*`, `.github/workflows/**`, etc. always use fast/full. Label **`ci-full`** is PR-only (ignored on push to `main`).
@@ -167,7 +167,9 @@ Each leg:
 3. Builds the `Matrix-Control` plugin target and `Matrix-Control_Tests`
 4. Runs the `Matrix-Control_Tests` console binary (headless Core unit tests — no MIDI hardware)
 
-The matrix uses `fail-fast: false` so all three OS results appear in one run.
+The matrix uses `fail-fast: false` so all three OS results appear in one run. Wall time is usually driven by the Windows leg (~20–25 min typical on recent runs).
+
+**macOS Intel:** the Build and Test full tier covers **Apple Silicon** Debug only. Official **macOS Intel (`x86_64`)** binaries are built and packed in the tag-triggered [Release](https://github.com/tensquaresoftware/matrix-control/actions/workflows/release.yml) workflow (alongside `macOS-arm64`), so GitHub Releases ship both Mac architectures.
 
 ### Reproduce CI locally
 
@@ -435,4 +437,4 @@ Every contribution, large or small, is genuinely appreciated and helps keep the 
 
 ------
 
-*Guillaume DUPONT — Montpellier, France*
+*Guillaume DUPONT — Ten Square Software — Montpellier, France*

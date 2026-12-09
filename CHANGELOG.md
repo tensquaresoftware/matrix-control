@@ -1,10 +1,15 @@
 # Changelog
 
-All notable changes to Matrix-Control are documented in this file.
+All notable changes to **Matrix-Control** (Ten Square Software) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 History starts at the first public beta.
+
+`[Unreleased]` is the parking lot for product-facing changes already on `main`
+that are not yet part of a tagged GitHub Release. At each release, move those
+bullets into a new `## [X.Y.Z…] - YYYY-MM-DD` section (and refresh the compare
+links at the bottom of this file).
 
 ## [Unreleased]
 
