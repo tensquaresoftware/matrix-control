@@ -25,7 +25,7 @@
 
 #let manual-version = "1.0"
 // Prefer compile-fr.sh --input (CMake VERSION + PRERELEASE_SUFFIX + today).
-#let product-version = sys.inputs.at("product-version", default: "1.0.0-beta.2")
+#let product-version = sys.inputs.at("product-version", default: "1.0.0-beta.3")
 #let revision-date = sys.inputs.at("revision-date", default: "08/12/2026")
 
 // --- Spacing tokens (em = body 10pt; resolved before heading face size) -----

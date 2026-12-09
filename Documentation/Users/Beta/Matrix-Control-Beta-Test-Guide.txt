@@ -5,9 +5,9 @@ Organisation: Ten Square Software
 Author: Guillaume DUPONT
 Email: tensquaresoftware@gmail.com
 Product: Matrix-Control
-Product version: 1.0.0-beta.2
+Product version: 1.0.0-beta.3
 Guide version: 1.1
-Revision date: 2026-12-08
+Revision date: 2026-12-09
 
 --------------------------------------------------------------------------------
 CONTENTS
