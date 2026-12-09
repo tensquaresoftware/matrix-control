@@ -1420,7 +1420,25 @@ Certains comportements surprennent. Confirmez ce que vous voyez.
     « prend » pas, etc.).
 
 --------------------------------------------------------------------------------
-18.3. Rappels rapides
+18.3. Mods hardwired LFO → DCO (FREQ < LFO / PW < LFO)
+--------------------------------------------------------------------------------
+
+Sur certains Matrix-1000, monter FREQ < LFO 1 ou PW < LFO 2 dans PATCH EDIT
+peut ne pas lancer la modulation cyclique tout de suite (le message MIDI
+part pourtant bien). Un cran sur SPEED < PRESSURE (LFO 1) ou SPEED < KEYBD
+(LFO 2) peut « amorcer » l'effet. La section MATRIX MODULATION (même LFO,
+même destination) marche en général immédiatement — c'est le contournement
+recommandé. Notez votre EPROM TYPE.
+
+[ ] INIT (ou patch simple) : Amp LFO relevée ; montez seulement FREQ < LFO 1
+    sur DCO 1 — vibrato oui / non sans toucher le LFO ?
+[ ] Si non : un cran SPEED < PRESSURE — l'effet part-il ?
+[ ] Même idée avec PW < LFO 2 (DCO en PULSE ou BOTH) et SPEED < KEYBD
+[ ] Même destination via MATRIX MODULATION : effet immédiat oui / non ?
+[ ] EPROM TYPE noté (section 7.4) :
+
+--------------------------------------------------------------------------------
+18.4. Rappels rapides
 --------------------------------------------------------------------------------
 
 [ ] Protections mémoire : détail et test Matrix-1000 en section 16.4 ;

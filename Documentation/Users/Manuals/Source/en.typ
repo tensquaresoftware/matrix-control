@@ -660,6 +660,8 @@ The `ENV 1`, `ENV 2` and `ENV 3` envelopes are of the DADSR type (Delay, Attack,
 
 Finally, `LFO 1` and `LFO 2` are low-frequency oscillators or "cyclic modulators": they automatically animate pitch, filter, amplitude, and other destinations depending on what you connect.
 
+On some Matrix-1000 units, the hardwired DCO sliders — for example `FREQ < LFO 1` or `PW < LFO 2` — may not animate the sound right away, even though the MIDI message has been sent. In that case, prefer routing the LFO through `MATRIX MODULATION` (#link(<14-editing-the-modulation-matrix>)[section 14]): the effect usually starts immediately. One step on `SPEED < PRESSURE` (`LFO 1`) or `SPEED < KEYBD` (`LFO 2`) can also "kick" the hardwired modulation into life. See also the #link(<22-troubleshooting-guide>)[troubleshooting guide].
+
 == Adjusting a slider
 <adjusting-a-slider>
 
@@ -1205,6 +1207,7 @@ To keep patch work, use `STORE` (synth memory) or `SAVE` / `SAVE AS` (file on th
     [In the standalone application: message about `SYNTH FROM` and `KEYBOARD FROM`], [Choose #strong[two distinct MIDI input ports]. The same device cannot be used for both the synth and the master keyboard.],
     [The synth stops responding after a Master load or a large SysEx exchange], [Follow the procedure in #link(<if-the-synth-stops-responding>)[section 16] (Master `INIT`, then ENTER at power-on if needed). `PANIC` can also help.],
     [Controls move but the patch does not change], [Check the `SYNTH TO` port, the MIDI channel (Matrix-1000: `MASTER EDIT` → `MIDI` → `CHANNEL`; Matrix-6/6R: on the front panel), as well as `MEMORY PROTECT` / Memory Protect and `BANK LOCK`. See #link(<8-allowing-writes-to-the-synth>)[section 8].],
+    [`FREQ < LFO 1` / `PW < LFO 2`: little or no cyclic modulation], [On some Matrix-1000 units, these hardwired mods can stay inert until one step on `SPEED < PRESSURE` (`LFO 1`) or `SPEED < KEYBD` (`LFO 2`). Reliable workaround: route the LFO through `MATRIX MODULATION` (#link(<14-editing-the-modulation-matrix>)[section 14]). This is usually not a Matrix-Control send fault.],
     [Patch change: the screen does not update], [Check the `SYNTH FROM` MIDI port in `SETTINGS…` → `MIDI & DEVICE`. If you changed patch on the front panel, click the `INTERNAL PATCHES` title to resynchronize.],
     [`STORE` or `PASTE` grayed out], [On a Matrix-1000, you are probably on a bank 2–9 (read-only factory memories). Switch to bank 0 or 1, or use `SAVE AS` then `STORE` — #link(<case-of-banks-2-to-9-matrix-1000>)[section 10].],
     [`MASTER EDIT` grayed out; `BANK UTILITY` banks / `COPY` / `PASTE` grayed out], [You are working on a Matrix-6/6R. The `IMPORT` and `EXPORT` buttons remain usable as long as a synth is detected.],

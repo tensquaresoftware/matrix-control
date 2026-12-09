@@ -77,7 +77,7 @@ namespace PluginDescriptors
             .parentGroupId = PluginIDs::PatchEditSection::Envelope3Module::kGroupId,
             .minValue = 0,
             .maxValue = 63,
-            .defaultValue = 0,
+            .defaultValue = 20,
             .sysExOffset = 71,
             .sysExId = 73
         },
