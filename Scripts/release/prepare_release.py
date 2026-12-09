@@ -26,6 +26,9 @@ README_ZIP_TEMPLATE = "README_ZIP.template.txt"
 LICENSE_ZIP_NAME = "LICENSE.txt"
 LICENSE_ZIP_TEMPLATE = "LICENSE_ZIP.template.txt"
 NOTES_TEMPLATE = "RELEASE_NOTES.template.md"
+CHANGELOG_PATH = PROJECT_ROOT / "CHANGELOG.md"
+CHANGELOG_PLACEHOLDER = "{{CHANGELOG_SECTION}}"
+LINK_REFERENCE_PATTERN = re.compile(r"^\[[^\]]+\]:\s+\S+")
 PRODUCT_NAME = "Matrix-Control"
 
 TAG_PATTERN = re.compile(
@@ -190,6 +193,7 @@ def validate_tag_against_cmake(tag: str, root: Path = PROJECT_ROOT) -> ParsedTag
             f"Tag suffix {parsed.suffix!r} does not match "
             f"MATRIX_CONTROL_PRERELEASE_SUFFIX {cmake.prerelease_suffix!r}"
         )
+    extract_changelog_section(parsed.display_version, root / "CHANGELOG.md")
     return parsed
 
 
@@ -252,11 +256,65 @@ def discover_artefact_paths(
     return ArtefactPaths(vst3=vst3, au=au, standalone=standalone)
 
 
-def render_template(name: str, version: str) -> str:
+def render_template(
+    name: str,
+    version: str,
+    *,
+    changelog_section: str | None = None,
+) -> str:
     path = TEMPLATE_DIR / name
     if not path.is_file():
         raise SystemExit(f"Missing template: {path}")
-    return path.read_text(encoding="utf-8").replace("{{VERSION}}", version)
+    text = path.read_text(encoding="utf-8").replace("{{VERSION}}", version)
+    if changelog_section is not None:
+        if CHANGELOG_PLACEHOLDER not in text:
+            raise SystemExit(f"Template {path} lacks {CHANGELOG_PLACEHOLDER}")
+        text = text.replace(CHANGELOG_PLACEHOLDER, changelog_section)
+    return text
+
+
+def extract_changelog_section(version: str, changelog_path: Path = CHANGELOG_PATH) -> str:
+    """Return the body of ``## [version]`` from a Keep a Changelog file.
+
+    The heading may carry a `` - YYYY-MM-DD`` suffix. The body runs until the next
+    ``## [`` heading or end of file; trailing link reference definitions are dropped.
+    Raises ``SystemExit`` when the file or section is missing, or the body is empty.
+    """
+    if not changelog_path.is_file():
+        raise SystemExit(f"Missing changelog: {changelog_path}")
+
+    heading = re.compile(rf"^## \[{re.escape(version)}\](?:[ \t]+-[ \t]+.*)?[ \t]*$")
+    lines = changelog_path.read_text(encoding="utf-8").splitlines()
+
+    start: int | None = None
+    for index, line in enumerate(lines):
+        if heading.match(line):
+            start = index + 1
+            break
+    if start is None:
+        raise SystemExit(
+            f"No '## [{version}]' section in {changelog_path}. "
+            "Add the release section to CHANGELOG.md before tagging."
+        )
+
+    body: list[str] = []
+    for line in lines[start:]:
+        if line.startswith("## ["):
+            break
+        body.append(line)
+    while body and (not body[-1].strip() or LINK_REFERENCE_PATTERN.match(body[-1])):
+        body.pop()
+
+    section = "\n".join(body).strip("\n")
+    has_content = any(
+        line.strip() and not line.lstrip().startswith("#") for line in body
+    )
+    if not has_content:
+        raise SystemExit(
+            f"Section '## [{version}]' in {changelog_path} is empty. "
+            "Write the What's New bullets before tagging."
+        )
+    return section
 
 
 def ensure_release_dir(paths: ReleasePaths) -> None:
@@ -404,13 +462,21 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def write_release_notes(paths: ReleasePaths, *, force: bool = False) -> None:
+def write_release_notes(
+    paths: ReleasePaths,
+    *,
+    force: bool = False,
+    changelog_path: Path = CHANGELOG_PATH,
+) -> None:
+    # Extract first so a missing CHANGELOG section always fails, even when notes exist,
+    # and never leaves a half-written file.
+    section = extract_changelog_section(paths.version, changelog_path)
     if paths.notes.is_file() and not force:
         print(f"{NOTES_FILE} already exists (use --force to overwrite)")
         return
     ensure_release_dir(paths)
     paths.notes.write_text(
-        render_template(NOTES_TEMPLATE, paths.version),
+        render_template(NOTES_TEMPLATE, paths.version, changelog_section=section),
         encoding="utf-8",
     )
     print(f"Created {paths.notes.name}")

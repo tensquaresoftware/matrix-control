@@ -81,8 +81,18 @@ def _write_cmake_lists(root: Path, *, version: str, suffix: str) -> None:
 
 def test_validate_tag_against_cmake_success(prepare_release, tmp_path):
     _write_cmake_lists(tmp_path, version="1.0.0", suffix="rc1")
+    (tmp_path / "CHANGELOG.md").write_text(
+        "## [1.0.0-rc1] - 2026-12-25\n\n- Something.\n", encoding="utf-8"
+    )
     parsed = prepare_release.validate_tag_against_cmake("v1.0.0-rc1", root=tmp_path)
     assert parsed.display_version == "1.0.0-rc1"
+
+
+def test_validate_tag_against_cmake_requires_changelog_section(prepare_release, tmp_path):
+    _write_cmake_lists(tmp_path, version="1.0.0", suffix="rc1")
+    (tmp_path / "CHANGELOG.md").write_text("## [Unreleased]\n\n- x\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="CHANGELOG"):
+        prepare_release.validate_tag_against_cmake("v1.0.0-rc1", root=tmp_path)
 
 
 def test_validate_tag_against_cmake_version_mismatch(prepare_release, tmp_path):
@@ -470,6 +480,182 @@ def test_templates_mention_zip_docs(prepare_release):
     assert "Oberheim" in notes
     assert "manuals" in notes.lower()
     assert "beta test guides" in notes.lower()
+
+
+SAMPLE_CHANGELOG = """\
+# Changelog
+
+## [Unreleased]
+
+- Pending item that must never ship in a tagged release.
+
+## [1.0.0-beta.2] - 2026-12-09
+
+### Fixed
+
+- AMS-cabled MIDI ports are visible again.
+
+## [1.0.0-beta.1] - 2026-12-04
+
+First public beta.
+
+### Added
+
+- Public beta packaging.
+
+[Unreleased]: https://example.invalid/compare/v1.0.0-beta.2...HEAD
+[1.0.0-beta.1]: https://example.invalid/releases/tag/v1.0.0-beta.1
+"""
+
+
+def _write_changelog(tmp_path: Path, text: str = SAMPLE_CHANGELOG) -> Path:
+    path = tmp_path / "CHANGELOG.md"
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def test_extract_changelog_section_happy_path(prepare_release, tmp_path):
+    changelog = _write_changelog(tmp_path)
+    section = prepare_release.extract_changelog_section("1.0.0-beta.2", changelog)
+    assert "AMS-cabled MIDI ports are visible again." in section
+    assert "### Fixed" in section
+    assert "## [" not in section
+    assert "Pending item" not in section
+    assert "beta.1" not in section
+
+
+def test_extract_changelog_section_last_section_drops_link_references(
+    prepare_release, tmp_path
+):
+    changelog = _write_changelog(tmp_path)
+    section = prepare_release.extract_changelog_section("1.0.0-beta.1", changelog)
+    assert "Public beta packaging." in section
+    assert "example.invalid" not in section
+
+
+def test_extract_changelog_section_heading_without_date(prepare_release, tmp_path):
+    changelog = _write_changelog(tmp_path, "## [2.0.0]\n\n- Bare heading.\n")
+    assert prepare_release.extract_changelog_section("2.0.0", changelog) == "- Bare heading."
+
+
+def test_extract_changelog_section_does_not_prefix_match(prepare_release, tmp_path):
+    changelog = _write_changelog(tmp_path)
+    with pytest.raises(SystemExit, match=r"1\.0\.0-beta"):
+        prepare_release.extract_changelog_section("1.0.0-beta", changelog)
+
+
+def test_extract_changelog_section_missing_version(prepare_release, tmp_path):
+    changelog = _write_changelog(tmp_path)
+    with pytest.raises(SystemExit, match=r"No '## \[9\.9\.9\]' section"):
+        prepare_release.extract_changelog_section("9.9.9", changelog)
+
+
+def test_extract_changelog_section_unreleased_only(prepare_release, tmp_path):
+    changelog = _write_changelog(tmp_path, "## [Unreleased]\n\n- Something.\n")
+    with pytest.raises(SystemExit, match="No '## \\[1.0.0-beta.3\\]' section"):
+        prepare_release.extract_changelog_section("1.0.0-beta.3", changelog)
+
+
+def test_extract_changelog_section_empty_body(prepare_release, tmp_path):
+    changelog = _write_changelog(
+        tmp_path, "## [1.0.0] - 2026-12-25\n\n## [0.9.0] - 2026-01-01\n\n- Old.\n"
+    )
+    with pytest.raises(SystemExit, match="is empty"):
+        prepare_release.extract_changelog_section("1.0.0", changelog)
+
+
+def test_extract_changelog_section_headings_only(prepare_release, tmp_path):
+    changelog = _write_changelog(
+        tmp_path, "## [1.0.0]\n\n### Added\n\n### Fixed\n\n## [0.9.0]\n\n- Old.\n"
+    )
+    with pytest.raises(SystemExit, match="is empty"):
+        prepare_release.extract_changelog_section("1.0.0", changelog)
+
+
+def test_render_template_fails_when_placeholder_missing(prepare_release):
+    with pytest.raises(SystemExit, match="CHANGELOG_SECTION"):
+        prepare_release.render_template(
+            "README_ZIP.template.txt", "1.0.0", changelog_section="- x"
+        )
+
+
+def test_write_release_notes_existing_notes_still_requires_section(
+    prepare_release, tmp_path
+):
+    changelog = _write_changelog(tmp_path)
+    paths = prepare_release.ReleasePaths(
+        version="1.0.0-beta.9", release_dir=tmp_path / "1.0.0-beta.9"
+    )
+    paths.release_dir.mkdir()
+    paths.notes.write_text("existing", encoding="utf-8")
+    with pytest.raises(SystemExit, match="CHANGELOG"):
+        prepare_release.write_release_notes(paths, changelog_path=changelog)
+    assert paths.notes.read_text(encoding="utf-8") == "existing"
+
+
+def test_write_release_notes_existing_notes_kept_without_force(prepare_release, tmp_path):
+    changelog = _write_changelog(tmp_path)
+    paths = prepare_release.ReleasePaths(
+        version="1.0.0-beta.2", release_dir=tmp_path / "1.0.0-beta.2"
+    )
+    paths.release_dir.mkdir()
+    paths.notes.write_text("existing", encoding="utf-8")
+    prepare_release.write_release_notes(paths, changelog_path=changelog)
+    assert paths.notes.read_text(encoding="utf-8") == "existing"
+
+
+def test_extract_changelog_section_missing_file(prepare_release, tmp_path):
+    with pytest.raises(SystemExit, match="Missing changelog"):
+        prepare_release.extract_changelog_section("1.0.0", tmp_path / "nope.md")
+
+
+def test_write_release_notes_injects_changelog_section(prepare_release, tmp_path):
+    changelog = _write_changelog(tmp_path)
+    paths = prepare_release.ReleasePaths(
+        version="1.0.0-beta.2", release_dir=tmp_path / "1.0.0-beta.2"
+    )
+    prepare_release.write_release_notes(paths, changelog_path=changelog)
+
+    notes = paths.notes.read_text(encoding="utf-8")
+    assert "{{" not in notes
+    assert "# Matrix-Control 1.0.0-beta.2" in notes
+    assert "## What's New" in notes
+    assert "AMS-cabled MIDI ports are visible again." in notes
+    assert notes.index("## What's New") < notes.index("## Install")
+    assert "Test-Data/" in notes
+    assert "Oberheim" in notes
+    assert "manuals" in notes.lower()
+    assert "beta test guides" in notes.lower()
+
+
+def test_write_release_notes_fails_without_section_and_writes_nothing(
+    prepare_release, tmp_path
+):
+    changelog = _write_changelog(tmp_path)
+    paths = prepare_release.ReleasePaths(
+        version="1.0.0-beta.9", release_dir=tmp_path / "1.0.0-beta.9"
+    )
+    with pytest.raises(SystemExit, match="CHANGELOG"):
+        prepare_release.write_release_notes(paths, changelog_path=changelog)
+    assert not paths.notes.exists()
+
+
+def test_repo_changelog_matches_cmake_ssot(prepare_release):
+    """Live guard: CHANGELOG must carry a section for the CMake display version."""
+    cmake = prepare_release.read_cmake_version()
+    display = (
+        f"{cmake.version}-{cmake.prerelease_suffix}"
+        if cmake.prerelease_suffix
+        else cmake.version
+    )
+    assert prepare_release.extract_changelog_section(display)
+
+
+def test_repo_changelog_has_public_beta_sections(prepare_release):
+    text = (PROJECT_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert "## [Unreleased]" in text
+    for version in ("1.0.0-beta.2", "1.0.0-beta.1"):
+        assert prepare_release.extract_changelog_section(version)
 
 
 def test_publish_ci_reuploads_when_release_exists(prepare_release, tmp_path):

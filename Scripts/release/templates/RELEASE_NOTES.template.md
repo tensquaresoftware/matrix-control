@@ -8,6 +8,10 @@ Download the zip for your platform below. Verify checksums with `SHA256SUMS.txt`
 
 **Windows standalone:** ASIO is not included in this beta (Steinberg written licence pending). Use the system driver (WASAPI). Watch [Releases](https://github.com/tensquaresoftware/matrix-control/releases) for a later beta with ASIO.
 
+## What's New
+
+{{CHANGELOG_SECTION}}
+
 ## Install
 
 ### macOS

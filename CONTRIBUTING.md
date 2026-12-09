@@ -244,7 +244,8 @@ Public downloads are published via **GitHub Releases**, triggered by pushing a s
 2. Set `MATRIX_CONTROL_PRERELEASE_SUFFIX`:
    - **Stable release:** empty string (`""`) — required for `v1.0.0`.
    - **Pre-release:** suffix matching the tag (e.g. `beta.1` for `v1.0.0-beta.1`, `rc1` for `v1.0.0-rc1`).
-3. Sync the bold semver token under **Current status** in the root `README.md` (prose stays manual):
+3. Update `CHANGELOG.md` ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)): move the finished items from `[Unreleased]` into a new `## [X.Y.Z-suffix] - YYYY-MM-DD` section (same string as the tag without the `v`, e.g. `## [1.0.0-beta.3] - 2026-12-20`). Write tester-facing bullets (Added / Changed / Fixed / Removed), not a commit dump. Also update the `[Unreleased]` compare link at the bottom and add a `[version]` compare/release link for the new section. **This section must exist before you push the tag:** the Release workflow injects it into the GitHub Release notes under *What's New* and fails if it is missing or empty.
+4. Sync the bold semver token under **Current status** in the root `README.md` (prose stays manual):
 
    ```bash
    python3 Scripts/release/sync_readme_version.py
@@ -252,20 +253,20 @@ Public downloads are published via **GitHub Releases**, triggered by pushing a s
 
    Optional dry-run: `python3 Scripts/release/sync_readme_version.py --check`.  
    CI / local script tests assert the same match via pytest (`test_repo_readme_matches_cmake_ssot`), so a drifted README fails the gate.
-4. Commit CMake + README (and any other release notes), then create an **annotated tag** with a **`v` prefix** matching the version + suffix:
+5. Commit CMake + README + CHANGELOG (and any other release notes), then create an **annotated tag** with a **`v` prefix** matching the version + suffix:
    - Stable: `git tag -a v1.0.0 -m "Matrix-Control 1.0.0"`
    - Beta: `git tag -a v1.0.0-beta.1 -m "Matrix-Control 1.0.0-beta.1"`
    - RC: `git tag -a v1.0.0-rc1 -m "Matrix-Control 1.0.0-rc1"`
-5. Push the tag: `git push origin v1.0.0-beta.1`
+6. Push the tag: `git push origin v1.0.0-beta.1`
 
 The [Release](https://github.com/tensquaresoftware/matrix-control/actions/workflows/release.yml) workflow validates the tag against `CMakeLists.txt`, builds **Release** binaries on macOS / Windows / Linux, runs unit tests, packages per-OS zips, and publishes a GitHub Release. macOS ships **two** architecture ZIPs (`macOS-arm64` and `macOS-x86_64`); both must be present before `verify` / publish.
 
 ### Recommended flow (RC → stable)
 
 1. Clear blockers (e.g. release hygiene gate — no sandbox markers in Release builds).
-2. Bump version + set suffix (e.g. `rc1`), run `python3 Scripts/release/sync_readme_version.py`, commit, tag `vX.Y.Z-rc1`, push tag.
+2. Bump version + set suffix (e.g. `rc1`), add the `CHANGELOG.md` section, run `python3 Scripts/release/sync_readme_version.py`, commit, tag `vX.Y.Z-rc1`, push tag.
 3. Download assets from the GitHub Release; smoke-test on each OS (DAW + standalone).
-4. For stable: set `MATRIX_CONTROL_PRERELEASE_SUFFIX=""`, sync README again, commit, tag `vX.Y.Z`, push tag.
+4. For stable: set `MATRIX_CONTROL_PRERELEASE_SUFFIX=""`, add the stable `CHANGELOG.md` section, sync README again, commit, tag `vX.Y.Z`, push tag.
 
 ### Signing (intentionally unsigned / ad-hoc on macOS)
 

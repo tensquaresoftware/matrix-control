@@ -2,7 +2,7 @@
 
 ![Matrix-Control GUI](./matrix-control.png)
 
-[![Status: Work in Progress](https://img.shields.io/badge/Status-Work%20in%20Progress-FFA500?style=for-the-badge)](https://github.com/tensquaresoftware/matrix-control)
+[![Status: Public Beta](https://img.shields.io/badge/Status-Public%20Beta-FFA500?style=for-the-badge)](https://github.com/tensquaresoftware/matrix-control/releases)
 [![Language: C++](https://img.shields.io/badge/Language-C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)](https://github.com/tensquaresoftware/matrix-control)
 [![Framework: JUCE 9](https://img.shields.io/badge/Framework-JUCE%209-5765A4?style=for-the-badge)](https://juce.com)
 [![Formats: AU / VST3 / Standalone](https://img.shields.io/badge/Formats-AU%20%7C%20VST3%20%7C%20Standalone-2E86AB?style=for-the-badge)](https://github.com/tensquaresoftware/matrix-control)
