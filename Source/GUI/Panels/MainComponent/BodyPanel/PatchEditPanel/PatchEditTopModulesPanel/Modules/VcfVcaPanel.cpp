@@ -20,11 +20,11 @@ ModulePanelLayout VcfVcaPanel::createLayout()
             PluginIDs::PatchEditSection::VcfVcaModule::ParameterWidgets::kFrequencyModByEnv1,
             PluginIDs::PatchEditSection::VcfVcaModule::ParameterWidgets::kFrequencyModByPressure,
             PluginIDs::PatchEditSection::VcfVcaModule::ParameterWidgets::kResonance,
+            PluginIDs::PatchEditSection::VcfVcaModule::ParameterWidgets::kLevers,
+            PluginIDs::PatchEditSection::VcfVcaModule::ParameterWidgets::kKeyboardPortamento,
             PluginIDs::PatchEditSection::VcfVcaModule::ParameterWidgets::kVca1Volume,
             PluginIDs::PatchEditSection::VcfVcaModule::ParameterWidgets::kVca1ModByVelocity,
-            PluginIDs::PatchEditSection::VcfVcaModule::ParameterWidgets::kVca2ModByEnv2,
-            PluginIDs::PatchEditSection::VcfVcaModule::ParameterWidgets::kLevers,
-            PluginIDs::PatchEditSection::VcfVcaModule::ParameterWidgets::kKeyboardPortamento
+            PluginIDs::PatchEditSection::VcfVcaModule::ParameterWidgets::kVca2ModByEnv2
         });
 }
 
@@ -58,11 +58,11 @@ void VcfVcaPanel::registerContextualHelp()
         Help::kFrequencyModByEnv1,
         Help::kFrequencyModByPressure,
         Help::kResonance,
+        Help::kLevers,
+        Help::kKeyboardPortamento,
         Help::kVca1Volume,
         Help::kVca1ModByVelocity,
         Help::kVca2ModByEnv2,
-        Help::kLevers,
-        Help::kKeyboardPortamento,
     };
     TSS::bindParameterCellHelps(*contextualHelpBinder_, *this, kCellHelps, std::size(kCellHelps));
 }

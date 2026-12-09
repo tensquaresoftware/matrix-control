@@ -21,10 +21,10 @@ ModulePanelLayout Lfo2Panel::createLayout()
         {
             PluginIDs::PatchEditSection::Lfo2Module::ParameterWidgets::kSpeed,
             PluginIDs::PatchEditSection::Lfo2Module::ParameterWidgets::kSpeedModByKeyboard,
+            PluginIDs::PatchEditSection::Lfo2Module::ParameterWidgets::kWaveform,
             PluginIDs::PatchEditSection::Lfo2Module::ParameterWidgets::kRetriggerPoint,
             PluginIDs::PatchEditSection::Lfo2Module::ParameterWidgets::kAmplitude,
             PluginIDs::PatchEditSection::Lfo2Module::ParameterWidgets::kAmplitudeModByRamp2,
-            PluginIDs::PatchEditSection::Lfo2Module::ParameterWidgets::kWaveform,
             PluginIDs::PatchEditSection::Lfo2Module::ParameterWidgets::kTriggerMode,
             PluginIDs::PatchEditSection::Lfo2Module::ParameterWidgets::kLag,
             PluginIDs::PatchEditSection::Lfo2Module::ParameterWidgets::kSampleInput,
@@ -76,10 +76,10 @@ void Lfo2Panel::registerContextualHelp()
     static constexpr const char* kCellHelps[] = {
         Help::kSpeed,
         Help::kSpeedModByKeyboard,
+        Help::kWaveform,
         Help::kRetriggerPoint,
         Help::kAmplitude,
         Help::kAmplitudeModByRamp2,
-        Help::kWaveform,
         Help::kTriggerMode,
         Help::kLag,
         Help::kSampleInput,

@@ -21,10 +21,10 @@ ModulePanelLayout Lfo1Panel::createLayout()
         {
             PluginIDs::PatchEditSection::Lfo1Module::ParameterWidgets::kSpeed,
             PluginIDs::PatchEditSection::Lfo1Module::ParameterWidgets::kSpeedModByPressure,
+            PluginIDs::PatchEditSection::Lfo1Module::ParameterWidgets::kWaveform,
             PluginIDs::PatchEditSection::Lfo1Module::ParameterWidgets::kRetriggerPoint,
             PluginIDs::PatchEditSection::Lfo1Module::ParameterWidgets::kAmplitude,
             PluginIDs::PatchEditSection::Lfo1Module::ParameterWidgets::kAmplitudeModByRamp1,
-            PluginIDs::PatchEditSection::Lfo1Module::ParameterWidgets::kWaveform,
             PluginIDs::PatchEditSection::Lfo1Module::ParameterWidgets::kTriggerMode,
             PluginIDs::PatchEditSection::Lfo1Module::ParameterWidgets::kLag,
             PluginIDs::PatchEditSection::Lfo1Module::ParameterWidgets::kSampleInput,
@@ -76,10 +76,10 @@ void Lfo1Panel::registerContextualHelp()
     static constexpr const char* kCellHelps[] = {
         Help::kSpeed,
         Help::kSpeedModByPressure,
+        Help::kWaveform,
         Help::kRetriggerPoint,
         Help::kAmplitude,
         Help::kAmplitudeModByRamp1,
-        Help::kWaveform,
         Help::kTriggerMode,
         Help::kLag,
         Help::kSampleInput,

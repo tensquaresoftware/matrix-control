@@ -18,12 +18,12 @@ ModulePanelLayout FmTrackPanel::createLayout()
             PluginIDs::PatchEditSection::FmTrackModule::ParameterWidgets::kFmAmount,
             PluginIDs::PatchEditSection::FmTrackModule::ParameterWidgets::kFmModByEnv3,
             PluginIDs::PatchEditSection::FmTrackModule::ParameterWidgets::kFmModByPressure,
+            PluginIDs::PatchEditSection::FmTrackModule::ParameterWidgets::kTrackInput,
             PluginIDs::PatchEditSection::FmTrackModule::ParameterWidgets::kTrackPoint1,
             PluginIDs::PatchEditSection::FmTrackModule::ParameterWidgets::kTrackPoint2,
             PluginIDs::PatchEditSection::FmTrackModule::ParameterWidgets::kTrackPoint3,
             PluginIDs::PatchEditSection::FmTrackModule::ParameterWidgets::kTrackPoint4,
             PluginIDs::PatchEditSection::FmTrackModule::ParameterWidgets::kTrackPoint5,
-            PluginIDs::PatchEditSection::FmTrackModule::ParameterWidgets::kTrackInput,
             ""
         });
 }
@@ -56,12 +56,12 @@ void FmTrackPanel::registerContextualHelp()
         Help::kFmAmount,
         Help::kFmModByEnv3,
         Help::kFmModByPressure,
+        Help::kTrackInput,
         Help::kTrackPoint1,
         Help::kTrackPoint2,
         Help::kTrackPoint3,
         Help::kTrackPoint4,
         Help::kTrackPoint5,
-        Help::kTrackInput,
         nullptr,
     };
     TSS::bindParameterCellHelps(*contextualHelpBinder_, *this, kCellHelps, std::size(kCellHelps));
