@@ -115,6 +115,12 @@ namespace TSS
     {
         const auto closedChrome = closedChromeForPopupMode(popupMode_);
 
+        // Label greying follows a disabled selected item (today: STRIG outside Unison).
+        // Chrome stays driven by isEnabled() so the popup remains openable.
+        const bool controlEnabled = isEnabled();
+        const int selectedId = getSelectedId();
+        const bool selectedItemEnabled = selectedId == 0 || isItemEnabled(selectedId);
+
         ComboBoxControlPainter::paintClosedState(
             g,
             {
@@ -124,7 +130,8 @@ namespace TSS
                 .look = look_,
                 .uiScale = uiScale_,
                 .text = getSelectedItemText(),
-                .enabled = isEnabled(),
+                .enabled = controlEnabled,
+                .textEnabled = controlEnabled && selectedItemEnabled,
                 .hasFocus = ComboBoxClosedControlHelper::shouldShowFocusRing(hasFocus_, isPopupOpen_),
             });
     }

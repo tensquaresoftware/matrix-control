@@ -28,7 +28,8 @@ namespace TSS::StrigUnisonGateHelper
     };
 
     /**
-     * When Keyboard Mode ≠ UNISON: disable the STRIG popup item.
+     * When Keyboard Mode ≠ UNISON: disable the STRIG popup item (closed face greys STRIG
+     * label via ComboBox paint when that disabled item is selected; combo stays enabled).
      * When clearIfCurrentStrig is true and the current value is STRIG, fall back to the
      * first non-STRIG choice and show the INFO footer (use when Keyboard Mode leaves UNISON).
      * When Keyboard Mode = UNISON: re-enable STRIG. Other choices stay editable either way.

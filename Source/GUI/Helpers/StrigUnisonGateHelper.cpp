@@ -22,6 +22,8 @@ namespace TSS::StrigUnisonGateHelper
                 return;
 
             combo.setItemEnabled(itemId, enabled);
+            // Closed-face paint uses isItemEnabled(selectedId) for label greying; force a redraw.
+            combo.repaint();
         }
 
         void fallbackFromStrigIfNeeded(juce::AudioProcessorValueTreeState& apvts,

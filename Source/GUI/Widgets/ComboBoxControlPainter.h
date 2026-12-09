@@ -37,6 +37,8 @@ namespace TSS
             float uiScale = 1.0f;
             juce::String text;
             bool enabled = true;
+            /** Closed-face label colour only; chrome (fill, triangle, border) uses `enabled`. */
+            bool textEnabled = true;
             bool hasFocus = false;
         };
 
