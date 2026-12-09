@@ -95,7 +95,7 @@ private:
 
         expectEquals(desc->sysExOffset, 8);
         expectEquals(desc->sysExId, 48);
-        expectEquals(desc->defaultIndex, 1);
+        expectEquals(desc->defaultIndex, 0); // Oberheim Basic Patch: REASGN
         expectEquals(desc->choices.size(), 4);
         expectEquals(desc->choices[0],
                      juce::String(PluginDisplayNames::ChoiceLists::PortamentoKeyboardMode::kReasgn));
