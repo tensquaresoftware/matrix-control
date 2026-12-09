@@ -263,7 +263,7 @@ namespace PluginDescriptors
                 PluginDisplayNames::ChoiceLists::PortamentoKeyboardMode::kRotate,
                 PluginDisplayNames::ChoiceLists::PortamentoKeyboardMode::kUnison,
                 PluginDisplayNames::ChoiceLists::PortamentoKeyboardMode::kRearob }),
-            .defaultIndex = 1,
+            .defaultIndex = 0,
             .sysExOffset = 8,
             .sysExId = 48
         }

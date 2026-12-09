@@ -1620,7 +1620,25 @@ Some behaviors surprise people. Confirm what you see.
     "take", etc.).
 
 --------------------------------------------------------------------------------
-18.3. Quick reminders
+18.3. Hardwired LFO → DCO mods (FREQ < LFO / PW < LFO)
+--------------------------------------------------------------------------------
+
+On some Matrix-1000 units, raising FREQ < LFO 1 or PW < LFO 2 in PATCH EDIT
+may not start cyclic modulation right away (even though the MIDI message
+is sent correctly). One step on SPEED < PRESSURE (LFO 1) or SPEED < KEYBD
+(LFO 2) can "kick" the effect. The MATRIX MODULATION section (same LFO,
+same destination) usually works immediately — that is the recommended
+workaround. Note your EPROM TYPE.
+
+[ ] INIT (or a simple patch): LFO Amp raised; raise only FREQ < LFO 1 on
+    DCO 1 — vibrato yes / no without touching the LFO?
+[ ] If no: one step on SPEED < PRESSURE — does the effect start?
+[ ] Same idea with PW < LFO 2 (DCO on PULSE or BOTH) and SPEED < KEYBD
+[ ] Same destination via MATRIX MODULATION: immediate effect yes / no?
+[ ] EPROM TYPE noted (section 7.4):
+
+--------------------------------------------------------------------------------
+18.4. Quick reminders
 --------------------------------------------------------------------------------
 
 [ ] Memory protect: detail and Matrix-1000 test in section 16.4;

@@ -660,6 +660,8 @@ Les enveloppes `ENV 1`, `ENV 2` et `ENV 3` sont de type DADSR (Delay, Attack, De
 
 Enfin, `LFO 1` et `LFO 2` sont des oscillateurs basse fréquence ou « modulateurs cycliques » : ils animent automatiquement la hauteur, le filtre, l’amplitude, et d’autres destinations selon ce que vous branchez.
 
+Sur certains Matrix-1000, les curseurs hardwired des DCO — par exemple `FREQ < LFO 1` ou `PW < LFO 2` — peuvent ne pas animer le son tout de suite, alors que le message MIDI est bien parti. Dans ce cas, préférez relier le LFO via `MATRIX MODULATION` (#link(<14-éditer-la-matrice-de-modulation>)[section 14]) : l’effet part en général immédiatement. Un cran sur `SPEED < PRESSURE` (`LFO 1`) ou `SPEED < KEYBD` (`LFO 2`) peut également « amorcer » la modulation hardwired. Voir aussi le #link(<22-guide-de-dépannage>)[guide de dépannage].
+
 == Ajuster un curseur
 <ajuster-un-curseur>
 
@@ -1205,6 +1207,7 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
     [En application autonome : message sur `SYNTH FROM` et `KEYBOARD FROM`], [Choisissez #strong[deux ports MIDI d’entrée distincts]. Le même périphérique ne peut pas servir à la fois pour le synthé et pour le clavier maître.],
     [Le synthé ne répond plus après un chargement Master ou un gros échange SysEx], [Suivez la procédure de la #link(<si-le-synthé-ne-répond-plus>)[section 16] (`INIT` Master, puis ENTER à l’allumage si besoin). `PANIC` peut également aider.],
     [Les contrôles bougent mais le patch ne change pas], [Vérifiez le port `SYNTH TO`, le canal MIDI (Matrix-1000 : `MASTER EDIT` → `MIDI` → `CHANNEL` ; Matrix-6/6R : en façade), ainsi que `MEMORY PROTECT` / Memory Protect et `BANK LOCK`. Voir #link(<8-autoriser-lécriture-dans-le-synthé>)[section 8].],
+    [`FREQ < LFO 1` / `PW < LFO 2` : le timbre bouge peu ou pas, sans modulation cyclique], [Sur certains Matrix-1000, ces mods hardwired peuvent rester inertes jusqu’à un cran sur `SPEED < PRESSURE` (`LFO 1`) ou `SPEED < KEYBD` (`LFO 2`). Contournement fiable : brancher le LFO via `MATRIX MODULATION` (#link(<14-éditer-la-matrice-de-modulation>)[section 14]). Ce n’est en général pas un défaut d’envoi du Matrix-Control.],
     [Changement de patch : l’écran ne se met pas à jour], [Vérifiez le port MIDI `SYNTH FROM` dans `SETTINGS…` → `MIDI & DEVICE`. Si vous avez changé de patch en façade, cliquez le titre `INTERNAL PATCHES` pour resynchroniser.],
     [`STORE` ou `PASTE` grisés], [Sur un Matrix-1000, vous êtes probablement sur une banque 2–9 (mémoires d’usine en lecture seule). Passez en banque 0 ou 1, ou utilisez `SAVE AS` puis `STORE` — #link(<cas-des-banques-2-à-9-matrix-1000>)[section 10].],
     [`MASTER EDIT` grisé ; banques / `COPY` / `PASTE` de `BANK UTILITY` grisés], [Vous travaillez sur un Matrix-6/6R. Les boutons `IMPORT` et `EXPORT` restent utilisables tant qu’un synthé est détecté.],
