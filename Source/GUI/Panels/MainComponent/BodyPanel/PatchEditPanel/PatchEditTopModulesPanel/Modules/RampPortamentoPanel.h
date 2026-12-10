@@ -61,7 +61,7 @@ private:
                                   const juce::Identifier& property) override;
 
     void refreshLegatoPortaGraying();
-    void refreshStrigGates(bool clearIfCurrentStrig);
+    void refreshStrigGates();
     void refreshMasterOverrideBadge();
     void layoutMasterOverrideBadge();
     void showMasterOverrideFooter();

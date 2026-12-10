@@ -117,9 +117,11 @@ namespace TSS
 
         // Label greying follows a disabled selected item (today: STRIG outside Unison).
         // Chrome stays driven by isEnabled() so the popup remains openable.
+        // Gated selection uses popup disabled text so closed face matches the open-menu item.
         const bool controlEnabled = isEnabled();
         const int selectedId = getSelectedId();
         const bool selectedItemEnabled = selectedId == 0 || isItemEnabled(selectedId);
+        const bool gatedSelectedItem = controlEnabled && ! selectedItemEnabled;
 
         ComboBoxControlPainter::paintClosedState(
             g,
@@ -132,6 +134,9 @@ namespace TSS
                 .text = getSelectedItemText(),
                 .enabled = controlEnabled,
                 .textEnabled = controlEnabled && selectedItemEnabled,
+                .textColourOverride = gatedSelectedItem
+                    ? std::optional<juce::Colour>(popupLook_.textDisabled)
+                    : std::nullopt,
                 .hasFocus = ComboBoxClosedControlHelper::shouldShowFocusRing(hasFocus_, isPopupOpen_),
             });
     }

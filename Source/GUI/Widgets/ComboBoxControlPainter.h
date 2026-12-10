@@ -1,5 +1,7 @@
 #pragma once
 
+#include <optional>
+
 #include <juce_gui_basics/juce_gui_basics.h>
 
 #include "GUI/Looks/WidgetLooks.h"
@@ -39,6 +41,12 @@ namespace TSS
             bool enabled = true;
             /** Closed-face label colour only; chrome (fill, triangle, border) uses `enabled`. */
             bool textEnabled = true;
+            /**
+             * When set, used for the label instead of look.textEnabled / textDisabled.
+             * Used when the control stays enabled but the selected popup item is disabled
+             * (STRIG outside Unison) so the closed face matches popup disabled-item ink.
+             */
+            std::optional<juce::Colour> textColourOverride;
             bool hasFocus = false;
         };
 

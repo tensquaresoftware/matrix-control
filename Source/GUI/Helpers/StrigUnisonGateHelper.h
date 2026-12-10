@@ -22,29 +22,23 @@ namespace TSS::StrigUnisonGateHelper
     {
         juce::AudioProcessorValueTreeState& apvts;
         ComboBox* combo = nullptr;
-        juce::String triggerParameterId;
         int strigChoiceIndex = 0;
-        bool clearIfCurrentStrig = false;
     };
 
     /**
      * When Keyboard Mode ≠ UNISON: disable the STRIG popup item (closed face greys STRIG
      * label via ComboBox paint when that disabled item is selected; combo stays enabled).
-     * When clearIfCurrentStrig is true and the current value is STRIG, fall back to the
-     * first non-STRIG choice and show the INFO footer (use when Keyboard Mode leaves UNISON).
      * When Keyboard Mode = UNISON: re-enable STRIG. Other choices stay editable either way.
+     * Does not rewrite the stored trigger value (STRIG may remain selected while gated).
      */
     void refreshTriggerParameter(const TriggerRefreshRequest& request);
 
-    /**
-     * Listens to Keyboard Mode. Callback receives true when the mode just left UNISON
-     * (use that to clear STRIG); false for enablement-only refresh.
-     */
+    /** Listens to Keyboard Mode and invokes the callback on every change. */
     class KeyboardModeChangeListener : private juce::AudioProcessorValueTreeState::Listener
     {
     public:
         KeyboardModeChangeListener(juce::AudioProcessorValueTreeState& apvts,
-                                   std::function<void(bool leftUnison)> onKeyboardModeChanged);
+                                   std::function<void()> onKeyboardModeChanged);
         ~KeyboardModeChangeListener() override;
 
         KeyboardModeChangeListener(const KeyboardModeChangeListener&) = delete;
@@ -54,7 +48,6 @@ namespace TSS::StrigUnisonGateHelper
         void parameterChanged(const juce::String& parameterID, float newValue) override;
 
         juce::AudioProcessorValueTreeState& apvts_;
-        std::function<void(bool leftUnison)> onKeyboardModeChanged_;
-        bool wasUnison_ = false;
+        std::function<void()> onKeyboardModeChanged_;
     };
 }
