@@ -3577,3 +3577,7 @@ Original review bullets below remain for history; status for U-10-owned residual
 - source_spec: `_bmad-output/implementation-artifacts/spec-ams-external-midi-port-visibility.md`
   summary: No unit seam for appendConnectedExternalIds CoreMIDI collection (matching covered; collection needs injectable CFData/IDs).
   evidence: Blind Hunter coverage gap; would need a testable extraction of connection-ID parsing without live CoreMIDI.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-strig-closed-combo-grayed-outside-unison.md`
+  summary: No automated test that a disabled selected ComboBox item greys closed-face label while chrome stays enabled.
+  evidence: Blind Hunter; GUI paint path; intent allowed smoke; UnisonKeyboardModePolicy already covered; extend prior StrigUnisonGateHelper GUI-test defer.

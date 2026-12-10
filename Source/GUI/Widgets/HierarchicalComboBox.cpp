@@ -118,6 +118,7 @@ namespace TSS
                 .uiScale = uiScale_,
                 .text = getDisplayText(),
                 .enabled = enabled,
+                .textEnabled = enabled,
                 .hasFocus = ComboBoxClosedControlHelper::shouldShowFocusRing(hasFocus_, isPopupOpen_),
             });
     }
