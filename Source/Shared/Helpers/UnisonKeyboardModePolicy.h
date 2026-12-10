@@ -35,15 +35,4 @@ namespace TSS::UnisonKeyboardModePolicy
             && masterUnisonOn
             && ! isUnisonKeyboardModeIndex(keyboardModeIndex);
     }
-
-    inline int firstNonStrigChoiceIndex(int strigChoiceIndex, int numChoices) noexcept
-    {
-        for (int i = 0; i < numChoices; ++i)
-        {
-            if (i != strigChoiceIndex)
-                return i;
-        }
-
-        return 0;
-    }
 }

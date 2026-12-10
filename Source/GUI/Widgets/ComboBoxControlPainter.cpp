@@ -68,7 +68,8 @@ namespace TSS
         g.fillRect(backgroundBounds);
 
         const auto textBounds = calculateTextBounds(args.bounds, args.uiScale);
-        g.setColour(textColour(args.look, args.textEnabled));
+        g.setColour(args.textColourOverride.has_value() ? *args.textColourOverride
+                                                        : textColour(args.look, args.textEnabled));
         g.setFont(args.look.font.withHeight(args.look.font.getHeight() * args.uiScale));
         g.drawText(args.text, textBounds, juce::Justification::centredLeft, false);
 

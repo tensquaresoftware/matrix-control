@@ -46,19 +46,17 @@ Env2Panel::Env2Panel(const Config& config)
     registerContextualHelp();
     keyboardModeListener_ = std::make_unique<TSS::StrigUnisonGateHelper::KeyboardModeChangeListener>(
         apvts_,
-        [this](bool leftUnison) { refreshStrigGate(leftUnison); });
-    refreshStrigGate(false);
+        [this] { refreshStrigGate(); });
+    refreshStrigGate();
 }
 
-void Env2Panel::refreshStrigGate(bool clearIfCurrentStrig)
+void Env2Panel::refreshStrigGate()
 {
     auto* cell = getParameterCellAt(static_cast<size_t>(kTriggerModeCellIndex));
     TSS::StrigUnisonGateHelper::refreshTriggerParameter({
         .apvts = apvts_,
         .combo = cell != nullptr ? cell->getComboBox() : nullptr,
-        .triggerParameterId = PluginIDs::PatchEditSection::Envelope2Module::ParameterWidgets::kTriggerMode,
-        .strigChoiceIndex = kTriggerStrigIndex,
-        .clearIfCurrentStrig = clearIfCurrentStrig});
+        .strigChoiceIndex = kTriggerStrigIndex});
 }
 
 void Env2Panel::registerContextualHelp()

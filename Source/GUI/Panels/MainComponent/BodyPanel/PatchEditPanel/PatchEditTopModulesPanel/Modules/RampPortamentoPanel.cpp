@@ -132,15 +132,15 @@ RampPortamentoPanel::RampPortamentoPanel(const Config& config)
 
     keyboardModeListener_ = std::make_unique<TSS::StrigUnisonGateHelper::KeyboardModeChangeListener>(
         apvts_,
-        [this](bool leftUnison)
+        [this]
         {
             refreshLegatoPortaGraying();
-            refreshStrigGates(leftUnison);
+            refreshStrigGates();
             refreshMasterOverrideBadge();
         });
 
     refreshLegatoPortaGraying();
-    refreshStrigGates(false);
+    refreshStrigGates();
     refreshMasterOverrideBadge();
 }
 
@@ -211,16 +211,14 @@ void RampPortamentoPanel::refreshLegatoPortaGraying()
     }
 }
 
-void RampPortamentoPanel::refreshStrigGates(bool clearIfCurrentStrig)
+void RampPortamentoPanel::refreshStrigGates()
 {
     if (auto* ramp1Cell = getParameterCellAt(static_cast<size_t>(kRamp1TriggerCellIndex)))
     {
         TSS::StrigUnisonGateHelper::refreshTriggerParameter({
             .apvts = apvts_,
             .combo = ramp1Cell->getComboBox(),
-            .triggerParameterId = PluginIDs::PatchEditSection::RampPortamentoModule::ParameterWidgets::kRamp1Trigger,
-            .strigChoiceIndex = kRampTriggerStrigIndex,
-            .clearIfCurrentStrig = clearIfCurrentStrig});
+            .strigChoiceIndex = kRampTriggerStrigIndex});
     }
 
     if (auto* ramp2Cell = getParameterCellAt(static_cast<size_t>(kRamp2TriggerCellIndex)))
@@ -228,9 +226,7 @@ void RampPortamentoPanel::refreshStrigGates(bool clearIfCurrentStrig)
         TSS::StrigUnisonGateHelper::refreshTriggerParameter({
             .apvts = apvts_,
             .combo = ramp2Cell->getComboBox(),
-            .triggerParameterId = PluginIDs::PatchEditSection::RampPortamentoModule::ParameterWidgets::kRamp2Trigger,
-            .strigChoiceIndex = kRampTriggerStrigIndex,
-            .clearIfCurrentStrig = clearIfCurrentStrig});
+            .strigChoiceIndex = kRampTriggerStrigIndex});
     }
 }
 

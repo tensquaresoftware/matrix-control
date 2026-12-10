@@ -47,7 +47,7 @@ private:
     static constexpr int kTriggerModeCellIndex = 7;
     static constexpr int kTriggerStrigIndex = 0;
 
-    void refreshStrigGate(bool clearIfCurrentStrig);
+    void refreshStrigGate();
 
     std::unique_ptr<TSS::StrigUnisonGateHelper::KeyboardModeChangeListener> keyboardModeListener_;
 

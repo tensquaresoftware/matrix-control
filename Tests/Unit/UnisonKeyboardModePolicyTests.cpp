@@ -71,7 +71,7 @@ public:
         keyboardModeChoiceOrderMatchesSysEx();
         inventoriedTriggerStrigChoiceIndices();
         legatoEnableAndGrayPredicates();
-        strigAllowBlockAndFallbackIndex();
+        strigAllowedOnlyInUnison();
         masterOverrideBadgeVisibilityMatrix();
         independentPatchKeyboardModeAndMasterUnison();
         keyboardModeRemoteEditDoesNotTouchMasterUnison();
@@ -175,22 +175,15 @@ private:
         expect(! Policy::isLegatoPortaEnabled(3));
     }
 
-    void strigAllowBlockAndFallbackIndex()
+    void strigAllowedOnlyInUnison()
     {
-        beginTest("STRIG allowed only in UNISON; fallback skips STRIG index");
+        beginTest("STRIG allowed only in UNISON");
 
         namespace Policy = TSS::UnisonKeyboardModePolicy;
         expect(Policy::isStrigAllowed(Policy::kUnisonKeyboardModeIndex));
         expect(! Policy::isStrigAllowed(0));
         expect(! Policy::isStrigAllowed(1));
         expect(! Policy::isStrigAllowed(3));
-
-        // Ramp trigger: STRIG is index 0 → fallback is 1 (MTRIG).
-        expectEquals(Policy::firstNonStrigChoiceIndex(0, 4), 1);
-        // Env trigger: STRIG is index 0 as well.
-        expectEquals(Policy::firstNonStrigChoiceIndex(0, 8), 1);
-        // If STRIG were mid-list, pick the first other index.
-        expectEquals(Policy::firstNonStrigChoiceIndex(2, 4), 0);
     }
 
     void masterOverrideBadgeVisibilityMatrix()
