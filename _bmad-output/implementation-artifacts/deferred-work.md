@@ -3581,3 +3581,12 @@ Original review bullets below remain for history; status for U-10-owned residual
 - source_spec: `_bmad-output/implementation-artifacts/spec-strig-closed-combo-grayed-outside-unison.md`
   summary: No automated test that a disabled selected ComboBox item greys closed-face label while chrome stays enabled.
   evidence: Blind Hunter; GUI paint path; intent allowed smoke; UnisonKeyboardModePolicy already covered; extend prior StrigUnisonGateHelper GUI-test defer.
+
+## Deferred from: review of spec-changelog-and-root-hygiene.md (2026-12-09)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-changelog-and-root-hygiene.md`
+  summary: extract_changelog_section silently uses the first of duplicate ## [version] headings.
+  evidence: Edge Case Hunter; no duplicate in current CHANGELOG; rare authoring mistake.
+- source_spec: `_bmad-output/implementation-artifacts/spec-changelog-and-root-hygiene.md`
+  summary: finalize does not warn when [Unreleased] still has bullets at tag time.
+  evidence: Edge Case Hunter; process nice-to-have outside frozen extract contract.

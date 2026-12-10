@@ -2,8 +2,8 @@
 
 **Author:** Guillaume DUPONT
 **Organization:** Ten Square Software
-**Context:** VST/AU plugin development with JUCE (Cursor + Claude Code)
-**Revision date:** 2026-08-01
+**Context:** VST/AU plugin development with JUCE (Grok Build, formerly Cursor)
+**Revision date:** 2026-12-09
 
 ---
 
@@ -68,11 +68,11 @@ If Guillaume explicitly requests a "rapid prototype", "POC", or "spike", the qua
 
 When I modify a file (documentation, code, configuration, etc.) that contains a **revision date** or **version number** in its header or metadata, I MUST update them accordingly.
 
-### 2.4 BMad — titres des conversations Cursor Agents
+### 2.4 BMad — Grok Build Agents chat titles
 
-When Guillaume starts a conversation with a **BMad skill** (attached skill or slash command), the agent may **rename the current chat** in the Cursor Agents sidebar — **at most once per conversation**.
+When Guillaume starts a conversation with a **BMad skill** (attached skill or slash command), the agent may **rename the current chat** in the Grok Build Agents sidebar (formerly Cursor) — **at most once per conversation**.
 
-Use the MCP tool `rename_chat` (`cursor-app-control`). Cursor rule: `.cursor/rules/bmad-agent-chat-titles.mdc` (authoritative detail).
+Use the MCP tool `rename_chat` (`cursor-app-control`). Project rule: `.cursor/rules/bmad-agent-chat-titles.mdc` (authoritative detail; path under `.cursor/` is unchanged).
 
 **Rename-once:** if the sidebar title already starts with `BMad —`, never call `rename_chat` again in that conversation (no refresh, no “better” title on later turns).
 
@@ -99,7 +99,7 @@ Use the MCP tool `rename_chat` (`cursor-app-control`). Cursor rule: `.cursor/rul
 | `/bmad-correct-course` (bank unlock) | `BMad — Correct Course : Unlock banque` |
 | `/bmad-sprint-status` | `BMad — Sprint Status` |
 
-**Duplicates:** if the base title is already used, append ` (n)` with the next free positive integer (`(1)`, `(2)`, …). See the Cursor rule for the read-only DB check before `rename_chat`.
+**Duplicates:** if the base title is already used, append ` (n)` with the next free positive integer (`(1)`, `(2)`, …). See the project rule above for the read-only DB check before `rename_chat`.
 
 **Amorce (create / dev / build / code-review):** first user-facing content must be `## Contexte de la Story` + one plain-French sentence — SSOT `.cursor/rules/bmad-story-context-amorce.mdc`. Do not repeat on later turns.
 
@@ -202,7 +202,7 @@ It runs the same `lint_touched.py` logic as CI **plus** the
 ### 5.1 System & Tools
 
 - **Platform:** MacBook Pro M5 with macOS Tahoe
-- **IDE / AI agent:** Cursor Pro+ (project rules in `.cursor/rules/`)
+- **IDE / AI agent:** Grok Build (formerly Cursor); project rules still live under `.cursor/rules/`
 - **Compiler:** Xcode 26
 - **Build system:** CMake
 - **Build directory:** `Builds/` (subfolders `macOS/`, `Windows/`, `Linux/`) — do not use `build/` at root
