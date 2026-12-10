@@ -13,7 +13,7 @@ links at the bottom of this file).
 
 ## [Unreleased]
 
-## [1.0.0-beta.3] - 2026-12-09
+## [1.0.0-beta.3] - 2026-12-10
 
 ### Changed
 
@@ -23,7 +23,7 @@ links at the bottom of this file).
 
 ### Fixed
 
-- Outside Unison, a stored STRIG value shows as a grey closed-face combo label (popup stays usable; value is not rewritten on load).
+- Outside Unison, a stored STRIG value keeps its selection and the closed combo label uses the same skin colour as the disabled STRIG popup item (combo stays usable; value is not rewritten on load or when leaving Unison).
 
 ## [1.0.0-beta.2] - 2026-12-09
 
