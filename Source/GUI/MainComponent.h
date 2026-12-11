@@ -74,6 +74,7 @@ private:
     void valueTreeParentChanged(juce::ValueTree&) override {}
 
     void refreshLockDimmingFilm();
+    void syncLockDimmingBanner(TSS::LockDimmingBannerKind kind);
     std::vector<juce::Rectangle<int>> buildLockDimmingFilmHoles(bool includeCompareHole) const;
 
     TSS::Skin* skin_;

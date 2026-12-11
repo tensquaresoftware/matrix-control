@@ -807,6 +807,7 @@ if(MC_BUILD_TESTS)
         Source/GUI/Widgets/PeakIndicator.cpp
         Source/GUI/Helpers/ClipboardFeedbackButtonBinding.cpp
         Source/GUI/Helpers/GrayedControlHelper.cpp
+        Source/GUI/Helpers/LockDimmingFilm.cpp
         Source/GUI/Widgets/PopupMenuBase.cpp
         Source/GUI/Widgets/PopupMenuCustomScrollBar.cpp
         Source/GUI/Widgets/PopupMenuOutsideDismissWatcher.cpp

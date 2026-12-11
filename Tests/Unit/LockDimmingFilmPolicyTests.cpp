@@ -1,7 +1,42 @@
 #include <juce_core/juce_core.h>
 
+#include "GUI/Helpers/LockDimmingFilm.h"
 #include "GUI/Helpers/LockDimmingFilmPolicy.h"
+#include "GUI/Skins/Skin.h"
 #include "Shared/Definitions/MatrixDeviceTypes.h"
+#include "Shared/Definitions/PluginDisplayNames.h"
+
+namespace
+{
+    bool isAlertInk(juce::Colour colour)
+    {
+        const auto red = colour.getRed();
+        return colour.getAlpha() > 140
+            && red > 160
+            && red > colour.getGreen() * 2
+            && red > colour.getBlue() * 2;
+    }
+
+    int countAlertInk(const juce::Image& frame, juce::Rectangle<int> area)
+    {
+        int count = 0;
+        const juce::Image::BitmapData pixels(frame, juce::Image::BitmapData::readOnly);
+        const auto bounds = area.getIntersection(frame.getBounds());
+
+        for (int y = bounds.getY(); y < bounds.getBottom(); ++y)
+            for (int x = bounds.getX(); x < bounds.getRight(); ++x)
+                if (isAlertInk(pixels.getPixelColour(x, y)))
+                    ++count;
+
+        return count;
+    }
+
+    void paintFilm(TSS::LockDimmingFilm& film, juce::Image& frame)
+    {
+        juce::Graphics graphics(frame);
+        film.paint(graphics);
+    }
+}
 
 class LockDimmingFilmPolicyTests : public juce::UnitTest
 {
@@ -17,6 +52,13 @@ public:
         deviceLockWinsOverCompareWithoutCompareHole();
         unlockTurnsFilmOff();
         filmHitTestBlocksOutsideHolesAndPassesInside();
+        bannerKindFollowsDeviceLockMatrix();
+        bannerCopyMatchesKindAndFooterGuidanceStays();
+        bannerEntranceIsOneShot();
+        entranceDoesNotStartUntilFilmIsShowing();
+        bannerFilmStopsTimerWhenFinishedOrHidden();
+        bannerFilmDoesNotRearmForSameKindOrSkin();
+        bannerFilmPaintsSettledAlertInkOutsideHoles();
     }
 
 private:
@@ -97,6 +139,244 @@ private:
         expect(! TSS::lockDimmingFilmBlocksPoint(holes, 50, 105));  // COMPARE hole
         expect(TSS::lockDimmingFilmBlocksPoint(holes, 50, 80));     // body under film
         expect(TSS::lockDimmingFilmBlocksPoint({}, 0, 0));          // no holes → full block
+    }
+
+    void bannerKindFollowsDeviceLockMatrix()
+    {
+        beginTest("Banner kind - disconnect, unresponsive, unsupported, Compare, healthy");
+
+        using Kind = TSS::LockDimmingBannerKind;
+
+        expect(TSS::resolveLockDimmingBannerKind(false, Type::kMatrix1000, false, false) == Kind::kNotConnected);
+        expect(TSS::resolveLockDimmingBannerKind(false, Type::kUnknown, true, true) == Kind::kNotConnected);
+        expect(TSS::resolveLockDimmingBannerKind(false, Type::kMatrix6, false, true) == Kind::kNotConnected);
+
+        expect(TSS::resolveLockDimmingBannerKind(true, Type::kMatrix1000, false, true) == Kind::kNotResponding);
+        expect(TSS::resolveLockDimmingBannerKind(true, Type::kMatrix6, true, true) == Kind::kNotResponding);
+        expect(TSS::resolveLockDimmingBannerKind(true, Type::kMatrix6R, false, true) == Kind::kNotResponding);
+
+        expect(TSS::resolveLockDimmingBannerKind(true, Type::kUnknown, false, false) == Kind::kOff);
+        expect(TSS::resolveLockDimmingBannerKind(true, Type::kUnknown, true, true) == Kind::kOff);
+
+        expect(TSS::resolveLockDimmingBannerKind(true, Type::kMatrix1000, true, false) == Kind::kOff);
+        expect(TSS::resolveLockDimmingBannerKind(true, Type::kMatrix6, true, false) == Kind::kOff);
+        expect(TSS::resolveLockDimmingBannerKind(true, Type::kMatrix6R, false, false) == Kind::kOff);
+        expect(TSS::resolveLockDimmingBannerKind(true, Type::kMatrix1000, false, false) == Kind::kOff);
+    }
+
+    void bannerCopyMatchesKindAndFooterGuidanceStays()
+    {
+        beginTest("Banner copy - titles and hints; footer guidance unchanged");
+
+        using Kind = TSS::LockDimmingBannerKind;
+        const auto connected = TSS::lockDimmingBannerCopy(Kind::kNotConnected);
+        const auto unresponsive = TSS::lockDimmingBannerCopy(Kind::kNotResponding);
+        const auto hidden = TSS::lockDimmingBannerCopy(Kind::kOff);
+
+        expect(juce::String(connected.title) == "SYNTH NOT CONNECTED");
+        expect(juce::String(connected.hint) == "CHECK YOUR MIDI PORTS IN SETTINGS > MIDI & DEVICE");
+        expect(juce::String(unresponsive.title) == "SYNTH NOT RESPONDING");
+        expect(juce::String(unresponsive.hint)
+               == "WAIT A FEW SECONDS - IF NEEDED, POWER-CYCLE THE SYNTH");
+        expect(juce::String(connected.hint) != juce::String(unresponsive.hint));
+        expect(hidden.title == nullptr);
+        expect(hidden.hint == nullptr);
+
+        expect(juce::String(PluginDisplayNames::FooterPanel::kDeviceLockGuidance)
+               == "No synth detected - check MIDI cables, Settings > MIDI & DEVICE, and power-cycle your Matrix.");
+        expect(juce::String(PluginDisplayNames::FooterPanel::kDeviceUnresponsiveGuidance)
+               == "Synth not responding (often after heavy SysEx) - stop editing, power-cycle the Matrix, then click PANIC if needed.");
+        expect(juce::String(PluginDisplayNames::FooterPanel::kDeviceNotConnectedDetail) == "NOT CONNECTED");
+        expect(juce::String(PluginDisplayNames::FooterPanel::kDeviceUnknownDetail) == "UNKNOWN");
+    }
+
+    void bannerEntranceIsOneShot()
+    {
+        beginTest("Banner entrance - one fade and pulse, then static; re-arm only on show or kind change");
+
+        using Kind = TSS::LockDimmingBannerKind;
+        constexpr double duration = TSS::kLockDimmingBannerEntranceMs;
+        const auto start = TSS::lockDimmingBannerEntranceVisual(0.0);
+        const auto early = TSS::lockDimmingBannerEntranceVisual(duration * 0.1);
+        const auto mid = TSS::lockDimmingBannerEntranceVisual(duration * 0.5);
+        const auto end = TSS::lockDimmingBannerEntranceVisual(duration);
+        const auto after = TSS::lockDimmingBannerEntranceVisual(duration * 1.5);
+
+        expectWithinAbsoluteError(static_cast<double>(start.opacity), 0.0, 0.001);
+        expectWithinAbsoluteError(static_cast<double>(start.lightPulse), 0.0, 0.001);
+        expect(early.opacity > 0.05f);
+        expect(early.opacity < 0.95f);
+        expect(early.lightPulse > 0.0f);
+        expect(mid.opacity > 0.99f);
+        expect(mid.lightPulse > 0.9f);
+        expectWithinAbsoluteError(static_cast<double>(end.opacity), 1.0, 0.001);
+        expectWithinAbsoluteError(static_cast<double>(end.lightPulse), 0.0, 0.001);
+        expectWithinAbsoluteError(static_cast<double>(after.lightPulse), 0.0, 0.001);
+        expectWithinAbsoluteError(static_cast<double>(after.opacity), 1.0, 0.001);
+
+        expect(TSS::lockDimmingBannerShouldArmEntrance(Kind::kOff, Kind::kNotConnected, false));
+        expect(TSS::lockDimmingBannerShouldArmEntrance(Kind::kOff, Kind::kNotResponding, false));
+        expect(TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotConnected, Kind::kNotResponding, true));
+        expect(TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotResponding, Kind::kNotConnected, true));
+        expect(! TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotConnected, Kind::kNotConnected, true));
+        expect(! TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotResponding, Kind::kNotResponding, true));
+        expect(! TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotConnected, Kind::kOff, true));
+        expect(TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotConnected, Kind::kNotConnected, false));
+        expect(TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotResponding, Kind::kNotResponding, false));
+        expect(! TSS::lockDimmingBannerTimerShouldRun(Kind::kOff, 0.0));
+        expect(TSS::lockDimmingBannerTimerShouldRun(Kind::kNotConnected, 0.0));
+        expect(! TSS::lockDimmingBannerTimerShouldRun(Kind::kNotConnected, duration));
+        expect(! TSS::lockDimmingBannerTimerShouldRun(Kind::kNotResponding, duration * 2.0));
+    }
+
+    void entranceDoesNotStartUntilFilmIsShowing()
+    {
+        beginTest("Film - entrance waits until the film is showing");
+
+        using Kind = TSS::LockDimmingBannerKind;
+        juce::Component host;
+        host.setBounds(-3000, -3000, 480, 240);
+        TSS::LockDimmingFilm film;
+        host.addAndMakeVisible(film);
+        film.setBounds(host.getLocalBounds());
+        film.setBannerKind(Kind::kNotConnected);
+
+        expect(! film.isShowing());
+        expect(film.entrancePending_);
+        expect(! film.isEntranceTimerRunning());
+
+        juce::Image frame(juce::Image::ARGB, film.getWidth(), film.getHeight(), true);
+        paintFilm(film, frame);
+        expect(! film.isEntranceTimerRunning());
+        expect(! film.entranceActive_);
+
+        host.addToDesktop(0);
+        host.setVisible(true);
+        expect(film.isShowing());
+        expect(film.entrancePending_);
+        expect(! film.isEntranceTimerRunning());
+
+        paintFilm(film, frame);
+        expect(! film.entrancePending_);
+        expect(film.isEntranceTimerRunning());
+        expect(film.entranceActive_);
+        host.removeFromDesktop();
+    }
+
+    void bannerFilmStopsTimerWhenFinishedOrHidden()
+    {
+        beginTest("Film - timer runs for one entrance, then stops; hiding stops it too");
+
+        using Kind = TSS::LockDimmingBannerKind;
+        juce::Component host;
+        host.setBounds(-3000, -3000, 480, 240);
+        TSS::LockDimmingFilm film;
+        host.addAndMakeVisible(film);
+        film.setBounds(host.getLocalBounds());
+        host.addToDesktop(0);
+        host.setVisible(true);
+        expect(film.isShowing());
+
+        film.setBannerKind(Kind::kNotConnected);
+        expect(film.isEntranceTimerRunning());
+        film.timerCallback();
+        expect(film.isEntranceTimerRunning());
+
+        film.entranceStartMs_ = -TSS::kLockDimmingBannerEntranceMs;
+        film.timerCallback();
+        expect(! film.isEntranceTimerRunning());
+        expect(! film.entranceActive_);
+
+        film.setBannerKind(Kind::kOff);
+        expect(! film.isEntranceTimerRunning());
+        film.setBannerKind(Kind::kNotResponding);
+        expect(film.isEntranceTimerRunning());
+
+        film.setVisible(false);
+        expect(! film.entrancePending_);
+        expect(! film.isEntranceTimerRunning());
+        expect(! film.entranceActive_);
+
+        film.setBannerKind(Kind::kNotResponding);
+        expect(film.entrancePending_);
+        expect(! film.isEntranceTimerRunning());
+        film.setVisible(true);
+        expect(film.isEntranceTimerRunning());
+        host.removeFromDesktop();
+    }
+
+    void bannerFilmDoesNotRearmForSameKindOrSkin()
+    {
+        beginTest("Film - skin and scale changes do not restart the entrance");
+
+        using Kind = TSS::LockDimmingBannerKind;
+        const auto skin = TSS::Skin::create(TSS::Skin::ColourVariant::Black);
+        const auto otherSkin = TSS::Skin::create(TSS::Skin::ColourVariant::Cream);
+        juce::Component host;
+        host.setBounds(-3000, -3000, 900, 400);
+        TSS::LockDimmingFilm film;
+        host.addAndMakeVisible(film);
+        film.setBounds(host.getLocalBounds());
+        host.addToDesktop(0);
+        host.setVisible(true);
+        expect(film.isShowing());
+
+        film.setSkin(*skin);
+        film.setUiScale(1.0f);
+        film.setBannerKind(Kind::kNotConnected);
+        expect(film.isEntranceTimerRunning());
+        const float heightAtUnitScale = film.titleFont_.getHeight();
+        expect(heightAtUnitScale > 0.0f);
+
+        film.entranceStartMs_ = -1.0;
+        film.setBannerKind(Kind::kNotConnected);
+        film.setSkin(*otherSkin);
+        film.setUiScale(1.5f);
+        expect(juce::approximatelyEqual(film.entranceStartMs_, -1.0));
+        expect(film.isEntranceTimerRunning());
+        expect(juce::approximatelyEqual(film.titleFont_.getHeight(), heightAtUnitScale * 1.5f));
+
+        film.setBannerKind(Kind::kNotResponding);
+        expect(film.entranceStartMs_ >= 0.0);
+        expect(film.isEntranceTimerRunning());
+
+        host.removeFromDesktop();
+    }
+
+    void bannerFilmPaintsSettledAlertInkOutsideHoles()
+    {
+        beginTest("Film - settled banner paints alert ink in the body, not in holes");
+
+        using Kind = TSS::LockDimmingBannerKind;
+        constexpr int width = 1400;
+        constexpr int height = 120;
+        constexpr int headerBand = 40;
+        constexpr int footerBand = 40;
+        const auto header = juce::Rectangle<int>(0, 0, width, headerBand);
+        const auto footer = juce::Rectangle<int>(0, height - footerBand, width, footerBand);
+        const auto body = juce::Rectangle<int>(0, headerBand, width, height - headerBand - footerBand);
+
+        // Cream Minimal error text is near-black; settled ink must still be alert red.
+        const auto skin = TSS::Skin::create(TSS::Skin::ColourVariant::CreamMinimal);
+        TSS::LockDimmingFilm film;
+        film.setBounds(0, 0, width, height);
+        film.setSkin(*skin);
+        film.setUiScale(1.0f);
+        film.setBannerKind(Kind::kNotConnected);
+        expect(! film.isShowing());
+        expect(! film.entranceActive_);
+
+        juce::Image unclipped(juce::Image::ARGB, width, height, true);
+        paintFilm(film, unclipped);
+        expect(countAlertInk(unclipped, header) > 0);
+        expect(countAlertInk(unclipped, footer) > 0);
+
+        film.setHoles({ header, footer });
+        juce::Image clipped(juce::Image::ARGB, width, height, true);
+        paintFilm(film, clipped);
+        expect(countAlertInk(clipped, body) > 0);
+        expectEquals(countAlertInk(clipped, header), 0);
+        expectEquals(countAlertInk(clipped, footer), 0);
     }
 };
 
