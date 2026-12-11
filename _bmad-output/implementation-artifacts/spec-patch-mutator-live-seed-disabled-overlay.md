@@ -40,3 +40,22 @@ context: []
 - Manuals/beta guides not updated — medium → defer
 - HELP jargon / length — low → patch (Retry wording softened)
 - resolveAuditionBuffer comment — low → patch (already updated in engine header)
+
+### Review Findings
+
+- [x] [Review][Patch] Handler MUTATE/RETRY flush has no regression test — added `mutate_flushesPendingHistoryAudition` / `retry_flushesPendingHistoryAudition`
+- [x] [Review][Patch] Compare does not cancel/flush pending HISTORY audition — `handleCompare` now `cancel()`s pending debounce
+- [x] [Review][Patch] Handler header still calls history flush a unit-test-only seam — comment updated for production MUTATE/RETRY flush
+- [x] [Review][Defer] PRD FR-55/FR-56 and Patch Mutator addendum still describe pre-amendment D-083 seed semantics — deferred: planning SSOT hygiene after oneshot; D-083 log already amended
+- [x] [Review][Defer] Manuals and beta §14 omit live-seed / disabled-freeze walkthrough — deferred: already logged for this oneshot
+- [x] [Review][Defer] No test for diversity `previousForCompare` overlay — deferred: expand RETRY diversity coverage later
+- [x] [Review][Defer] No test for disabled-module choice overlay — deferred: same overlay edge suite
+
+#### Rejected
+
+- resolveAuditionBuffer still documents old MUTATE seed — false: header already says History audition / Compare only; MUTATE uses live
+- CHANGELOG missing dated `[1.0.0-beta.4]` section — false: mid-dev bump keeps bullets under Unreleased until tag (CONTRIBUTING)
+- isPending() can miss queued callback — false for this change: Mutator path flushes `pending_` directly; no Mutator gate on `isPending()`
+- README parenthetical still beta.3 silk-screen story — low: not worth rewriting status prose in this review
+- Beta guide version still 1.1 — low: version bump hygiene, not product risk
+- MUTATE HELP omits explicit freeze wording — low: module toggles already spell freeze; not everyday harm

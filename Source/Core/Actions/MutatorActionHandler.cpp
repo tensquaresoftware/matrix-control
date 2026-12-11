@@ -79,6 +79,8 @@ namespace Core
         if (engine_ == nullptr)
             return;
 
+        // Drop a pending HISTORY audition so it cannot overwrite INITIAL after Compare locks.
+        historySelectionDebouncer_.cancel();
         handleEngineResult(engine_->toggleCompare());
     }
 

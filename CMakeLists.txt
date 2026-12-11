@@ -702,6 +702,7 @@ if(MC_BUILD_TESTS)
         Tests/Unit/PatchNameEditRulesTests.cpp
         Tests/Unit/PatchFileNameReconcilerTests.cpp
         Tests/Unit/MutatorActionHandlerTests.cpp
+        Tests/Unit/MutatorActionHandlerHistoryAuditionTests.cpp
         Tests/Unit/MutatorActionHandlerDefragTests.cpp
         Tests/Unit/ModuleActionHandlerTests.cpp
         Tests/Unit/MatrixModInitServiceTests.cpp
