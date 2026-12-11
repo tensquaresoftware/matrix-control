@@ -17,6 +17,7 @@ public:
         mutate_legacyZeroAmount_doesNotOverrideMode();
         mutate_noModuleToggle_blocked();
         mutate_fromAuditionedRetry();
+        mutate_seedsFromLive_whenHistoryNonEmpty();
         mutate_sendsSysExOnce();
         mutate_matrix1000_sendsEditBuffer();
         mutate_matrix1000_rom_sendsRemoteEdits();
@@ -133,6 +134,8 @@ private:
         Core::MutationNaming::applyPatchName(retryResult, 0, 0);
         expect(harness.store().insertRetry(0, 0, retryResult, m00Parent));
 
+        // UI audition pushes the selected entry into the live model before MUTATE.
+        harness.model.loadFrom(retryResult.data());
         harness.engine.setAuditionSelection(0, 0);
 
         const auto result = harness.engine.mutate();
@@ -142,6 +145,34 @@ private:
         const auto parentEntry = harness.store().getEntry(1);
         expect(parentEntry.has_value());
         expectEquals(static_cast<int>(parentEntry->parentSnapshot[9]), static_cast<int>(retryResult.data()[9]));
+    }
+
+    void mutate_seedsFromLive_whenHistoryNonEmpty()
+    {
+        beginTest("mutate_seedsFromLive_whenHistoryNonEmpty");
+
+        EngineHarness harness;
+        harness.setRecipe(100, 100, true);
+
+        auto historyResult = makeDistinctBuffer(31);
+        historyResult.data()[9] = static_cast<juce::uint8>(0x11);
+        auto historyParent = makeDistinctBuffer(32);
+        Core::MutationNaming::applyPatchName(historyResult, 0);
+        expect(harness.store().insertRoot(0, historyResult, historyParent));
+        harness.engine.setAuditionSelection(0, Core::MutationHistoryStore::kRootOnly);
+
+        // Manual live tweak after history selection — MUTATE must seed from this, not history.
+        harness.model.loadFrom(historyResult.data());
+        harness.model.data()[9] = static_cast<juce::uint8>(0xCD);
+
+        const auto result = harness.engine.mutate();
+        expect(result.success);
+        expect(harness.store().hasRoot(1));
+
+        const auto newEntry = harness.store().getEntry(1);
+        expect(newEntry.has_value());
+        expectEquals(static_cast<int>(newEntry->parentSnapshot[9]), 0xCD);
+        expect(static_cast<int>(newEntry->parentSnapshot[9]) != 0x11);
     }
 
     void mutate_sendsSysExOnce()

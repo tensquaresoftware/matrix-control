@@ -2191,10 +2191,11 @@ namespace PluginDisplayNames
                 constexpr const char* kHistory =
                     "PATCH MUTATOR: HISTORY recalls a mutation or retry from this session.";
                 constexpr const char* kMutate =
-                    "PATCH MUTATOR: MUTATE creates a new variation from the current recipe and sends it to the"
-                    " synthesizer.";
+                    "PATCH MUTATOR: MUTATE creates a new variation from the patch you hear now, using the"
+                    " current recipe, and sends it to the synthesizer.";
                 constexpr const char* kRetry =
-                    "PATCH MUTATOR: RETRY rolls again from the same mutation root.";
+                    "PATCH MUTATOR: RETRY rolls another variation from the same starting patch; modules you"
+                    " turned off keep your current live settings.";
                 constexpr const char* kHistoryPrevious =
                     "PATCH MUTATOR: < steps backward through session history.";
                 constexpr const char* kHistoryNext =
@@ -2208,27 +2209,27 @@ namespace PluginDisplayNames
                 constexpr const char* kExport =
                     "PATCH MUTATOR: E exports the session mutations as SysEx files.";
                 constexpr const char* kEnableDco1 =
-                    "PATCH MUTATOR: D1 includes DCO 1 module in the mutation recipe.";
+                    "PATCH MUTATOR: D1 includes DCO 1 in the recipe; off freezes DCO 1 at your live settings.";
                 constexpr const char* kEnableDco2 =
-                    "PATCH MUTATOR: D2 includes DCO 2 module in the mutation recipe.";
+                    "PATCH MUTATOR: D2 includes DCO 2 in the recipe; off freezes DCO 2 at your live settings.";
                 constexpr const char* kEnableVcfVca =
-                    "PATCH MUTATOR: F/A includes VCF/VCA module in the recipe.";
+                    "PATCH MUTATOR: F/A includes VCF/VCA in the recipe; off freezes VCF/VCA at your live settings.";
                 constexpr const char* kEnableFmTrack =
-                    "PATCH MUTATOR: F/T includes FM/TRACK module in the recipe.";
+                    "PATCH MUTATOR: F/T includes FM/TRACK in the recipe; off freezes FM/TRACK at your live settings.";
                 constexpr const char* kEnableRampPortamento =
-                    "PATCH MUTATOR: R/P includes RAMP/PORTAMENTO module in the recipe.";
+                    "PATCH MUTATOR: R/P includes RAMP/PORTAMENTO in the recipe; off freezes it at your live settings.";
                 constexpr const char* kEnableEnvelope1 =
-                    "PATCH MUTATOR: E1 includes ENV 1 module in the recipe.";
+                    "PATCH MUTATOR: E1 includes ENV 1 in the recipe; off freezes ENV 1 at your live settings.";
                 constexpr const char* kEnableEnvelope2 =
-                    "PATCH MUTATOR: E2 includes ENV 2 module in the recipe.";
+                    "PATCH MUTATOR: E2 includes ENV 2 in the recipe; off freezes ENV 2 at your live settings.";
                 constexpr const char* kEnableEnvelope3 =
-                    "PATCH MUTATOR: E3 includes ENV 3 module in the recipe.";
+                    "PATCH MUTATOR: E3 includes ENV 3 in the recipe; off freezes ENV 3 at your live settings.";
                 constexpr const char* kEnableLfo1 =
-                    "PATCH MUTATOR: L1 includes LFO 1 module in the recipe.";
+                    "PATCH MUTATOR: L1 includes LFO 1 in the recipe; off freezes LFO 1 at your live settings.";
                 constexpr const char* kEnableLfo2 =
-                    "PATCH MUTATOR: L2 includes LFO 2 module in the recipe.";
+                    "PATCH MUTATOR: L2 includes LFO 2 in the recipe; off freezes LFO 2 at your live settings.";
                 constexpr const char* kEnableMatrixMod =
-                    "PATCH MUTATOR: MM includes MATRIX MODULATION module in the recipe.";
+                    "PATCH MUTATOR: MM includes MATRIX MODULATION in the recipe; off freezes it at your live settings.";
             }
 
             // Footer + dialog copy for the session-load / Compare features. English only.

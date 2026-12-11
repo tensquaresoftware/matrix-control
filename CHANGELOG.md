@@ -16,6 +16,7 @@ links at the bottom of this file).
 ### Changed
 
 - User manuals and beta test guides document the hardwired `FM < ENV 3` Remote Edit kick quirk (same family as LFO→DCO; kick via `AMP < VELOCITY`).
+- Patch Mutator MUTATE seeds from the live patch you hear; disabled recipe modules stay frozen at live settings on MUTATE and RETRY.
 
 ## [1.0.0-beta.3] - 2026-12-10
 

@@ -3590,3 +3590,12 @@ Original review bullets below remain for history; status for U-10-owned residual
 - source_spec: `_bmad-output/implementation-artifacts/spec-changelog-and-root-hygiene.md`
   summary: finalize does not warn when [Unreleased] still has bullets at tag time.
   evidence: Edge Case Hunter; process nice-to-have outside frozen extract contract.
+
+## Deferred from: oneshot review of spec-patch-mutator-live-seed-disabled-overlay.md (2026-12-11)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-patch-mutator-live-seed-disabled-overlay.md`
+  summary: User manuals and beta guides still describe MUTATE/RETRY without live-seed / disabled-freeze behaviour.
+  evidence: Blind Hunter; HELP + CHANGELOG updated in-scope; Typst manuals and beta walkthrough steps deferred to keep oneshot footprint small.
+- source_spec: `_bmad-output/implementation-artifacts/spec-patch-mutator-live-seed-disabled-overlay.md`
+  summary: No dedicated unit test for copyDisabledModuleBytesFrom choice/MM/name-byte edges or diversity fallback overlay paths.
+  evidence: Blind Hunter; covered indirectly by retry_overlaysLiveDisabledModules_afterTweak; expand later if regressions appear.

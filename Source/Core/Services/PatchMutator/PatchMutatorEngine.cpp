@@ -209,27 +209,36 @@ bool PatchMutatorEngine::applyRecipeMutation(PatchModel& working, const Mutation
 PatchMutatorEngine::DiverseMutationOutcome PatchMutatorEngine::applyDiverseRecipeMutation(
     PatchModel& working,
     const MutationRecipe& recipe,
-    const PatchModel& previousResult)
+    const PatchModel& previousResult,
+    const PatchModel& live)
 {
     PatchModel parentSnapshot;
     parentSnapshot.loadFrom(working.data());
 
     bool haveUsableRoll = false;
 
+    // Compare against previousResult with the same live disabled overlay, so diversity
+    // measures enabled-module change — not "I tweaked a frozen module since last time".
+    PatchModel previousForCompare;
+    previousForCompare.loadFrom(previousResult.data());
+    MutationAlgorithm::copyDisabledModuleBytesFrom(previousForCompare, live, recipe);
+
     for (int attempt = 0; attempt < kRetryDiversityAttempts; ++attempt)
     {
         working.loadFrom(parentSnapshot.data());
+        MutationAlgorithm::copyDisabledModuleBytesFrom(working, live, recipe);
 
         if (! applyRecipeMutation(working, recipe))
             continue;
 
         haveUsableRoll = true;
 
-        if (countDifferingMutableBytes(working, previousResult) >= kRetryDiversityMinChangedBytes)
+        if (countDifferingMutableBytes(working, previousForCompare) >= kRetryDiversityMinChangedBytes)
             return DiverseMutationOutcome::kApplied;
     }
 
     working.loadFrom(parentSnapshot.data());
+    MutationAlgorithm::copyDisabledModuleBytesFrom(working, live, recipe);
 
     if (! haveUsableRoll)
         return DiverseMutationOutcome::kNoUsableRoll;

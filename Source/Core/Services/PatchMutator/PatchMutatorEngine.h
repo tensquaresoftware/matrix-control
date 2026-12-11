@@ -150,17 +150,19 @@ namespace Core
         };
 
         // Re-rolls a few times so a second try on the same parent is not a near-clone.
+        // Overlays live disabled-module bytes onto each attempt (D-083 live-seed amendment).
         DiverseMutationOutcome applyDiverseRecipeMutation(PatchModel& working,
                                                           const MutationRecipe& recipe,
-                                                          const PatchModel& previousResult);
+                                                          const PatchModel& previousResult,
+                                                          const PatchModel& live);
         static const char* footerForDiverseMutation(DiverseMutationOutcome outcome) noexcept;
-        // resolveAuditionBuffer: empty history -> live editor; selectedRootIndex_ < 0 -> highest sorted root
-        // (root-only); missing entry at selection -> root-only entry or live editor fallback.
-        // MUTATE-only — returns selected entry result, not parentSnapshot (D-083).
+        // History audition / Compare only — not the MUTATE seed (MUTATE uses live patchModel_).
+        // empty history -> live editor; selectedRootIndex_ < 0 -> highest sorted root (root-only);
+        // missing entry at selection -> root-only entry or live editor fallback.
         PatchModel resolveAuditionBuffer();
         // RETRY-only — resolves Mi from selection with same root fallback as resolveAuditionBuffer.
         std::optional<int> resolveSelectedRootIndex() const;
-        // RETRY-only — returns selected entry for parentSnapshot input; differs from audition semantics (D-083).
+        // RETRY-only — returns selected entry for parentSnapshot input; differs from MUTATE live seed.
         std::optional<MutationEntry> resolveSelectedEntryForRetry(int rootIndex) const;
         void pushResultToEditorAndSynth(const PatchModel& mutatedModel);
         // True when `candidate`, once stamped with the live model's name (the same stamp

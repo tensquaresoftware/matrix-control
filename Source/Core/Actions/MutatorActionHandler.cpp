@@ -60,6 +60,8 @@ namespace Core
         if (engine_ == nullptr)
             return;
 
+        // Apply a pending HISTORY audition before seeding from live.
+        historySelectionDebouncer_.flushPendingSynchronously();
         handleEngineResult(engine_->mutate());
     }
 
@@ -68,6 +70,7 @@ namespace Core
         if (engine_ == nullptr)
             return;
 
+        historySelectionDebouncer_.flushPendingSynchronously();
         handleEngineResult(engine_->retry());
     }
 
