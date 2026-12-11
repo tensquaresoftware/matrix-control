@@ -13,6 +13,10 @@ links at the bottom of this file).
 
 ## [Unreleased]
 
+### Changed
+
+- User manuals and beta test guides document the hardwired `FM < ENV 3` Remote Edit kick quirk (same family as LFO→DCO; kick via `AMP < VELOCITY`).
+
 ## [1.0.0-beta.3] - 2026-12-10
 
 ### Changed
