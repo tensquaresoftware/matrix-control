@@ -43,10 +43,10 @@ namespace Core
 
         void onHistorySelectionChanged(bool rootSelectionChanged = false);
 
-        // Unit-test seam — see ComboboxPatchSendDebouncer::flushPendingSynchronouslyForTests().
+        // Drains a pending HISTORY audition (same path MUTATE/RETRY use in production).
         void flushHistorySelectionDebouncerForTests()
         {
-            historySelectionDebouncer_.flushPendingSynchronouslyForTests();
+            historySelectionDebouncer_.flushPendingSynchronously();
         }
 
     private:

@@ -29,7 +29,7 @@ Quand une note protocolaire / lab doit être mise à jour (longueur SysEx, captu
 - Messages de commit en **anglais** : ligne impérative + puces des changements significatifs
 - Issues GitHub : titre et description en anglais
 - Readiness PR / merge vers `main` → règle `merge-ready-check.mdc` + `Scripts/quality/check_merge_ready.sh`
-- Nouvelle branche vers `main` → guidage draft PR / main vert : `branch-duo-pro-flow.mdc` (défaut, sans rappel de Guillaume)
+- Nouvelle branche vers `main` → guidage PR Ready en fin de chantier / main vert : `branch-duo-pro-flow.mdc` (défaut, sans rappel de Guillaume ; pas de draft PR pendant le WIP)
 
 ## BMad Method
 

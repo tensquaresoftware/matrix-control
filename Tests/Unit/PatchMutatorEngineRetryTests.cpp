@@ -17,6 +17,7 @@ public:
         retry_firstRetry_preservesParentPatchName();
         retry_usesParentSnapshot_notResult();
         retry_fromSelectedRetry_usesThatEntryParentSnapshot();
+        retry_overlaysLiveDisabledModules_afterTweak();
         retry_gapAllocation();
         retry_limitBlocks();
         retry_legacyZeroAmount_doesNotOverrideMode();
@@ -118,6 +119,34 @@ private:
         const auto newRetry = harness.store().getEntry(0, 1);
         expect(newRetry.has_value());
         expectEquals(static_cast<int>(newRetry->parentSnapshot[8]), 0x22);
+    }
+
+    void retry_overlaysLiveDisabledModules_afterTweak()
+    {
+        beginTest("retry_overlaysLiveDisabledModules_afterTweak");
+
+        // Recipe enables DCO1 only — ENV 1 Release (byte 54) stays disabled.
+        EngineHarness harness;
+        harness.setRecipe(100, 100, true);
+
+        constexpr size_t kEnv1ReleaseOffset = 54;
+        auto m00 = makeDistinctBuffer(91);
+        auto m00Parent = makeDistinctBuffer(92);
+        m00Parent.data()[kEnv1ReleaseOffset] = static_cast<juce::uint8>(10);
+        m00.data()[kEnv1ReleaseOffset] = static_cast<juce::uint8>(10);
+        Core::MutationNaming::applyPatchName(m00, 0);
+        expect(harness.store().insertRoot(0, m00, m00Parent));
+
+        harness.model.loadFrom(m00.data());
+        harness.model.data()[kEnv1ReleaseOffset] = static_cast<juce::uint8>(55);
+
+        const auto result = harness.engine.retry();
+        expect(result.success);
+
+        const auto retryEntry = harness.store().getEntry(0, 0);
+        expect(retryEntry.has_value());
+        expectEquals(static_cast<int>(retryEntry->parentSnapshot[kEnv1ReleaseOffset]), 10);
+        expectEquals(static_cast<int>(retryEntry->result[kEnv1ReleaseOffset]), 55);
     }
 
     void retry_gapAllocation()

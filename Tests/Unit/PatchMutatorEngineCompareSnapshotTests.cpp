@@ -369,6 +369,8 @@ private:
         const auto snapshotBefore = harness.store().getInitialSnapshot();
 
         harness.proc.apvts.state.setProperty(MutatorState::kInitialSelected, true, nullptr);
+        // UI audition of INITIAL pushes the origin into the live model before MUTATE.
+        harness.model.loadFrom(snapshotBefore.data());
 
         expect(harness.engine.mutate().success);
         const auto snapshotAfter = harness.store().getInitialSnapshot();
@@ -378,7 +380,7 @@ private:
         expectEquals(static_cast<int>(harness.proc.apvts.state.getProperty(MutatorState::kSelectedMutateRootIndex)), 1);
         expect(! static_cast<bool>(harness.proc.apvts.state.getProperty(MutatorState::kInitialSelected, false)));
 
-        // The new mutation branched from the origin, not from M00.
+        // The new mutation branched from the origin (live after INITIAL audition), not from M00.
         const auto entry = harness.engine.getEntry(1);
         expect(entry.has_value());
         expect(std::memcmp(entry->parentSnapshot.data(), snapshotBefore.data(), Core::PatchModel::kBufferSize) == 0);

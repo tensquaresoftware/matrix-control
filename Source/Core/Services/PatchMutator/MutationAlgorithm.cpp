@@ -200,6 +200,35 @@ bool MutationAlgorithm::isModuleEnabled(const MutationRecipe& recipe, const juce
     return false;
 }
 
+void MutationAlgorithm::copyDisabledModuleBytesFrom(PatchModel& working,
+                                                    const PatchModel& live,
+                                                    const MutationRecipe& recipe)
+{
+    const bool matrixModScopeActive = recipe.enableMatrixMod;
+
+    for (const auto& descriptor : ApvtsPatchMapper::buildIntDescriptors())
+    {
+        if (descriptor.sysExOffset < static_cast<int>(kMutableRangeStart))
+            continue;
+
+        if (isIntDescriptorEligible(descriptor, recipe, matrixModScopeActive))
+            continue;
+
+        working.setValue(descriptor, live.getValue(descriptor));
+    }
+
+    for (const auto& descriptor : ApvtsPatchMapper::buildChoiceDescriptors())
+    {
+        if (descriptor.sysExOffset < static_cast<int>(kMutableRangeStart))
+            continue;
+
+        if (isChoiceDescriptorEligible(descriptor, recipe, matrixModScopeActive))
+            continue;
+
+        working.setChoiceIndex(descriptor, live.getChoiceIndex(descriptor));
+    }
+}
+
 bool MutationAlgorithm::isIntDescriptorEligible(const PluginDescriptors::IntParameterDescriptor& descriptor,
                                                 const MutationRecipe& recipe,
                                                 bool matrixModScopeActive)

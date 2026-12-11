@@ -25,10 +25,10 @@ void ComboboxPatchSendDebouncer::cancel()
     pending_ = nullptr;
 }
 
-void ComboboxPatchSendDebouncer::flushPendingSynchronouslyForTests()
+void ComboboxPatchSendDebouncer::flushPendingSynchronously()
 {
     // Headless Release builds may leave pending_ set while isTimerRunning() is false
-    // (Timer needs a message thread). Always drain the callback when tests ask to flush.
+    // (Timer needs a message thread). Always drain the callback when asked to flush.
     stopTimer();
 
     if (pending_ != nullptr)

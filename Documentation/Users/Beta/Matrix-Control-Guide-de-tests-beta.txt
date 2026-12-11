@@ -5,9 +5,9 @@ Organisation : Ten Square Software
 Auteur : Guillaume DUPONT
 Email : tensquaresoftware@gmail.com
 Produit : Matrix-Control
-Version du produit : 1.0.0-beta.3
+Version du produit : 1.0.0-beta.4
 Version du guide : 1.1
-Date de révision : 09/12/2026
+Date de révision : 11/12/2026
 
 --------------------------------------------------------------------------------
 SOMMAIRE
@@ -1438,7 +1438,27 @@ recommandé. Notez votre EPROM TYPE.
 [ ] EPROM TYPE noté (section 7.4) :
 
 --------------------------------------------------------------------------------
-18.4. Rappels rapides
+18.4. Mod hardwired FM ← ENV 3 (FM < ENV 3)
+--------------------------------------------------------------------------------
+
+Sur certains Matrix-1000, après INIT puis édition live, monter FM < ENV 3
+(avec une ENV 3 qui bouge et un chemin FM filtre déjà valide) peut ne pas
+lancer la FM enveloppe tout de suite. Un cran sur AMP < VELOCITY (ENV 3)
+peut « amorcer » l'effet. Après STORE puis rappel du patch, l'effet part
+en général dès la première note. Contournements : ce cran d'amorçage,
+rappeler le patch, ou MATRIX MODULATION (ENV 3 → VCF FM BY DCO 1).
+Notez votre EPROM TYPE — même famille de symptôme que la section 18.3.
+
+[ ] INIT : WAVE SELECT OFF (DCO 1/2), VCF FREQUENCY/RESONANCE élevés,
+    VCF FM AMOUNT = 0, FM < ENV 3 = 63, ENV 3 Attack/Decay/Sustain qui
+    bougent — FM enveloppe oui / non sans autre geste ?
+[ ] Si non : un cran AMP < VELOCITY (ENV 3) — l'effet part-il ?
+[ ] STORE le patch, changer de patch, revenir : effet dès la 1re note ?
+[ ] Même idée via MATRIX MODULATION (ENV 3 → VCF FM BY DCO 1) : immédiat ?
+[ ] EPROM TYPE noté (section 7.4) :
+
+--------------------------------------------------------------------------------
+18.5. Rappels rapides
 --------------------------------------------------------------------------------
 
 [ ] Protections mémoire : détail et test Matrix-1000 en section 16.4 ;

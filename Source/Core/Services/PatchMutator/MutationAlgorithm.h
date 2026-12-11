@@ -17,6 +17,12 @@ namespace Core
     public:
         bool apply(PatchModel& inOut, const MutationRecipe& recipe, IRandomSource& rng) const;
 
+        // Copy live values for modules the recipe leaves off (and MM when disabled).
+        // Name bytes (0-7) are never touched. Used by RETRY after reloading parentSnapshot.
+        static void copyDisabledModuleBytesFrom(PatchModel& working,
+                                                const PatchModel& live,
+                                                const MutationRecipe& recipe);
+
     private:
         struct MutationPass
         {

@@ -654,6 +654,8 @@ The `DCO 1` and `DCO 2` modules are the oscillators: they produce the patch's ba
 
 `FM/TRACK` combines filter frequency modulation and the Track Generator — a five-point curve that reshapes a modulation source (see #emph[Track Generator] in the #link(<lexicon>)[lexicon]). The Track Generator display can be drawn with the mouse.
 
+On some Matrix-1000 units, after `INIT` then live edits, `FM < ENV 3` may not start filter FM right away, even when the `VCF FM AMOUNT` path works and `ENV 3` is shaped correctly. One step on `AMP < VELOCITY` (`ENV 3`) can "kick" the effect; after `STORE` then patch recall, the modulation usually starts on the first note. Another workaround: route `ENV 3` to `VCF FM BY DCO 1` via `MATRIX MODULATION` (#link(<14-editing-the-modulation-matrix>)[section 14]). See also the #link(<22-troubleshooting-guide>)[troubleshooting guide].
+
 `RAMP/PORTAMENTO` groups the ramps, the pitch glide between notes, and the keyboard mode.
 
 The `ENV 1`, `ENV 2` and `ENV 3` envelopes are of the DADSR type (Delay, Attack, Decay, Sustain, Release) and shape how the sound evolves over time. Their multi-segment curves can also be drawn with the mouse in the displays.
@@ -1208,6 +1210,7 @@ To keep patch work, use `STORE` (synth memory) or `SAVE` / `SAVE AS` (file on th
     [The synth stops responding after a Master load or a large SysEx exchange], [Follow the procedure in #link(<if-the-synth-stops-responding>)[section 16] (Master `INIT`, then ENTER at power-on if needed). `PANIC` can also help.],
     [Controls move but the patch does not change], [Check the `SYNTH TO` port, the MIDI channel (Matrix-1000: `MASTER EDIT` → `MIDI` → `CHANNEL`; Matrix-6/6R: on the front panel), as well as `MEMORY PROTECT` / Memory Protect and `BANK LOCK`. See #link(<8-allowing-writes-to-the-synth>)[section 8].],
     [`FREQ < LFO 1` / `PW < LFO 2`: little or no cyclic modulation], [On some Matrix-1000 units, these hardwired mods can stay inert until one step on `SPEED < PRESSURE` (`LFO 1`) or `SPEED < KEYBD` (`LFO 2`). Reliable workaround: route the LFO through `MATRIX MODULATION` (#link(<14-editing-the-modulation-matrix>)[section 14]). This is usually not a Matrix-Control send fault.],
+    [`FM < ENV 3`: no envelope FM after INIT / live edits], [On some Matrix-1000 units, the hardwired mod can stay inert until one step on `AMP < VELOCITY` (`ENV 3`). After `STORE` then patch recall, the effect usually starts on the first note. Workaround: `MATRIX MODULATION` (`ENV 3` → `VCF FM BY DCO 1`). Same symptom family as `FREQ < LFO 1` / `PW < LFO 2`.],
     [Patch change: the screen does not update], [Check the `SYNTH FROM` MIDI port in `SETTINGS…` → `MIDI & DEVICE`. If you changed patch on the front panel, click the `INTERNAL PATCHES` title to resynchronize.],
     [`STORE` or `PASTE` grayed out], [On a Matrix-1000, you are probably on a bank 2–9 (read-only factory memories). Switch to bank 0 or 1, or use `SAVE AS` then `STORE` — #link(<case-of-banks-2-to-9-matrix-1000>)[section 10].],
     [`MASTER EDIT` grayed out; `BANK UTILITY` banks / `COPY` / `PASTE` grayed out], [You are working on a Matrix-6/6R. The `IMPORT` and `EXPORT` buttons remain usable as long as a synth is detected.],

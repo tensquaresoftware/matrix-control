@@ -5,9 +5,9 @@ Organisation: Ten Square Software
 Author: Guillaume DUPONT
 Email: tensquaresoftware@gmail.com
 Product: Matrix-Control
-Product version: 1.0.0-beta.3
+Product version: 1.0.0-beta.4
 Guide version: 1.1
-Revision date: 2026-12-09
+Revision date: 2026-12-11
 
 --------------------------------------------------------------------------------
 CONTENTS
@@ -1638,7 +1638,27 @@ workaround. Note your EPROM TYPE.
 [ ] EPROM TYPE noted (section 7.4):
 
 --------------------------------------------------------------------------------
-18.4. Quick reminders
+18.4. Hardwired FM ← ENV 3 mod (FM < ENV 3)
+--------------------------------------------------------------------------------
+
+On some Matrix-1000 units, after INIT then live edits, raising FM < ENV 3
+(with a moving ENV 3 and a valid filter-FM path) may not start
+envelope-driven FM right away. One step on AMP < VELOCITY (ENV 3) can
+"kick" the effect. After STORE then patch recall, the effect usually
+starts on the first note. Workarounds: that kick step, recall the patch,
+or MATRIX MODULATION (ENV 3 → VCF FM BY DCO 1). Note your EPROM TYPE —
+same symptom family as section 18.3.
+
+[ ] INIT: WAVE SELECT OFF (DCO 1/2), high VCF FREQUENCY/RESONANCE,
+    VCF FM AMOUNT = 0, FM < ENV 3 = 63, ENV 3 Attack/Decay/Sustain moving
+    — envelope FM yes / no without any other gesture?
+[ ] If no: one step AMP < VELOCITY (ENV 3) — does the effect start?
+[ ] STORE the patch, change patch, return: effect on first note?
+[ ] Same idea via MATRIX MODULATION (ENV 3 → VCF FM BY DCO 1): immediate?
+[ ] EPROM TYPE noted (section 7.4):
+
+--------------------------------------------------------------------------------
+18.5. Quick reminders
 --------------------------------------------------------------------------------
 
 [ ] Memory protect: detail and Matrix-1000 test in section 16.4;
