@@ -3676,3 +3676,17 @@ Original review bullets below remain for history; status for U-10-owned residual
 - source_spec: `_bmad-output/implementation-artifacts/spec-preferred-audio-interface-hotplug-restore.md`
   summary: Coalesced fast unplug/replug may never observe preferred-missing, leaving voluntary lock set.
   evidence: maybe-false review claim; needs live ADM coalescing evidence to settle.
+
+## Deferred from: code review of spec-preferred-audio-interface-hotplug-restore.md (2026-12-12)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-preferred-audio-interface-hotplug-restore.md`
+  summary: No automated proof that PluginEditor ADM changeListenerCallback calls tryRestorePreferredAudioDeviceProfileOnDeviceChange (omitting the call keeps HotPlug unit tests green).
+  evidence: Verification Gap; Core decision SSOT covered in units; device-manager/GUI orchestration left to Standalone smoke.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-preferred-audio-interface-hotplug-restore.md`
+  summary: No automated proof that Settings paths pass userInitiated=false on non-user sync and call recordExplicitAudioDeviceChoice after successful explicit apply.
+  evidence: Verification Gap; pure capture/lock helpers tested; Settings/StandalonePluginHolder harness out of this verification style.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-preferred-audio-interface-hotplug-restore.md`
+  summary: Launch applyAvailableAudioDeviceProfileAtLaunch could ignore plan.touchLastUsed and always bump lastUsed without failing planLaunchProfileOpen unit tests.
+  evidence: Verification Gap; pure plan covered; runtime pass-through left to smoke or a holder open/refine harness.

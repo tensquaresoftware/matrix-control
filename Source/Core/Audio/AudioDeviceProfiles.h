@@ -370,6 +370,22 @@ namespace Core
             && ! isLiveIdentityOnProfileEndpoints(key, live.liveIdentity);
     }
 
+    /**
+        After a successful explicit Settings AUDIO apply: clear the lock when the preferred is
+        listed and the user landed back on those endpoints.
+    */
+    inline bool shouldClearVoluntaryLockOnExplicitApply(const juce::Array<AudioDeviceProfile>& profiles,
+                                                        const AudioDeviceLiveEndpoints& live) noexcept
+    {
+        const int preferredIndex = findPreferredProfileIndex(profiles);
+        if (preferredIndex < 0)
+            return false;
+
+        const auto& key = profiles.getReference(preferredIndex).key;
+        return classifyProfileAvailability(key, live) == PreferredProfileAvailability::kListed
+            && isLiveIdentityOnProfileEndpoints(key, live.liveIdentity);
+    }
+
     /** Non-user capture gate input: is the live key the absolute preferred profile? */
     inline bool isProfileKeyAbsolutePreferred(const juce::Array<AudioDeviceProfile>& profiles,
                                               const AudioDeviceProfileKey& key) noexcept
@@ -389,6 +405,7 @@ namespace Core
     /**
         Launch: open the best available profile; bump lastUsed (and release the lock once open)
         only when that is the absolute preferred. A missing preferred releases the lock now.
+        When the voluntary lock is active, do not force-open the preferred (same rule as hot-plug).
     */
     inline LaunchProfileOpenPlan planLaunchProfileOpen(const juce::Array<AudioDeviceProfile>& profiles,
                                                        const AudioDeviceLiveEndpoints& live,
@@ -402,6 +419,14 @@ namespace Core
                                                           live.driverTypeName,
                                                           live.availableInputNames,
                                                           live.availableOutputNames);
+
+        // Locked away from preferred: leave the holder setup alone (quit/relaunch must not steal).
+        if (voluntaryLockActive && plan.profileIndex >= 0
+            && plan.profileIndex == preferred.preferredIndex)
+        {
+            plan.profileIndex = -1;
+        }
+
         plan.touchLastUsed =
             shouldTouchProfileLastUsedAfterAutoOpen(plan.profileIndex, preferred.preferredIndex);
         plan.clearVoluntaryLockAfterOpen = plan.touchLastUsed;

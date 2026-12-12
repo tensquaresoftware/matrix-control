@@ -353,10 +353,11 @@ namespace Core::StandaloneAudioInputRouterDetail
             return;
 
         // Called after a successful apply, so the live identity is what the user ended up on.
-        if (Core::shouldSetVoluntaryLockOnExplicitApply(Core::loadAudioDeviceProfiles(),
-                                                        collectLiveEndpoints(holder->deviceManager)))
-        {
+        const auto profiles = Core::loadAudioDeviceProfiles();
+        const auto live = collectLiveEndpoints(holder->deviceManager);
+        if (Core::shouldSetVoluntaryLockOnExplicitApply(profiles, live))
             writeVoluntaryLock(*holder, true);
-        }
+        else if (Core::shouldClearVoluntaryLockOnExplicitApply(profiles, live))
+            writeVoluntaryLock(*holder, false);
     }
 }
