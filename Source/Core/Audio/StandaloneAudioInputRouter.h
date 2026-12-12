@@ -34,6 +34,15 @@ namespace Core
         static bool applyAvailableAudioDeviceProfileAtLaunch();
         /** Retry launch profile restore after device enumeration settles (message-thread timer). */
         static void scheduleAvailableAudioDeviceProfileRestoreAtLaunch();
+        /**
+            Audio-device change (hot-plug): reopen the newest remembered interface with its
+            stored channels/rate/buffer when it is listed again and the live endpoints are None
+            or another device, unless the user voluntarily picked another setup while it was
+            listed. Defers briefly while device lists are incomplete. Never touches SYNTH FROM.
+        */
+        static bool tryRestorePreferredAudioDeviceProfileOnDeviceChange();
+        /** Settings AUDIO explicit apply: lock out hot-plug restore while preferred is listed. */
+        static void recordExplicitAudioDeviceChoice();
         static void addAudioDeviceChangeListener(juce::ChangeListener& listener);
         static void removeAudioDeviceChangeListener(juce::ChangeListener& listener);
         static void enableInputMonitoring();

@@ -1,5 +1,6 @@
 #include "SettingsAudioPage.h"
 
+#include "Core/Audio/StandaloneAudioInputRouter.h"
 #include "GUI/Helpers/AudioFromComboItemSet.h"
 #include "GUI/Helpers/ComboBoxLiveRefresh.h"
 #include "GUI/Layout/ScaledLayout.h"
@@ -39,7 +40,7 @@ SettingsAudioPage::SettingsAudioPage(Config config)
     setOpaque(false);
     buildWidgets();
     wireCallbacks();
-    AudioDeviceSetupSync::syncPreferredSetupFromDeviceManager(deviceManager_, syncState_);
+    AudioDeviceSetupSync::syncPreferredSetupFromDeviceManager(deviceManager_, syncState_, false);
     refreshAllFromDeviceManager();
     setMonitoringActive(true);
 }
@@ -92,6 +93,7 @@ void SettingsAudioPage::wireCallbacks()
             return;
         deviceManager_.setCurrentAudioDeviceType(types.getUnchecked(selectedId - 1)->getTypeName(),
                                                  true);
+        Core::StandaloneAudioInputRouter::recordExplicitAudioDeviceChoice();
         refreshAllFromDeviceManager();
     };
     inputDeviceCombo_->onChange = [this]
@@ -176,7 +178,7 @@ void SettingsAudioPage::setVisible(bool shouldBeVisible)
     setMonitoringActive(shouldBeVisible);
     if (shouldBeVisible)
     {
-        AudioDeviceSetupSync::syncPreferredSetupFromDeviceManager(deviceManager_, syncState_);
+        AudioDeviceSetupSync::syncPreferredSetupFromDeviceManager(deviceManager_, syncState_, false);
         refreshAllFromDeviceManager();
     }
 }
@@ -213,7 +215,7 @@ void SettingsAudioPage::changeListenerCallback(juce::ChangeBroadcaster*)
     if (syncState_.restoringSetup || updatingUi_)
         return;
 
-    AudioDeviceSetupSync::syncPreferredSetupFromDeviceManager(deviceManager_, syncState_);
+    AudioDeviceSetupSync::syncPreferredSetupFromDeviceManager(deviceManager_, syncState_, false);
     refreshAllFromDeviceManager();
 }
 

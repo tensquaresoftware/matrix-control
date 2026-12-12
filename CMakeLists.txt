@@ -731,6 +731,7 @@ if(MC_BUILD_TESTS)
         Tests/Unit/SceneAudioSafetyTests.cpp
         Tests/Unit/AudioDevicePreferredSetupTests.cpp
         Tests/Unit/AudioDeviceProfilesTests.cpp
+        Tests/Unit/AudioDeviceProfilesHotPlugTests.cpp
         Tests/Unit/AudioInputSourceCatalogTests.cpp
         Tests/Unit/HardwareLatencyTests.cpp
         Tests/Unit/InstrumentMidiForwarderTests.cpp
@@ -1079,6 +1080,7 @@ target_sources(Matrix-Control PRIVATE
 )
 
 target_sources(Matrix-Control_Standalone PRIVATE
+    Source/Core/Audio/StandaloneAudioDeviceProfileRestore.cpp
     Source/Core/Audio/StandaloneAudioInputRouterStandalone.cpp
     Source/Standalone/MatrixControlStandaloneApp.cpp
     Source/Standalone/StandaloneTitleBarDoubleClick.cpp

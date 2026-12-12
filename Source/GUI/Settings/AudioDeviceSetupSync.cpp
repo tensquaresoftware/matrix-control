@@ -123,6 +123,11 @@ namespace AudioDeviceSetupSync
 
             return result;
         }
+
+        bool isLiveKeyAbsolutePreferred(const Core::AudioDeviceProfileKey& liveKey)
+        {
+            return Core::isProfileKeyAbsolutePreferred(Core::loadAudioDeviceProfiles(), liveKey);
+        }
     }
 
     bool deviceSupportsSampleRate(juce::AudioIODevice* device, double sampleRate)
@@ -237,7 +242,9 @@ namespace AudioDeviceSetupSync
         Core::saveAudioDeviceProfiles(profiles);
     }
 
-    void syncPreferredSetupFromDeviceManager(juce::AudioDeviceManager& deviceManager, SyncState& state)
+    void syncPreferredSetupFromDeviceManager(juce::AudioDeviceManager& deviceManager,
+                                             SyncState& state,
+                                             bool userInitiated)
     {
         auto setup = deviceManager.getAudioDeviceSetup();
         auto* device = deviceManager.getCurrentAudioDevice();
@@ -275,12 +282,15 @@ namespace AudioDeviceSetupSync
         state.lastDeviceIdentity = currentIdentity;
         state.hasSeededDeviceIdentity = true;
 
+        const auto liveKey = profileKeyFromLiveSetup(deviceManager, setup, device);
         if (Core::shouldCaptureLiveSetupAsProfile({
                 .hasSeededIdentity = hadSeededIdentity,
                 .restoreAttempted = restore.attempted,
                 .restoreSucceeded = restore.succeeded,
                 .hadExistingProfileForKey = restore.hadExistingProfile,
-                .liveKey = profileKeyFromLiveSetup(deviceManager, setup, device),
+                .liveKey = liveKey,
+                .userInitiated = userInitiated,
+                .liveKeyIsAbsolutePreferred = isLiveKeyAbsolutePreferred(liveKey),
             }))
         {
             captureLiveSetupAsProfile(deviceManager, setup, device);

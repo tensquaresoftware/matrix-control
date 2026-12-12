@@ -2113,6 +2113,7 @@ Original review bullets below remain for history; status for U-10-owned residual
 - source_spec: `_bmad-output/implementation-artifacts/spec-audio-midi-combo-live-refresh.md`
   summary: Remember preferred audio interface and MIDI devices (interface + master keyboard) and restore them on hot-plug to reduce Settings friction.
   evidence: User request after smoke test; out of scope for open-popup refresh / sort / sentinel separator polish. Discuss as a follow-up Build.
+  status: **Audio half resolved 2026-12-12** — `spec-preferred-audio-interface-hotplug-restore.md` (Standalone reopens the newest AudioDeviceProfiles interface on hot-plug unless the user voluntarily picked another setup while it was listed). **MIDI half (interface + master keyboard ports) stays deferred.**
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-audio-midi-combo-live-refresh.md`
   summary: Emagic Unitor8/AMT8 ports can remain listed in CoreMIDI (and JUCE Audio/MIDI Settings) while the box is powered off; MT4/Oxygen disappear correctly via kMIDIPropertyOffline / USB removal. Soft power-off with USB still enumerated is not distinguishable from a live device without driver-specific heuristics.
@@ -3641,3 +3642,37 @@ Original review bullets below remain for history; status for U-10-owned residual
 - source_spec: `_bmad-output/implementation-artifacts/spec-synth-not-connected-overlay.md`
   summary: MidiPortRoutingPropertyTests helpers still mirror pre-label setMidi*Port writes (no labels / remapped opened id).
   evidence: Verification Gap other finding; test-double drift vs production PluginProcessor::setMidi*Port.
+
+## Deferred from: review of spec-preferred-audio-interface-hotplug-restore.md (2026-12-12)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-preferred-audio-interface-hotplug-restore.md`
+  summary: Hardware smoke still required for Scarlett off→launch→on restore and voluntary BlackHole lock.
+  evidence: Spec Verification manual checks; Implementation Notes state hardware smoke not run; unit tests cover pure decisions only.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-preferred-audio-interface-hotplug-restore.md`
+  summary: Preferred hot-plug retry window (800/1600/3200 ms) may be too short for slow USB interfaces after power-on.
+  evidence: Review medium; settle with hardware smoke or lengthen retries if Scarlett often misses the window.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-preferred-audio-interface-hotplug-restore.md`
+  summary: Ignore/handle failure when reverting to previousSetup after a failed preferred open.
+  evidence: Review medium; rare double-failure; needs Standalone holder harness or smoke observation.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-preferred-audio-interface-hotplug-restore.md`
+  summary: Stop or skip the launch profile-restore timer series after a successful hot-plug preferred restore.
+  evidence: Review low; possible double-open if preferred appears during the launch attempt window.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-preferred-audio-interface-hotplug-restore.md`
+  summary: Fingerprint-mismatch refine path reports open success without applying stored channels/rate/buffer.
+  evidence: Pre-existing launch refine behaviour inherited by hot-plug; AC still opens preferred endpoints.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-preferred-audio-interface-hotplug-restore.md`
+  summary: Reduce repeated CoreAudio scanForDevices / profiles.xml reads on each ADM change and Settings combo change.
+  evidence: Review low; functional path correct; optimisation only.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-preferred-audio-interface-hotplug-restore.md`
+  summary: PreferredRestoreRetryTimer (and launch timer) are process-static and not explicitly stopped at app shutdown.
+  evidence: Same existing launch-timer pattern; only a concern if quitting mid-retry window.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-preferred-audio-interface-hotplug-restore.md`
+  summary: Coalesced fast unplug/replug may never observe preferred-missing, leaving voluntary lock set.
+  evidence: maybe-false review claim; needs live ADM coalescing evidence to settle.

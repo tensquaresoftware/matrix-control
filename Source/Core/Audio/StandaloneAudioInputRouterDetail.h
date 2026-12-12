@@ -20,6 +20,8 @@ namespace Core::StandaloneAudioInputRouterDetail
     /** When a remembered interface is available, restore its profile (not AUDIO FROM). */
     bool applyAvailableAudioDeviceProfileAtLaunch();
     void scheduleAvailableAudioDeviceProfileRestoreAtLaunch();
+    bool tryRestorePreferredAudioDeviceProfileOnDeviceChange();
+    void recordExplicitAudioDeviceChoice();
     void addAudioDeviceChangeListener(juce::ChangeListener& listener);
     void removeAudioDeviceChangeListener(juce::ChangeListener& listener);
     void enableInputMonitoring();
