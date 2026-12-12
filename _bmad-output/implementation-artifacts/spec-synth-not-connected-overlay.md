@@ -16,7 +16,7 @@ context:
 
 **Problem:** When the editor body is dimmed because no synth is connected (or the synth stops answering MIDI), some skins (especially Black in bright light) make the gray film hard to notice, so testers miss that editing is locked despite the red footer DEVICE badge.
 
-**Approach:** Show a large centered Orbitron brand status title in alert red over the dimmed body, with a smaller all-caps hint under it. Distinguish two device-lock cases with different copy: not connected vs not responding. On each transition into a banner-visible state (including switching between those two titles), run a one-shot fade-in / light pulse, then keep both lines static (no looping blink). Keep existing footer badges and guidance.
+**Approach:** Show a large centered Orbitron brand status title in alert red over the dimmed body, with a smaller all-caps hint under it. Distinguish two device-lock cases with different copy: not connected vs not responding. On each transition into a banner-visible state (including switching between those two titles), run a one-shot fade-in / light pulse, then keep a soft red-to-red breath (~5 s) while the banner stays up (no white/pink flash, no blink-off). Keep existing footer badges and guidance.
 
 **Decisions:**
 - Banner visibility: show for true disconnect (`deviceDetected == false`) and for MIDI-unresponsive while still detected; never for Compare-only dimming; never for unsupported (`UNKNOWN`).
@@ -34,11 +34,11 @@ context:
 - Orbitron via existing `Skin::getBrandFontBold()` (same brand face as the logo).
 - Alert red from the skin FooterMessage error path (same family as DEVICE not-connected chrome).
 - Overlay lives in the dimmed body zone (header and footer stay clear / usable).
-- One-shot entrance motion only; then static text. Re-arm when banner kind changes (connected ↔ unresponsive) or when banner becomes visible again after hide.
+- One-shot entrance (fade-in + settle), then a soft looping red-to-red breath (~5 s period) while the banner stays visible. Re-arm entrance when banner kind changes (connected ↔ unresponsive) or when banner becomes visible again after hide.
 - Mouse blocking stays on the existing dimming film; the banner is paint/visual only (no new modal).
 
 **Never:**
-- Continuous blink / looping flash on either line.
+- Hard blink-off / white-mix / pink flash on either line (soft red-to-red breath is required).
 - Showing this banner during Compare-only dimming.
 - Showing either title when the connected device is unsupported (`UNKNOWN` footer detail).
 - Using `SYNTH NOT CONNECTED` copy for the unresponsive case (or the reverse).
@@ -49,10 +49,10 @@ context:
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| Disconnect enter | `deviceDetected == false`, device-lock film on | Title `SYNTH NOT CONNECTED` + connected hint; one-shot fade/pulse then static | N/A |
-| Unresponsive enter | Detected + `deviceMidiUnresponsive`, device-lock film on | Title `SYNTH NOT RESPONDING` + unresponsive hint; one-shot fade/pulse then static | N/A |
+| Disconnect enter | `deviceDetected == false`, device-lock film on | Title `SYNTH NOT CONNECTED` + connected hint; entrance then soft 5 s breath | N/A |
+| Unresponsive enter | Detected + `deviceMidiUnresponsive`, device-lock film on | Title `SYNTH NOT RESPONDING` + unresponsive hint; entrance then soft 5 s breath | N/A |
 | Kind switch | Disconnect ↔ unresponsive while film stays up | Copy swaps; entrance pulse re-arms once | N/A |
-| Still same lock | Same banner kind remains | Banner stays static; no re-trigger pulse | N/A |
+| Still same lock | Same banner kind remains | Soft breath continues; no extra entrance re-arm | N/A |
 | Recover | Film off or Compare-only | Banner hidden; timer stopped | N/A |
 | Re-enter | Leaves then re-enters banner-visible state | Pulse runs again once | N/A |
 | Compare only | Supported device, Compare on | Film may be on; banner off | N/A |
@@ -76,24 +76,52 @@ context:
 **Execution:**
 - [x] `Source/Shared/Definitions/PluginDisplayNames.h` -- Add all-caps title + hint constants for not-connected and not-responding (ASCII, no trailing periods on hints).
 - [x] `Source/GUI/Helpers/LockDimmingFilmPolicy.h` (+ tests) -- Add banner-kind helper: off / notConnected / notResponding; never for Compare-only or unsupported.
-- [x] `Source/GUI/Helpers/LockDimmingFilm.h` / `.cpp` -- Paint centered Orbitron title + smaller hint in skin alert red from kind; one-shot fade/pulse on become-visible or kind change; static thereafter; stop timer when hidden.
+- [x] `Source/GUI/Helpers/LockDimmingFilm.h` / `.cpp` -- Paint centered Orbitron title + smaller hint in skin alert red from kind; entrance fade/pulse on become-visible or kind change; soft 5 s red-to-red breath while visible; stop timer when hidden.
 - [x] `Source/GUI/MainComponent.cpp` -- On `refreshLockDimmingFilm`, drive banner kind from policy + supply skin/colours; preserve hole / z-order / mouse block behaviour.
 - [x] `CMakeLists.txt` -- Register any new `.cpp` only if a new translation unit is added (prefer extending existing film files).
 - [x] `Tests/Unit/LockDimmingFilmPolicyTests.cpp` -- Cover disconnect / unresponsive / unsupported / Compare / healthy matrix for banner kind.
 
 **Acceptance Criteria:**
-- Given no synth detected, when the body dimming film appears, then a large red Orbitron `SYNTH NOT CONNECTED` and the connected hint are centered in the dimmed zone, with a single entrance fade/pulse then static text.
+- Given no synth detected, when the body dimming film appears, then a large red Orbitron `SYNTH NOT CONNECTED` and the connected hint are centered in the dimmed zone, with an entrance fade/pulse then a soft looping red-to-red breath (~5 s).
 - Given a detected but MIDI-unresponsive synth under device lock, when the film is visible, then the title is `SYNTH NOT RESPONDING` with the chosen unresponsive hint (not the connected ports hint).
 - Given Compare-only dimming on a supported responsive device, when the film is visible, then the banner is not shown.
 - Given an unsupported Matrix-family device, when the film is visible, then the banner is not shown.
-- Given the banner is already visible and the lock kind is unchanged, when time passes, then neither line blinks in a loop.
+- Given the banner is already visible and the lock kind is unchanged, when time passes, then the soft breath continues (no hard blink-off / white-mix flash).
 - Given footer DEVICE chrome, when this feature ships, then existing red badges and lock guidance strings remain unchanged.
+
+### Review Findings
+
+- [x] [Review][Patch] Renegotiate frozen Intent/Always/Never/AC to the shipped 5 s soft red-to-red breath (keep entrance, then looping pulse; drop “static / no looping flash”) — decision 2026-12-12: keep breath
+- [x] [Review][Patch] Clear SYNTH FROM port label when conflict clears the id [Source/Core/PluginProcessorMidiPorts.cpp:248]
+- [x] [Review][Patch] Ghost remembered port when label is empty (fallback display) [Source/GUI/Helpers/MidiPortComboPopulation.h:125]
+- [x] [Review][Patch] Label→id fallback must not pick the first of several same-named devices [Source/Core/MIDI/MidiManagerPorts.cpp:42]
+- [x] [Review][Patch] Add unit tests for ghost combo, endpoint combo match, maybeBackfillPortLabel, sanitize-keep-offline [Tests/Unit/MidiPortComboPopulationTests.cpp] [Tests/Unit/MidiPortStateCoherenceTests.cpp]
+- [x] [Review][Defer] No automated test of refreshRememberedMidi* / ensureRememberedMidiPortsOpen orchestration — deferred: hardware/integration-heavy; isExactMidiIdentifierLive already unit-tested
+- [x] [Review][Defer] No MainComponent shell test that banner kind is applied before show — deferred: already recorded; no editor-shell harness in Tests/
+- [x] [Review][Defer] Dialog-style grey plate behind banner text — deferred: soft chrome beyond frozen title+hint stack; not an AC hard miss
+- [x] [Review][Defer] MidiPortRoutingPropertyTests helpers omit port labels / remapped opened id — deferred: test-double drift; production setMidi*Port paths write labels
+
+#### Rejected
+
+- false — openPort / setMidi*Port token-reuse leaves a permanently dead handle — refreshRemembered* + ~2 s poll force close+open when the open id is not exact-live; smoke reconnect OK.
+- false — SettingsMidiPage::refreshPortLists({}) drops ghosts in everyday use — editor always sets onPortListsRefreshRequested; constructor empty populate is overwritten by populatePortLists(remembered).
+- false — Parent hide without LockDimmingFilm::setVisible leaves the entrance timer running — MainComponent shows/hides the film via setVisible; override stops the timer on hide.
+- false — shouldClearDeadPortAfterReopen always returning false is a logic bug — intentional never-clear policy for power-cycle memory; pinned by unit tests.
+- false — softAbortDeviceInquiryUnresponsive always reviveStaleOpenPortsIfAny is unintended — intentional revive for stale endpoint after silence; aligns with reconnect goal.
+- false — Spec Change Log / review_loop_iteration / outdated triage note — fix would be editing the spec under review (rejected by triage rule).
+- low (rejected) — Unused MidiDevicePresence.h include in MidiPortRememberedSelection.h — no everyday product harm; pure include hygiene.
+- low (rejected) — revalidateOpenMidiPortsForUiRefresh comment vs ensureRemembered body — comment drift only; behaviour matches reconnect policy.
+- low (rejected) — bannerFilmPaintsSettledAlertInkOutsideHoles name vs vivid-peak sample — test naming smell; assertion still guards paint ink.
+- low (rejected) — shouldForceReopenForUiRefresh unused by production callers — still tested policy helper; not a product defect.
+- low (rejected) — Endpoint-token equality untested for non-CoreMIDI identifier shapes — no demonstrated alternate format in this change; CoreMIDI path is what reconnect targets.
 
 ## Implementation Notes
 
 Banner kind, copy, and the visual curve live in `LockDimmingFilmPolicy.h`. `LockDimmingFilm` paints the title and hint in the film's local centre after the hole clip, using `Skin::getBrandFontBold()` and FooterMessage error text (chart red fallback when Minimal ink would vanish on the film). Entrance: fade-in to vivid red then settle darker (~550 ms). Soft red-to-red pulse every 5 s while the banner stays up (no white mix / pink). Timer keeps running for the loop; hiding or kind off stops it. `MainComponent::refreshLockDimmingFilm` applies the kind before `setVisible(true)`. `LockDimmingFilm.cpp` is linked into `Matrix-Control_Tests`.
 
 ## Spec Change Log
+
+- 2026-12-12 — Human renegotiation (code review): keep soft 5 s red-to-red breath after entrance; frozen Intent/Always/Never/AC/matrix updated (was one-shot then static / no looping flash).
 
 ## Review Triage Log
 
@@ -124,7 +152,7 @@ Hint height ~40–50% of title; both centred horizontally; vertical stack centre
 - `python3 Scripts/quality/lint_touched.py` -- expected: clean on touched C++ under `Source/` / `Tests/`
 
 **Manual checks:**
-- Standalone, Black skin, bright ambient: disconnect MIDI → `SYNTH NOT CONNECTED` obvious over body; header ports + footer still usable; no continuous blink.
+- Standalone, Black skin, bright ambient: disconnect MIDI → `SYNTH NOT CONNECTED` obvious over body; header ports + footer still usable; soft red-to-red breath (no hard blink-off).
 - Force / reproduce unresponsive path → `SYNTH NOT RESPONDING` + adapted hint (not the ports hint).
-- Reconnect then disconnect again → pulse plays once each entry.
+- Reconnect then disconnect again → entrance plays once each entry, then breath continues.
 - Compare mode on connected synth → film without this banner.

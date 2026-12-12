@@ -150,4 +150,30 @@ namespace Core
 
         return previousIdListedInCombo;
     }
+
+    /**
+     * Resolve a display label to a device id only when exactly one device matches
+     * (case-insensitive). Ambiguous duplicate names return empty — never first-match.
+     */
+    [[nodiscard]] inline juce::String midiDeviceIdForUniqueDisplayLabel(
+        const juce::Array<juce::MidiDeviceInfo>& devices,
+        const juce::String& label) noexcept
+    {
+        if (label.isEmpty())
+            return {};
+
+        juce::String found;
+        for (const auto& device : devices)
+        {
+            if (! device.name.equalsIgnoreCase(label))
+                continue;
+
+            if (found.isNotEmpty())
+                return {};
+
+            found = device.identifier;
+        }
+
+        return found;
+    }
 }

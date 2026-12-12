@@ -5,6 +5,7 @@
 #include "Core/MIDI/MidiPortStateCoherence.h"
 #include "Core/MIDI/Queue/MidiRequestTiming.h"
 #include "Core/MIDI/Queue/SysExDelayProfile.h"
+#include "Core/PluginProcessorInternal.h"
 #include "Shared/Definitions/PluginDisplayNames.h"
 
 class MidiPortStateCoherenceTests : public juce::UnitTest
@@ -21,6 +22,9 @@ public:
         testMaybeAlignApvtsPortIdAfterOpenAttempt();
         testConflictRejectLeavesPeerRoleUnchanged();
         testSoftDeadPortUiRefreshPolicy();
+        testMidiDeviceIdForUniqueDisplayLabel();
+        testMaybeBackfillPortLabel();
+        testSanitizePersistedMidiKeepsOfflineIds();
     }
 
 private:
@@ -169,6 +173,70 @@ private:
             expect(! Core::isExactMidiIdentifierLive(devices, "111 -1490109828"));
             expect(! Core::isExactMidiIdentifierLive(devices, {}));
         }
+    }
+
+    void testMidiDeviceIdForUniqueDisplayLabel()
+    {
+        beginTest("midiDeviceIdForUniqueDisplayLabel — unique name resolves");
+        {
+            juce::Array<juce::MidiDeviceInfo> devices;
+            devices.add({ "Port 2", "id-a" });
+            devices.add({ "Port 3", "id-b" });
+            expectEquals(Core::midiDeviceIdForUniqueDisplayLabel(devices, "Port 2"),
+                         juce::String("id-a"));
+            expectEquals(Core::midiDeviceIdForUniqueDisplayLabel(devices, "port 3"),
+                         juce::String("id-b"));
+        }
+
+        beginTest("midiDeviceIdForUniqueDisplayLabel — duplicate names return empty");
+        {
+            juce::Array<juce::MidiDeviceInfo> devices;
+            devices.add({ "IAC Driver", "id-a" });
+            devices.add({ "iac driver", "id-b" });
+            expect(Core::midiDeviceIdForUniqueDisplayLabel(devices, "IAC Driver").isEmpty());
+        }
+
+        beginTest("midiDeviceIdForUniqueDisplayLabel — empty label or missing name");
+        {
+            juce::Array<juce::MidiDeviceInfo> devices;
+            devices.add({ "Port 2", "id-a" });
+            expect(Core::midiDeviceIdForUniqueDisplayLabel(devices, {}).isEmpty());
+            expect(Core::midiDeviceIdForUniqueDisplayLabel(devices, "Missing").isEmpty());
+        }
+    }
+
+    void testMaybeBackfillPortLabel()
+    {
+        beginTest("maybeBackfillPortLabel — writes only when empty");
+        {
+            juce::ValueTree state("P");
+            Core::maybeBackfillPortLabel(state, "midiInputPortLabel", "id-a", "Port 2");
+            expectEquals(state.getProperty("midiInputPortLabel").toString(), juce::String("Port 2"));
+
+            Core::maybeBackfillPortLabel(state, "midiInputPortLabel", "id-a", "Other");
+            expectEquals(state.getProperty("midiInputPortLabel").toString(), juce::String("Port 2"));
+        }
+
+        beginTest("maybeBackfillPortLabel — skips empty id or name");
+        {
+            juce::ValueTree state("P");
+            Core::maybeBackfillPortLabel(state, "midiInputPortLabel", {}, "Port 2");
+            expect(state.getProperty("midiInputPortLabel").toString().isEmpty());
+            Core::maybeBackfillPortLabel(state, "midiInputPortLabel", "id-a", {});
+            expect(state.getProperty("midiInputPortLabel").toString().isEmpty());
+        }
+    }
+
+    void testSanitizePersistedMidiKeepsOfflineIds()
+    {
+        beginTest("sanitizePersistedMidi*PortId — trim only; keep offline ids");
+        expectEquals(PluginProcessorInternal::sanitizePersistedMidiInputPortId("  keep-me  "),
+                     juce::String("keep-me"));
+        expectEquals(PluginProcessorInternal::sanitizePersistedMidiOutputPortId("  keep-out  "),
+                     juce::String("keep-out"));
+        expect(PluginProcessorInternal::sanitizePersistedMidiInputPortId({}).isEmpty());
+        expectEquals(PluginProcessorInternal::sanitizePersistedMidiInputPortId("offline-not-in-os"),
+                     juce::String("offline-not-in-os"));
     }
 };
 

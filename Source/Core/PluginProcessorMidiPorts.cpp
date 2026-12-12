@@ -246,6 +246,7 @@ void PluginProcessor::syncMidiInputPortFromState(bool reportOpenFailures, bool f
     {
         midiManager->setMidiInputPort({}, reportOpenFailures);
         apvts.state.setProperty("midiInputPortId", juce::String(), nullptr);
+        apvts.state.setProperty("midiInputPortLabel", juce::String(), nullptr);
         if (reportOpenFailures)
         {
             apvts.state.setProperty(

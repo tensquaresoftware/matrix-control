@@ -5,6 +5,7 @@
 #include "MidiManagerInternal.h"
 
 #include "Core/Loggers/MidiLogger.h"
+#include "Core/MIDI/MidiPortStateCoherence.h"
 
 #include <chrono>
 #include <thread>
@@ -41,22 +42,14 @@ namespace
 {
     juce::String findMidiInputIdByLabel(const juce::String& label)
     {
-        if (label.isEmpty())
-            return {};
-        for (const auto& device : juce::MidiInput::getAvailableDevices())
-            if (device.name.equalsIgnoreCase(label))
-                return device.identifier;
-        return {};
+        return Core::midiDeviceIdForUniqueDisplayLabel(
+            juce::MidiInput::getAvailableDevices(), label);
     }
 
     juce::String findMidiOutputIdByLabel(const juce::String& label)
     {
-        if (label.isEmpty())
-            return {};
-        for (const auto& device : juce::MidiOutput::getAvailableDevices())
-            if (device.name.equalsIgnoreCase(label))
-                return device.identifier;
-        return {};
+        return Core::midiDeviceIdForUniqueDisplayLabel(
+            juce::MidiOutput::getAvailableDevices(), label);
     }
 }
 

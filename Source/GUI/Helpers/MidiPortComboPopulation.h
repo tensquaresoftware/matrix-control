@@ -122,8 +122,10 @@ namespace TSS::MidiPortComboPopulation
             }
         }
 
-        if (keepDisplayLabel.isNotEmpty())
-            live.add(juce::MidiDeviceInfo(keepDisplayLabel, keepDeviceId));
+        // Prefer the remembered display name; fall back to the id so a ghost still
+        // appears after machine-default reseed (ids only) while the OS list is empty.
+        const auto ghostName = keepDisplayLabel.isNotEmpty() ? keepDisplayLabel : keepDeviceId;
+        live.add(juce::MidiDeviceInfo(ghostName, keepDeviceId));
     }
 
     /** Drop powered-off devices that JUCE may still enumerate (CoreMIDI live sources on Apple).
