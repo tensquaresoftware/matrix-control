@@ -117,10 +117,13 @@ void PluginEditor::detachStandaloneAudioDeviceListener()
 
 void PluginEditor::changeListenerCallback(juce::ChangeBroadcaster*)
 {
-    if (pluginProcessor.isStandalone()
-        && Core::StandaloneAudioInputRouter::applyMissingAudioDeviceNonePolicy())
+    if (pluginProcessor.isStandalone())
     {
-        pluginProcessor.setAudioFromSourceId({});
+        if (Core::StandaloneAudioInputRouter::applyMissingAudioDeviceNonePolicy())
+            pluginProcessor.setAudioFromSourceId({});
+
+        // Before SYNTH FROM refresh so scene-safety sees the restored Input identity.
+        Core::StandaloneAudioInputRouter::tryRestorePreferredAudioDeviceProfileOnDeviceChange();
     }
 
     refreshAudioFromCombo();

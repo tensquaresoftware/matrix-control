@@ -44,7 +44,13 @@ namespace AudioDeviceSetupSync
         bool hasSeededDeviceIdentity = false;
     };
 
-    void syncPreferredSetupFromDeviceManager(juce::AudioDeviceManager& deviceManager, SyncState& state);
+    /**
+        `userInitiated` = Settings apply the user just made. Other device-manager changes (OS
+        fallback, hot-plug, page open) only capture when the live setup is the absolute preferred.
+    */
+    void syncPreferredSetupFromDeviceManager(juce::AudioDeviceManager& deviceManager,
+                                             SyncState& state,
+                                             bool userInitiated);
 
     inline bool isAsioDeviceType(const juce::String& typeName) noexcept
     {

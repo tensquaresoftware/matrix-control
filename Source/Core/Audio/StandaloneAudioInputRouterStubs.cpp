@@ -43,6 +43,15 @@ namespace Core::StandaloneAudioInputRouterDetail
     {
     }
 
+    bool tryRestorePreferredAudioDeviceProfileOnDeviceChange()
+    {
+        return false;
+    }
+
+    void recordExplicitAudioDeviceChoice()
+    {
+    }
+
     void addAudioDeviceChangeListener(juce::ChangeListener& listener)
     {
         juce::ignoreUnused(listener);
