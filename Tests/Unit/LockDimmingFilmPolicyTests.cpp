@@ -275,10 +275,15 @@ private:
         host.addToDesktop(0);
         host.setVisible(true);
         expect(film.isShowing());
-        expect(film.entrancePending_);
-        expect(! film.isEntranceTimerRunning());
+        // Once the peer is showing, entrance may start from visibilityChanged
+        // (Windows desktop peers) or only on the first paint (some headless peers).
+        if (film.entrancePending_)
+        {
+            expect(! film.isEntranceTimerRunning());
+            expect(! film.entranceActive_);
+            paintFilm(film, frame);
+        }
 
-        paintFilm(film, frame);
         expect(! film.entrancePending_);
         expect(film.isEntranceTimerRunning());
         expect(film.entranceActive_);
