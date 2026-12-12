@@ -13,6 +13,13 @@ links at the bottom of this file).
 
 ## [Unreleased]
 
+## [1.0.0-beta.4] - 2026-12-11
+
+### Changed
+
+- User manuals and beta test guides document the hardwired `FM < ENV 3` Remote Edit kick quirk (same family as LFO→DCO; kick via `AMP < VELOCITY`).
+- Patch Mutator MUTATE seeds from the live patch you hear; disabled recipe modules stay frozen at live settings on MUTATE and RETRY.
+
 ## [1.0.0-beta.3] - 2026-12-10
 
 ### Changed
@@ -58,7 +65,8 @@ First public beta.
 - Windows Standalone ships without ASIO in this beta (use the system driver, WASAPI).
 - macOS builds are not notarized: clear the download quarantine flag after unzipping (see the install steps on the release page).
 
-[Unreleased]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.3...HEAD
+[Unreleased]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.4...HEAD
+[1.0.0-beta.4]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.3...v1.0.0-beta.4
 [1.0.0-beta.3]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.2...v1.0.0-beta.3
 [1.0.0-beta.2]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.1...v1.0.0-beta.2
 [1.0.0-beta.1]: https://github.com/tensquaresoftware/matrix-control/releases/tag/v1.0.0-beta.1

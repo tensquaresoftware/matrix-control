@@ -3591,6 +3591,32 @@ Original review bullets below remain for history; status for U-10-owned residual
   summary: finalize does not warn when [Unreleased] still has bullets at tag time.
   evidence: Edge Case Hunter; process nice-to-have outside frozen extract contract.
 
+## Deferred from: oneshot review of spec-patch-mutator-live-seed-disabled-overlay.md (2026-12-11)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-patch-mutator-live-seed-disabled-overlay.md`
+  summary: User manuals and beta guides still describe MUTATE/RETRY without live-seed / disabled-freeze behaviour.
+  evidence: Blind Hunter; HELP + CHANGELOG updated in-scope; Typst manuals and beta walkthrough steps deferred to keep oneshot footprint small.
+- source_spec: `_bmad-output/implementation-artifacts/spec-patch-mutator-live-seed-disabled-overlay.md`
+  summary: No dedicated unit test for copyDisabledModuleBytesFrom choice/MM/name-byte edges or diversity fallback overlay paths.
+  evidence: Blind Hunter; covered indirectly by retry_overlaysLiveDisabledModules_afterTweak; expand later if regressions appear.
+
+## Deferred from: code review of spec-patch-mutator-live-seed-disabled-overlay.md (2026-12-11)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-patch-mutator-live-seed-disabled-overlay.md`
+  summary: PRD FR-55/FR-56 and Patch Mutator addendum still describe MUTATE from auditioned history result without live-seed / disabled overlay.
+  evidence: Blind Hunter; D-083 decision log amended; oneshot deferred planning-doc sync.
+- source_spec: `_bmad-output/implementation-artifacts/spec-patch-mutator-live-seed-disabled-overlay.md`
+  summary: Manuals and beta §14 still omit live-seed / disabled-freeze walkthrough checks.
+  evidence: Blind Hunter + prior oneshot defer; HELP/CHANGELOG already updated.
+- source_spec: `_bmad-output/implementation-artifacts/spec-patch-mutator-live-seed-disabled-overlay.md`
+  summary: No unit test that RETRY diversity compare ignores disabled-module live diffs (`previousForCompare` overlay).
+  evidence: Verification Gap; existing overlay test asserts result bytes only.
+- source_spec: `_bmad-output/implementation-artifacts/spec-patch-mutator-live-seed-disabled-overlay.md`
+  summary: No unit test for disabled-module choice-descriptor overlay path.
+  evidence: Verification Gap; int Release byte covered only.
+
+## Deferred from: review of spec-synth-not-connected-overlay.md (2026-12-11)
+
 - source_spec: `_bmad-output/implementation-artifacts/spec-synth-not-connected-overlay.md`
   summary: No MainComponent/editor-shell test that refreshLockDimmingFilm actually applies banner kind before show.
   evidence: Verification Gap; Tests never construct MainComponent; policy and LockDimmingFilm unit coverage remain.

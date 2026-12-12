@@ -33,8 +33,10 @@ public:
 
     bool isPending() const noexcept { return isTimerRunning(); }
 
-    // Unit-test seam — runs a pending debounced callback without wall-clock waits (CI-safe).
-    void flushPendingSynchronouslyForTests();
+    // Runs a pending debounced callback now (Mutate/Retry before seed; also CI-safe in tests).
+    void flushPendingSynchronously();
+
+    void flushPendingSynchronouslyForTests() { flushPendingSynchronously(); }
 
 private:
     void timerCallback() override;

@@ -193,6 +193,8 @@ For each enabled module `kGroupId`:
 
 Disabled modules: every byte touched by that module's descriptors MUST match input exactly.
 
+**Engine input (D-083 amendment, 2026-12-11):** MUTATE seeds from the **live** editor patch. RETRY seeds from the stored `parentSnapshot`, then the engine copies live values for disabled modules (and MM when off) onto that working buffer before each diversity attempt. “Input” above means that engine-prepared working buffer, not a raw history photo alone.
+
 **VCF/VCA, FM/TRACK, RAMP/PORT** use the same mechanism as DCO/ENV/LFO toggles.
 
 There is no Mutator toggle for MASTER parameters. The algorithm operates on the PATCH buffer only.

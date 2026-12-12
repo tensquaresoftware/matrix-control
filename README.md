@@ -114,7 +114,7 @@ Each GitHub Release ships **four** platform ZIPs: Linux, Windows, **macOS-arm64*
 
 ## Current status
 
-**`1.0.0-beta.3`** — Third public beta (PATCH EDIT row order aligned with Matrix-6/6R silk-screen). Five shipping skins (**BLACK/GREEN**, **BLACK/CHROMA**, **BLACK/MINIMAL**, **CREAM/GREEN**, **CREAM/MINIMAL**), Matrix-6/6R interrogation, patch/master editing, Patch Mutator, Computer Patches, Bank Utility, Getting Started, contextual HELP, and CI/CD. Standalone **JACK** on Linux; Windows Standalone ships **without ASIO** in this beta (Steinberg written licence pending). Release zips include user manuals, beta test guides, and Test-Data.
+**`1.0.0-beta.4`** — Fourth public beta (PATCH EDIT row order aligned with Matrix-6/6R silk-screen). Five shipping skins (**BLACK/GREEN**, **BLACK/CHROMA**, **BLACK/MINIMAL**, **CREAM/GREEN**, **CREAM/MINIMAL**), Matrix-6/6R interrogation, patch/master editing, Patch Mutator, Computer Patches, Bank Utility, Getting Started, contextual HELP, and CI/CD. Standalone **JACK** on Linux; Windows Standalone ships **without ASIO** in this beta (Steinberg written licence pending). Release zips include user manuals, beta test guides, and Test-Data.
 
 User manuals: Typst FR/EN under `Documentation/Users/Manuals/Source/` — see `Documentation/Users/Manuals/README.md`.
 

@@ -52,19 +52,21 @@ MutatorActionResult PatchMutatorEngine::mutate()
     if (const auto recipeError = validateMutationRecipe(recipe))
         return *recipeError;
 
-    const PatchModel auditionBuffer = resolveAuditionBuffer();
+    // Seed from what the user hears (live), not the selected history result.
+    PatchModel liveSeed;
+    liveSeed.loadFrom(patchModel_->data());
 
     if (! historyStore_.hasInitialSnapshot())
     {
-        historyStore_.setInitialSnapshot(auditionBuffer);
-        freezeExportBasename(auditionBuffer);
+        historyStore_.setInitialSnapshot(liveSeed);
+        freezeExportBasename(liveSeed);
     }
 
     PatchModel parentSnapshot;
-    parentSnapshot.loadFrom(auditionBuffer.data());
+    parentSnapshot.loadFrom(liveSeed.data());
 
     PatchModel working;
-    working.loadFrom(auditionBuffer.data());
+    working.loadFrom(liveSeed.data());
 
     if (! applyRecipeMutation(working, recipe))
         return makeWarningResult(kNoMutationChangeFooterMessage);
@@ -117,7 +119,7 @@ MutatorActionResult PatchMutatorEngine::retry()
     previousResult.loadFrom(selectedEntry->result.data());
 
     if (const auto* diversityFooter = footerForDiverseMutation(
-            applyDiverseRecipeMutation(working, recipe, previousResult)))
+            applyDiverseRecipeMutation(working, recipe, previousResult, *patchModel_)))
     {
         return makeWarningResult(diversityFooter);
     }
