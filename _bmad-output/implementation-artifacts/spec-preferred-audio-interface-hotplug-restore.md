@@ -22,7 +22,7 @@ context:
 
 **Decisions:**
 - Scope keeps the full single-goal spec (no split).
-- Voluntary lock = persisted boolean in Standalone holder settings. Set only from Settings AUDIO explicit apply paths when preferred endpoints are currently listed. Clear when preferred disappears or when preferred auto-restore succeeds. Do not set the flag from ADM-driven OS fallback.
+- Voluntary lock = persisted boolean in Standalone holder settings. Set only from Settings AUDIO explicit apply paths when preferred endpoints are currently listed and live identity is not preferred. Clear when preferred disappears, when preferred auto-restore succeeds, or when an explicit Settings apply lands back on preferred endpoints. Launch honors the same lock as hot-plug (quit→relaunch must not force preferred while lock is active). Do not set the flag from ADM-driven OS fallback.
 
 ## Boundaries & Constraints
 
@@ -83,18 +83,45 @@ context:
 - Given a successful preferred restore, when SYNTH FROM is still valid for that Input identity and catalog, then it is kept; otherwise it is cleared per existing scene-safety (never invented from the profile).
 - Given unit tests for the pure decision helper, when the test category runs, then all new and existing AudioDeviceProfiles cases pass.
 
+### Review Findings
+
+- [x] [Review][Patch] Launch must honor voluntary lock (do not reopen preferred / clear lock when lock is active) [`Source/Core/Audio/AudioDeviceProfiles.h` `planLaunchProfileOpen`] — Decision 1→2 (2026-12-12): quit→relaunch keeps the locked non-preferred choice; align launch with hot-plug. Update unit `launchPlan_opensPreferredWithTouchWhenListed` (and add a locked case) accordingly.
+- [x] [Review][Patch] Clear voluntary lock when explicit Settings apply leaves live identity on preferred endpoints [`Source/Core/Audio/StandaloneAudioDeviceProfileRestore.cpp` `recordExplicitAudioDeviceChoice`] — Decision 2→1 (2026-12-12): successful preferred re-apply writes lock false; extend pure helper / HotPlug tests so set vs clear is covered.
+- [x] [Review][Defer] Hardware smoke Scarlett off→launch→on + voluntary BlackHole lock — deferred: already recorded; required before merge-ready claim
+- [x] [Review][Defer] Hot-plug retry window may be too short for slow USB — deferred: already recorded; settle with smoke
+- [x] [Review][Defer] Failed preferred-open revert ignores `setAudioDeviceSetup` failure — deferred: already recorded; rare double-failure
+- [x] [Review][Defer] Launch timer vs hot-plug restore uncoordinated double-open — deferred: already recorded; rare overlap window
+- [x] [Review][Defer] Fingerprint-mismatch refine reports success without applying profile fields — deferred: already recorded; pre-existing launch refine behaviour
+- [x] [Review][Defer] Repeated scanForDevices / profiles.xml on ADM change — deferred: already recorded; optimisation
+- [x] [Review][Defer] Static preferred-restore / launch timers not stopped at shutdown — deferred: already recorded
+- [x] [Review][Defer] Coalesced fast unplug/replug may leave voluntary lock set — deferred: already recorded; needs live ADM evidence
+- [x] [Review][Defer] Editor ADM path never calling preferred restore would keep unit tests green — deferred: orchestration left to Standalone smoke; no PluginEditor harness in this repo style
+- [x] [Review][Defer] Settings `userInitiated` / `recordExplicitAudioDeviceChoice` call sites unpinned by tests — deferred: same smoke / Settings harness boundary
+- [x] [Review][Defer] Launch `touchLastUsed` pass-through into `openProfileAndRefine` untested at runtime — deferred: pure `planLaunchProfileOpen` covered; runtime consumer left to smoke
+
+#### Rejected
+
+- incomplete-scan helper ≠ None-policy both-lists-empty only — false: Build intentionally added empty-driver incomplete; one-sided empty → missing is documented product behaviour
+- `userInitiated` default `true` footgun — low: every production Settings sync passes the flag explicitly; changing the default is speculative
+- `isProfileKeyAbsolutePreferred` full `keysMatch` vs name-only live identity — low: channel-count drift without a Settings apply is rare; non-user path skips capture rather than demoting the tip
+- missing `findPreferredProfileIndex` equal-timestamp tie-break unit — low: same `>=` rule as best-available; everyday impact negligible
+- Code Map / Verification Commands drift vs Implementation Notes — false: fix would be editing tracking prose under review (already rejected in Build triage)
+- deferred-work “audio half resolved” overstates done-ness — false: original hot-plug concern is closed; residuals are separate deferred bullets
+
 ## Implementation Notes
 
 - Pure SSOT in `AudioDeviceProfiles.h`: `findPreferredProfileIndex` (absolute newest, `>=` tie-break like best-available), `classifyProfileAvailability` (scan incomplete / other driver type / missing / listed), `decidePreferredProfileHotPlugRestore` (defer / restore / clear lock), `shouldSetVoluntaryLockOnExplicitApply`, `shouldTouchProfileLastUsedAfterAutoOpen`. Lock key `preferredAudioDeviceVoluntaryLock` lives in Standalone holder settings (not `profiles.xml`).
 - Tests: new `Tests/Unit/AudioDeviceProfilesHotPlugTests.cpp` (unit name `AudioDeviceProfilesHotPlug`, still selected by the `AudioDeviceProfiles` substring filter) — split from `AudioDeviceProfilesTests.cpp` to stay under the 400-useful-line gate.
 - Standalone: launch + hot-plug profile restore moved to new TU `StandaloneAudioDeviceProfileRestore.cpp` (router TU was at the file-size gate); shared `openProfileAndRefine` used by both. `collectAvailableDeviceNames` / `persistHolderAudioSetup` exposed via `StandaloneAudioInputRouterInternal.h` (Standalone target only).
-- Launch: opens best available as before but bumps `lastUsedUtcMs` only when that profile is the absolute preferred; also releases the lock when preferred is missing and clears it after opening preferred.
+- Launch: opens best available as before but bumps `lastUsedUtcMs` only when that profile is the absolute preferred; releases the lock when preferred is missing; clears it after opening preferred. When the voluntary lock is active, skips force-opening the preferred (quit→relaunch leaves the locked non-preferred choice alone).
 - Hot-plug (`tryRestorePreferredAudioDeviceProfileOnDeviceChange`, called from the editor ADM listener after missing-device None and before SYNTH FROM refresh): re-entrancy flag; skipped for the whole first-run Criterion C session; incomplete scan → bounded retry timer (800/1600/3200 ms); open failure or null device → revert to the previous setup, remember the device-list signature so the revert's own change message does not loop, and retry via the same bounded timer. Success touches only the preferred and clears the lock.
-- Lock: `recordExplicitAudioDeviceChoice()` after a successful Settings AUDIO apply (`applySetupFromUi` when opened, `applyChannelPair` when applied, after driver-type change); set only when the preferred is listed and the live endpoints are not the preferred's. A different driver type neither restores nor releases the lock.
+- Lock: `recordExplicitAudioDeviceChoice()` after a successful Settings AUDIO apply (`applySetupFromUi` when opened, `applyChannelPair` when applied, after driver-type change); set when the preferred is listed and live ≠ preferred; clear when the preferred is listed and live = preferred. A different driver type neither restores nor releases the lock via this path.
 - Review fixes (2026-12-12): incomplete scan = unknown driver type or both lists empty (one-sided empty → missing); failed-list signature cleared whenever no restore is due and after the retry series is exhausted; pure `planLaunchProfileOpen` and `shouldAttemptPreferredProfileRestore`; Settings sync takes `userInitiated` — non-user changes (OS fallback, hot-plug, snap-back, page open) only capture when the live key is the absolute preferred.
 - Verification: `Matrix-Control_Tests` (full suite 0 failures; `AudioDeviceProfiles` filter 0 failures), Standalone + VST3 + AU Debug link, `lint_touched.py` OK. Hardware smoke not run.
 
 ## Spec Change Log
+
+- 2026-12-12 code review: launch honors voluntary lock; explicit Settings apply on preferred clears lock (decisions 1→2, 2→1).
 
 ## Review Triage Log
 
@@ -119,6 +146,11 @@ context:
 - VG: launch don't-bump wiring untested — medium — patched (`planLaunchProfileOpen` + tests).
 - VG: hot-plug orchestration untested — medium — patched (pure restore gate + tests; device-manager revert/timer left to smoke).
 - VG: half-matching / single-endpoint decision gaps — medium — patched (new hot-plug cases).
+- Code-review 2026-12-12 Blind/Acceptance: launch ignores voluntary lock across quit→relaunch — high — decision 1→2 → patched (planLaunchProfileOpen skips preferred while lock active; tests updated).
+- Code-review 2026-12-12 Blind: voluntary lock never cleared on explicit preferred re-apply in Settings — medium — decision 2→1 → patched (shouldClearVoluntaryLockOnExplicitApply + recordExplicit clear path).
+- Code-review 2026-12-12 VG: editor / Settings / launch touchLastUsed wiring untested at call sites — medium — deferred (smoke boundary; appended to deferred-work).
+- Code-review 2026-12-12 re-confirm: smoke, retry window, revert failure, launch/hot-plug overlap, fingerprint refine, scan cost, static timers, coalesced lock — deferred (already recorded).
+- Code-review 2026-12-12 Blind/Acceptance incomplete-scan vs None policy / defaults / keysMatch / tie-break / tracking prose / deferred-work overstatement — false or low rejected.
 
 ## Design Notes
 

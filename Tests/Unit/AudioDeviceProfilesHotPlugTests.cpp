@@ -22,8 +22,10 @@ public:
         hotPlug_otherDriverTypeKeepsLockWithoutRestore();
         hotPlug_emptyStoreDoesNothing();
         voluntaryLock_setOnlyWhilePreferredListed();
+        voluntaryLock_clearWhenExplicitApplyLandsOnPreferred();
         launchPlan_opensFallbackWithoutTouchWhilePreferredMissing();
         launchPlan_opensPreferredWithTouchWhenListed();
+        launchPlan_skipsPreferredWhenVoluntaryLockActive();
         restoreGate_skipsFailedListsOnDeviceChangeOnly();
         restoreGate_skipsFirstRunSession();
         captureGate_nonUserChangeOnlyRefreshesAbsolutePreferred();
@@ -292,6 +294,23 @@ private:
         expect(! Core::shouldSetVoluntaryLockOnExplicitApply({}, makeLive(namesWithScarlett(), {}, {})));
     }
 
+    void voluntaryLock_clearWhenExplicitApplyLandsOnPreferred()
+    {
+        beginTest("voluntaryLock_clearWhenExplicitApplyLandsOnPreferred");
+
+        const auto profiles = makeScarlettPreferredStore();
+
+        expect(Core::shouldClearVoluntaryLockOnExplicitApply(
+            profiles, makeLive(namesWithScarlett(), "Scarlett", "Scarlett")));
+        expect(! Core::shouldClearVoluntaryLockOnExplicitApply(
+            profiles, makeLive(namesWithScarlett(), "BlackHole", "BlackHole")));
+        expect(! Core::shouldClearVoluntaryLockOnExplicitApply(
+            profiles, makeLive(namesWithoutScarlett(), {}, {})));
+        expect(! Core::shouldClearVoluntaryLockOnExplicitApply(
+            profiles, makeLive(namesWithScarlett(), {}, {})));
+        expect(! Core::shouldClearVoluntaryLockOnExplicitApply({}, makeLive(namesWithScarlett(), "Scarlett", "Scarlett")));
+    }
+
     void launchPlan_opensFallbackWithoutTouchWhilePreferredMissing()
     {
         beginTest("launchPlan_opensFallbackWithoutTouchWhilePreferredMissing");
@@ -310,12 +329,25 @@ private:
         beginTest("launchPlan_opensPreferredWithTouchWhenListed");
 
         const auto plan = Core::planLaunchProfileOpen(
-            makeScarlettPreferredStore(), makeLive(namesWithScarlett(), {}, {}), true);
+            makeScarlettPreferredStore(), makeLive(namesWithScarlett(), {}, {}), false);
 
         expectEquals(plan.profileIndex, 1);
         expect(plan.touchLastUsed);
         expect(! plan.clearVoluntaryLockNow);
         expect(plan.clearVoluntaryLockAfterOpen);
+    }
+
+    void launchPlan_skipsPreferredWhenVoluntaryLockActive()
+    {
+        beginTest("launchPlan_skipsPreferredWhenVoluntaryLockActive");
+
+        const auto plan = Core::planLaunchProfileOpen(
+            makeScarlettPreferredStore(), makeLive(namesWithScarlett(), "BlackHole", "BlackHole"), true);
+
+        expectEquals(plan.profileIndex, -1);
+        expect(! plan.touchLastUsed);
+        expect(! plan.clearVoluntaryLockNow);
+        expect(! plan.clearVoluntaryLockAfterOpen);
     }
 
     void restoreGate_skipsFailedListsOnDeviceChangeOnly()
