@@ -91,6 +91,9 @@ void MainComponent::setSkin(TSS::Skin& skin)
     headerPanel.setSkin(skin);
     bodyPanel.setSkin(skin);
     footerPanel.setSkin(skin);
+
+    if (lockDimmingFilm_ != nullptr)
+        lockDimmingFilm_->setSkin(skin);
 }
 
 void MainComponent::setUiScale(float uiScale)
@@ -179,9 +182,12 @@ void MainComponent::refreshLockDimmingFilm()
 
     const auto mode = TSS::resolveLockDimmingFilmMode(
         deviceDetected, deviceType, compareActive, deviceMidiUnresponsive);
+    const auto bannerKind = TSS::resolveLockDimmingBannerKind(
+        deviceDetected, deviceType, compareActive, deviceMidiUnresponsive);
 
     if (! TSS::lockDimmingFilmIsActive(mode))
     {
+        syncLockDimmingBanner(bannerKind);
         lockDimmingFilm_->setHoles({});
         lockDimmingFilm_->setVisible(false);
         compareHoleRetryPending_ = false;
@@ -196,6 +202,8 @@ void MainComponent::refreshLockDimmingFilm()
 
     lockDimmingFilm_->setBounds(getLocalBounds());
     lockDimmingFilm_->setHoles(std::move(holes));
+    // Arm while still hidden so showing the film does not look like the banner was already up.
+    syncLockDimmingBanner(bannerKind);
     lockDimmingFilm_->setVisible(true);
     lockDimmingFilm_->toFront(false);
 
@@ -218,4 +226,14 @@ void MainComponent::refreshLockDimmingFilm()
             safeThis->refreshLockDimmingFilm();
         });
     }
+}
+
+void MainComponent::syncLockDimmingBanner(TSS::LockDimmingBannerKind kind)
+{
+    if (lockDimmingFilm_ == nullptr || skin_ == nullptr)
+        return;
+
+    lockDimmingFilm_->setSkin(*skin_);
+    lockDimmingFilm_->setUiScale(uiScale_);
+    lockDimmingFilm_->setBannerKind(kind);
 }

@@ -3614,3 +3614,30 @@ Original review bullets below remain for history; status for U-10-owned residual
 - source_spec: `_bmad-output/implementation-artifacts/spec-patch-mutator-live-seed-disabled-overlay.md`
   summary: No unit test for disabled-module choice-descriptor overlay path.
   evidence: Verification Gap; int Release byte covered only.
+
+## Deferred from: review of spec-synth-not-connected-overlay.md (2026-12-11)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-synth-not-connected-overlay.md`
+  summary: No MainComponent/editor-shell test that refreshLockDimmingFilm actually applies banner kind before show.
+  evidence: Verification Gap; Tests never construct MainComponent; policy and LockDimmingFilm unit coverage remain.
+- source_spec: `_bmad-output/implementation-artifacts/spec-synth-not-connected-overlay.md`
+  summary: No test that PluginEditor/MainComponent setSkin forwards to the dimming film while the banner is up.
+  evidence: Verification Gap; same missing editor-shell harness; LockDimmingFilm::setSkin covered directly.
+- source_spec: `_bmad-output/implementation-artifacts/spec-synth-not-connected-overlay.md`
+  summary: Lock dimming film has no accessibility name/description while it blocks the body.
+  evidence: Blind Hunter; pre-existing film pattern; not in frozen banner intent.
+- source_spec: `_bmad-output/implementation-artifacts/spec-synth-not-connected-overlay.md`
+  summary: Host hide/show without destroying may skip banner entrance re-arm when kind unchanged.
+  evidence: Blind Hunter; uncommon host path; everyday disconnect cycles still re-arm via hidden→show setBannerKind.
+
+## Deferred from: code review of spec-synth-not-connected-overlay.md (2026-12-12)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-synth-not-connected-overlay.md`
+  summary: No automated test of refreshRememberedMidi* / ensureRememberedMidiPortsOpen orchestration (force reopen / close branching).
+  evidence: Verification Gap; isExactMidiIdentifierLive covered in isolation; full revive needs MidiManager stand-in or extracted pure decision helper.
+- source_spec: `_bmad-output/implementation-artifacts/spec-synth-not-connected-overlay.md`
+  summary: Dialog-style grey plate behind the lock banner text (Settings/modal chrome language) not in frozen title+hint stack.
+  evidence: Acceptance Auditor soft deviation; not an AC hard miss; product polish call.
+- source_spec: `_bmad-output/implementation-artifacts/spec-synth-not-connected-overlay.md`
+  summary: MidiPortRoutingPropertyTests helpers still mirror pre-label setMidi*Port writes (no labels / remapped opened id).
+  evidence: Verification Gap other finding; test-double drift vs production PluginProcessor::setMidi*Port.

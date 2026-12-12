@@ -15,6 +15,8 @@ public:
     {
         testFindItemIdEmptyAndMissing();
         testFindItemIdMatchesDevice();
+        testFindItemIdMatchesEndpointToken();
+        testAppendRememberedDeviceGhostAndToken();
         testGetPortIdentifierSentinelAndBounds();
         testIdentifiersMatchMidiDevices();
         testSortMidiDevicesByName();
@@ -43,6 +45,49 @@ private:
 
         expectEquals(findItemIdForPortIdentifier(ids, "dev-a"), kFirstDeviceItemId);
         expectEquals(findItemIdForPortIdentifier(ids, "dev-b"), kFirstDeviceItemId + 1);
+    }
+
+    void testFindItemIdMatchesEndpointToken()
+    {
+        beginTest("findItemIdForPortIdentifier - remapped deviceUID same endpoint token");
+
+        using namespace TSS::MidiPortComboPopulation;
+        const std::vector<juce::String> ids { "111 -1490109828", "222 865434038" };
+
+        expectEquals(findItemIdForPortIdentifier(ids, "999 -1490109828"), kFirstDeviceItemId);
+        expectEquals(findItemIdForPortIdentifier(ids, "111 865434038"), kFirstDeviceItemId + 1);
+        expectEquals(findItemIdForPortIdentifier(ids, "111 -999999999"), kPortSentinelItemId);
+    }
+
+    void testAppendRememberedDeviceGhostAndToken()
+    {
+        beginTest("appendRememberedDeviceIfMissing - ghost with label when offline");
+
+        using namespace TSS::MidiPortComboPopulation;
+        juce::Array<juce::MidiDeviceInfo> live;
+        juce::Array<juce::MidiDeviceInfo> all;
+        appendRememberedDeviceIfMissing(live, all, "keep-id", "Port 2");
+        expectEquals(live.size(), 1);
+        expectEquals(live[0].identifier, juce::String("keep-id"));
+        expectEquals(live[0].name, juce::String("Port 2"));
+
+        beginTest("appendRememberedDeviceIfMissing - ghost falls back to id when label empty");
+        live.clear();
+        appendRememberedDeviceIfMissing(live, all, "keep-id-only", {});
+        expectEquals(live.size(), 1);
+        expectEquals(live[0].identifier, juce::String("keep-id-only"));
+        expectEquals(live[0].name, juce::String("keep-id-only"));
+
+        beginTest("appendRememberedDeviceIfMissing - already live via endpoint token skips ghost");
+        live.clear();
+        live.add({ "Port 2", "999 -1490109828" });
+        appendRememberedDeviceIfMissing(live, all, "111 -1490109828", "Port 2");
+        expectEquals(live.size(), 1);
+
+        beginTest("appendRememberedDeviceIfMissing - empty keep id is a no-op");
+        live.clear();
+        appendRememberedDeviceIfMissing(live, all, {}, "ignored-label");
+        expectEquals(live.size(), 0);
     }
 
     void testGetPortIdentifierSentinelAndBounds()

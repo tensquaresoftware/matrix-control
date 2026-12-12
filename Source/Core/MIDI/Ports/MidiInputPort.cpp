@@ -3,6 +3,21 @@
 
 #include "MidiInputPort.h"
 #include "Core/Loggers/MidiLogger.h"
+#include "Core/MIDI/MidiPortStateCoherence.h"
+
+namespace
+{
+    Core::MidiPortOpenResult reuseOpenInputResult(
+        const juce::Array<juce::MidiDeviceInfo>& devices,
+        const juce::String& openDeviceId)
+    {
+        Core::MidiPortOpenResult result;
+        const int openIndex = Core::indexOfMidiDeviceIdentifier(devices, openDeviceId);
+        if (openIndex >= 0)
+            result.portDisplayName = devices.getReference(openIndex).name;
+        return result;
+    }
+}
 
 MidiInputPort::MidiInputPort()
     : portIsOpen(false)
@@ -25,48 +40,35 @@ Core::MidiPortOpenResult MidiInputPort::openPort(const juce::String& deviceId,
         return result;
     }
 
+    const auto devices = juce::MidiInput::getAvailableDevices();
     if (isOpenWithDevice(deviceId) && midiInput != nullptr)
-    {
-        const auto devices = juce::MidiInput::getAvailableDevices();
-        for (const auto& device : devices)
-        {
-            if (device.identifier == deviceId)
-            {
-                result.portDisplayName = device.name;
-                break;
-            }
-        }
-
-        return result;
-    }
+        return reuseOpenInputResult(devices, openDeviceId_);
 
     closePort();
 
-    const auto devices = juce::MidiInput::getAvailableDevices();
-    for (const auto& device : devices)
+    const int matchIndex = Core::indexOfMidiDeviceIdentifier(devices, deviceId);
+    if (matchIndex < 0)
     {
-        if (device.identifier != deviceId)
-            continue;
+        result.portDisplayName = deviceId;
+        result.failureReason = Core::MidiPortOpenFailureReason::kNotFound;
+        return result;
+    }
 
-        result.portDisplayName = device.name;
-        midiInput = juce::MidiInput::openDevice(device.identifier, callback);
-        if (midiInput != nullptr)
-        {
-            if (callback != nullptr)
-                midiInput->start();
-
-            portIsOpen = true;
-            openDeviceId_ = deviceId;
-            MidiLogger::getInstance().logInfo("MIDI input port opened: [" + device.name + "]");
-            return result;
-        }
-
+    const auto& match = devices.getReference(matchIndex);
+    result.portDisplayName = match.name;
+    midiInput = juce::MidiInput::openDevice(match.identifier, callback);
+    if (midiInput == nullptr)
+    {
         result.failureReason = Core::MidiPortOpenFailureReason::kOpenRejected;
         return result;
     }
 
-    result.portDisplayName = deviceId;
-    result.failureReason = Core::MidiPortOpenFailureReason::kNotFound;
+    if (callback != nullptr)
+        midiInput->start();
+
+    portIsOpen = true;
+    openDeviceId_ = match.identifier;
+    MidiLogger::getInstance().logInfo("MIDI input opened: [" + match.name + "]");
     return result;
 }
 
@@ -77,15 +79,16 @@ void MidiInputPort::closePort()
         midiInput->stop();
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
         MidiLogger::getInstance().logInfo("MIDI input port closed");
-        midiInput.reset();
     }
+    midiInput.reset();
     portIsOpen = false;
     openDeviceId_.clear();
 }
 
 bool MidiInputPort::isOpenWithDevice(const juce::String& deviceId) const noexcept
 {
-    return portIsOpen && midiInput != nullptr && openDeviceId_ == deviceId;
+    return portIsOpen && midiInput != nullptr
+        && Core::midiIdentifiersLikelySameEndpoint(openDeviceId_, deviceId);
 }
 
 juce::String MidiInputPort::getOpenDeviceId() const noexcept

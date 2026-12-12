@@ -3,6 +3,7 @@
 #include <chrono>
 #include <thread>
 
+#include "Core/MIDI/MidiPortStateCoherence.h"
 #include "Core/MIDI/SysEx/SysExConstants.h"
 
 namespace Core
@@ -36,21 +37,19 @@ namespace Core
         if (deviceId.isEmpty())
             return true;
 
-        auto devices = juce::MidiInput::getAvailableDevices();
-        for (const auto& device : devices)
-        {
-            if (device.identifier != deviceId)
-                continue;
+        const auto devices = juce::MidiInput::getAvailableDevices();
+        const int matchIndex = indexOfMidiDeviceIdentifier(devices, deviceId);
+        if (matchIndex < 0)
+            return false;
 
-            midiInput_ = juce::MidiInput::openDevice(device.identifier, this);
-            if (midiInput_ == nullptr)
-                return false;
+        const auto& match = devices.getReference(matchIndex);
+        midiInput_ = juce::MidiInput::openDevice(match.identifier, this);
+        if (midiInput_ == nullptr)
+            return false;
 
-            midiInput_->start();
-            return true;
-        }
-
-        return false;
+        midiInput_->start();
+        openDeviceId_ = match.identifier;
+        return true;
     }
 
     void KeyboardFromMidiInput::closePort()
@@ -62,11 +61,17 @@ namespace Core
                 std::chrono::milliseconds(SysExConstants::kMidiInputStopDelayMs));
             midiInput_.reset();
         }
+        openDeviceId_.clear();
     }
 
     bool KeyboardFromMidiInput::isPortOpen() const noexcept
     {
         return midiInput_ != nullptr;
+    }
+
+    juce::String KeyboardFromMidiInput::getOpenDeviceId() const noexcept
+    {
+        return openDeviceId_;
     }
 
     void KeyboardFromMidiInput::processIncomingMessage(const juce::MidiMessage& message)
@@ -79,10 +84,9 @@ namespace Core
         }
     }
 
-    void KeyboardFromMidiInput::handleIncomingMidiMessage(juce::MidiInput* source,
+    void KeyboardFromMidiInput::handleIncomingMidiMessage(juce::MidiInput*,
                                                           const juce::MidiMessage& message)
     {
-        juce::ignoreUnused(source);
         processIncomingMessage(message);
     }
 }

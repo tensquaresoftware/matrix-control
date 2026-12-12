@@ -345,6 +345,9 @@ void MidiManager::softAbortDeviceInquiryUnresponsive(std::uint64_t token)
 
     asyncSysExCaptureActive_.store(false, std::memory_order_release);
 
+    // Stale endpoint after interface power-cycle; presence retries on the revived pipe.
+    reviveStaleOpenPortsIfAny();
+
     // Keep deviceDetected / lastInquiry pair / delay profile — silence ≠ unplugged cables.
     setDeviceMidiUnresponsive(true);
 }

@@ -5,6 +5,7 @@
 #include "MidiManagerInternal.h"
 
 #include "Core/Loggers/MidiLogger.h"
+#include "Core/MIDI/MidiPortStateCoherence.h"
 
 #include <chrono>
 #include <thread>
@@ -37,6 +38,21 @@ bool MidiManager::setMidiInputPort(const juce::String& deviceId, bool reportOpen
     return openMidiInputPort(deviceId, reportOpenFailure);
 }
 
+namespace
+{
+    juce::String findMidiInputIdByLabel(const juce::String& label)
+    {
+        return Core::midiDeviceIdForUniqueDisplayLabel(
+            juce::MidiInput::getAvailableDevices(), label);
+    }
+
+    juce::String findMidiOutputIdByLabel(const juce::String& label)
+    {
+        return Core::midiDeviceIdForUniqueDisplayLabel(
+            juce::MidiOutput::getAvailableDevices(), label);
+    }
+}
+
 bool MidiManager::openMidiInputPort(const juce::String& deviceId, bool reportOpenFailure)
 {
     MidiLogger::getInstance().logInfo(
@@ -45,11 +61,29 @@ bool MidiManager::openMidiInputPort(const juce::String& deviceId, bool reportOpe
     if (midiReceiver != nullptr)
         midiReceiver->setMidiInput(nullptr);
 
-    const auto openResult = inputMidiPort->openPort(deviceId, midiReceiver.get());
+    auto openResult = inputMidiPort->openPort(deviceId, midiReceiver.get());
+    if (! openResult.succeeded()
+        && openResult.failureReason == Core::MidiPortOpenFailureReason::kNotFound)
+    {
+        const auto byLabel = findMidiInputIdByLabel(
+            apvts.state.getProperty("midiInputPortLabel", juce::String()).toString().trim());
+        if (byLabel.isNotEmpty())
+            openResult = inputMidiPort->openPort(byLabel, midiReceiver.get());
+    }
+
     if (! openResult.succeeded())
     {
         reportPortOpenFailure(apvts, PortOpenFailureArgs{ true, openResult, deviceId, reportOpenFailure });
         return false;
+    }
+
+    const auto openedId = inputMidiPort->getOpenDeviceId();
+    if (openedId.isNotEmpty() && openedId != deviceId)
+    {
+        apvts.state.setProperty("midiInputPortId", openedId, nullptr);
+        const auto label = midiInputDeviceNameForId(openedId);
+        if (label.isNotEmpty())
+            apvts.state.setProperty("midiInputPortLabel", label, nullptr);
     }
 
     midiReceiver->setMidiInput(inputMidiPort->getMidiInput());
@@ -91,11 +125,29 @@ bool MidiManager::openMidiOutputPort(const juce::String& deviceId, bool reportOp
     if (midiSender != nullptr)
         midiSender->setMidiOutput(nullptr);
 
-    const auto openResult = outputMidiPort->openPort(deviceId);
+    auto openResult = outputMidiPort->openPort(deviceId);
+    if (! openResult.succeeded()
+        && openResult.failureReason == Core::MidiPortOpenFailureReason::kNotFound)
+    {
+        const auto byLabel = findMidiOutputIdByLabel(
+            apvts.state.getProperty("midiOutputPortLabel", juce::String()).toString().trim());
+        if (byLabel.isNotEmpty())
+            openResult = outputMidiPort->openPort(byLabel);
+    }
+
     if (! openResult.succeeded())
     {
         reportPortOpenFailure(apvts, PortOpenFailureArgs{ false, openResult, deviceId, reportOpenFailure });
         return false;
+    }
+
+    const auto openedId = outputMidiPort->getOpenDeviceId();
+    if (openedId.isNotEmpty() && openedId != deviceId)
+    {
+        apvts.state.setProperty("midiOutputPortId", openedId, nullptr);
+        const auto label = midiOutputDeviceNameForId(openedId);
+        if (label.isNotEmpty())
+            apvts.state.setProperty("midiOutputPortLabel", label, nullptr);
     }
 
     midiSender->setMidiOutput(outputMidiPort->getMidiOutput());
@@ -142,6 +194,22 @@ bool MidiManager::forceReopenOutputPort(const juce::String& deviceId, bool repor
         outputMidiPort->closePort();
 
     return openMidiOutputPort(deviceId, reportOpenFailure);
+}
+
+void MidiManager::reviveStaleOpenPortsIfAny()
+{
+    // Prefer remembered APVTS ids: after a failed reopen the handles may already be closed.
+    auto desiredInput = apvts.state.getProperty("midiInputPortId", juce::String()).toString().trim();
+    auto desiredOutput = apvts.state.getProperty("midiOutputPortId", juce::String()).toString().trim();
+    if (desiredInput.isEmpty())
+        desiredInput = getOpenInputDeviceId();
+    if (desiredOutput.isEmpty())
+        desiredOutput = getOpenOutputDeviceId();
+
+    if (desiredInput.isNotEmpty())
+        forceReopenInputPort(desiredInput, false);
+    if (desiredOutput.isNotEmpty())
+        forceReopenOutputPort(desiredOutput, false);
 }
 
 bool MidiManager::isInputPortOpenWithDevice(const juce::String& deviceId) const

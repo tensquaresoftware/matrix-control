@@ -118,6 +118,17 @@ namespace PluginDisplayNames
             "SYNTH FROM and KEYBOARD FROM must use different MIDI input devices.";
     }
 
+    // Body overlay while the dimming film is up for a device lock (not Compare, not UNKNOWN).
+    namespace DeviceLockBanner
+    {
+        constexpr const char* kNotConnectedTitle = "SYNTH NOT CONNECTED";
+        constexpr const char* kNotConnectedHint =
+            "CHECK YOUR MIDI PORTS IN SETTINGS > MIDI & DEVICE";
+        constexpr const char* kNotRespondingTitle = "SYNTH NOT RESPONDING";
+        constexpr const char* kNotRespondingHint =
+            "WAIT A FEW SECONDS - IF NEEDED, POWER-CYCLE THE SYNTH";
+    }
+
     namespace About
     {
         const juce::String kWindowTitle              = "ABOUT";

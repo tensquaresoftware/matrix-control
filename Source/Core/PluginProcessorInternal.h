@@ -35,42 +35,16 @@ namespace PluginProcessorInternal
         juce::MessageManager::callAsync(std::move(task));
     }
 
-    inline bool isMidiInputDeviceAvailable(const juce::String& deviceId)
-    {
-        if (deviceId.isEmpty())
-            return false;
-
-        for (const auto& device : juce::MidiInput::getAvailableDevices())
-        {
-            if (device.identifier == deviceId)
-                return true;
-        }
-
-        return false;
-    }
-
-    inline bool isMidiOutputDeviceAvailable(const juce::String& deviceId)
-    {
-        if (deviceId.isEmpty())
-            return false;
-
-        for (const auto& device : juce::MidiOutput::getAvailableDevices())
-        {
-            if (device.identifier == deviceId)
-                return true;
-        }
-
-        return false;
-    }
-
+    /** Keep non-empty persisted ids while the interface is offline (power-cycle / hot-unplug).
+        Availability is checked at open time — wiping here prevented auto-reconnect. */
     inline juce::String sanitizePersistedMidiInputPortId(const juce::String& deviceId)
     {
-        return isMidiInputDeviceAvailable(deviceId) ? deviceId : juce::String();
+        return deviceId.trim();
     }
 
     inline juce::String sanitizePersistedMidiOutputPortId(const juce::String& deviceId)
     {
-        return isMidiOutputDeviceAvailable(deviceId) ? deviceId : juce::String();
+        return deviceId.trim();
     }
 
     inline bool isDevMidiLogCompileEnabled() noexcept
