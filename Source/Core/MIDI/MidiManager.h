@@ -44,6 +44,9 @@ public:
     bool forceReopenInputPort(const juce::String& deviceId, bool reportOpenFailure = false);
     bool forceReopenOutputPort(const juce::String& deviceId, bool reportOpenFailure = false);
 
+    /** Force close+open of currently open From/To (stale CoreMIDI endpoint after power-cycle). */
+    void reviveStaleOpenPortsIfAny();
+
     bool isInputPortOpenWithDevice(const juce::String& deviceId) const;
     bool isOutputPortOpenWithDevice(const juce::String& deviceId) const;
     juce::String getOpenInputDeviceId() const;

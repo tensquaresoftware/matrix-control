@@ -103,20 +103,29 @@ void PluginEditor::refreshMidiPortListsFromOsChange(bool revalidateOpenPorts)
     {
         if (auto* midiPage = panel->getMidiPage())
         {
-            midiPage->populatePortLists(
-                pluginProcessor.getMidiManager().getOpenInputDeviceId(),
-                pluginProcessor.getMidiManager().getOpenOutputDeviceId(),
-                pluginProcessor.getKeyboardFromOpenDeviceId());
-            midiPage->selectSynthFromPort(
-                pluginProcessor.getApvts().state.getProperty("midiInputPortId", juce::String()).toString());
-            midiPage->selectSynthToPort(
-                pluginProcessor.getApvts().state.getProperty("midiOutputPortId", juce::String()).toString());
+            const juce::ScopedValueSetter<bool> suppressCallbacks(suppressMidiPortComboCallbacks_,
+                                                                  true);
+            auto& state = pluginProcessor.getApvts().state;
+            SettingsMidiPage::RememberedPorts remembered;
+            remembered.synthFromId =
+                state.getProperty("midiInputPortId", juce::String()).toString();
+            remembered.synthFromLabel =
+                state.getProperty("midiInputPortLabel", juce::String()).toString();
+            remembered.synthToId =
+                state.getProperty("midiOutputPortId", juce::String()).toString();
+            remembered.synthToLabel =
+                state.getProperty("midiOutputPortLabel", juce::String()).toString();
+            remembered.keyboardFromId =
+                state.getProperty("keyboardFromPortId", juce::String()).toString();
+            remembered.keyboardFromLabel =
+                state.getProperty("keyboardFromPortLabel", juce::String()).toString();
+
+            midiPage->populatePortLists(remembered);
+            midiPage->selectSynthFromPort(remembered.synthFromId);
+            midiPage->selectSynthToPort(remembered.synthToId);
 
             if (pluginProcessor.isStandalone())
-            {
-                midiPage->selectKeyboardFromPort(
-                    pluginProcessor.getApvts().state.getProperty("keyboardFromPortId", juce::String()).toString());
-            }
+                midiPage->selectKeyboardFromPort(remembered.keyboardFromId);
         }
     }
 

@@ -5,7 +5,7 @@
 #include "PluginProcessorInternal.h"
 
 #include "Core/MIDI/KeyboardFromMidiInput.h"
-#include "Core/MIDI/MidiDevicePresence.h"
+#include "Core/MIDI/MidiPortRememberedSelection.h"
 #include "Core/MIDI/MidiPortStateCoherence.h"
 #include "Core/Services/DeviceConnectionMachineDefaults.h"
 #include "GUI/PluginEditor.h"
@@ -14,39 +14,6 @@
 #include "Shared/Definitions/PluginIDs.h"
 
 using namespace PluginProcessorInternal;
-
-namespace
-{
-    void clearDeadMidiInputIfNeeded(MidiManager& midiManager,
-                                    juce::ValueTree& state,
-                                    const juce::String& desiredId)
-    {
-        if (! Core::shouldForceReopenForUiRefresh(desiredId, Core::isMidiInputIdentifierLive(desiredId)))
-            return;
-
-        if (Core::shouldClearDeadPortAfterReopen(desiredId,
-                                                 midiManager.forceReopenInputPort(desiredId, false)))
-        {
-            midiManager.forceReopenInputPort({}, false);
-            state.setProperty("midiInputPortId", juce::String(), nullptr);
-        }
-    }
-
-    void clearDeadMidiOutputIfNeeded(MidiManager& midiManager,
-                                     juce::ValueTree& state,
-                                     const juce::String& desiredId)
-    {
-        if (! Core::shouldForceReopenForUiRefresh(desiredId, Core::isMidiOutputIdentifierLive(desiredId)))
-            return;
-
-        if (Core::shouldClearDeadPortAfterReopen(desiredId,
-                                                 midiManager.forceReopenOutputPort(desiredId, false)))
-        {
-            midiManager.forceReopenOutputPort({}, false);
-            state.setProperty("midiOutputPortId", juce::String(), nullptr);
-        }
-    }
-}
 
 PluginProcessor::DeferredMidiPortSyncTimer::DeferredMidiPortSyncTimer(PluginProcessor& processorIn)
     : processor(processorIn)
@@ -89,7 +56,8 @@ void PluginProcessor::DeferredMidiPortSyncTimer::timerCallback()
     stopTimer();
 
     const bool isLastAttempt = attemptIndex_ >= kMaxAttempts_ - 1;
-    processor.syncMidiPortsFromStateImpl(isLastAttempt);
+    // Force close+open: after hot-plug the id can look open while the endpoint is stale.
+    processor.syncMidiPortsFromStateImpl(isLastAttempt, true);
 
     if (!processor.arePersistedMidiPortsOpen() && !isLastAttempt)
     {
@@ -118,8 +86,14 @@ bool PluginProcessor::setMidiInputPort(const juce::String& deviceId)
 
     if (midiManager->setMidiInputPort(deviceId))
     {
-        apvts.state.setProperty("midiInputPortId", deviceId, nullptr);
-        Core::DeviceConnectionMachineDefaults::writeMidiInputPort(deviceId);
+        const auto openedId = deviceId.isEmpty() ? juce::String()
+                                                 : midiManager->getOpenInputDeviceId();
+        apvts.state.setProperty("midiInputPortId", openedId, nullptr);
+        apvts.state.setProperty("midiInputPortLabel",
+                              openedId.isEmpty() ? juce::String()
+                                                 : Core::midiInputDisplayNameForId(openedId),
+                              nullptr);
+        Core::DeviceConnectionMachineDefaults::writeMidiInputPort(openedId);
         Core::clearMidiFromKeyboardFromConflictFooterIfPresent(apvts.state);
         notifyNonParameterStateChanged();
         midiManager->refreshDeviceInquiryAfterPortSync();
@@ -136,8 +110,14 @@ bool PluginProcessor::setMidiOutputPort(const juce::String& deviceId)
 
     if (midiManager->setMidiOutputPort(deviceId))
     {
-        apvts.state.setProperty("midiOutputPortId", deviceId, nullptr);
-        Core::DeviceConnectionMachineDefaults::writeMidiOutputPort(deviceId);
+        const auto openedId = deviceId.isEmpty() ? juce::String()
+                                                 : midiManager->getOpenOutputDeviceId();
+        apvts.state.setProperty("midiOutputPortId", openedId, nullptr);
+        apvts.state.setProperty("midiOutputPortLabel",
+                              openedId.isEmpty() ? juce::String()
+                                                 : Core::midiOutputDisplayNameForId(openedId),
+                              nullptr);
+        Core::DeviceConnectionMachineDefaults::writeMidiOutputPort(openedId);
         notifyNonParameterStateChanged();
         midiManager->refreshDeviceInquiryAfterPortSync();
         return true;
@@ -161,6 +141,7 @@ bool PluginProcessor::setKeyboardFromPort(const juce::String& deviceId)
         keyboardFromMidiInput_->closePort();
         apvts.state.setProperty("keyboardFromEnabled", false, nullptr);
         apvts.state.setProperty("keyboardFromPortId", juce::String(), nullptr);
+        apvts.state.setProperty("keyboardFromPortLabel", juce::String(), nullptr);
         Core::clearMidiFromKeyboardFromConflictFooterIfPresent(apvts.state);
         return true;
     }
@@ -179,47 +160,59 @@ bool PluginProcessor::setKeyboardFromPort(const juce::String& deviceId)
 
     // Match MIDI From: leave APVTS unchanged on open failure so the editor can restore the
     // previous selection without racing a premature empty-id combo resync.
-    if (!keyboardFromMidiInput_->setPort(deviceId))
+    if (! keyboardFromMidiInput_->setPort(deviceId))
         return false;
 
+    const auto openedId = keyboardFromMidiInput_->getOpenDeviceId();
     apvts.state.setProperty("keyboardFromEnabled", true, nullptr);
-    apvts.state.setProperty("keyboardFromPortId", deviceId, nullptr);
+    apvts.state.setProperty("keyboardFromPortId", openedId, nullptr);
+    apvts.state.setProperty("keyboardFromPortLabel",
+                          Core::midiInputDisplayNameForId(openedId),
+                          nullptr);
     Core::clearMidiFromKeyboardFromConflictFooterIfPresent(apvts.state);
     return true;
 }
 
 void PluginProcessor::revalidateOpenMidiPortsForUiRefresh()
 {
+    ensureRememberedMidiPortsOpen();
+}
+
+void PluginProcessor::ensureRememberedMidiPortsOpen()
+{
     if (midiManager == nullptr)
         return;
 
-    clearDeadMidiInputIfNeeded(
-        *midiManager,
-        apvts.state,
-        apvts.state.getProperty("midiInputPortId", juce::String()).toString());
-    clearDeadMidiOutputIfNeeded(
-        *midiManager,
-        apvts.state,
-        apvts.state.getProperty("midiOutputPortId", juce::String()).toString());
+    Core::refreshRememberedMidiInput(
+        *midiManager, apvts.state.getProperty("midiInputPortId", juce::String()).toString());
+    Core::refreshRememberedMidiOutput(
+        *midiManager, apvts.state.getProperty("midiOutputPortId", juce::String()).toString());
 
     if (! isStandaloneWrapper() || keyboardFromMidiInput_ == nullptr)
         return;
 
     const auto desiredKeyboard =
         apvts.state.getProperty("keyboardFromPortId", juce::String()).toString();
-    if (! Core::shouldForceReopenForUiRefresh(desiredKeyboard,
-                                              Core::isMidiInputIdentifierLive(desiredKeyboard)))
+    if (desiredKeyboard.isEmpty())
+        return;
+
+    const bool available = Core::indexOfMidiDeviceIdentifier(
+                               juce::MidiInput::getAvailableDevices(), desiredKeyboard)
+                           >= 0;
+    if (! available)
     {
+        if (keyboardFromMidiInput_->isPortOpen())
+            keyboardFromMidiInput_->closePort();
         return;
     }
 
-    const bool reopenSucceeded = setKeyboardFromPort(desiredKeyboard);
-    // Conflict returns false without closing; only clear when we are not holding that id.
-    if (Core::shouldClearDeadPortAfterReopen(desiredKeyboard, reopenSucceeded)
-        && getKeyboardFromOpenDeviceId() != desiredKeyboard)
-    {
-        setKeyboardFromPort({});
-    }
+    const auto openId = keyboardFromMidiInput_->getOpenDeviceId();
+    const auto devices = juce::MidiInput::getAvailableDevices();
+    const bool openAndFresh = keyboardFromMidiInput_->isPortOpen()
+                              && Core::midiIdentifiersLikelySameEndpoint(openId, desiredKeyboard)
+                              && Core::isExactMidiIdentifierLive(devices, openId);
+    if (! openAndFresh)
+        setKeyboardFromPort(desiredKeyboard);
 }
 
 juce::String PluginProcessor::getKeyboardFromOpenDeviceId() const
@@ -227,63 +220,62 @@ juce::String PluginProcessor::getKeyboardFromOpenDeviceId() const
     if (keyboardFromMidiInput_ == nullptr || ! keyboardFromMidiInput_->isPortOpen())
         return {};
 
-    return apvts.state.getProperty("keyboardFromPortId", juce::String()).toString();
+    return keyboardFromMidiInput_->getOpenDeviceId();
 }
 
-void PluginProcessor::syncMidiPortsFromStateImpl(bool reportOpenFailures)
+void PluginProcessor::syncMidiPortsFromStateImpl(bool reportOpenFailures, bool forceReopenPorts)
 {
     if (midiManager == nullptr)
         return;
 
-    syncMidiInputPortFromState(reportOpenFailures);
-    syncMidiOutputPortFromState(reportOpenFailures);
+    syncMidiInputPortFromState(reportOpenFailures, forceReopenPorts);
+    syncMidiOutputPortFromState(reportOpenFailures, forceReopenPorts);
 
     midiManager->refreshDeviceInquiryAfterPortSync();
 }
 
-void PluginProcessor::syncMidiInputPortFromState(bool reportOpenFailures)
+void PluginProcessor::syncMidiInputPortFromState(bool reportOpenFailures, bool forceReopenPorts)
 {
     auto inputPortId = apvts.state.getProperty("midiInputPortId", juce::String()).toString();
-    const auto sanitizedInputPortId = sanitizePersistedMidiInputPortId(inputPortId);
-
-    if (sanitizedInputPortId != inputPortId)
-        apvts.state.setProperty("midiInputPortId", sanitizedInputPortId, nullptr);
+    const auto sanitizedId = sanitizePersistedMidiInputPortId(inputPortId);
+    if (sanitizedId != inputPortId)
+        apvts.state.setProperty("midiInputPortId", sanitizedId, nullptr);
 
     const auto keyboardFromId = apvts.state.getProperty("keyboardFromPortId", juce::String()).toString();
-    const bool midiFromConflictsWithKeyboard = isStandaloneWrapper()
-        && Core::isMidiFromKeyboardFromConflict(sanitizedInputPortId, keyboardFromId);
-
-    if (! midiFromConflictsWithKeyboard)
+    if (isStandaloneWrapper() && Core::isMidiFromKeyboardFromConflict(sanitizedId, keyboardFromId))
     {
-        const bool inputOpened = midiManager->setMidiInputPort(sanitizedInputPortId, reportOpenFailures);
-        // Option 2: align APVTS only when reporting (final attempt / standalone). Soft intermediate
-        // plugin retries keep the desired id so deferred reopen can retry the same target.
-        Core::maybeAlignApvtsPortIdAfterOpenAttempt(
-            apvts.state,
-            "midiInputPortId",
-            reportOpenFailures,
-            inputOpened,
-            sanitizedInputPortId,
-            midiManager->getOpenInputDeviceId());
+        midiManager->setMidiInputPort({}, reportOpenFailures);
+        apvts.state.setProperty("midiInputPortId", juce::String(), nullptr);
+        if (reportOpenFailures)
+        {
+            apvts.state.setProperty(
+                "uiMessageText",
+                juce::String(PluginDisplayNames::FooterPanel::kMidiFromKeyboardFromConflictFooter),
+                nullptr);
+            apvts.state.setProperty("uiMessageSeverity", "warning", nullptr);
+        }
         return;
     }
 
-    // Refuse double-open on sync (interactive setters already guard). Clear MIDI From —
-    // retries cannot succeed while Keyboard From holds the same device.
-    midiManager->setMidiInputPort(juce::String(), reportOpenFailures);
-    apvts.state.setProperty("midiInputPortId", juce::String(), nullptr);
-
-    if (reportOpenFailures)
-    {
-        apvts.state.setProperty(
-            "uiMessageText",
-            juce::String(PluginDisplayNames::FooterPanel::kMidiFromKeyboardFromConflictFooter),
-            nullptr);
-        apvts.state.setProperty("uiMessageSeverity", "warning", nullptr);
-    }
+    const bool shouldForce =
+        forceReopenPorts && Core::shouldForceReopenAfterMidiDeviceListChange(sanitizedId);
+    const bool opened = shouldForce ? midiManager->forceReopenInputPort(sanitizedId, reportOpenFailures)
+                                    : midiManager->setMidiInputPort(sanitizedId, reportOpenFailures);
+    Core::maybeAlignApvtsPortIdAfterOpenAttempt(apvts.state,
+                                                "midiInputPortId",
+                                                reportOpenFailures && ! forceReopenPorts,
+                                                opened,
+                                                sanitizedId,
+                                                midiManager->getOpenInputDeviceId());
+    if (opened)
+        Core::maybeBackfillPortLabel(
+            apvts.state,
+            "midiInputPortLabel",
+            midiManager->getOpenInputDeviceId(),
+            Core::midiInputDisplayNameForId(midiManager->getOpenInputDeviceId()));
 }
 
-void PluginProcessor::syncMidiOutputPortFromState(bool reportOpenFailures)
+void PluginProcessor::syncMidiOutputPortFromState(bool reportOpenFailures, bool forceReopenPorts)
 {
     auto outputPortId = apvts.state.getProperty("midiOutputPortId", juce::String()).toString();
     const auto sanitizedOutputPortId = sanitizePersistedMidiOutputPortId(outputPortId);
@@ -291,14 +283,24 @@ void PluginProcessor::syncMidiOutputPortFromState(bool reportOpenFailures)
     if (sanitizedOutputPortId != outputPortId)
         apvts.state.setProperty("midiOutputPortId", sanitizedOutputPortId, nullptr);
 
-    const bool outputOpened = midiManager->setMidiOutputPort(sanitizedOutputPortId, reportOpenFailures);
+    const bool shouldForce = forceReopenPorts
+        && Core::shouldForceReopenAfterMidiDeviceListChange(sanitizedOutputPortId);
+    const bool outputOpened = shouldForce
+        ? midiManager->forceReopenOutputPort(sanitizedOutputPortId, reportOpenFailures)
+        : midiManager->setMidiOutputPort(sanitizedOutputPortId, reportOpenFailures);
     Core::maybeAlignApvtsPortIdAfterOpenAttempt(
         apvts.state,
         "midiOutputPortId",
-        reportOpenFailures,
+        reportOpenFailures && ! forceReopenPorts,
         outputOpened,
         sanitizedOutputPortId,
         midiManager->getOpenOutputDeviceId());
+    if (outputOpened)
+        Core::maybeBackfillPortLabel(
+            apvts.state,
+            "midiOutputPortLabel",
+            midiManager->getOpenOutputDeviceId(),
+            Core::midiOutputDisplayNameForId(midiManager->getOpenOutputDeviceId()));
 }
 
 void PluginProcessor::syncMidiPortsFromState(bool reportOpenFailures)
@@ -381,18 +383,34 @@ void PluginProcessor::handleMidiDeviceListChanged()
 {
     // Soft open reporting: avoid permanently clearing persisted From/To on transient hot-plug
     // open failures (same rationale as deferred host MIDI reopen retries).
-    syncMidiPortsFromState(false);
-
-    if (isStandaloneWrapper())
+    // Force close+open: same id after an interface power-cycle leaves a stale JUCE endpoint.
+    const auto apply = [this]()
     {
-        const auto keyboardFromId =
-            apvts.state.getProperty("keyboardFromPortId", juce::String()).toString();
-        if (keyboardFromId.isNotEmpty() && ! setKeyboardFromPort(keyboardFromId))
-            setKeyboardFromPort({});
-    }
+        syncMidiPortsFromStateImpl(false, true);
 
-    if (auto* editor = dynamic_cast<PluginEditor*>(getActiveEditor()))
-        editor->refreshMidiPortListsFromOsChange();
+        if (isStandaloneWrapper())
+        {
+            // Keep remembered Keyboard From across offline gaps (same as SYNTH FROM/TO).
+            const auto keyboardFromId =
+                apvts.state.getProperty("keyboardFromPortId", juce::String()).toString();
+            if (keyboardFromId.isNotEmpty())
+                setKeyboardFromPort(keyboardFromId);
+        }
+
+        ensureRememberedMidiPortsOpen();
+
+        if (! arePersistedMidiPortsOpen())
+            scheduleDeferredMidiPortSync();
+
+        // List-only UI refresh: ports already force-reopened above.
+        if (auto* editor = dynamic_cast<PluginEditor*>(getActiveEditor()))
+            editor->refreshMidiPortListsFromOsChange(false);
+    };
+
+    if (isStandaloneWrapper() || juce::MessageManager::getInstance()->isThisTheMessageThread())
+        apply();
+    else
+        runSyncOnMessageThread(apply);
 }
 
 void PluginProcessor::initializeMidiPortProperties()

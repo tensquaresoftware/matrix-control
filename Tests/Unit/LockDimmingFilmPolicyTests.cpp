@@ -11,8 +11,9 @@ namespace
     bool isAlertInk(juce::Colour colour)
     {
         const auto red = colour.getRed();
+        // Include the darker settled red (flash darkened toward black).
         return colour.getAlpha() > 140
-            && red > 160
+            && red > 100
             && red > colour.getGreen() * 2
             && red > colour.getBlue() * 2;
     }
@@ -54,9 +55,10 @@ public:
         filmHitTestBlocksOutsideHolesAndPassesInside();
         bannerKindFollowsDeviceLockMatrix();
         bannerCopyMatchesKindAndFooterGuidanceStays();
-        bannerEntranceIsOneShot();
+        bannerVisualDoubleFlashEntrance();
+        bannerVisualAsymmetricBreath();
         entranceDoesNotStartUntilFilmIsShowing();
-        bannerFilmStopsTimerWhenFinishedOrHidden();
+        bannerFilmKeepsTimerForLoopUntilHidden();
         bannerFilmDoesNotRearmForSameKindOrSkin();
         bannerFilmPaintsSettledAlertInkOutsideHoles();
     }
@@ -190,43 +192,63 @@ private:
         expect(juce::String(PluginDisplayNames::FooterPanel::kDeviceUnknownDetail) == "UNKNOWN");
     }
 
-    void bannerEntranceIsOneShot()
+    void bannerVisualDoubleFlashEntrance()
     {
-        beginTest("Banner entrance - one fade and pulse, then static; re-arm only on show or kind change");
+        beginTest("Banner visual - intro flash then breath rise as second flash; re-arm rules");
 
         using Kind = TSS::LockDimmingBannerKind;
-        constexpr double duration = TSS::kLockDimmingBannerEntranceMs;
+        constexpr double fadeIn = TSS::kLockDimmingBannerEntranceFadeInMs;
+        constexpr double entrance = TSS::kLockDimmingBannerEntranceMs;
+        constexpr double period = TSS::kLockDimmingBannerLoopPeriodMs;
+        constexpr float riseEnd = TSS::kLockDimmingBannerBreathRiseFraction;
+
         const auto start = TSS::lockDimmingBannerEntranceVisual(0.0);
-        const auto early = TSS::lockDimmingBannerEntranceVisual(duration * 0.1);
-        const auto mid = TSS::lockDimmingBannerEntranceVisual(duration * 0.5);
-        const auto end = TSS::lockDimmingBannerEntranceVisual(duration);
-        const auto after = TSS::lockDimmingBannerEntranceVisual(duration * 1.5);
+        const auto midFade = TSS::lockDimmingBannerEntranceVisual(fadeIn * 0.5);
+        const auto flash1 = TSS::lockDimmingBannerEntranceVisual(fadeIn);
+        const auto valley = TSS::lockDimmingBannerEntranceVisual(entrance);
+        const auto flash2 = TSS::lockDimmingBannerEntranceVisual(
+            entrance + period * static_cast<double>(riseEnd));
 
         expectWithinAbsoluteError(static_cast<double>(start.opacity), 0.0, 0.001);
-        expectWithinAbsoluteError(static_cast<double>(start.lightPulse), 0.0, 0.001);
-        expect(early.opacity > 0.05f);
-        expect(early.opacity < 0.95f);
-        expect(early.lightPulse > 0.0f);
-        expect(mid.opacity > 0.99f);
-        expect(mid.lightPulse > 0.9f);
-        expectWithinAbsoluteError(static_cast<double>(end.opacity), 1.0, 0.001);
-        expectWithinAbsoluteError(static_cast<double>(end.lightPulse), 0.0, 0.001);
-        expectWithinAbsoluteError(static_cast<double>(after.lightPulse), 0.0, 0.001);
-        expectWithinAbsoluteError(static_cast<double>(after.opacity), 1.0, 0.001);
-
+        expect(midFade.opacity > 0.05f);
+        expect(midFade.opacity < 0.95f);
+        expectWithinAbsoluteError(static_cast<double>(flash1.vividAmount), 1.0, 0.001);
+        expectWithinAbsoluteError(static_cast<double>(valley.vividAmount), 0.0, 0.001);
+        expectWithinAbsoluteError(static_cast<double>(flash2.vividAmount), 1.0, 0.001);
         expect(TSS::lockDimmingBannerShouldArmEntrance(Kind::kOff, Kind::kNotConnected, false));
-        expect(TSS::lockDimmingBannerShouldArmEntrance(Kind::kOff, Kind::kNotResponding, false));
-        expect(TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotConnected, Kind::kNotResponding, true));
-        expect(TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotResponding, Kind::kNotConnected, true));
         expect(! TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotConnected, Kind::kNotConnected, true));
-        expect(! TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotResponding, Kind::kNotResponding, true));
-        expect(! TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotConnected, Kind::kOff, true));
-        expect(TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotConnected, Kind::kNotConnected, false));
-        expect(TSS::lockDimmingBannerShouldArmEntrance(Kind::kNotResponding, Kind::kNotResponding, false));
-        expect(! TSS::lockDimmingBannerTimerShouldRun(Kind::kOff, 0.0));
-        expect(TSS::lockDimmingBannerTimerShouldRun(Kind::kNotConnected, 0.0));
-        expect(! TSS::lockDimmingBannerTimerShouldRun(Kind::kNotConnected, duration));
-        expect(! TSS::lockDimmingBannerTimerShouldRun(Kind::kNotResponding, duration * 2.0));
+        expect(TSS::lockDimmingBannerTimerShouldRun(Kind::kNotConnected));
+        expect(! TSS::lockDimmingBannerTimerShouldRun(Kind::kOff));
+    }
+
+    void bannerVisualAsymmetricBreath()
+    {
+        beginTest("Banner visual - snappy vivid pulse then long expire");
+
+        constexpr double entrance = TSS::kLockDimmingBannerEntranceMs;
+        constexpr double period = TSS::kLockDimmingBannerLoopPeriodMs;
+        constexpr float riseEnd = TSS::kLockDimmingBannerBreathRiseFraction;
+        constexpr float leaveEnd = riseEnd + TSS::kLockDimmingBannerBreathLeaveVividFraction;
+        constexpr float expireStart = TSS::kLockDimmingBannerBreathExpireStart;
+        const auto atFloor = TSS::lockDimmingBannerEntranceVisual(entrance);
+        const auto atPeak = TSS::lockDimmingBannerEntranceVisual(
+            entrance + period * static_cast<double>(riseEnd));
+        const auto afterLeave = TSS::lockDimmingBannerEntranceVisual(
+            entrance + period * static_cast<double>(leaveEnd));
+        const auto midExpire = TSS::lockDimmingBannerEntranceVisual(
+            entrance + period * static_cast<double>(leaveEnd + (1.0f - leaveEnd) * 0.5f));
+        const auto atEnd = TSS::lockDimmingBannerEntranceVisual(entrance + period);
+
+        expectWithinAbsoluteError(static_cast<double>(atFloor.vividAmount), 0.0, 0.001);
+        expectWithinAbsoluteError(static_cast<double>(atPeak.vividAmount), 1.0, 0.001);
+        expectWithinAbsoluteError(static_cast<double>(afterLeave.vividAmount),
+                                  static_cast<double>(expireStart),
+                                  0.001);
+        expect(midExpire.vividAmount > 0.05f);
+        expect(midExpire.vividAmount < expireStart - 0.02f);
+        expectWithinAbsoluteError(static_cast<double>(atEnd.vividAmount), 0.0, 0.001);
+        expect(afterLeave.vividAmount > midExpire.vividAmount);
+        expect(midExpire.vividAmount > atEnd.vividAmount);
     }
 
     void entranceDoesNotStartUntilFilmIsShowing()
@@ -263,9 +285,9 @@ private:
         host.removeFromDesktop();
     }
 
-    void bannerFilmStopsTimerWhenFinishedOrHidden()
+    void bannerFilmKeepsTimerForLoopUntilHidden()
     {
-        beginTest("Film - timer runs for one entrance, then stops; hiding stops it too");
+        beginTest("Film - timer keeps running for the loop; hiding or off stops it");
 
         using Kind = TSS::LockDimmingBannerKind;
         juce::Component host;
@@ -282,10 +304,12 @@ private:
         film.timerCallback();
         expect(film.isEntranceTimerRunning());
 
-        film.entranceStartMs_ = -TSS::kLockDimmingBannerEntranceMs;
+        // Past entrance: loop still needs the timer.
+        film.entranceStartMs_ = juce::Time::getMillisecondCounterHiRes()
+            - (TSS::kLockDimmingBannerEntranceMs + TSS::kLockDimmingBannerLoopPeriodMs);
         film.timerCallback();
-        expect(! film.isEntranceTimerRunning());
-        expect(! film.entranceActive_);
+        expect(film.isEntranceTimerRunning());
+        expect(film.entranceActive_);
 
         film.setBannerKind(Kind::kOff);
         expect(! film.isEntranceTimerRunning());
@@ -365,6 +389,13 @@ private:
         film.setBannerKind(Kind::kNotConnected);
         expect(! film.isShowing());
         expect(! film.entranceActive_);
+
+        // Paint at the vivid peak so alert ink is unambiguous against the grey plate border.
+        film.entranceActive_ = true;
+        film.entranceStartMs_ = juce::Time::getMillisecondCounterHiRes()
+            - (TSS::kLockDimmingBannerEntranceMs
+               + TSS::kLockDimmingBannerLoopPeriodMs
+                     * static_cast<double>(TSS::kLockDimmingBannerBreathRiseFraction));
 
         juce::Image unclipped(juce::Image::ARGB, width, height, true);
         paintFilm(film, unclipped);

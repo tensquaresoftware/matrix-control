@@ -143,20 +143,27 @@ void SettingsMidiPage::timerCallback()
                                       *synthToLed_);
 }
 
-void SettingsMidiPage::populatePortLists(const juce::String& keepOpenSynthFromId,
-                                         const juce::String& keepOpenSynthToId,
-                                         const juce::String& keepOpenKeyboardFromId)
+void SettingsMidiPage::populatePortLists(const RememberedPorts& remembered)
 {
     TSS::MidiPortComboPopulation::populateInputPortCombo(
-        *synthFromCombo_, synthFromPortIdentifiers_, keepOpenSynthFromId);
+        *synthFromCombo_,
+        synthFromPortIdentifiers_,
+        remembered.synthFromId,
+        remembered.synthFromLabel);
     TSS::MidiPortComboPopulation::populateOutputPortCombo(
-        *synthToCombo_, synthToPortIdentifiers_, keepOpenSynthToId);
+        *synthToCombo_,
+        synthToPortIdentifiers_,
+        remembered.synthToId,
+        remembered.synthToLabel);
 
     if (SettingsShellMetrics::showsKeyboardFromRow(config_.isPluginMode)
         && keyboardFromCombo_ != nullptr)
     {
         TSS::MidiPortComboPopulation::populateInputPortCombo(
-            *keyboardFromCombo_, keyboardFromPortIdentifiers_, keepOpenKeyboardFromId);
+            *keyboardFromCombo_,
+            keyboardFromPortIdentifiers_,
+            remembered.keyboardFromId,
+            remembered.keyboardFromLabel);
     }
 }
 
@@ -178,6 +185,27 @@ juce::String SettingsMidiPage::getSelectedKeyboardFromPortId() const
 
     return TSS::MidiPortComboPopulation::selectedPortId(*keyboardFromCombo_,
                                                         keyboardFromPortIdentifiers_);
+}
+
+bool SettingsMidiPage::isSynthFromPortListed(const juce::String& portId) const
+{
+    return TSS::MidiPortComboPopulation::findItemIdForPortIdentifier(synthFromPortIdentifiers_,
+                                                                     portId)
+        != TSS::MidiPortComboPopulation::kPortSentinelItemId;
+}
+
+bool SettingsMidiPage::isSynthToPortListed(const juce::String& portId) const
+{
+    return TSS::MidiPortComboPopulation::findItemIdForPortIdentifier(synthToPortIdentifiers_,
+                                                                     portId)
+        != TSS::MidiPortComboPopulation::kPortSentinelItemId;
+}
+
+bool SettingsMidiPage::isKeyboardFromPortListed(const juce::String& portId) const
+{
+    return TSS::MidiPortComboPopulation::findItemIdForPortIdentifier(keyboardFromPortIdentifiers_,
+                                                                     portId)
+        != TSS::MidiPortComboPopulation::kPortSentinelItemId;
 }
 
 void SettingsMidiPage::selectSynthFromPort(const juce::String& portId)

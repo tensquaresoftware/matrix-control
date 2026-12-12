@@ -91,7 +91,7 @@ context:
 
 ## Implementation Notes
 
-Banner kind, copy, and the one-shot entrance curve live in `LockDimmingFilmPolicy.h`. `LockDimmingFilm` paints the title and hint in the film's local centre after the hole clip, using `Skin::getBrandFontBold()` and FooterMessage error text. The entrance timer (700 ms, 60 Hz) starts when the banner becomes visible or the kind changes, then stops; hiding the film stops it too. `MainComponent::refreshLockDimmingFilm` applies the kind before `setVisible(true)` so a rising edge still counts as not-yet-showing. No new translation unit; `LockDimmingFilm.cpp` is also linked into `Matrix-Control_Tests` so the film timer tests can run. Manual standalone checks in the spec were not run in this session.
+Banner kind, copy, and the visual curve live in `LockDimmingFilmPolicy.h`. `LockDimmingFilm` paints the title and hint in the film's local centre after the hole clip, using `Skin::getBrandFontBold()` and FooterMessage error text (chart red fallback when Minimal ink would vanish on the film). Entrance: fade-in to vivid red then settle darker (~550 ms). Soft red-to-red pulse every 5 s while the banner stays up (no white mix / pink). Timer keeps running for the loop; hiding or kind off stops it. `MainComponent::refreshLockDimmingFilm` applies the kind before `setVisible(true)`. `LockDimmingFilm.cpp` is linked into `Matrix-Control_Tests`.
 
 ## Spec Change Log
 

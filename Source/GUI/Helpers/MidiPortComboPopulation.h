@@ -8,6 +8,7 @@
 #include "GUI/Helpers/ComboBoxLiveRefresh.h"
 #include "GUI/Widgets/ComboBox.h"
 #include "Core/MIDI/MidiDevicePresence.h"
+#include "Core/MIDI/MidiPortStateCoherence.h"
 #include "Shared/Definitions/PluginDisplayNames.h"
 
 namespace TSS::MidiPortComboPopulation
@@ -24,6 +25,12 @@ namespace TSS::MidiPortComboPopulation
         for (size_t i = 0; i < identifiers.size(); ++i)
         {
             if (identifiers[i] == deviceId)
+                return static_cast<int>(i) + kFirstDeviceItemId;
+        }
+
+        for (size_t i = 0; i < identifiers.size(); ++i)
+        {
+            if (Core::midiIdentifiersLikelySameEndpoint(identifiers[i], deviceId))
                 return static_cast<int>(i) + kFirstDeviceItemId;
         }
 
@@ -91,76 +98,53 @@ namespace TSS::MidiPortComboPopulation
         return devices;
     }
 
-    /** Drop powered-off devices that JUCE may still enumerate (CoreMIDI live sources on Apple). */
-    [[nodiscard]] inline juce::Array<juce::MidiDeviceInfo> filterReachableInputDevices(
-        const juce::Array<juce::MidiDeviceInfo>& devices,
-        const juce::String& keepOpenDeviceId)
+    /** Ensure a remembered port stays selectable (live, enumerated, or ghost label). */
+    inline void appendRememberedDeviceIfMissing(juce::Array<juce::MidiDeviceInfo>& live,
+                                                const juce::Array<juce::MidiDeviceInfo>& allDevices,
+                                                const juce::String& keepDeviceId,
+                                                const juce::String& keepDisplayLabel)
     {
-        auto live = Core::filterLiveMidiInputs(devices);
+        if (keepDeviceId.isEmpty())
+            return;
 
-        // A port we successfully hold may briefly vanish from the live scan during reopen;
-        // keep it only when CoreMIDI still reports it live.
-        if (keepOpenDeviceId.isNotEmpty()
-            && Core::isMidiInputIdentifierLive(keepOpenDeviceId))
+        for (const auto& device : live)
         {
-            bool alreadyPresent = false;
-            for (const auto& device : live)
-            {
-                if (device.identifier == keepOpenDeviceId)
-                {
-                    alreadyPresent = true;
-                    break;
-                }
-            }
+            if (Core::midiIdentifiersLikelySameEndpoint(device.identifier, keepDeviceId))
+                return;
+        }
 
-            if (! alreadyPresent)
+        for (const auto& device : allDevices)
+        {
+            if (Core::midiIdentifiersLikelySameEndpoint(device.identifier, keepDeviceId))
             {
-                for (const auto& device : devices)
-                {
-                    if (device.identifier == keepOpenDeviceId)
-                    {
-                        live.add(device);
-                        break;
-                    }
-                }
+                live.add(device);
+                return;
             }
         }
 
+        if (keepDisplayLabel.isNotEmpty())
+            live.add(juce::MidiDeviceInfo(keepDisplayLabel, keepDeviceId));
+    }
+
+    /** Drop powered-off devices that JUCE may still enumerate (CoreMIDI live sources on Apple).
+        Remembered From/To stay listed (ghost) so Settings does not fall back to NO INPUT. */
+    [[nodiscard]] inline juce::Array<juce::MidiDeviceInfo> filterReachableInputDevices(
+        const juce::Array<juce::MidiDeviceInfo>& devices,
+        const juce::String& keepOpenDeviceId,
+        const juce::String& keepOpenDisplayLabel = {})
+    {
+        auto live = Core::filterLiveMidiInputs(devices);
+        appendRememberedDeviceIfMissing(live, devices, keepOpenDeviceId, keepOpenDisplayLabel);
         return live;
     }
 
     [[nodiscard]] inline juce::Array<juce::MidiDeviceInfo> filterReachableOutputDevices(
         const juce::Array<juce::MidiDeviceInfo>& devices,
-        const juce::String& keepOpenDeviceId)
+        const juce::String& keepOpenDeviceId,
+        const juce::String& keepOpenDisplayLabel = {})
     {
         auto live = Core::filterLiveMidiOutputs(devices);
-
-        if (keepOpenDeviceId.isNotEmpty()
-            && Core::isMidiOutputIdentifierLive(keepOpenDeviceId))
-        {
-            bool alreadyPresent = false;
-            for (const auto& device : live)
-            {
-                if (device.identifier == keepOpenDeviceId)
-                {
-                    alreadyPresent = true;
-                    break;
-                }
-            }
-
-            if (! alreadyPresent)
-            {
-                for (const auto& device : devices)
-                {
-                    if (device.identifier == keepOpenDeviceId)
-                    {
-                        live.add(device);
-                        break;
-                    }
-                }
-            }
-        }
-
+        appendRememberedDeviceIfMissing(live, devices, keepOpenDeviceId, keepOpenDisplayLabel);
         return live;
     }
 
@@ -262,21 +246,27 @@ namespace TSS::MidiPortComboPopulation
 
     inline void populateInputPortCombo(ComboBox& combo,
                                        std::vector<juce::String>& identifiers,
-                                       const juce::String& keepOpenDeviceId = {})
+                                       const juce::String& keepOpenDeviceId = {},
+                                       const juce::String& keepOpenDisplayLabel = {})
     {
         populatePortCombo(combo,
                           identifiers,
-                          filterReachableInputDevices(sortedAvailableInputDevices(), keepOpenDeviceId),
+                          filterReachableInputDevices(sortedAvailableInputDevices(),
+                                                      keepOpenDeviceId,
+                                                      keepOpenDisplayLabel),
                           PluginDisplayNames::HeaderPanel::kNoInputSentinel);
     }
 
     inline void populateOutputPortCombo(ComboBox& combo,
                                         std::vector<juce::String>& identifiers,
-                                        const juce::String& keepOpenDeviceId = {})
+                                        const juce::String& keepOpenDeviceId = {},
+                                        const juce::String& keepOpenDisplayLabel = {})
     {
         populatePortCombo(combo,
                           identifiers,
-                          filterReachableOutputDevices(sortedAvailableOutputDevices(), keepOpenDeviceId),
+                          filterReachableOutputDevices(sortedAvailableOutputDevices(),
+                                                       keepOpenDeviceId,
+                                                       keepOpenDisplayLabel),
                           PluginDisplayNames::HeaderPanel::kNoOutputSentinel);
     }
 }

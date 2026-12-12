@@ -159,6 +159,8 @@ public:
     bool setKeyboardFromPort(const juce::String& deviceId);
     /** Force-reopen current MIDI ports so powered-off devices drop out of UI lists. */
     void revalidateOpenMidiPortsForUiRefresh();
+    /** Reopen remembered SYNTH FROM/TO (+ KEYBOARD FROM) when OS devices are back. */
+    void ensureRememberedMidiPortsOpen();
     juce::String getKeyboardFromOpenDeviceId() const;
 
     void setInputGainDb(float gainDb);
@@ -404,11 +406,11 @@ private:
     void notifyNonParameterStateChanged();
     void scheduleDeferredMidiPortSync();
     void scheduleDeferredMidiPortSyncForPluginHost();
-    void syncMidiPortsFromStateImpl(bool reportOpenFailures);
-    void syncMidiInputPortFromState(bool reportOpenFailures);
+    void syncMidiPortsFromStateImpl(bool reportOpenFailures, bool forceReopenPorts = false);
+    void syncMidiInputPortFromState(bool reportOpenFailures, bool forceReopenPorts = false);
     void handleMidiDeviceListChanged();
     void installMidiDeviceListConnection();
-    void syncMidiOutputPortFromState(bool reportOpenFailures);
+    void syncMidiOutputPortFromState(bool reportOpenFailures, bool forceReopenPorts = false);
     bool arePersistedMidiPortsOpen() const;
     void initializePatchNameProperty();
     void rememberOverlayNameAfterRenameIfNeeded();

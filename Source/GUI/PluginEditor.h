@@ -81,6 +81,9 @@ public:
     void refreshMidiPortListsFromOsChange(bool revalidateOpenPorts = true);
 
 private:
+    void wireMidiPageSynthFromChange(SettingsMidiPage& midiPage);
+    void wireMidiPageSynthToChange(SettingsMidiPage& midiPage);
+    void wireMidiPageKeyboardFromChange(SettingsMidiPage& midiPage);
     // Nested runtime timers; bodies live in PluginEditorTimers.cpp.
     class HeaderRefreshTimer : private juce::Timer
     {
@@ -90,6 +93,7 @@ private:
     private:
         void timerCallback() override;
         void pollOpenMidiPopups();
+        void pollRememberedMidiPorts();
 
         PluginProcessor& processor_;
         HeaderPanel& headerPanel_;
@@ -97,6 +101,7 @@ private:
         Core::RealtimeQueuePressureMonitor queuePressureMonitor_;
         int audioFromRefreshAttempts_ = 0;
         int midiPopupPollTicks_ = 0;
+        int rememberedMidiPortPollTicks_ = 0;
     };
 
     class ClipboardFeedbackPhaseTimer : private juce::Timer,
@@ -314,6 +319,8 @@ private:
     juce::String lastDragAssessedPreview_;
     // STORE-after-INIT: true while name-required must complete before Internal STORE SysEx.
     bool pendingInternalStore_ = false;
+    /** True while OS/list refresh drives MIDI combos — ignore onChange (avoids wiping APVTS). */
+    bool suppressMidiPortComboCallbacks_ = false;
 
     void updateSkin();
     void applyUiScale(float uiScale);

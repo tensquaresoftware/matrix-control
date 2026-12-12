@@ -7,6 +7,7 @@
 #include "Core/Audio/StandaloneAudioInputRouter.h"
 #include "Core/MIDI/MidiActivityTracker.h"
 #include "Core/MIDI/MidiManager.h"
+#include "Core/MIDI/MidiPortStateCoherence.h"
 #include "GUI/Layout/ScaledLayout.h"
 #include "GUI/MainComponent.h"
 #include "GUI/Panels/MainComponent/HeaderPanel/HeaderPanel.h"
@@ -57,60 +58,91 @@ void PluginEditor::attachMidiSettingsPage(SettingsPanel& panel)
     if (isNewPage)
         wireMidiPagePortChanges(*midiPage);
 
-    midiPage->populatePortLists(
-        pluginProcessor.getMidiManager().getOpenInputDeviceId(),
-        pluginProcessor.getMidiManager().getOpenOutputDeviceId(),
-        pluginProcessor.getKeyboardFromOpenDeviceId());
-    midiPage->selectSynthFromPort(
-        pluginProcessor.getApvts().state.getProperty("midiInputPortId", juce::String()).toString());
-    midiPage->selectSynthToPort(
-        pluginProcessor.getApvts().state.getProperty("midiOutputPortId", juce::String()).toString());
+    const juce::ScopedValueSetter<bool> suppressCallbacks(suppressMidiPortComboCallbacks_, true);
+    auto& state = pluginProcessor.getApvts().state;
+    SettingsMidiPage::RememberedPorts remembered;
+    remembered.synthFromId = state.getProperty("midiInputPortId", juce::String()).toString();
+    remembered.synthFromLabel = state.getProperty("midiInputPortLabel", juce::String()).toString();
+    remembered.synthToId = state.getProperty("midiOutputPortId", juce::String()).toString();
+    remembered.synthToLabel = state.getProperty("midiOutputPortLabel", juce::String()).toString();
+    remembered.keyboardFromId = state.getProperty("keyboardFromPortId", juce::String()).toString();
+    remembered.keyboardFromLabel =
+        state.getProperty("keyboardFromPortLabel", juce::String()).toString();
+
+    midiPage->populatePortLists(remembered);
+    midiPage->selectSynthFromPort(remembered.synthFromId);
+    midiPage->selectSynthToPort(remembered.synthToId);
     if (pluginProcessor.isStandalone())
+        midiPage->selectKeyboardFromPort(remembered.keyboardFromId);
+}
+
+namespace
+{
+    struct MidiPortComboCommit
     {
-        midiPage->selectKeyboardFromPort(
-            pluginProcessor.getApvts().state.getProperty("keyboardFromPortId", juce::String()).toString());
+        juce::String previousId;
+        juce::String selectedId;
+        bool previousListed = false;
+    };
+
+    [[nodiscard]] bool shouldApplyMidiPortComboCommit(bool suppressCallbacks,
+                                                      const MidiPortComboCommit& commit)
+    {
+        if (suppressCallbacks)
+            return false;
+
+        return Core::shouldCommitPortComboSelection(
+            commit.previousId, commit.selectedId, commit.previousListed);
     }
 }
 
-void PluginEditor::wireMidiPagePortChanges(SettingsMidiPage& midiPage)
+void PluginEditor::wireMidiPageSynthFromChange(SettingsMidiPage& midiPage)
 {
-    const auto refreshDeviceRow = [this]
+    midiPage.getSynthFromCombo().onChange = [this, &midiPage]
     {
+        MidiPortComboCommit commit;
+        commit.previousId =
+            pluginProcessor.getApvts().state.getProperty("midiInputPortId", juce::String()).toString();
+        commit.selectedId = midiPage.getSelectedSynthFromPortId();
+        commit.previousListed = midiPage.isSynthFromPortListed(commit.previousId);
+        if (! shouldApplyMidiPortComboCommit(suppressMidiPortComboCallbacks_, commit))
+            return;
+        if (! pluginProcessor.setMidiInputPort(commit.selectedId))
+        {
+            midiPage.selectSynthFromPort(commit.previousId);
+            if (commit.previousId.isNotEmpty())
+                pluginProcessor.setMidiInputPort(commit.previousId);
+        }
         if (auto* panel = getSettingsPanelIfOpen())
             panel->refreshDeviceRow();
     };
+}
 
-    midiPage.getSynthFromCombo().onChange = [this, &midiPage, refreshDeviceRow]
+void PluginEditor::wireMidiPageSynthToChange(SettingsMidiPage& midiPage)
+{
+    midiPage.getSynthToCombo().onChange = [this, &midiPage]
     {
-        const auto previousPortId =
-            pluginProcessor.getApvts().state.getProperty("midiInputPortId", juce::String()).toString();
-        const auto selectedPortId = midiPage.getSelectedSynthFromPortId();
-
-        if (! pluginProcessor.setMidiInputPort(selectedPortId))
-        {
-            midiPage.selectSynthFromPort(previousPortId);
-            if (previousPortId.isNotEmpty())
-                pluginProcessor.setMidiInputPort(previousPortId);
-        }
-        refreshDeviceRow();
-    };
-
-    midiPage.getSynthToCombo().onChange = [this, &midiPage, refreshDeviceRow]
-    {
-        const auto previousPortId =
+        MidiPortComboCommit commit;
+        commit.previousId =
             pluginProcessor.getApvts().state.getProperty("midiOutputPortId", juce::String()).toString();
-        const auto selectedPortId = midiPage.getSelectedSynthToPortId();
-
-        if (! pluginProcessor.setMidiOutputPort(selectedPortId))
+        commit.selectedId = midiPage.getSelectedSynthToPortId();
+        commit.previousListed = midiPage.isSynthToPortListed(commit.previousId);
+        if (! shouldApplyMidiPortComboCommit(suppressMidiPortComboCallbacks_, commit))
+            return;
+        if (! pluginProcessor.setMidiOutputPort(commit.selectedId))
         {
-            midiPage.selectSynthToPort(previousPortId);
-            if (previousPortId.isNotEmpty())
-                pluginProcessor.setMidiOutputPort(previousPortId);
+            midiPage.selectSynthToPort(commit.previousId);
+            if (commit.previousId.isNotEmpty())
+                pluginProcessor.setMidiOutputPort(commit.previousId);
         }
         syncPanicFromMidiOutputState();
-        refreshDeviceRow();
+        if (auto* panel = getSettingsPanelIfOpen())
+            panel->refreshDeviceRow();
     };
+}
 
+void PluginEditor::wireMidiPageKeyboardFromChange(SettingsMidiPage& midiPage)
+{
     auto* keyboardCombo = midiPage.getKeyboardFromCombo();
     if (keyboardCombo == nullptr)
         return;
@@ -119,16 +151,26 @@ void PluginEditor::wireMidiPagePortChanges(SettingsMidiPage& midiPage)
     {
         if (! pluginProcessor.isStandalone())
             return;
-
-        const auto previousPortId =
+        MidiPortComboCommit commit;
+        commit.previousId =
             pluginProcessor.getApvts().state.getProperty("keyboardFromPortId", juce::String()).toString();
-        if (pluginProcessor.setKeyboardFromPort(midiPage.getSelectedKeyboardFromPortId()))
+        commit.selectedId = midiPage.getSelectedKeyboardFromPortId();
+        commit.previousListed = midiPage.isKeyboardFromPortListed(commit.previousId);
+        if (! shouldApplyMidiPortComboCommit(suppressMidiPortComboCallbacks_, commit))
             return;
-
-        midiPage.selectKeyboardFromPort(previousPortId);
-        if (previousPortId.isNotEmpty())
-            pluginProcessor.setKeyboardFromPort(previousPortId);
+        if (pluginProcessor.setKeyboardFromPort(commit.selectedId))
+            return;
+        midiPage.selectKeyboardFromPort(commit.previousId);
+        if (commit.previousId.isNotEmpty())
+            pluginProcessor.setKeyboardFromPort(commit.previousId);
     };
+}
+
+void PluginEditor::wireMidiPagePortChanges(SettingsMidiPage& midiPage)
+{
+    wireMidiPageSynthFromChange(midiPage);
+    wireMidiPageSynthToChange(midiPage);
+    wireMidiPageKeyboardFromChange(midiPage);
 }
 
 void PluginEditor::syncPanicFromMidiOutputState()

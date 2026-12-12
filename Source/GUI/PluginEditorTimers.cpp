@@ -46,6 +46,25 @@ void PluginEditor::HeaderRefreshTimer::pollOpenMidiPopups()
     }
 }
 
+void PluginEditor::HeaderRefreshTimer::pollRememberedMidiPorts()
+{
+    // Match Matrix-Simulator: CoreMIDI list callbacks are not enough for IAC / Virtual MIDI
+    // reconnect — poll and revive SYNTH FROM/TO (+ KEYBOARD FROM) about every 2 s.
+    constexpr int kRememberedMidiPortPollIntervalTicks = 60; // 2 s at 30 Hz
+    if (++rememberedMidiPortPollTicks_ < kRememberedMidiPortPollIntervalTicks)
+        return;
+
+    rememberedMidiPortPollTicks_ = 0;
+
+    auto* panel = owner_.getSettingsPanelIfOpen();
+    auto* midiPage = panel != nullptr ? panel->getMidiPage() : nullptr;
+    if (midiPage != nullptr && midiPage->isAnyPortPopupOpen())
+        return;
+
+    processor_.ensureRememberedMidiPortsOpen();
+    owner_.refreshMidiPortListsFromOsChange(false);
+}
+
 void PluginEditor::HeaderRefreshTimer::timerCallback()
 {
     if (processor_.isStandalone())
@@ -66,6 +85,7 @@ void PluginEditor::HeaderRefreshTimer::timerCallback()
     }
 
     pollOpenMidiPopups();
+    pollRememberedMidiPorts();
 
     TSS::MidiActivityLedLevels::apply(processor_.getMidiActivityTracker(),
                                       headerPanel_.getInstrumentActivityLed(),

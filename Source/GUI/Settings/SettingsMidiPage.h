@@ -41,14 +41,26 @@ public:
     void setVisible(bool shouldBeVisible) override;
     void setMonitoringActive(bool shouldBeActive);
 
-    void populatePortLists(const juce::String& keepOpenSynthFromId,
-                           const juce::String& keepOpenSynthToId,
-                           const juce::String& keepOpenKeyboardFromId);
-    void refreshPortLists() { populatePortLists({}, {}, {}); }
+    struct RememberedPorts
+    {
+        juce::String synthFromId;
+        juce::String synthFromLabel;
+        juce::String synthToId;
+        juce::String synthToLabel;
+        juce::String keyboardFromId;
+        juce::String keyboardFromLabel;
+    };
+
+    void populatePortLists(const RememberedPorts& remembered = {});
+    void refreshPortLists() { populatePortLists({}); }
 
     juce::String getSelectedSynthFromPortId() const;
     juce::String getSelectedSynthToPortId() const;
     juce::String getSelectedKeyboardFromPortId() const;
+
+    [[nodiscard]] bool isSynthFromPortListed(const juce::String& portId) const;
+    [[nodiscard]] bool isSynthToPortListed(const juce::String& portId) const;
+    [[nodiscard]] bool isKeyboardFromPortListed(const juce::String& portId) const;
 
     void selectSynthFromPort(const juce::String& portId);
     void selectSynthToPort(const juce::String& portId);

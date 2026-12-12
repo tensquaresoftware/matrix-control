@@ -24,6 +24,7 @@ namespace Core
         bool setPort(const juce::String& deviceId);
         void closePort();
         bool isPortOpen() const noexcept;
+        [[nodiscard]] juce::String getOpenDeviceId() const noexcept;
 
         void processIncomingMessage(const juce::MidiMessage& message);
 
@@ -35,6 +36,7 @@ namespace Core
         MidiActivityTracker& tracker_;
         ActiveNoteRegistry& activeNotes_;
         std::unique_ptr<juce::MidiInput> midiInput_;
+        juce::String openDeviceId_;
 
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(KeyboardFromMidiInput)
     };
