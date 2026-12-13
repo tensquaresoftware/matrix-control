@@ -8,7 +8,7 @@ version: "1.3"
 sources:
   - https://github.com/bmad-code-org/bmad-method
 created: 2026-06-17
-updated: 2026-08-22
+updated: 2026-12-13
 ---
 
 # BMad Method — Development Cycle Quick Reference
@@ -19,9 +19,9 @@ Reference guide for [the **BMad** method](https://github.com/bmad-code-org/bmad-
 
 Recommended setup: chat in your preferred language with the AI assistant; deliverables in `_bmad-output/` in English.
 
-**Command syntax**: `/bmad-help`, `/bmad-build`, `/bmad-code-review`, etc. Natural-language requests work too when they clearly match a skill.
+**Command syntax**: `/bmad`, `/bmad-build`, `/bmad-code-review`, etc. Natural-language requests work too when they clearly match a skill.
 
-**Matrix-Control install:** BMad **6.12.4** (`_bmad/_config/manifest.yaml`).
+**Matrix-Control install:** BMad **7.2.1** (modules Core Tools + Method; skills under `.agents/skills/` and `.grok/skills/`).
 
 ---
 
@@ -49,7 +49,7 @@ Mirrors a product/tech team: *why* first, then *what*, *how*, and finally *in wh
 
 ## BMad command catalogue
 
-When unsure: invoke **`/bmad-help`** — analyses project state and recommends the next skill.
+When unsure: invoke **`/bmad`** — analyses project state and recommends the next skill.
 
 ### Phase 1 — Analysis *(optional)*
 
@@ -100,7 +100,7 @@ When unsure: invoke **`/bmad-help`** — analyses project state and recommends t
 
 | Command | Code | Role |
 |---------|------|------|
-| `/bmad-help` | BH | Orientation: where you are and what to run next. |
+| `/bmad` | BH | Orientation: where you are and what to run next (replaces `/bmad-help`). |
 | `/bmad-build` | BD | Intent → plan → code → review (official Phase 4 implementation path; replaces Quick Dev). |
 | `/bmad-quick-dev` | — | Deprecated alias → `/bmad-build` (shim until v7). |
 | `/bmad-correct-course` | CC | Major scope or direction change; sprint change proposal. |
@@ -318,9 +318,9 @@ Full BMad vocabulary: [official docs](https://docs.bmad-method.org/llms.txt).
 3. Update **`sprint-status.yaml`** after each story.
 4. **Four-layer quality**: unit + integration where runtime matters + CR + smoke/UAT before epic sign-off.
 5. **No automatic commits** — request explicitly after CR.
-6. **`/bmad-help`** when in doubt.
+6. **`/bmad`** when in doubt.
 7. **One story at a time** — next story only after CR (and UAT if required).
 
 ---
 
-*BMad Method quick reference — updated 2026-06-23*
+*BMad Method quick reference — updated 2026-12-13 (install line / front door aligned to v7.2.1; full catalogue still mixes some v6 names until a dedicated rewrite).*
