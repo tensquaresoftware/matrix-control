@@ -1,5 +1,14 @@
 # Deferred Work
 
+## Deferred from: oneshot review of spec-ci-pr-format-link-release-truth.md (2026-12-13)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-ci-pr-format-link-release-truth.md`
+  summary: CONTRIBUTING Releasing checklist should remind to bump beta-guide product version lines and PluginVersionTests pin with CMake suffix.
+  evidence: Blind Hunter; this chore fixed a suffix/docs drift but the release checklist still omits those two pins.
+- source_spec: `_bmad-output/implementation-artifacts/spec-ci-pr-format-link-release-truth.md`
+  summary: Commit the oneshot spec artifact with the chore branch when Guillaume asks for a commit.
+  evidence: Blind Hunter; decision trail (CMake back to beta.3 until tag) lives in untracked spec until then.
+
 ## Deferred from: review of spec-ci-macos-intel-release-and-docs.md (2026-12-04)
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-ci-macos-intel-release-and-docs.md`

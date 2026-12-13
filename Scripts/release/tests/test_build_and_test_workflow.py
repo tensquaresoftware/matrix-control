@@ -111,6 +111,15 @@ def test_build_and_test_workflow_structure():
     assert "MC_BUILD_TESTS=ON" in workflow_text
     assert "USER_COPY_TO_SYSTEM_FOLDERS=OFF" in workflow_text
     assert "USER_COPY_TO_ARTEFACTS_DIR=OFF" in workflow_text
+    # PR CI must link real formats (SharedCode-only Matrix-Control is not enough).
+    assert "Matrix-Control_VST3" in workflow_text
+    assert "Matrix-Control_Standalone" in workflow_text
+    assert "Matrix-Control_AU" in workflow_text
+    assert "Matrix-Control_Tests" in workflow_text
+    assert "targets+=(Matrix-Control_AU)" in workflow_text
+    assert "--target \"${targets[@]}\"" in workflow_text
+    assert "--target Matrix-Control Matrix-Control_Tests" not in workflow_text
+    assert 'matrix.os }}" = "macos-latest"' in workflow_text
 
 
 def test_release_workflow_tag_only_and_unsigned():

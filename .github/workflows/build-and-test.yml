@@ -18,6 +18,11 @@
 #   -DMC_BUILD_TESTS=ON
 #   -DUSER_COPY_TO_SYSTEM_FOLDERS=OFF
 #   -DUSER_COPY_TO_ARTEFACTS_DIR=OFF
+#
+# Build links real plugin formats (not SharedCode-only Matrix-Control):
+#   macOS  — Matrix-Control_VST3, _Standalone, _AU, _Tests
+#   Win/Linux — Matrix-Control_VST3, _Standalone, _Tests
+# Copy-to-system stays OFF; link only (no install into /Library or Program Files).
 
 name: Build and Test
 
@@ -218,11 +223,16 @@ jobs:
             -DUSER_COPY_TO_SYSTEM_FOLDERS=OFF \
             -DUSER_COPY_TO_ARTEFACTS_DIR=OFF
 
-      - name: Build plugin and unit tests
+      - name: Build plugin formats and unit tests
         shell: bash
         run: |
+          # SharedCode-only Matrix-Control is not enough on Win/Linux — link formats.
+          targets=(Matrix-Control_VST3 Matrix-Control_Standalone Matrix-Control_Tests)
+          if [ "${{ matrix.os }}" = "macos-latest" ]; then
+            targets+=(Matrix-Control_AU)
+          fi
           cmake --build --preset "${{ matrix.preset }}" \
-            --target Matrix-Control Matrix-Control_Tests \
+            --target "${targets[@]}" \
             ${{ matrix.build_config }}
 
       - name: Run unit tests
