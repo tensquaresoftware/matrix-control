@@ -1,0 +1,73 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story 0.1: Gitignore and Root Directory Renames"
+description = "Story 0.1: Gitignore and Root Directory Renames is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-gitignore-and-root-directory-renames-plan.md` is `done`."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=0-1-gitignore-and-root-directory-renames"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story 0.2: Documentation and Tests Migration"
+description = "Story 0.2: Documentation and Tests Migration is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-documentation-and-tests-migration-plan.md` is `done`."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=0-2-documentation-and-tests-migration"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story 0.3: ProjectPaths and Logger Runtime Root (AD-10)"
+description = "Story 0.3: ProjectPaths and Logger Runtime Root (AD-10) is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-projectpaths-and-logger-runtime-root-ad-10-plan.md` is `done`."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=0-3-projectpaths-and-logger-runtime-root-ad-10"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "Story 0.4: CMake and Tooling Path Updates"
+description = "Story 0.4: CMake and Tooling Path Updates is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-cmake-and-tooling-path-updates-plan.md` is `done`."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=0-4-cmake-and-tooling-path-updates"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Chore: JUCE project generator v2 structure"
+description = "Chore: JUCE project generator v2 structure is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-chore-juce-project-generator-v2-structure-plan.md` is `done`."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=chore-juce-project-generator-v2-structure"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "Story 0.5: Migration Validation and P-001 Sign-Off"
+description = "Story 0.5: Migration Validation and P-001 Sign-Off is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-migration-validation-and-p-001-sign-off-plan.md` is `done`."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=0-5-migration-validation-and-p-001-sign-off"]

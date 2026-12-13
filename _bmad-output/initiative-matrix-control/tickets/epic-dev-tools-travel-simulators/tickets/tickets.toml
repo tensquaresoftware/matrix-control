@@ -1,0 +1,13 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story T.1: Matrix Device Inquiry Simulator"
+description = "Story T.1: Matrix Device Inquiry Simulator is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-matrix-device-inquiry-simulator-plan.md` is `done`."
+covers = ["R14"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=t-1-matrix-device-inquiry-simulator"]

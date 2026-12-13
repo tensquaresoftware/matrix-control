@@ -1,0 +1,37 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story 5.1: ClipboardService Compatibility Matrix"
+description = "Story 5.1: ClipboardService Compatibility Matrix is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-clipboardservice-compatibility-matrix-plan.md` is `done`."
+covers = ["R7"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=5-1-clipboardservice-compatibility-matrix"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story 5.2: Module Copy Paste Enable and Gray Rules"
+description = "Story 5.2: Module Copy Paste Enable and Gray Rules is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-module-copy-paste-enable-and-gray-rules-plan.md` is `done`."
+covers = ["R7"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=5-2-module-copy-paste-enable-and-gray-rules"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story 5.3: Matrix Modulation Section I/C/P GUI"
+description = "Story 5.3: Matrix Modulation Section I/C/P GUI is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-matrix-modulation-section-i-c-p-gui-plan.md` is `done`."
+covers = ["R7"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=5-3-matrix-modulation-section-i-c-p-gui"]

@@ -1,0 +1,37 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story 10.1: Remove InteractiveDisplayApvtsSync Bridge"
+description = "Story 10.1: Remove InteractiveDisplayApvtsSync Bridge is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-remove-interactivedisplayapvtssync-bridge-plan.md` is `done`."
+covers = ["R12"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=10-1-remove-interactivedisplayapvtssync-bridge"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story 10.2: EnvelopeDisplay Direct APVTS Editing"
+description = "Story 10.2: EnvelopeDisplay Direct APVTS Editing is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-envelopedisplay-direct-apvts-editing-plan.md` is `done`."
+covers = ["R12"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=10-2-envelopedisplay-direct-apvts-editing"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story 10.3: TrackGeneratorDisplay Direct APVTS Editing"
+description = "Story 10.3: TrackGeneratorDisplay Direct APVTS Editing is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-trackgeneratordisplay-direct-apvts-editing-plan.md` is `done`."
+covers = ["R12"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=10-3-trackgeneratordisplay-direct-apvts-editing"]

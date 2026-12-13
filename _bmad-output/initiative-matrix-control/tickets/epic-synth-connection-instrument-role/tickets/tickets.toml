@@ -1,0 +1,61 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story 8.1: DeviceTypeRegistry and Member Byte Fix"
+description = "Story 8.1: DeviceTypeRegistry and Member Byte Fix is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-devicetyperegistry-and-member-byte-fix-plan.md` is `done`."
+covers = ["R10"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=8-1-devicetyperegistry-and-member-byte-fix"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story 8.2: Device Inquiry and Footer Identity"
+description = "Story 8.2: Device Inquiry and Footer Identity is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-device-inquiry-and-footer-identity-plan.md` is `done`."
+covers = ["R10"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=8-2-device-inquiry-and-footer-identity"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story 8.3: UI Lock Without Synth"
+description = "Story 8.3: UI Lock Without Synth is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-ui-lock-without-synth-plan.md` is `done`."
+covers = ["R10"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=8-3-ui-lock-without-synth"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "8-4-virtual-instrument-registration-and-bus-layout"
+description = "8-4-virtual-instrument-registration-and-bus-layout is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-virtual-instrument-registration-and-bus-layout-plan.md` is `done`."
+covers = ["R10"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=8-4-virtual-instrument-registration-and-bus-layout"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Story 8.5: Matrix-6/6R Patch Memory Limits"
+description = "Story 8.5: Matrix-6/6R Patch Memory Limits is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-matrix-6-6r-patch-memory-limits-plan.md` is `done`."
+covers = ["R10"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=8-5-matrix-6-6r-patch-memory-limits"]

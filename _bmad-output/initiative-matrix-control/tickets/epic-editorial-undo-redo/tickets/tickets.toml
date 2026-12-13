@@ -1,0 +1,61 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "12-1-spike-undomanager-on-apvts-with-one-slider-and-midi-proof"
+description = "12-1-spike-undomanager-on-apvts-with-one-slider-and-midi-proof is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-spike-undomanager-on-apvts-with-one-slider-and-midi-proof-plan.md` is `done`."
+covers = ["R17"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=12-1-spike-undomanager-on-apvts-with-one-slider-and-midi-proof"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "12-2-bulk-editorial-transactions-for-init-and-paste-module"
+description = "12-2-bulk-editorial-transactions-for-init-and-paste-module is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-bulk-editorial-transactions-for-init-and-paste-module-plan.md` is `done`."
+covers = ["R17"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=12-2-bulk-editorial-transactions-for-init-and-paste-module"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "12-3-interactive-display-gesture-transactions"
+description = "12-3-interactive-display-gesture-transactions is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-interactive-display-gesture-transactions-plan.md` is `done`."
+covers = ["R17"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=12-3-interactive-display-gesture-transactions"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "12-4-matrix-mod-reorder-undo-and-keyboard-shortcuts"
+description = "12-4-matrix-mod-reorder-undo-and-keyboard-shortcuts is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-matrix-mod-reorder-undo-and-keyboard-shortcuts-plan.md` is `done`."
+covers = ["R17"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=12-4-matrix-mod-reorder-undo-and-keyboard-shortcuts"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "12-5-mutator-load-policy-dirty-tracker-and-core-tests"
+description = "12-5-mutator-load-policy-dirty-tracker-and-core-tests is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-mutator-load-policy-dirty-tracker-and-core-tests-plan.md` is `done`."
+covers = ["R17"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=12-5-mutator-load-policy-dirty-tracker-and-core-tests"]

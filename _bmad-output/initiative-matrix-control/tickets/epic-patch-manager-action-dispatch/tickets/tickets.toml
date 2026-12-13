@@ -1,0 +1,157 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story 7.1: ActionDispatcher and Handler Interfaces"
+description = "Story 7.1: ActionDispatcher and Handler Interfaces is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-actiondispatcher-and-handler-interfaces-plan.md` is `done`."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=7-1-actiondispatcher-and-handler-interfaces"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story 7.2: ModuleActionHandler I C P and Matrix Mod Init"
+description = "Story 7.2: ModuleActionHandler I C P and Matrix Mod Init is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-moduleactionhandler-i-c-p-and-matrix-mod-init-plan.md` is `done`."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=7-2-moduleactionhandler-i-c-p-and-matrix-mod-init"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story 7.3: PatchManagerActionHandler Bank and Internal"
+description = "Story 7.3: PatchManagerActionHandler Bank and Internal is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-patchmanageractionhandler-bank-and-internal-plan.md` is `done`."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=7-3-patchmanageractionhandler-bank-and-internal"]
+
+[[entry]]
+id = "3b"
+type = "story"
+title = "Story 7.3b: Bank Utility UNLOCK Semantics and ID Rename"
+description = "Story 7.3b: Bank Utility UNLOCK Semantics and ID Rename is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-bank-utility-unlock-semantics-and-id-rename-plan.md` is `done`."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=7-3b-bank-utility-unlock-semantics-and-id-rename"]
+
+[[entry]]
+id = "3c"
+type = "story"
+title = "Story 7.3c: Bank Utility UNLOCK Simplify (MIDI-only)"
+description = "Story 7.3c: Bank Utility UNLOCK Simplify (MIDI-only) is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-bank-utility-unlock-simplify-plan.md` is `done`."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=7-3c-bank-utility-unlock-simplify"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "Story 7.4: MutatorActionHandler"
+description = "Story 7.4: MutatorActionHandler is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-mutatoractionhandler-plan.md` is `done`."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=7-4-mutatoractionhandler"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Story 7.5: Bank Utility UI Wiring"
+description = "Story 7.5: Bank Utility UI Wiring is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-bank-utility-ui-wiring-plan.md` is `done`."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=7-5-bank-utility-ui-wiring"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "Story 7.6: Internal Patches Panel Wiring"
+description = "Story 7.6: Internal Patches Panel Wiring is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-internal-patches-panel-wiring-plan.md` is `done`."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=7-6-internal-patches-panel-wiring"]
+
+[[entry]]
+id = 11
+type = "story"
+title = "Story 7.11: Internal Patches INIT SysEx Device Rules"
+description = "Story 7.11: Internal Patches INIT SysEx Device Rules is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-internal-patches-init-sysex-device-rules-plan.md` is `done`."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=7-11-internal-patches-init-sysex-device-rules"]
+
+[[entry]]
+id = 7
+type = "story"
+title = "Story 7.7: Settings Page Consolidation"
+description = "Story 7.7: Settings Page Consolidation is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-settings-page-consolidation-plan.md` is `done`."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=7-7-settings-page-consolidation"]
+
+[[entry]]
+id = 8
+type = "story"
+title = "Story 7.8: Header Footer Shell and Persistence"
+description = "Story 7.8: Header Footer Shell and Persistence is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-header-footer-shell-and-persistence-plan.md` is `done`."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=7-8-header-footer-shell-and-persistence"]
+
+[[entry]]
+id = 9
+type = "story"
+title = "7-9-matrix-mod-bus-reorder-ux-handler"
+description = "7-9-matrix-mod-bus-reorder-ux-handler is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-matrix-mod-bus-reorder-ux-handler-plan.md` is `done`."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=7-9-matrix-mod-bus-reorder-ux-handler"]
+
+[[entry]]
+id = 10
+type = "story"
+title = "Story 7.10: About Modal (Logo Popup)"
+description = "Story 7.10: About Modal (Logo Popup) is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-about-modal-plan.md` is `done`."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=7-10-about-modal"]
