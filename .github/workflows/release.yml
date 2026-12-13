@@ -166,11 +166,12 @@ jobs:
             -DUSER_COPY_TO_ARTEFACTS_DIR=OFF \
             -DMATRIX_CONTROL_PRERELEASE_SUFFIX="${{ needs.validate-tag.outputs.suffix }}"
 
-      - name: Build plugin and unit tests
+      - name: Build plugin formats and unit tests
         shell: bash
         run: |
-          # Matrix-Control alone only builds SharedCode on Win/Linux; link the
-          # format targets explicitly so hygiene/pack find real VST3/Standalone(/AU).
+          # SharedCode-only Matrix-Control is not enough on Win/Linux. PR CI
+          # (build-and-test.yml) and Release both link format targets explicitly
+          # so VST3/Standalone(/AU) actually link before pack/hygiene.
           targets=(Matrix-Control_VST3 Matrix-Control_Standalone Matrix-Control_Tests)
           if [ "${{ matrix.platform }}" = "macos" ]; then
             targets+=(Matrix-Control_AU)
