@@ -151,7 +151,7 @@ Each leg:
 
 1. Checks out JUCE **9.0.6** (cached between runs)
 2. Configures with `MC_BUILD_TESTS=ON` and plugin copy disabled (`USER_COPY_TO_*=OFF`)
-3. Builds the `Matrix-Control` plugin target and `Matrix-Control_Tests`
+3. Links plugin format targets plus tests: macOS `Matrix-Control_VST3` / `_Standalone` / `_AU` / `_Tests`; Windows and Linux `Matrix-Control_VST3` / `_Standalone` / `_Tests` (SharedCode-only `Matrix-Control` is not enough on Win/Linux)
 4. Runs the `Matrix-Control_Tests` console binary (headless Core unit tests — no MIDI hardware)
 
 The matrix uses `fail-fast: false` so all three OS results appear in one run. Wall time is usually driven by the Windows leg (~20–25 min typical on recent runs).
@@ -170,7 +170,8 @@ cmake --preset macos-debug-arm64 \
   -DMC_BUILD_TESTS=ON \
   -DUSER_COPY_TO_SYSTEM_FOLDERS=OFF \
   -DUSER_COPY_TO_ARTEFACTS_DIR=OFF
-cmake --build --preset macos-debug-arm64 --target Matrix-Control Matrix-Control_Tests
+cmake --build --preset macos-debug-arm64 \
+  --target Matrix-Control_VST3 Matrix-Control_Standalone Matrix-Control_AU Matrix-Control_Tests
 "Builds/macOS/ARM/Debug/Matrix-Control_Tests_artefacts/Debug/Matrix-Control_Tests"
 ```
 
@@ -182,7 +183,8 @@ cmake --preset windows-debug `
   -DMC_BUILD_TESTS=ON `
   -DUSER_COPY_TO_SYSTEM_FOLDERS=OFF `
   -DUSER_COPY_TO_ARTEFACTS_DIR=OFF
-cmake --build --preset windows-debug --target Matrix-Control Matrix-Control_Tests --config Debug
+cmake --build --preset windows-debug `
+  --target Matrix-Control_VST3 Matrix-Control_Standalone Matrix-Control_Tests --config Debug
 & "Builds/Windows/Matrix-Control_Tests_artefacts/Debug/Matrix-Control_Tests.exe"
 ```
 
@@ -196,7 +198,8 @@ cmake --preset linux-debug \
   -DMC_BUILD_TESTS=ON \
   -DUSER_COPY_TO_SYSTEM_FOLDERS=OFF \
   -DUSER_COPY_TO_ARTEFACTS_DIR=OFF
-cmake --build --preset linux-debug --target Matrix-Control Matrix-Control_Tests
+cmake --build --preset linux-debug \
+  --target Matrix-Control_VST3 Matrix-Control_Standalone Matrix-Control_Tests
 "Builds/Linux/Debug/Matrix-Control_Tests_artefacts/Debug/Matrix-Control_Tests"
 ```
 
@@ -275,7 +278,8 @@ cmake --preset macos-release-arm64 \
   -DUSER_COPY_TO_SYSTEM_FOLDERS=OFF \
   -DUSER_COPY_TO_ARTEFACTS_DIR=OFF \
   -DMATRIX_CONTROL_PRERELEASE_SUFFIX=""
-cmake --build --preset macos-release-arm64 --target Matrix-Control
+cmake --build --preset macos-release-arm64 \
+  --target Matrix-Control_VST3 Matrix-Control_Standalone Matrix-Control_AU Matrix-Control_Tests
 python3 Scripts/release/prepare_release.py --tag v1.0.0 pack macos --arch arm64
 ```
 
@@ -287,7 +291,8 @@ cmake --preset macos-release-x86_64 \
   -DUSER_COPY_TO_SYSTEM_FOLDERS=OFF \
   -DUSER_COPY_TO_ARTEFACTS_DIR=OFF \
   -DMATRIX_CONTROL_PRERELEASE_SUFFIX=""
-cmake --build --preset macos-release-x86_64 --target Matrix-Control
+cmake --build --preset macos-release-x86_64 \
+  --target Matrix-Control_VST3 Matrix-Control_Standalone Matrix-Control_AU Matrix-Control_Tests
 python3 Scripts/release/prepare_release.py --tag v1.0.0 pack macos --arch x86_64
 ```
 
