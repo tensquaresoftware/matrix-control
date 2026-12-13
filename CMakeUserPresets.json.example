@@ -1,0 +1,68 @@
+{
+  "version": 4,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "macos-debug-arm64-artefacts",
+      "displayName": "macOS Apple Silicon — Debug (local artefact copy)",
+      "inherits": "macos-debug-arm64",
+      "cacheVariables": {
+        "USER_COPY_TO_ARTEFACTS_DIR": "ON",
+        "ARTEFACTS_DIR_MACOS": "$env{MATRIX_ARTEFACTS_DIR}"
+      }
+    },
+    {
+      "name": "macos-release-arm64-artefacts",
+      "displayName": "macOS Apple Silicon — Release (local artefact copy)",
+      "inherits": "macos-release-arm64",
+      "cacheVariables": {
+        "USER_COPY_TO_ARTEFACTS_DIR": "ON",
+        "ARTEFACTS_DIR_MACOS": "$env{MATRIX_ARTEFACTS_DIR}"
+      }
+    },
+    {
+      "name": "windows-debug-artefacts",
+      "displayName": "Windows x64 — Debug (local artefact copy)",
+      "inherits": "windows-debug",
+      "cacheVariables": {
+        "USER_COPY_TO_ARTEFACTS_DIR": "ON",
+        "ARTEFACTS_DIR_WINDOWS": "$env{MATRIX_ARTEFACTS_DIR}"
+      }
+    },
+    {
+      "name": "linux-debug-artefacts",
+      "displayName": "Linux x86_64 — Debug (local artefact copy)",
+      "inherits": "linux-debug",
+      "cacheVariables": {
+        "USER_COPY_TO_ARTEFACTS_DIR": "ON",
+        "ARTEFACTS_DIR_LINUX": "$env{MATRIX_ARTEFACTS_DIR}"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "macos-debug-arm64-artefacts",
+      "configurePreset": "macos-debug-arm64-artefacts",
+      "configuration": "Debug"
+    },
+    {
+      "name": "macos-release-arm64-artefacts",
+      "configurePreset": "macos-release-arm64-artefacts",
+      "configuration": "Release"
+    },
+    {
+      "name": "windows-debug-artefacts",
+      "configurePreset": "windows-debug-artefacts",
+      "configuration": "Debug"
+    },
+    {
+      "name": "linux-debug-artefacts",
+      "configurePreset": "linux-debug-artefacts",
+      "configuration": "Debug"
+    }
+  ]
+}

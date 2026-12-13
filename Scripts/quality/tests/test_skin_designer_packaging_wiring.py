@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-PRESETS = PROJECT_ROOT / "CMakeUserPresets.json"
+PRESETS = PROJECT_ROOT / "CMakePresets.json"
 PACKAGING_SCRIPT = PROJECT_ROOT / "Scripts" / "quality" / "check_skin_designer_packaging.py"
 CMAKE_LISTS = PROJECT_ROOT / "CMakeLists.txt"
 

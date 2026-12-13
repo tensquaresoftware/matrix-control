@@ -6,14 +6,16 @@
       "displayName": "macOS Apple Silicon — Debug",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/Builds/macOS/ARM/Debug",
-      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin"},
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_OSX_ARCHITECTURES": "arm64",
         "JUCE_DIR": "$env{JUCE_DIR}",
-        "ARTEFACTS_DIR_MACOS": "/Users/Guillaume/Library/CloudStorage/Dropbox/Dev/Artefacts",
         "USER_COPY_TO_SYSTEM_FOLDERS": "ON",
-        "USER_COPY_TO_ARTEFACTS_DIR": "ON",
         "MC_BUILD_SKIN_DESIGNER": "ON"
       }
     },
@@ -22,14 +24,16 @@
       "displayName": "macOS Apple Silicon — Release",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/Builds/macOS/ARM/Release",
-      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin"},
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_OSX_ARCHITECTURES": "arm64",
         "JUCE_DIR": "$env{JUCE_DIR}",
-        "ARTEFACTS_DIR_MACOS": "/Users/Guillaume/Library/CloudStorage/Dropbox/Dev/Artefacts",
         "USER_COPY_TO_SYSTEM_FOLDERS": "ON",
-        "USER_COPY_TO_ARTEFACTS_DIR": "ON",
         "MC_BUILD_SKIN_DESIGNER": "OFF"
       }
     },
@@ -38,14 +42,16 @@
       "displayName": "macOS Intel — Debug",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/Builds/macOS/Intel/Debug",
-      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin"},
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_OSX_ARCHITECTURES": "x86_64",
         "JUCE_DIR": "$env{JUCE_DIR}",
-        "ARTEFACTS_DIR_MACOS": "/Users/Guillaume/Library/CloudStorage/Dropbox/Dev/Artefacts",
         "USER_COPY_TO_SYSTEM_FOLDERS": "ON",
-        "USER_COPY_TO_ARTEFACTS_DIR": "ON",
         "MC_BUILD_SKIN_DESIGNER": "ON"
       }
     },
@@ -54,14 +60,16 @@
       "displayName": "macOS Intel — Release",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/Builds/macOS/Intel/Release",
-      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin"},
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_OSX_ARCHITECTURES": "x86_64",
         "JUCE_DIR": "$env{JUCE_DIR}",
-        "ARTEFACTS_DIR_MACOS": "/Users/Guillaume/Library/CloudStorage/Dropbox/Dev/Artefacts",
         "USER_COPY_TO_SYSTEM_FOLDERS": "ON",
-        "USER_COPY_TO_ARTEFACTS_DIR": "ON",
         "MC_BUILD_SKIN_DESIGNER": "OFF"
       }
     },
@@ -70,14 +78,16 @@
       "displayName": "macOS Universal (arm64 + x86_64) — Debug",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/Builds/macOS/Universal/Debug",
-      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin"},
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_OSX_ARCHITECTURES": "arm64;x86_64",
         "JUCE_DIR": "$env{JUCE_DIR}",
-        "ARTEFACTS_DIR_MACOS": "/Users/Guillaume/Library/CloudStorage/Dropbox/Dev/Artefacts",
         "USER_COPY_TO_SYSTEM_FOLDERS": "ON",
-        "USER_COPY_TO_ARTEFACTS_DIR": "ON",
         "MC_BUILD_SKIN_DESIGNER": "ON"
       }
     },
@@ -86,14 +96,16 @@
       "displayName": "macOS Universal (arm64 + x86_64) — Release",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/Builds/macOS/Universal/Release",
-      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin"},
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_OSX_ARCHITECTURES": "arm64;x86_64",
         "JUCE_DIR": "$env{JUCE_DIR}",
-        "ARTEFACTS_DIR_MACOS": "/Users/Guillaume/Library/CloudStorage/Dropbox/Dev/Artefacts",
         "USER_COPY_TO_SYSTEM_FOLDERS": "ON",
-        "USER_COPY_TO_ARTEFACTS_DIR": "ON",
         "MC_BUILD_SKIN_DESIGNER": "OFF"
       }
     },
@@ -102,12 +114,18 @@
       "displayName": "Windows x64 — Debug (VS 2026)",
       "generator": "Visual Studio 18 2026",
       "binaryDir": "${sourceDir}/Builds/Windows",
-      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows"},
-      "architecture": {"value": "x64", "strategy": "external"},
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "JUCE_DIR": "$env{JUCE_DIR}",
-        "ARTEFACTS_DIR_WINDOWS": "C:/Users/Guillaume/Dropbox/Dev/Artefacts",
         "MC_BUILD_SKIN_DESIGNER": "ON"
       }
     },
@@ -116,12 +134,18 @@
       "displayName": "Windows x64 — Release (VS 2026)",
       "generator": "Visual Studio 18 2026",
       "binaryDir": "${sourceDir}/Builds/Windows",
-      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows"},
-      "architecture": {"value": "x64", "strategy": "external"},
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
         "JUCE_DIR": "$env{JUCE_DIR}",
-        "ARTEFACTS_DIR_WINDOWS": "C:/Users/Guillaume/Dropbox/Dev/Artefacts",
         "MC_BUILD_SKIN_DESIGNER": "OFF"
       }
     },
@@ -130,12 +154,18 @@
       "displayName": "Windows x64 — Debug (VS 2022 legacy)",
       "generator": "Visual Studio 17 2022",
       "binaryDir": "${sourceDir}/Builds/Windows",
-      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows"},
-      "architecture": {"value": "x64", "strategy": "external"},
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "JUCE_DIR": "$env{JUCE_DIR}",
-        "ARTEFACTS_DIR_WINDOWS": "C:/Users/Guillaume/Dropbox/Dev/Artefacts",
         "MC_BUILD_SKIN_DESIGNER": "ON"
       }
     },
@@ -144,12 +174,18 @@
       "displayName": "Windows x64 — Release (VS 2022 legacy)",
       "generator": "Visual Studio 17 2022",
       "binaryDir": "${sourceDir}/Builds/Windows",
-      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows"},
-      "architecture": {"value": "x64", "strategy": "external"},
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
         "JUCE_DIR": "$env{JUCE_DIR}",
-        "ARTEFACTS_DIR_WINDOWS": "C:/Users/Guillaume/Dropbox/Dev/Artefacts",
         "MC_BUILD_SKIN_DESIGNER": "OFF"
       }
     },
@@ -158,11 +194,14 @@
       "displayName": "Linux x86_64 — Debug",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/Builds/Linux/Debug",
-      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux"},
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "JUCE_DIR": "$env{JUCE_DIR}",
-        "ARTEFACTS_DIR_LINUX": "/home/guillaume/Dropbox/Dev/Artefacts",
         "MC_BUILD_SKIN_DESIGNER": "ON"
       }
     },
@@ -171,27 +210,78 @@
       "displayName": "Linux x86_64 — Release",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/Builds/Linux/Release",
-      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux"},
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
         "JUCE_DIR": "$env{JUCE_DIR}",
-        "ARTEFACTS_DIR_LINUX": "/home/guillaume/Dropbox/Dev/Artefacts",
         "MC_BUILD_SKIN_DESIGNER": "OFF"
       }
     }
   ],
   "buildPresets": [
-    {"name": "macos-debug-arm64",      "configurePreset": "macos-debug-arm64",      "configuration": "Debug"},
-    {"name": "macos-release-arm64",    "configurePreset": "macos-release-arm64",    "configuration": "Release"},
-    {"name": "macos-debug-x86_64",     "configurePreset": "macos-debug-x86_64",     "configuration": "Debug"},
-    {"name": "macos-release-x86_64",   "configurePreset": "macos-release-x86_64",   "configuration": "Release"},
-    {"name": "macos-debug-universal",  "configurePreset": "macos-debug-universal",  "configuration": "Debug"},
-    {"name": "macos-release-universal","configurePreset": "macos-release-universal","configuration": "Release"},
-    {"name": "windows-debug",          "configurePreset": "windows-debug",          "configuration": "Debug"},
-    {"name": "windows-release",        "configurePreset": "windows-release",        "configuration": "Release"},
-    {"name": "windows-debug-vs2022",   "configurePreset": "windows-debug-vs2022",   "configuration": "Debug"},
-    {"name": "windows-release-vs2022", "configurePreset": "windows-release-vs2022", "configuration": "Release"},
-    {"name": "linux-debug",            "configurePreset": "linux-debug",            "configuration": "Debug"},
-    {"name": "linux-release",          "configurePreset": "linux-release",          "configuration": "Release"}
+    {
+      "name": "macos-debug-arm64",
+      "configurePreset": "macos-debug-arm64",
+      "configuration": "Debug"
+    },
+    {
+      "name": "macos-release-arm64",
+      "configurePreset": "macos-release-arm64",
+      "configuration": "Release"
+    },
+    {
+      "name": "macos-debug-x86_64",
+      "configurePreset": "macos-debug-x86_64",
+      "configuration": "Debug"
+    },
+    {
+      "name": "macos-release-x86_64",
+      "configurePreset": "macos-release-x86_64",
+      "configuration": "Release"
+    },
+    {
+      "name": "macos-debug-universal",
+      "configurePreset": "macos-debug-universal",
+      "configuration": "Debug"
+    },
+    {
+      "name": "macos-release-universal",
+      "configurePreset": "macos-release-universal",
+      "configuration": "Release"
+    },
+    {
+      "name": "windows-debug",
+      "configurePreset": "windows-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "windows-release",
+      "configurePreset": "windows-release",
+      "configuration": "Release"
+    },
+    {
+      "name": "windows-debug-vs2022",
+      "configurePreset": "windows-debug-vs2022",
+      "configuration": "Debug"
+    },
+    {
+      "name": "windows-release-vs2022",
+      "configurePreset": "windows-release-vs2022",
+      "configuration": "Release"
+    },
+    {
+      "name": "linux-debug",
+      "configurePreset": "linux-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "linux-release",
+      "configurePreset": "linux-release",
+      "configuration": "Release"
+    }
   ]
 }

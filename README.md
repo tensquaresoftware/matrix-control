@@ -41,13 +41,13 @@ Over time, users of the Max for Live editor requested features that were difficu
 
 ## Project goals
 
-Matrix-Control is not just a plugin — it is also an attempt to provide a well-architected, thoroughly documented JUCE project can look like in practice.
+Matrix-Control is not just a plugin — it is also an attempt to show what a well-architected JUCE project can look like in practice.
 
 Concretely, this means:
 
 - **Clean code** — following established principles such as Clean Code, Clean Architecture, SOLID, and DRY (with thanks to Uncle Bob for the inspiration 😄)
-- **Thorough technical documentation** — including a detailed technical specification, software architecture diagrams, GUI modeling, and developer guides — all written in English
-- **User documentation** — a clear and complete user guide for the plugin
+- **User documentation** — FR/EN user manuals ship with GitHub Releases (Typst sources under `Documentation/Users/Manuals/`)
+- **Developer documentation** — not a shipped architecture spec or diagram set yet; `CONTRIBUTING.md` and `CONVENTIONS.md` cover how to build and contribute
 - **A project structure that others can learn from** — if Matrix-Control can serve as a useful reference or case study for other developers building JUCE plugins, that would be a tremendous bonus
 
 ---
@@ -98,7 +98,7 @@ Inspired by Native Instruments’ Absynth mutator workflow:
 
 - **Getting Started** first-run assistant (UI scale & skin → synth MIDI → optional keyboard / Standalone audio), with Settings control to rerun or suppress auto-open
 - **Contextual HELP** — hover a control or section title to see short, on-product explanations in the footer band
-- **Black** and **Cream** skins (more planned)
+- **Five skins** — BLACK/GREEN, BLACK/CHROMA, BLACK/MINIMAL, CREAM/GREEN, CREAM/MINIMAL (more may follow)
 - **UI Scale** from 50 % to 200 % with keyboard shortcuts (no blurry global transform — layout recalculates cleanly)
 - Sticky footer messages (info / success / warning / error) and live device identity
 - Settings for MIDI & device, UI, reconciliation / unsaved policy, Master utilities, optional MIDI & APVTS logging
@@ -147,15 +147,15 @@ Also see **[Luthier](https://github.com/tensquaresoftware/luthier)** — a Proju
 - **Cursor** or **VS Code** (with the CMake Tools and C/C++ extensions)
 - CMake 3.22+
 - Ninja build system
-- JUCE 9.0.6 installed (set `JUCE_DIR` to your JUCE checkout, e.g. `/Volumes/Guillaume/Dev/SDKs/JUCE-9`)
+- JUCE 9.0.6 installed (set `JUCE_DIR` to your JUCE checkout, e.g. `/path/to/JUCE-9`)
 
 #### Windows
 
 - Windows 11 or later
 - **Cursor** or **VS Code** (with the CMake Tools and C/C++ extensions)
 - CMake 3.22+ (add to system PATH during installation)
-- Visual Studio 2022 with "Desktop development with C++" workload
-- JUCE 9.0.6 installed (set `JUCE_DIR` to your JUCE checkout, e.g. `C:\Users\Guillaume\Dev\SDKs\JUCE-9\JUCE`)
+- Visual Studio 2026 (or 2022) with "Desktop development with C++" workload
+- JUCE 9.0.6 installed (set `JUCE_DIR` to your JUCE checkout, e.g. `C:\path\to\JUCE-9`)
 
 ### Environment Setup
 
@@ -164,7 +164,7 @@ Set the `JUCE_DIR` environment variable to point to your JUCE installation:
 **macOS:**
 
 ```bash
-export JUCE_DIR=/Volumes/Guillaume/Dev/SDKs/JUCE-9
+export JUCE_DIR=/path/to/JUCE-9
 ```
 
 **Windows:**
@@ -173,10 +173,12 @@ export JUCE_DIR=/Volumes/Guillaume/Dev/SDKs/JUCE-9
 # System environment variable (recommended)
 # Set via: System Properties → Environment Variables → System variables
 # Name: JUCE_DIR
-# Value: C:\Users\Guillaume\Dev\SDKs\JUCE-9\JUCE
+# Value: C:\path\to\JUCE-9
 ```
 
 ### Build
+
+Named presets in `CMakePresets.json` are the usual path (`cmake --preset macos-debug-arm64`, `windows-debug`, or `linux-debug`). Set `JUCE_DIR` first. The `-B` examples below still work if you prefer a manual generator.
 
 #### macOS
 
@@ -196,8 +198,8 @@ cmake --build Builds/macOS --target Matrix-Control_VST3 --config Debug
 #### Windows
 
 ```powershell
-# Configure (using Visual Studio 2022)
-cmake -B Builds/Windows -G "Visual Studio 17 2022" -DCMAKE_BUILD_TYPE=Debug
+# Configure (Visual Studio 2026; use "Visual Studio 17 2022" if you stay on VS 2022)
+cmake -B Builds/Windows -G "Visual Studio 18 2026" -DCMAKE_BUILD_TYPE=Debug
 
 # Build all formats
 cmake --build Builds/Windows --config Debug

@@ -14,7 +14,7 @@ if(APPLE)
     if(NOT CMAKE_OSX_DEPLOYMENT_TARGET)
         set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version (Big Sur)")
     endif()
-    # Architecture is set per-preset in CMakeUserPresets.json (arm64 for Apple Silicon, x86_64 for Intel)
+    # Architecture is set per-preset in CMakePresets.json (arm64 for Apple Silicon, x86_64 for Intel)
     if(NOT CMAKE_OSX_ARCHITECTURES)
         set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "Build architectures for macOS (arm64 or x86_64)")
     endif()
@@ -82,25 +82,30 @@ set_source_files_properties(
 #   Linux: VST3 → ~/.vst3/
 # COPY_TO_ARTEFACTS_DIR: ON/OFF — copies build outputs to a central custom folder
 #   (ARTEFACTS_DIR_WINDOWS/MACOS/LINUX, organized by platform and architecture)
-# Override at configure time: cmake .. -DUSER_COPY_TO_ARTEFACTS_DIR=OFF
+# Default OFF so a public clone does not write maintainer paths. Opt in:
+#   cmake --preset <name> -DUSER_COPY_TO_ARTEFACTS_DIR=ON -DARTEFACTS_DIR_MACOS=/path
+#   or an untracked CMakeUserPresets.json (see CMakeUserPresets.json.example).
+# Stale cache: cmake -U USER_COPY_TO_ARTEFACTS_DIR -U COPY_TO_ARTEFACTS_DIR, then reconfigure.
 # =============================================================================
 
 set(USER_COPY_TO_SYSTEM_FOLDERS ON CACHE BOOL "Default: copy plugins to system folders after build")
-set(USER_COPY_TO_ARTEFACTS_DIR ON CACHE BOOL "Default: copy build outputs to central artefacts folder")
+set(USER_COPY_TO_ARTEFACTS_DIR OFF CACHE BOOL "Default: copy build outputs to central artefacts folder")
 
 set(COPY_TO_SYSTEM_FOLDERS ${USER_COPY_TO_SYSTEM_FOLDERS} CACHE BOOL "Copy plugins to system folders after build (all OS)" FORCE)
 set(COPY_TO_ARTEFACTS_DIR ${USER_COPY_TO_ARTEFACTS_DIR} CACHE BOOL "Copy build outputs to central artefacts folder (organized by platform/architecture)" FORCE)
 
-set(ARTEFACTS_DIR_WINDOWS "C:/Users/Guillaume/Dropbox/Dev/Artefacts")
-set(ARTEFACTS_DIR_MACOS   "/Users/Guillaume/Library/CloudStorage/Dropbox/Dev/Artefacts")
-set(ARTEFACTS_DIR_LINUX   "/home/guillaume/Dropbox/Dev/Artefacts")
+set(ARTEFACTS_DIR_WINDOWS "" CACHE PATH "Optional artefacts destination on Windows (used only if USER_COPY_TO_ARTEFACTS_DIR=ON)")
+set(ARTEFACTS_DIR_MACOS   "" CACHE PATH "Optional artefacts destination on macOS (used only if USER_COPY_TO_ARTEFACTS_DIR=ON)")
+set(ARTEFACTS_DIR_LINUX   "" CACHE PATH "Optional artefacts destination on Linux (used only if USER_COPY_TO_ARTEFACTS_DIR=ON)")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(JUCE_DIR_WINDOWS "C:/Users/Guillaume/Dev/SDKs/JUCE-9")
-set(JUCE_DIR_MACOS   "/Volumes/Guillaume/Dev/SDKs/JUCE-9/")
-set(JUCE_DIR_LINUX   "/home/guillaume/Dev/SDKs/JUCE-9")
+# Optional extra JUCE search roots after -DJUCE_DIR / env JUCE_DIR. Leave empty
+# for a public clone; set locally if you keep JUCE outside the usual locations.
+set(JUCE_DIR_WINDOWS "")
+set(JUCE_DIR_MACOS   "")
+set(JUCE_DIR_LINUX   "")
 
 # Flat checkout (…/JUCE-9/modules) or nested zip (…/JUCE-9/JUCE/modules).
 function(matrix_resolve_juce_dir input_path out_var)
@@ -1418,6 +1423,11 @@ if(COPY_TO_ARTEFACTS_DIR)
     else()
         set(ARTEFACTS_DIR_BASE "${ARTEFACTS_DIR_LINUX}")
     endif()
+    if(ARTEFACTS_DIR_BASE STREQUAL "")
+        message(FATAL_ERROR
+            "USER_COPY_TO_ARTEFACTS_DIR is ON but the artefacts path for this OS is empty. "
+            "Pass -DARTEFACTS_DIR_MACOS=... / _WINDOWS / _LINUX, or disable copy.")
+    endif()
 
     # Determine architecture subfolder (macOS only)
     if(APPLE)
@@ -1550,7 +1560,7 @@ if(COPY_TO_ARTEFACTS_DIR)
         VERBATIM
     )
 
-    # Skin Designer solo builds (`--target Matrix-Control_SkinDesigner`) also land in Dropbox.
+    # Skin Designer solo builds (`--target Matrix-Control_SkinDesigner`) copy here too when enabled.
     if(MC_BUILD_SKIN_DESIGNER AND TARGET Matrix-Control_SkinDesigner)
         if(APPLE)
             # Build bundle is re-signed by the unconditional POST_BUILD above; here

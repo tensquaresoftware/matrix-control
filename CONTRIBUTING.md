@@ -6,16 +6,16 @@ Thank you for your interest in Matrix-Control! Whether you are a JUCE developer,
 
 ## Table of Contents
 
-- [Ways to Contribute](https://claude.ai/chat/16b5619a-506c-4e52-9a86-10a1574ec048#ways-to-contribute)
-- [Reporting Bugs](https://claude.ai/chat/16b5619a-506c-4e52-9a86-10a1574ec048#reporting-bugs)
-- [Suggesting Features](https://claude.ai/chat/16b5619a-506c-4e52-9a86-10a1574ec048#suggesting-features)
-- [Contributing Code](https://claude.ai/chat/16b5619a-506c-4e52-9a86-10a1574ec048#contributing-code)
+- [Ways to Contribute](#ways-to-contribute)
+- [Reporting Bugs](#reporting-bugs)
+- [Suggesting Features](#suggesting-features)
+- [Contributing Code](#contributing-code)
 - [Continuous Integration](#continuous-integration)
 - [Releasing](#releasing)
-- [Code Style Guidelines](https://claude.ai/chat/16b5619a-506c-4e52-9a86-10a1574ec048#code-style-guidelines)
-- [Commit Message Convention](https://claude.ai/chat/16b5619a-506c-4e52-9a86-10a1574ec048#commit-message-convention)
-- [Pull Request Process](https://claude.ai/chat/16b5619a-506c-4e52-9a86-10a1574ec048#pull-request-process)
-- [Supporting the Project](https://claude.ai/chat/16b5619a-506c-4e52-9a86-10a1574ec048#supporting-the-project)
+- [Code Style Guidelines](#code-style-guidelines)
+- [Commit Message Convention](#commit-message-convention)
+- [Pull Request Process](#pull-request-process)
+- [Supporting the Project](#supporting-the-project)
 
 ------
 
@@ -28,7 +28,7 @@ You do not need to write code to contribute. Here are several ways you can help:
 - **Improve documentation** — typos, unclear explanations, missing build instructions
 - **Test on hardware** — if you own a Matrix-1000, Matrix-6, or Matrix-6R, your feedback on real-hardware behaviour is invaluable
 - **Contribute code** — bug fixes, new features, performance improvements
-- **Sponsor the project** — see [Supporting the Project](https://claude.ai/chat/16b5619a-506c-4e52-9a86-10a1574ec048#supporting-the-project)
+- **Sponsor the project** — see [Supporting the Project](#supporting-the-project)
 
 ------
 
@@ -72,11 +72,11 @@ relicense or dual-license that contribution as part of Matrix-Control.
 
 ### Prerequisites
 
-Please make sure you are comfortable with the project's build setup before contributing. See the [Build Instructions](https://claude.ai/chat/README.md#build-instructions) in the README.
+Please make sure you are comfortable with the project's build setup before contributing. See the [Build Instructions](README.md#build-instructions) in the README.
 
 Familiarity with the following is recommended:
 
-- **C++17**
+- **C++20**
 - **JUCE 9** framework (particularly `AudioProcessor`, `AudioProcessorValueTreeState`, MIDI I/O)
 - **CMake** as a build system
 - Basic knowledge of **MIDI SysEx** and the Matrix-1000 / Matrix-6 / Matrix-6R parameter model is a plus
@@ -93,11 +93,11 @@ Familiarity with the following is recommended:
    git checkout -b feature/my-feature-name
    ```
 
-4. Make your changes, following the [Code Style Guidelines](https://claude.ai/chat/16b5619a-506c-4e52-9a86-10a1574ec048#code-style-guidelines)
+4. Make your changes, following the [Code Style Guidelines](#code-style-guidelines)
 
 5. **Test** your changes (standalone mode is the fastest feedback loop; test against real hardware if possible)
 
-6. **Commit** using the [commit convention](https://claude.ai/chat/16b5619a-506c-4e52-9a86-10a1574ec048#commit-message-convention)
+6. **Commit** using the [commit convention](#commit-message-convention)
 
 7. **Push** your branch and open a **Pull Request**
 
@@ -107,21 +107,15 @@ Familiarity with the following is recommended:
 
 Every **push** to `main` and every **pull request** targeting `main` runs the [Build and Test](https://github.com/tensquaresoftware/matrix-control/actions/workflows/build-and-test.yml) workflow on GitHub Actions.
 
-### Solo maintainer workflow (default)
+### Merge policy
 
-Matrix-Control is primarily maintained by a **solo developer on macOS**. The default loop prioritises velocity:
+Do **not** merge into `main` unless the required checks are **green**. The aggregate job **`ci-success`** is the merge gate: it must **fail** (not skip) when a required OS build or quality job failed. A skipped `build-and-test` is allowed **only** for the docs-only tier.
 
-1. **Local gate (before every commit):** configure and build with the macOS Debug preset, run `Matrix-Control_Tests` (see [Reproduce CI locally](#reproduce-ci-locally) below).
-2. **Push directly to `main`** — no PR required for routine story work.
-3. **CI runs asynchronously** on `main` (full 3-OS matrix for code changes, typically ~20–25 min; docs-only skips compile). Results are **informational** — they do not block pushes or merges.
-4. **Fix cross-platform breaks** when CI reports them (batch fixes are fine between stories or before a release).
-5. **Release gate (unchanged):** tag and publish only from a commit where CI is green on all three OS legs.
+Work on a branch and open a pull request. Do not treat a red Windows/Linux leg as “informational”.
 
-`main` may temporarily fail CI on Windows or Linux while macOS development continues. That is acceptable pre-release for a solo workflow; JUCE cross-platform abstractions catch most issues, but MSVC/GCC-specific compile errors still happen occasionally.
+Local habit before you push: configure and build with the Debug preset for your OS, run `Matrix-Control_Tests` (see [Reproduce CI locally](#reproduce-ci-locally) below).
 
-### Optional PR path
-
-Use a PR when it helps — external contributions, large refactors, or CMake/toolchain changes you want isolated:
+### CI tiers
 
 | Trigger | Jobs | Typical duration |
 |---------|------|------------------|
@@ -135,22 +129,15 @@ Use a PR when it helps — external contributions, large refactors, or CMake/too
 
 Open PRs as **draft** during active code work to use the fast tier. Mark **ready for review** or add the **`ci-full`** label when you want the full cross-platform matrix. Add **`ci-full`** on a docs PR only if you intentionally want a compile.
 
-The aggregate job **`ci-success`** (and the three matrix leg names) are informational. They are **not** required status checks on `main`.
+Keep **`ci-success`** as a required status check on `main`. GitHub must not treat a skipped `ci-success` as a pass.
 
-### Re-enable merge gate (team mode)
+### CMake presets and artefact copy
 
-If the project adopts a multi-contributor workflow, restore required checks:
+Public configure/build presets live in `CMakePresets.json` (no personal machine paths). `USER_COPY_TO_ARTEFACTS_DIR` defaults to **OFF**.
 
-```bash
-gh api repos/tensquaresoftware/matrix-control/branches/main/protection/required_status_checks \
-  -X PATCH \
-  --input - <<'EOF'
-{
-  "strict": true,
-  "contexts": ["release-script-tests", "ci-success"]
-}
-EOF
-```
+To copy build outputs to a private folder on your machine, pass `-DUSER_COPY_TO_ARTEFACTS_DIR=ON` and the matching `ARTEFACTS_DIR_*` path, or copy `CMakeUserPresets.json.example` to an **untracked** `CMakeUserPresets.json` (gitignored) and set `MATRIX_ARTEFACTS_DIR`. CMake forbids the same preset name in both files — the example uses `*-artefacts` names that inherit the public presets.
+
+If an existing build tree still copies artefacts after this default change, reconfigure after `cmake -U USER_COPY_TO_ARTEFACTS_DIR -U COPY_TO_ARTEFACTS_DIR`.
 
 ### Matrix (full tier)
 
@@ -178,7 +165,7 @@ Set `JUCE_DIR` to your JUCE 9.0.6 install, then configure with the preset for yo
 **macOS (Apple Silicon):**
 
 ```bash
-export JUCE_DIR=/Volumes/Guillaume/Dev/SDKs/JUCE-9
+export JUCE_DIR=/path/to/JUCE-9
 cmake --preset macos-debug-arm64 \
   -DMC_BUILD_TESTS=ON \
   -DUSER_COPY_TO_SYSTEM_FOLDERS=OFF \
@@ -190,7 +177,7 @@ cmake --build --preset macos-debug-arm64 --target Matrix-Control Matrix-Control_
 **Windows (PowerShell):**
 
 ```powershell
-$env:JUCE_DIR = "C:\Users\Guillaume\Dev\SDKs\JUCE-9\JUCE"
+$env:JUCE_DIR = "C:\path\to\JUCE-9"
 cmake --preset windows-debug `
   -DMC_BUILD_TESTS=ON `
   -DUSER_COPY_TO_SYSTEM_FOLDERS=OFF `
@@ -425,7 +412,8 @@ Keep the short description under 72 characters. Use the imperative mood ("add", 
 2. Fill in the PR template (description, type of change, testing notes)
 3. Link any related issue(s) using `Closes #<issue-number>` in the PR description
 4. Keep PRs focused — one feature or fix per PR makes review much easier
-5. Be patient — this project is maintained in spare time. PRs will be reviewed as promptly as possible.
+5. Wait until **`ci-success` is green** before merging. A red OS build must fail that check, not skip it.
+6. Be patient — this project is maintained in spare time. PRs will be reviewed as promptly as possible.
 
 ------
 
