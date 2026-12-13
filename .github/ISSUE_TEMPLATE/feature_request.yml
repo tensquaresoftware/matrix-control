@@ -1,0 +1,28 @@
+name: Feature Request
+description: Suggest a change that would make Matrix-Control more useful
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Matrix-Control targets the **Matrix-1000** first, with **Matrix-6 / Matrix-6R** support for patch editing and device discovery.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or workflow
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How you imagine it working
+      description: Describe the behaviour in the plugin, not an implementation plan.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Optional. Other editors, Matrix-1000 / 6 / 6R SysEx notes, screenshots.

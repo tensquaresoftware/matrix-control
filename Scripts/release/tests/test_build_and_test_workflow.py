@@ -91,10 +91,19 @@ def test_build_and_test_workflow_structure():
         "resolve-ci-tier",
         "build-and-test",
     ]
-    assert "needs.quality-gate.result == 'success'" in ci_success["if"]
-    assert "needs.build-and-test.result == 'success'" in ci_success["if"]
-    assert "needs.build-and-test.result == 'skipped'" in ci_success["if"]
-    assert "needs.resolve-ci-tier.outputs.tier == 'docs'" in ci_success["if"]
+    ci_success_if = str(ci_success.get("if") or "")
+    assert "always()" in ci_success_if
+    assert "cancelled()" in ci_success_if
+    assert "needs.build-and-test.result == 'success'" not in ci_success_if
+    gate_runs = [
+        step.get("run", "")
+        for step in ci_success["steps"]
+        if isinstance(step, dict) and "run" in step
+    ]
+    assert gate_runs, "ci-success must fail in a step, not by skipping the job"
+    gate_script = "\n".join(gate_runs)
+    assert "exit 1" in gate_script
+    assert '[ "${BUILD_AND_TEST}" = "skipped" ] && [ "${TIER}" = "docs" ]' in gate_script
 
     assert "macos-debug-arm64" in workflow_text
     assert "windows-debug" in workflow_text

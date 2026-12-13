@@ -3641,3 +3641,22 @@ Original review bullets below remain for history; status for U-10-owned residual
 - source_spec: `_bmad-output/implementation-artifacts/spec-synth-not-connected-overlay.md`
   summary: MidiPortRoutingPropertyTests helpers still mirror pre-label setMidi*Port writes (no labels / remapped opened id).
   evidence: Verification Gap other finding; test-double drift vs production PluginProcessor::setMidi*Port.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-public-repo-credibility.md`
+  summary: CONTRIBUTING still asks contributors to fill a PR template that is not in the repository.
+  evidence: Pull Request Process step 2; `.github/` has issue forms only.
+- source_spec: `_bmad-output/implementation-artifacts/spec-public-repo-credibility.md`
+  summary: CONTRIBUTING GitHub Actions maintenance still cites sudara/basic-macos-keychain-action while Release is unsigned/ad-hoc.
+  evidence: Blind Hunter; paragraph not in this chore’s merge-gate rewrite.
+- source_spec: `_bmad-output/implementation-artifacts/spec-public-repo-credibility.md`
+  summary: CONTRIBUTING quality-gate prose still says lint_touched.py only covers Source/ and Tests/, omitting Tools/SkinDesigner/.
+  evidence: Blind Hunter; pre-existing wording in a section we did not rewrite.
+- source_spec: `_bmad-output/implementation-artifacts/spec-public-repo-credibility.md`
+  summary: CMake fatal-error text still names old default-macos-* / Intel-Rosetta Cursor presets absent from public CMakePresets.json.
+  evidence: Blind Hunter; pre-existing generator guards.
+- source_spec: `_bmad-output/implementation-artifacts/spec-public-repo-credibility.md`
+  summary: .luthier.json still has copyToArtefactsDir true and maintainer Dropbox/JUCE paths that a regenerate could put back into CMake.
+  evidence: Blind Hunter; file outside this chore’s listed scope.
+- source_spec: `_bmad-output/implementation-artifacts/spec-public-repo-credibility.md`
+  summary: .cursorrules still says presets live in CMakeUserPresets.json after the public CMakePresets.json move.
+  evidence: Blind Hunter; agent notes lag the new layout.

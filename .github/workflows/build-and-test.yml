@@ -9,7 +9,7 @@
 # Quality gate: lint_touched.py on PR/push diff (anti-drift; no full-tree Boy Scout).
 # release-script-tests: shared Scripts/quality/run_script_tests.sh (also used by local pre-push).
 #
-# Preset choices (CMakeUserPresets.json):
+# Preset choices (CMakePresets.json):
 #   macOS  — macos-debug-arm64   (Ninja, Apple Silicon runner = macos-latest)
 #   Windows — windows-debug        (VS 2026; GHA windows-latest migrated to VS 2026 in June 2026)
 #   Linux  — linux-debug          (Ninja)
@@ -234,18 +234,39 @@ jobs:
   ci-success:
     name: ci-success
     needs: [release-script-tests, quality-gate, resolve-ci-tier, build-and-test]
-    if: >-
-      always() &&
-      needs.release-script-tests.result == 'success' &&
-      needs.quality-gate.result == 'success' &&
-      needs.resolve-ci-tier.result == 'success' &&
-      (needs.build-and-test.result == 'success' ||
-       (needs.build-and-test.result == 'skipped' &&
-        needs.resolve-ci-tier.outputs.tier == 'docs'))
+    # always(): a failed needed job must not skip this gate (GitHub treats skipped
+    # required checks as success). Fail in the step instead.
+    if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: All CI legs passed
+      - name: All required CI legs passed
+        env:
+          TIER: ${{ needs.resolve-ci-tier.outputs.tier }}
+          RELEASE_SCRIPT_TESTS: ${{ needs.release-script-tests.result }}
+          QUALITY_GATE: ${{ needs.quality-gate.result }}
+          RESOLVE_CI_TIER: ${{ needs.resolve-ci-tier.result }}
+          BUILD_AND_TEST: ${{ needs.build-and-test.result }}
         run: |
-          echo "CI tier: ${{ needs.resolve-ci-tier.outputs.tier }}"
-          echo "All required CI legs passed."
+          set -euo pipefail
+          echo "CI tier: ${TIER}"
+          echo "release-script-tests=${RELEASE_SCRIPT_TESTS}"
+          echo "quality-gate=${QUALITY_GATE}"
+          echo "resolve-ci-tier=${RESOLVE_CI_TIER}"
+          echo "build-and-test=${BUILD_AND_TEST}"
+          if [ "${RELEASE_SCRIPT_TESTS}" != "success" ] \
+            || [ "${QUALITY_GATE}" != "success" ] \
+            || [ "${RESOLVE_CI_TIER}" != "success" ]; then
+            echo "A required job did not succeed."
+            exit 1
+          fi
+          if [ "${BUILD_AND_TEST}" = "success" ]; then
+            echo "All required CI legs passed."
+            exit 0
+          fi
+          if [ "${BUILD_AND_TEST}" = "skipped" ] && [ "${TIER}" = "docs" ]; then
+            echo "Docs-only tier: build-and-test skip is expected."
+            exit 0
+          fi
+          echo "build-and-test must succeed (or skip only on docs tier)."
+          exit 1

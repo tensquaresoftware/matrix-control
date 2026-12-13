@@ -1,7 +1,7 @@
 # Tag-triggered Release build, package, and GitHub Release (Story 11.2).
 # macOS artefacts are shipped unsigned (free / source-available distribution — no Apple Developer Program).
 #
-# Preset choices (CMakeUserPresets.json):
+# Preset choices (CMakePresets.json):
 #   macOS arm64  — macos-release-arm64   (native on macos-latest Apple Silicon)
 #   macOS x86_64 — macos-release-x86_64  (cross-compile on macos-latest; Rosetta for tests)
 #   Windows      — windows-release       (VS 2026)
