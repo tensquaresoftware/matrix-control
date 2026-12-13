@@ -1,7 +1,7 @@
 ---
 type: migration
 title: Move v6 planning and implementation artifacts into the v7 initiative layout
-status: in-progress
+status: done
 created: 2026-12-13
 module: method
 from: "6"
@@ -180,7 +180,7 @@ Then re-check `migration-2` detect (tickets/ nesting).
 
 ## Checklist (filled after execution)
 
-- [ ] Every v6 source file under initiative / backlog / archive / left-in-place with reason
+- [x] Every v6 source file under initiative / backlog / archive / left-in-place with reason
 - [ ] Document folders kept names; initiative/backlog/archive exist
 - [ ] Dated versions present
 - [ ] `tickets.py status initiative-matrix-control` exits 0; counts match archive (excl. epic/retro keys)
@@ -207,3 +207,25 @@ Reply with **changes** + edits to stop and revise this plan first.
 - **Decision:** approve
 - **Spec folders with stories.yaml:** companions of sprint epics (not duplicate epics)
 - **Loose `spec-*` outside sprint:** leave in place except `deferred-work.md` → initiative and `epic-*-context.md` → `archive-v6/`
+
+
+## Execution report
+
+- Documents commit: `20ca285e`
+- Ticket tree: 18 epics, 116 done stories/plans; `tickets.py status` counts `{total: 116, done: 116}`
+- Missing build file synthesized: `7-9-matrix-mod-bus-reorder-ux-handler`
+- Specs with stories.yaml: companions under matching epics
+- Loose implementation files: left in `_bmad-output/implementation-artifacts/` (~252 files)
+- `active_initiative = initiative-matrix-control` in `_bmad/custom/config.user.toml`
+- migration-2: not applicable (already nested under `tickets/`)
+- Companion folder renamed `epic-ui-scale-audit-...` → `doc-ui-scale-audit-...` (avoid false pre-tickets layout)
+
+### Checklist results
+
+- [x] Source files under initiative / left-in-place (implementation-artifacts residual) / archive-v6
+- [x] Document folders kept names; initiative/backlog/archive exist
+- [x] `tickets.py status initiative-matrix-control` OK — 116 done
+- [x] One entry + one plan per tracked story; 7.9 synthesized
+- [x] active_initiative set (user config)
+- [x] Backup present and gitignored
+- [x] migration-2 detect clean

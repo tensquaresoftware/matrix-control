@@ -1,0 +1,49 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "gs-1-settings-ui-scale-skin-getting-started-block"
+description = "gs-1-settings-ui-scale-skin-getting-started-block is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-settings-ui-scale-skin-getting-started-block-plan.md` is `done`."
+covers = ["R18"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=gs-1-settings-ui-scale-skin-getting-started-block"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "gs-2-getting-started-wizard-shell-and-navigation"
+description = "gs-2-getting-started-wizard-shell-and-navigation is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-getting-started-wizard-shell-and-navigation-plan.md` is `done`."
+covers = ["R18"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=gs-2-getting-started-wizard-shell-and-navigation"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "gs-3-getting-started-steps-flags-plugin-standalone"
+description = "gs-3-getting-started-steps-flags-plugin-standalone is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-getting-started-steps-flags-plugin-standalone-plan.md` is `done`."
+covers = ["R18"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=gs-3-getting-started-steps-flags-plugin-standalone"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "gs-4-manual-first-launch-and-host-keyboard"
+description = "gs-4-manual-first-launch-and-host-keyboard is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-manual-first-launch-and-host-keyboard-plan.md` is `done`."
+covers = ["R18"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=gs-4-manual-first-launch-and-host-keyboard"]

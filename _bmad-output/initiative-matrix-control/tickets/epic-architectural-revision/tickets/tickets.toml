@@ -1,0 +1,61 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story R-1: Remove Plugin Audio Input Bus"
+description = "Story R-1: Remove Plugin Audio Input Bus is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-remove-plugin-audio-input-bus-plan.md` is `done`."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=r-1-remove-plugin-audio-input-bus"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story R-2: Hardware Latency GUI"
+description = "Story R-2: Hardware Latency GUI is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-hardware-latency-gui-plan.md` is `done`."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=r-2-hardware-latency-gui"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story R-3: MIDI Port Open Error Feedback"
+description = "Story R-3: MIDI Port Open Error Feedback is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-midi-port-open-error-feedback-plan.md` is `done`."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=r-3-midi-port-open-error-feedback"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "Story R-4: MidiOutboundQueue MPSC Audit"
+description = "Story R-4: MidiOutboundQueue MPSC Audit is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-midioutboundqueue-mpsc-audit-plan.md` is `done`."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=r-4-midioutboundqueue-mpsc-audit"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Story R-5: Windows MIDI Multi-Client Documentation"
+description = "Story R-5: Windows MIDI Multi-Client Documentation is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-windows-midi-multi-client-docs-plan.md` is `done`."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=r-5-windows-midi-multi-client-docs"]

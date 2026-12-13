@@ -1,0 +1,37 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story 11.1: CI Multi-Platform (build + unit tests matrix)"
+description = "Story 11.1: CI Multi-Platform (build + unit tests matrix) is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-ci-multi-platform-build-and-tests-plan.md` is `done`."
+covers = ["R15"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=11-1-ci-multi-platform-build-and-tests"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story 11.2: CD Release Pipeline"
+description = "Story 11.2: CD Release Pipeline is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-cd-release-pipeline-plan.md` is `done`."
+covers = ["R15"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=11-2-cd-release-pipeline"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story 11.3: CI Build-Time Optimizations"
+description = "Story 11.3: CI Build-Time Optimizations is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-ci-build-time-optimizations-plan.md` is `done`."
+covers = ["R15"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=11-3-ci-build-time-optimizations"]

@@ -1,0 +1,73 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story 1.1: PatchModel Packed Buffer"
+description = "Story 1.1: PatchModel Packed Buffer is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-patchmodel-packed-buffer-plan.md` is `done`."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=1-1-patchmodel-packed-buffer"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story 1.2: MasterModel Packed Buffer"
+description = "Story 1.2: MasterModel Packed Buffer is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-mastermodel-packed-buffer-plan.md` is `done`."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=1-2-mastermodel-packed-buffer"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story 1.3: ApvtsPatchMapper Round-Trip"
+description = "Story 1.3: ApvtsPatchMapper Round-Trip is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-apvtspatchmapper-round-trip-plan.md` is `done`."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=1-3-apvtspatchmapper-round-trip"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "Story 1.4: ApvtsMasterMapper Round-Trip"
+description = "Story 1.4: ApvtsMasterMapper Round-Trip is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-apvtsmastermapper-round-trip-plan.md` is `done`."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=1-4-apvtsmastermapper-round-trip"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Story 1.5: Patch Name Bytes 0–7 Sync"
+description = "Story 1.5: Patch Name Bytes 0–7 Sync is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-patch-name-bytes-0-7-sync-plan.md` is `done`."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=1-5-patch-name-bytes-0-7-sync"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "Story 1.6: Wire Patch Name Display"
+description = "Story 1.6: Wire Patch Name Display is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-wire-patch-name-display-plan.md` is `done`."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=1-6-wire-patch-name-display"]

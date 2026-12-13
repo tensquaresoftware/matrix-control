@@ -1,0 +1,205 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story 6.1: MutationAlgorithm Specification"
+description = "Story 6.1: MutationAlgorithm Specification is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-mutationalgorithm-specification-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-1-mutationalgorithm-specification"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story 6.2: MutationHistoryStore Two-Level M/R"
+description = "Story 6.2: MutationHistoryStore Two-Level M/R is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-mutationhistorystore-two-level-mr-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-2-mutationhistorystore-two-level-mr"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story 6.3: MutationNaming and Display Names"
+description = "Story 6.3: MutationNaming and Display Names is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-mutationnaming-and-display-names-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-3-mutationnaming-and-display-names"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "Story 6.4: MUTATE Action"
+description = "Story 6.4: MUTATE Action is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-mutate-action-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-4-mutate-action"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Story 6.5: RETRY from Parent Snapshot"
+description = "Story 6.5: RETRY from Parent Snapshot is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-retry-from-parent-snapshot-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-5-retry-from-parent-snapshot"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "Story 6.6: History M and R UI Properties"
+description = "Story 6.6: History M and R UI Properties is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-history-m-and-r-ui-properties-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-6-history-m-and-r-ui-properties"]
+
+[[entry]]
+id = 7
+type = "story"
+title = "Story 6.7: History Selection Audition with Debounce"
+description = "Story 6.7: History Selection Audition with Debounce is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-history-selection-audition-with-debounce-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-7-history-selection-audition-with-debounce"]
+
+[[entry]]
+id = 8
+type = "story"
+title = "Story 6.8: COMPARE Mode"
+description = "Story 6.8: COMPARE Mode is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-compare-mode-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-8-compare-mode"]
+
+[[entry]]
+id = 9
+type = "story"
+title = "Story 6.9: DELETE and CLEAR History"
+description = "Story 6.9: DELETE and CLEAR History is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-delete-and-clear-history-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-9-delete-and-clear-history"]
+
+[[entry]]
+id = 10
+type = "story"
+title = "Story 6.10: HistoryDefrag on Limit"
+description = "Story 6.10: HistoryDefrag on Limit is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-historydefrag-on-limit-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-10-historydefrag-on-limit"]
+
+[[entry]]
+id = 11
+type = "story"
+title = "Story 6.11: Mutator EXPORT Layout"
+description = "Story 6.11: Mutator EXPORT Layout is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-mutator-export-layout-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-11-mutator-export-layout"]
+
+[[entry]]
+id = 12
+type = "story"
+title = "Story 6.12: Recipe Persistence and Action Enabled States"
+description = "Story 6.12: Recipe Persistence and Action Enabled States is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-recipe-persistence-and-action-enabled-states-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-12-recipe-persistence-and-action-enabled-states"]
+
+[[entry]]
+id = 13
+type = "story"
+title = "Story 6.13: Clear History on Patch Load"
+description = "Story 6.13: Clear History on Patch Load is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-clear-history-on-patch-load-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-13-clear-history-on-patch-load"]
+
+[[entry]]
+id = 14
+type = "story"
+title = "Story 6.14: Patch Mutator Hierarchical History ComboBox"
+description = "Story 6.14: Patch Mutator Hierarchical History ComboBox is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-patch-mutator-hierarchical-history-combobox-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-14-patch-mutator-hierarchical-history-combobox"]
+
+[[entry]]
+id = 15
+type = "story"
+title = "Story 6.15: History ComboBox Popup UX"
+description = "Story 6.15: History ComboBox Popup UX is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-history-combobox-popup-ux-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-15-history-combobox-popup-ux"]
+
+[[entry]]
+id = 16
+type = "story"
+title = "Story 6.16: Matrix Mod Recipe Toggle"
+description = "Story 6.16: Matrix Mod Recipe Toggle is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-matrix-mod-recipe-toggle-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-16-matrix-mod-recipe-toggle"]
+
+[[entry]]
+id = 17
+type = "story"
+title = "Story 6.17: History Prev/Next and Compact Action Labels"
+description = "Story 6.17: History Prev/Next and Compact Action Labels is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-history-prev-next-and-compact-action-labels-plan.md` is `done`."
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=6-17-history-prev-next-and-compact-action-labels"]

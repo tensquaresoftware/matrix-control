@@ -1,0 +1,49 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story 3.1: InitDefaults Hardcoded Buffers"
+description = "Story 3.1: InitDefaults Hardcoded Buffers is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-initdefaults-hardcoded-buffers-plan.md` is `done`."
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=3-1-initdefaults-hardcoded-buffers"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story 3.2: InitTemplateLoader for PatchInit and MasterInit"
+description = "Story 3.2: InitTemplateLoader for PatchInit and MasterInit is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-inittemplateloader-for-patchinit-and-masterinit-plan.md` is `done`."
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=3-2-inittemplateloader-for-patchinit-and-masterinit"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story 3.3: Matrix Mod Init Defaults"
+description = "Story 3.3: Matrix Mod Init Defaults is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-matrix-mod-init-defaults-plan.md` is `done`."
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=3-3-matrix-mod-init-defaults"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "Story 3.4: Master Module Init Confirmation Path"
+description = "Story 3.4: Master Module Init Confirmation Path is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-master-module-init-confirmation-path-plan.md` is `done`."
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=3-4-master-module-init-confirmation-path"]

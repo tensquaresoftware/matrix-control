@@ -1,0 +1,25 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "9-1-dirtypatchtracker"
+description = "9-1-dirtypatchtracker is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-dirtypatchtracker-plan.md` is `done`."
+covers = ["R11"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=9-1-dirtypatchtracker"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story 9.2: Unsaved Edit Confirmation Dialog"
+description = "Story 9.2: Unsaved Edit Confirmation Dialog is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-unsaved-edit-confirmation-dialog-plan.md` is `done`."
+covers = ["R11"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=9-2-unsaved-edit-confirmation-dialog"]

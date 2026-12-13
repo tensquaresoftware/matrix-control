@@ -1,0 +1,217 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story U-IDs: Widget ID Harmonization"
+description = "Story U-IDs: Widget ID Harmonization is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-story-u-ids-widget-id-harmonization-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-ids-widget-id-harmonization"]
+
+[[entry]]
+id = 0
+type = "story"
+title = "Story U-0: Figma Intake & Design* Reconciliation"
+description = "Story U-0: Figma Intake & Design* Reconciliation is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-figma-intake-and-design-reconciliation-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-0-figma-intake-and-design-reconciliation"]
+
+[[entry]]
+id = "0b"
+type = "story"
+title = "Story U-0b: Factory Dimension Registry & Strict Decoupling"
+description = "Story U-0b: Factory Dimension Registry & Strict Decoupling is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-factory-dimension-registry-and-descriptor-decoupling-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-0b-factory-dimension-registry-and-descriptor-decoupling"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story U.1: TestComponent Enrichment (D-064)"
+description = "Story U.1: TestComponent Enrichment (D-064) is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-testcomponent-enrichment-d-064-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-1-testcomponent-enrichment-d-064"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story U.2: Transversal Widgets Scale Audit"
+description = "Story U.2: Transversal Widgets Scale Audit is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-transversal-widgets-scale-audit-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-2-transversal-widgets-scale-audit"]
+
+[[entry]]
+id = "2b"
+type = "story"
+title = "Story U.2b: D-013 Paint Hairlines Compliance"
+description = "Story U.2b: D-013 Paint Hairlines Compliance is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-d-013-paint-hairlines-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-2b-d-013-paint-hairlines"]
+
+[[entry]]
+id = 11
+type = "story"
+title = "Story U-11: Module Panel Config Dedup (Descriptor-Driven Widget Types)"
+description = "Story U-11: Module Panel Config Dedup (Descriptor-Driven Widget Types) is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-module-panel-config-dedup-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-11-module-panel-config-dedup"]
+
+[[entry]]
+id = 12
+type = "story"
+title = "Story U-12: HierarchicalComboBox Widget"
+description = "Story U-12: HierarchicalComboBox Widget is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-hierarchical-combobox-widget-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-12-hierarchical-combobox-widget"]
+
+[[entry]]
+id = 13
+type = "story"
+title = "Story U-13: ComboBox / HierarchicalComboBox Popup Infrastructure Dedup"
+description = "Story U-13: ComboBox / HierarchicalComboBox Popup Infrastructure Dedup is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-combobox-popup-infrastructure-dedup-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-13-combobox-popup-infrastructure-dedup"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "Story U.3: Header Panel Clean Code Refactor (Behaviour-Preserving)"
+description = "Story U.3: Header Panel Clean Code Refactor (Behaviour-Preserving) is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-header-right-cluster-layout-and-sign-off-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-3-header-right-cluster-layout-and-sign-off"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Story U.4: Footer Panel Layout Audit"
+description = "Story U.4: Footer Panel Layout Audit is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-footer-panel-layout-audit-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-4-footer-panel-layout-audit"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "Story U.5: Body Shell — Padding, Separators & Column Gaps"
+description = "Story U.5: Body Shell — Padding, Separators & Column Gaps is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-body-shell-padding-separators-and-column-gaps-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-5-body-shell-padding-separators-and-column-gaps"]
+
+[[entry]]
+id = 7
+type = "story"
+title = "Story U.6: Patch Edit Panels Layout Audit"
+description = "Story U.6: Patch Edit Panels Layout Audit is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-patch-edit-panels-layout-audit-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-6-patch-edit-panels-layout-audit"]
+
+[[entry]]
+id = 8
+type = "story"
+title = "Story U.7: Matrix Modulation Panel Layout Audit"
+description = "Story U.7: Matrix Modulation Panel Layout Audit is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-matrix-modulation-panel-layout-audit-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-7-matrix-modulation-panel-layout-audit"]
+
+[[entry]]
+id = "7b"
+type = "story"
+title = "Story U.7b: Matrix Mod Reorder Drag Colours"
+description = "Story U.7b: Matrix Mod Reorder Drag Colours is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-matrix-mod-reorder-drag-colours-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-7b-matrix-mod-reorder-drag-colours"]
+
+[[entry]]
+id = 9
+type = "story"
+title = "Story U.8: Patch Manager Panels Layout Audit"
+description = "Story U.8: Patch Manager Panels Layout Audit is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-patch-manager-panels-layout-audit-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-8-patch-manager-panels-layout-audit"]
+
+[[entry]]
+id = 10
+type = "story"
+title = "Story U.9: Master Edit Panel Layout Audit"
+description = "Story U.9: Master Edit Panel Layout Audit is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-master-edit-panel-layout-audit-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-9-master-edit-panel-layout-audit"]
+
+[[entry]]
+id = 14
+type = "story"
+title = "Story U.10: Release Gate — Prod Audit Sign-Off & D-062/D-063"
+description = "Story U.10: Release Gate — Prod Audit Sign-Off & D-062/D-063 is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-release-gate-prod-audit-sign-off-and-d-062-d-063-plan.md` is `done`."
+covers = ["R13"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=u-10-release-gate-prod-audit-sign-off-and-d-062-d-063"]

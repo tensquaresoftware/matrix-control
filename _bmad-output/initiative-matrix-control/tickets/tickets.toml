@@ -1,0 +1,127 @@
+# Migrated from v6 sprint-status.yaml / epics.md — build order preserved.
+
+[[epic]]
+id = 0
+slug = "epic-development-foundation"
+title = "Development Foundation (P-001)"
+description = "Development Foundation (P-001) delivered for Matrix-Control."
+covers = ["R1"]
+
+[[epic]]
+id = 1
+slug = "epic-patch-master-memory-model"
+title = "Patch & Master Memory Model"
+description = "Patch & Master Memory Model delivered for Matrix-Control."
+covers = ["R2"]
+
+[[epic]]
+id = 2
+slug = "epic-live-midi-editing-pipeline"
+title = "Live MIDI Editing Pipeline"
+description = "Live MIDI Editing Pipeline delivered for Matrix-Control."
+covers = ["R3"]
+
+[[epic]]
+id = "R"
+slug = "epic-architectural-revision"
+title = "Architectural Revision (Audio/MIDI Host Model)"
+description = "Architectural Revision (Audio/MIDI Host Model) delivered for Matrix-Control."
+covers = ["R4"]
+
+[[epic]]
+id = 3
+slug = "epic-init-templates-module-defaults"
+title = "Init Templates & Module Defaults"
+description = "Init Templates & Module Defaults delivered for Matrix-Control."
+covers = ["R5"]
+
+[[epic]]
+id = 4
+slug = "epic-computer-patches-library"
+title = "Computer Patches Library"
+description = "Computer Patches Library delivered for Matrix-Control."
+covers = ["R6"]
+
+[[epic]]
+id = 5
+slug = "epic-type-aware-module-clipboard"
+title = "Type-Aware Module Clipboard"
+description = "Type-Aware Module Clipboard delivered for Matrix-Control."
+covers = ["R7"]
+
+[[epic]]
+id = 6
+slug = "epic-patch-mutator-workflow"
+title = "Patch Mutator Workflow"
+description = "Patch Mutator Workflow delivered for Matrix-Control."
+covers = ["R8"]
+
+[[epic]]
+id = 7
+slug = "epic-patch-manager-action-dispatch"
+title = "Patch Manager & Action Dispatch"
+description = "Patch Manager & Action Dispatch delivered for Matrix-Control."
+covers = ["R9"]
+
+[[epic]]
+id = 8
+slug = "epic-synth-connection-instrument-role"
+title = "Synth Connection & Instrument Role"
+description = "Synth Connection & Instrument Role delivered for Matrix-Control."
+covers = ["R10"]
+
+[[epic]]
+id = 9
+slug = "epic-unsaved-edit-protection"
+title = "Unsaved Edit Protection"
+description = "Unsaved Edit Protection delivered for Matrix-Control."
+covers = ["R11"]
+
+[[epic]]
+id = 10
+slug = "epic-direct-interactive-display-editing"
+title = "Direct Interactive Display Editing"
+description = "Direct Interactive Display Editing delivered for Matrix-Control."
+covers = ["R12"]
+
+[[epic]]
+id = "U"
+slug = "epic-ui-scale-audit"
+title = "UI Scale Audit & Pixel-Perfect Layout"
+description = "UI Scale Audit & Pixel-Perfect Layout delivered for Matrix-Control."
+covers = ["R13"]
+
+[[epic]]
+id = "T"
+slug = "epic-dev-tools-travel-simulators"
+title = "Dev Tools / Travel Simulators"
+description = "Dev Tools / Travel Simulators delivered for Matrix-Control."
+covers = ["R14"]
+
+[[epic]]
+id = 11
+slug = "epic-ci-release-infrastructure"
+title = "CI & Release Infrastructure"
+description = "CI & Release Infrastructure delivered for Matrix-Control."
+covers = ["R15"]
+
+[[epic]]
+id = "V1"
+slug = "epic-v1-deferred-work-hardening"
+title = "Pre-release deferred-work hardening"
+description = "Pre-release deferred-work hardening delivered for Matrix-Control."
+covers = ["R16"]
+
+[[epic]]
+id = 12
+slug = "epic-editorial-undo-redo"
+title = "Editorial Undo/Redo for Patch Editing"
+description = "Editorial Undo/Redo for Patch Editing delivered for Matrix-Control."
+covers = ["R17"]
+
+[[epic]]
+id = "GS"
+slug = "epic-getting-started"
+title = "Getting Started wizard"
+description = "Getting Started wizard delivered for Matrix-Control."
+covers = ["R18"]

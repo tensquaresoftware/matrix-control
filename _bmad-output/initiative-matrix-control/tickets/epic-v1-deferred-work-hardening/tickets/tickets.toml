@@ -1,0 +1,37 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story V1.1: Unsaved Navigation Consistency"
+description = "Story V1.1: Unsaved Navigation Consistency is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-unsaved-navigation-consistency-plan.md` is `done`."
+covers = ["R16"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=v1-1-unsaved-navigation-consistency"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story V1.2: Device Connection and Ports"
+description = "Story V1.2: Device Connection and Ports is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-device-connection-and-ports-plan.md` is `done`."
+covers = ["R16"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=v1-2-device-connection-and-ports"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story V1.3: Release Hygiene and Hardening"
+description = "Story V1.3: Release Hygiene and Hardening is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-release-hygiene-and-hardening-plan.md` is `done`."
+covers = ["R16"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=v1-3-release-hygiene-and-hardening"]

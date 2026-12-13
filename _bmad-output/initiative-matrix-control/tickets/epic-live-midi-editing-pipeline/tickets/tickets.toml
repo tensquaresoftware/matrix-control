@@ -1,0 +1,145 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story 2.1: MidiOutboundQueue Core"
+description = "Story 2.1: MidiOutboundQueue Core is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-midioutboundqueue-core-plan.md` is `done`."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=2-1-midioutboundqueue-core"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story 2.2: SysExDelayProfile and Inter-Message Delay"
+description = "Story 2.2: SysExDelayProfile and Inter-Message Delay is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-sysexdelayprofile-and-inter-message-delay-plan.md` is `done`."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=2-2-sysexdelayprofile-and-inter-message-delay"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story 2.3: Instrument Path and Editor Path Producers"
+description = "Story 2.3: Instrument Path and Editor Path Producers is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-instrument-path-and-editor-path-producers-plan.md` is `done`."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=2-3-instrument-path-and-editor-path-producers"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "Story 2.4: APVTS PATCH Parameter to SysEx (0x06)"
+description = "Story 2.4: APVTS PATCH Parameter to SysEx (0x06) is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-apvts-patch-parameter-to-sysex-0x06-plan.md` is `done`."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=2-4-apvts-patch-parameter-to-sysex-0x06"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Story 2.5: APVTS MASTER Parameter to Full Master SysEx (0x03)"
+description = "Story 2.5: APVTS MASTER Parameter to Full Master SysEx (0x03) is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-apvts-master-parameter-to-full-master-sysex-0x03-plan.md` is `done`."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=2-5-apvts-master-parameter-to-full-master-sysex-0x03"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "Story 2.6: Matrix Mod Bus Parameter SysEx"
+description = "Story 2.6: Matrix Mod Bus Parameter SysEx is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-matrix-mod-bus-parameter-sysex-plan.md` is `done`."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=2-6-matrix-mod-bus-parameter-sysex"]
+
+[[entry]]
+id = 7
+type = "story"
+title = "Story 2.7: Audio Passthrough and Peak Indicator"
+description = "Story 2.7: Audio Passthrough and Peak Indicator is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-audio-passthrough-and-peak-indicator-plan.md` is `done`."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=2-7-audio-passthrough-and-peak-indicator"]
+
+[[entry]]
+id = 8
+type = "story"
+title = "Story 2.8: Activity LEDs on Queue Traffic"
+description = "Story 2.8: Activity LEDs on Queue Traffic is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-activity-leds-on-queue-traffic-plan.md` is `done`."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=2-8-activity-leds-on-queue-traffic"]
+
+[[entry]]
+id = 9
+type = "story"
+title = "Story 2.9: Wire MidiManager Queue Consumer"
+description = "Story 2.9: Wire MidiManager Queue Consumer is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-wire-midimanager-queue-consumer-plan.md` is `done`."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=2-9-wire-midimanager-queue-consumer"]
+
+[[entry]]
+id = "9b"
+type = "story"
+title = "Story 2.9b: Header Routing Controls (UAT Slice)"
+description = "Story 2.9b: Header Routing Controls (UAT Slice) is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-header-routing-controls-uat-slice-plan.md` is `done`."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=2-9b-header-routing-controls-uat-slice"]
+
+[[entry]]
+id = 10
+type = "story"
+title = "Story 2.10: Matrix Mod Bus Reorder SysEx"
+description = "Story 2.10: Matrix Mod Bus Reorder SysEx is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-matrix-mod-bus-reorder-sysex-plan.md` is `done`."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=2-10-matrix-mod-bus-reorder-sysex"]
+
+[[entry]]
+id = 11
+type = "story"
+title = "Story 2.11: Header Panel Layout and Widget Styling"
+description = "Story 2.11: Header Panel Layout and Widget Styling is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-header-panel-layout-and-widget-styling-plan.md` is `done`."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=2-11-header-panel-layout-and-widget-styling"]

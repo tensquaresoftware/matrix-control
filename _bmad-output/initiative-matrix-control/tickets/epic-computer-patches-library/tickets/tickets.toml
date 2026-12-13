@@ -1,0 +1,73 @@
+# Migrated entries from v6 sprint-status
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story 4.1: PatchFileService Folder Scan"
+description = "Story 4.1: PatchFileService Folder Scan is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-patchfileservice-folder-scan-plan.md` is `done`."
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=4-1-patchfileservice-folder-scan"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story 4.2: Combobox Sentinel States"
+description = "Story 4.2: Combobox Sentinel States is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-combobox-sentinel-states-plan.md` is `done`."
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=4-2-combobox-sentinel-states"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Story 4.3: Folder Path Persistence"
+description = "Story 4.3: Folder Path Persistence is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-folder-path-persistence-plan.md` is `done`."
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=4-3-folder-path-persistence"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "Story 4.4: Save with Filename Injection"
+description = "Story 4.4: Save with Filename Injection is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-save-with-filename-injection-plan.md` is `done`."
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=4-4-save-with-filename-injection"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Story 4.5: Import Name Reconciliation"
+description = "Story 4.5: Import Name Reconciliation is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-import-name-reconciliation-plan.md` is `done`."
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=4-5-import-name-reconciliation"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "Story 4.6: Previous and Next File Navigation"
+description = "Story 4.6: Previous and Next File Navigation is delivered as completed in the v6 sprint."
+verify = "Historical v6 status `done`; plan `story-previous-and-next-file-navigation-plan.md` is `done`."
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+notes = ["v6_key=4-6-previous-and-next-file-navigation"]
