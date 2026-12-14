@@ -159,6 +159,13 @@ void PluginEditor::restoreAndWireHeader()
 
         refreshAudioFromCombo();
 
+        // Launch / cross-session: Input may already match the stash without an ADM change.
+        if (pluginProcessor.tryReviveSuspendedAudioFrom())
+        {
+            refreshAudioFromCombo();
+            Core::StandaloneAudioInputRouter::enableInputMonitoring();
+        }
+
         const float savedInputGainDb = static_cast<float>(
             pluginProcessor.getApvts().state.getProperty("inputGainDb", 0.0f));
         const int gainIndex = PluginAudioConstants::inputGainDbToIndex(savedInputGainDb);
@@ -197,6 +204,11 @@ void PluginEditor::wireSynthFromComboChange(SettingsAudioPage& audioPage)
         {
             pluginProcessor.bindAudioFromInputDeviceIdentity(
                 Core::StandaloneAudioInputRouter::getCurrentInputDeviceName());
+        }
+        else
+        {
+            // Explicit NO INPUT while the interface is absent: do not revive the old channel.
+            pluginProcessor.clearSuspendedAudioFrom();
         }
     };
 }

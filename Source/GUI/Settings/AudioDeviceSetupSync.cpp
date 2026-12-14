@@ -123,6 +123,11 @@ namespace AudioDeviceSetupSync
 
             return result;
         }
+
+        bool isLiveKeyAbsolutePreferred(const Core::AudioDeviceProfileKey& liveKey)
+        {
+            return Core::isProfileKeyAbsolutePreferred(Core::loadAudioDeviceProfiles(), liveKey);
+        }
     }
 
     bool deviceSupportsSampleRate(juce::AudioIODevice* device, double sampleRate)
@@ -225,19 +230,24 @@ namespace AudioDeviceSetupSync
         if (! Core::shouldCaptureAudioDeviceProfile(key))
             return;
 
+        auto profiles = Core::loadAudioDeviceProfiles();
+
         Core::AudioDeviceProfile profile;
         profile.key = key;
         profile.inputChannels = setup.inputChannels;
         profile.outputChannels = setup.outputChannels;
         profile.sampleRate = setup.sampleRate;
         profile.bufferSize = setup.bufferSize;
-        profile.lastUsedUtcMs = juce::Time::currentTimeMillis();
+        // One-sided setups (common after missing-device None) must not steal the preferred tip.
+        profile.lastUsedUtcMs = Core::lastUsedUtcMsForProfileCapture(
+            key, profiles, juce::Time::currentTimeMillis());
 
-        auto profiles = Core::upsertProfileLru(Core::loadAudioDeviceProfiles(), profile);
-        Core::saveAudioDeviceProfiles(profiles);
+        Core::saveAudioDeviceProfiles(Core::upsertProfileLru(std::move(profiles), profile));
     }
 
-    void syncPreferredSetupFromDeviceManager(juce::AudioDeviceManager& deviceManager, SyncState& state)
+    void syncPreferredSetupFromDeviceManager(juce::AudioDeviceManager& deviceManager,
+                                             SyncState& state,
+                                             bool userInitiated)
     {
         auto setup = deviceManager.getAudioDeviceSetup();
         auto* device = deviceManager.getCurrentAudioDevice();
@@ -275,12 +285,15 @@ namespace AudioDeviceSetupSync
         state.lastDeviceIdentity = currentIdentity;
         state.hasSeededDeviceIdentity = true;
 
+        const auto liveKey = profileKeyFromLiveSetup(deviceManager, setup, device);
         if (Core::shouldCaptureLiveSetupAsProfile({
                 .hasSeededIdentity = hadSeededIdentity,
                 .restoreAttempted = restore.attempted,
                 .restoreSucceeded = restore.succeeded,
                 .hadExistingProfileForKey = restore.hadExistingProfile,
-                .liveKey = profileKeyFromLiveSetup(deviceManager, setup, device),
+                .liveKey = liveKey,
+                .userInitiated = userInitiated,
+                .liveKeyIsAbsolutePreferred = isLiveKeyAbsolutePreferred(liveKey),
             }))
         {
             captureLiveSetupAsProfile(deviceManager, setup, device);

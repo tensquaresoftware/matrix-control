@@ -1,5 +1,6 @@
 #include "SettingsAudioPage.h"
 
+#include "Core/Audio/StandaloneAudioInputRouter.h"
 #include "GUI/Settings/AudioDeviceSetupSync.h"
 #include "GUI/Widgets/RadioButtonGroupLayout.h"
 #include "Shared/Definitions/PluginDisplayNames.h"
@@ -222,12 +223,10 @@ void SettingsAudioPage::applySetupFromUi()
     if (type == nullptr)
         return;
 
-    juce::String inputName = selectedDeviceName(*inputDeviceCombo_,
-                                                type->getDeviceNames(true),
-                                                setup.inputDeviceName);
-    juce::String outputName = selectedDeviceName(*outputDeviceCombo_,
-                                                 type->getDeviceNames(false),
-                                                 setup.outputDeviceName);
+    juce::String inputName = selectedDeviceName(
+        *inputDeviceCombo_, type->getDeviceNames(true), setup.inputDeviceName);
+    juce::String outputName = selectedDeviceName(
+        *outputDeviceCombo_, type->getDeviceNames(false), setup.outputDeviceName);
 
     AudioDeviceSetupSync::resolveEndpointNamesForApply(
         deviceManager_.getCurrentAudioDeviceType(),
@@ -268,8 +267,11 @@ void SettingsAudioPage::applySetupFromUi()
     syncState_.restoringSetup = false;
 
     // Skip preferred/profile capture when snap-back failed — avoid learning a broken half-state.
+    // A snap-back is not the user's choice: it only refreshes the absolute preferred.
     if (shouldSyncPreferred)
-        AudioDeviceSetupSync::syncPreferredSetupFromDeviceManager(deviceManager_, syncState_);
+        AudioDeviceSetupSync::syncPreferredSetupFromDeviceManager(deviceManager_, syncState_, opened);
+    if (opened)
+        Core::StandaloneAudioInputRouter::recordExplicitAudioDeviceChoice();
     refreshAllFromDeviceManager();
 }
 
@@ -280,8 +282,10 @@ void SettingsAudioPage::applyChannelPair(bool isInput, int pairIndex)
 
     auto setup = deviceManager_.getAudioDeviceSetup();
     AudioDeviceSetupSync::applyStereoPairToSetup(setup, isInput, pairIndex);
-    deviceManager_.setAudioDeviceSetup(setup, true);
-    AudioDeviceSetupSync::syncPreferredSetupFromDeviceManager(deviceManager_, syncState_);
+    const bool applied = deviceManager_.setAudioDeviceSetup(setup, true).isEmpty();
+    AudioDeviceSetupSync::syncPreferredSetupFromDeviceManager(deviceManager_, syncState_, applied);
+    if (applied)
+        Core::StandaloneAudioInputRouter::recordExplicitAudioDeviceChoice();
     refreshAllFromDeviceManager();
 }
 

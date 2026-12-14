@@ -164,15 +164,22 @@ namespace Core
         bool restoreSucceeded = false;
         bool hadExistingProfileForKey = false;
         AudioDeviceProfileKey liveKey;
+        bool userInitiated = true;
+        bool liveKeyIsAbsolutePreferred = false;
     };
 
     /**
         Skip capture on first Audio Settings observation, when live available counts are still
         unknown (0/0), or after a failed identity restore that already has a disk row.
+        Device-manager changes the user did not make (OS fallback, hot-plug) only refresh the
+        absolute preferred profile, so a fallback never becomes the newest profile.
     */
     inline bool shouldCaptureLiveSetupAsProfile(const CaptureLiveSetupAsProfileInput& input) noexcept
     {
         if (! input.hasSeededIdentity)
+            return false;
+
+        if (! input.userInitiated && ! input.liveKeyIsAbsolutePreferred)
             return false;
 
         if (input.liveKey.availableInputChannelCount <= 0
@@ -217,6 +224,271 @@ namespace Core
         }
 
         return bestIndex;
+    }
+
+    /** Standalone holder settings key (outside profiles.xml) for the voluntary preferred lock. */
+    inline constexpr const char* kPreferredAudioDeviceVoluntaryLockProperty =
+        "preferredAudioDeviceVoluntaryLock";
+
+    /** True when both Input and Output endpoint names are set (a complete interface pair). */
+    inline bool profileHasBothEndpoints(const AudioDeviceProfileKey& key) noexcept
+    {
+        return key.inputDeviceName.isNotEmpty() && key.outputDeviceName.isNotEmpty();
+    }
+
+    /**
+        Preferred profile for hot-plug / launch restore = newest lastUsedUtcMs among profiles with
+        both endpoints set; availability is ignored. If none are complete, fall back to the absolute
+        newest entry. Ties resolve like findBestAvailableProfileIndex (later entry wins). Returns -1
+        when the store is empty.
+    */
+    inline int findPreferredProfileIndex(const juce::Array<AudioDeviceProfile>& profiles) noexcept
+    {
+        int bestDualIndex = -1;
+        int bestAnyIndex = -1;
+
+        for (int i = 0; i < profiles.size(); ++i)
+        {
+            const auto& profile = profiles.getReference(i);
+            if (bestAnyIndex < 0
+                || profile.lastUsedUtcMs >= profiles.getReference(bestAnyIndex).lastUsedUtcMs)
+            {
+                bestAnyIndex = i;
+            }
+
+            if (! profileHasBothEndpoints(profile.key))
+                continue;
+
+            if (bestDualIndex < 0
+                || profile.lastUsedUtcMs >= profiles.getReference(bestDualIndex).lastUsedUtcMs)
+            {
+                bestDualIndex = i;
+            }
+        }
+
+        return bestDualIndex >= 0 ? bestDualIndex : bestAnyIndex;
+    }
+
+    /**
+        Capture may still upsert a one-sided fallback profile, but must not bump lastUsedUtcMs —
+        otherwise a half-open OS fallback steals the preferred tip from a complete interface.
+    */
+    inline bool shouldBumpLastUsedOnProfileCapture(const AudioDeviceProfileKey& key) noexcept
+    {
+        return profileHasBothEndpoints(key);
+    }
+
+    /** Launch / hot-plug auto-open bumps lastUsed only when it opened the absolute preferred. */
+    inline bool shouldTouchProfileLastUsedAfterAutoOpen(int openedIndex, int preferredIndex) noexcept
+    {
+        return openedIndex >= 0 && openedIndex == preferredIndex;
+    }
+
+    /** Live device-manager view used by preferred hot-plug / voluntary-lock decisions. */
+    struct AudioDeviceLiveEndpoints
+    {
+        juce::String driverTypeName;
+        juce::StringArray availableInputNames;
+        juce::StringArray availableOutputNames;
+        AudioDeviceIdentity liveIdentity;
+    };
+
+    enum class PreferredProfileAvailability
+    {
+        kScanIncomplete,
+        kOtherDriverType,
+        kMissing,
+        kListed
+    };
+
+    /**
+        Same incomplete-scan guard as areAudioDeviceNameListsStillIncomplete: unknown driver type
+        or both lists empty. A one-sided empty list is a real absence (e.g. only the interface's
+        input vanished), so a profile using that side classifies as missing.
+    */
+    inline bool areLiveDeviceListsIncomplete(const AudioDeviceLiveEndpoints& live) noexcept
+    {
+        return live.driverTypeName.isEmpty()
+            || (live.availableInputNames.isEmpty() && live.availableOutputNames.isEmpty());
+    }
+
+    inline PreferredProfileAvailability classifyProfileAvailability(
+        const AudioDeviceProfileKey& key,
+        const AudioDeviceLiveEndpoints& live) noexcept
+    {
+        if (areLiveDeviceListsIncomplete(live))
+            return PreferredProfileAvailability::kScanIncomplete;
+
+        if (key.driverTypeName.isNotEmpty() && key.driverTypeName != live.driverTypeName)
+            return PreferredProfileAvailability::kOtherDriverType;
+
+        return areProfileEndpointDevicesAvailable(key,
+                                                  live.driverTypeName,
+                                                  live.availableInputNames,
+                                                  live.availableOutputNames)
+                   ? PreferredProfileAvailability::kListed
+                   : PreferredProfileAvailability::kMissing;
+    }
+
+    inline bool isLiveIdentityOnProfileEndpoints(const AudioDeviceProfileKey& key,
+                                                 const AudioDeviceIdentity& liveIdentity) noexcept
+    {
+        return liveIdentity.inputDeviceName == key.inputDeviceName
+            && liveIdentity.outputDeviceName == key.outputDeviceName;
+    }
+
+    struct PreferredProfileHotPlugDecision
+    {
+        int preferredIndex = -1;
+        bool shouldDefer = false;
+        bool shouldRestore = false;
+        bool shouldClearVoluntaryLock = false;
+    };
+
+    /**
+        Standalone audio-device change: reopen the absolute preferred profile when it is listed
+        again and the live endpoints are elsewhere (None or another device), unless the user
+        voluntarily picked something else while it was listed. Incomplete scans defer; a missing
+        preferred releases the voluntary lock.
+    */
+    inline PreferredProfileHotPlugDecision decidePreferredProfileHotPlugRestore(
+        const juce::Array<AudioDeviceProfile>& profiles,
+        const AudioDeviceLiveEndpoints& live,
+        bool voluntaryLockActive) noexcept
+    {
+        PreferredProfileHotPlugDecision decision;
+        decision.preferredIndex = findPreferredProfileIndex(profiles);
+        if (decision.preferredIndex < 0)
+            return decision;
+
+        const auto& key = profiles.getReference(decision.preferredIndex).key;
+        switch (classifyProfileAvailability(key, live))
+        {
+            case PreferredProfileAvailability::kScanIncomplete:
+                decision.shouldDefer = true;
+                return decision;
+            case PreferredProfileAvailability::kOtherDriverType:
+                return decision;
+            case PreferredProfileAvailability::kMissing:
+                decision.shouldClearVoluntaryLock = voluntaryLockActive;
+                return decision;
+            case PreferredProfileAvailability::kListed:
+                break;
+        }
+
+        decision.shouldRestore = ! voluntaryLockActive
+            && ! isLiveIdentityOnProfileEndpoints(key, live.liveIdentity);
+        return decision;
+    }
+
+    /**
+        After a successful explicit Settings AUDIO apply: lock only when the preferred is listed
+        and the user ended up elsewhere (chose something other than the preferred endpoints).
+    */
+    inline bool shouldSetVoluntaryLockOnExplicitApply(const juce::Array<AudioDeviceProfile>& profiles,
+                                                      const AudioDeviceLiveEndpoints& live) noexcept
+    {
+        const int preferredIndex = findPreferredProfileIndex(profiles);
+        if (preferredIndex < 0)
+            return false;
+
+        const auto& key = profiles.getReference(preferredIndex).key;
+        return classifyProfileAvailability(key, live) == PreferredProfileAvailability::kListed
+            && ! isLiveIdentityOnProfileEndpoints(key, live.liveIdentity);
+    }
+
+    /**
+        After a successful explicit Settings AUDIO apply: clear the lock when the preferred is
+        listed and the user landed back on those endpoints.
+    */
+    inline bool shouldClearVoluntaryLockOnExplicitApply(const juce::Array<AudioDeviceProfile>& profiles,
+                                                        const AudioDeviceLiveEndpoints& live) noexcept
+    {
+        const int preferredIndex = findPreferredProfileIndex(profiles);
+        if (preferredIndex < 0)
+            return false;
+
+        const auto& key = profiles.getReference(preferredIndex).key;
+        return classifyProfileAvailability(key, live) == PreferredProfileAvailability::kListed
+            && isLiveIdentityOnProfileEndpoints(key, live.liveIdentity);
+    }
+
+    /** Non-user capture gate input: is the live key the absolute preferred profile? */
+    inline bool isProfileKeyAbsolutePreferred(const juce::Array<AudioDeviceProfile>& profiles,
+                                              const AudioDeviceProfileKey& key) noexcept
+    {
+        const int preferredIndex = findPreferredProfileIndex(profiles);
+        return preferredIndex >= 0 && keysMatch(profiles.getReference(preferredIndex).key, key);
+    }
+
+    struct LaunchProfileOpenPlan
+    {
+        int profileIndex = -1;
+        bool touchLastUsed = false;
+        bool clearVoluntaryLockNow = false;
+        bool clearVoluntaryLockAfterOpen = false;
+    };
+
+    /**
+        Launch: open the best available profile; bump lastUsed (and release the lock once open)
+        only when that is the absolute preferred. A missing preferred releases the lock now.
+        When the voluntary lock is active, do not force-open the preferred (same rule as hot-plug).
+    */
+    inline LaunchProfileOpenPlan planLaunchProfileOpen(const juce::Array<AudioDeviceProfile>& profiles,
+                                                       const AudioDeviceLiveEndpoints& live,
+                                                       bool voluntaryLockActive) noexcept
+    {
+        const auto preferred = decidePreferredProfileHotPlugRestore(profiles, live, voluntaryLockActive);
+
+        LaunchProfileOpenPlan plan;
+        plan.clearVoluntaryLockNow = preferred.shouldClearVoluntaryLock;
+        plan.profileIndex = findBestAvailableProfileIndex(profiles,
+                                                          live.driverTypeName,
+                                                          live.availableInputNames,
+                                                          live.availableOutputNames);
+
+        // Locked away from preferred: leave the holder setup alone (quit/relaunch must not steal).
+        if (voluntaryLockActive && plan.profileIndex >= 0
+            && plan.profileIndex == preferred.preferredIndex)
+        {
+            plan.profileIndex = -1;
+        }
+
+        plan.touchLastUsed =
+            shouldTouchProfileLastUsedAfterAutoOpen(plan.profileIndex, preferred.preferredIndex);
+        plan.clearVoluntaryLockAfterOpen = plan.touchLastUsed;
+        return plan;
+    }
+
+    enum class PreferredRestoreTrigger
+    {
+        kDeviceChange,
+        kRetryTimer
+    };
+
+    struct PreferredRestoreAttemptInput
+    {
+        PreferredRestoreTrigger trigger = PreferredRestoreTrigger::kDeviceChange;
+        juce::String deviceListSignature;
+        juce::String lastFailedDeviceListSignature;
+        bool firstRunDefaultsAppliedThisSession = false;
+    };
+
+    /**
+        Gate an actual reopen once the hot-plug decision says restore. First-run Criterion C keeps
+        None for the whole session. Device-change triggers skip device lists that already failed
+        (the revert's own change message must not loop); the bounded retry timer may retry them.
+    */
+    inline bool shouldAttemptPreferredProfileRestore(const PreferredRestoreAttemptInput& input) noexcept
+    {
+        if (input.firstRunDefaultsAppliedThisSession)
+            return false;
+
+        if (input.trigger == PreferredRestoreTrigger::kRetryTimer)
+            return true;
+
+        return input.lastFailedDeviceListSignature.isEmpty()
+            || input.deviceListSignature != input.lastFailedDeviceListSignature;
     }
 
     inline juce::BigInteger truncateChannelBits(juce::BigInteger bits, int availableCount) noexcept
@@ -289,6 +561,19 @@ namespace Core
         }
 
         return -1;
+    }
+
+    /** lastUsed stamp to write on capture: "now" for complete pairs; keep existing (or 0) otherwise. */
+    inline juce::int64 lastUsedUtcMsForProfileCapture(const AudioDeviceProfileKey& key,
+                                                      const juce::Array<AudioDeviceProfile>& existingProfiles,
+                                                      juce::int64 nowUtcMs) noexcept
+    {
+        if (shouldBumpLastUsedOnProfileCapture(key))
+            return nowUtcMs;
+
+        const int existingIndex = findProfileIndex(existingProfiles, key);
+        return existingIndex >= 0 ? existingProfiles.getReference(existingIndex).lastUsedUtcMs
+                                  : static_cast<juce::int64>(0);
     }
 
     /**

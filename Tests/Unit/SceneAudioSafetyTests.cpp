@@ -26,6 +26,8 @@ public:
         testReadPersistedEndpointsFromSetupXml();
         testFirstRunGateTrueWhenUnset();
         testFirstRunGateFalseAfterApplied();
+        testSuspendRequiresSourceAndBoundIdentity();
+        testReviveWhenBoundInputAndCatalogMatch();
     }
 
 private:
@@ -206,6 +208,30 @@ private:
         beginTest("First-run gate skips when flag is already set");
 
         expect(! Core::shouldApplySceneAudioSafetyDefaults(true));
+    }
+
+    void testSuspendRequiresSourceAndBoundIdentity()
+    {
+        beginTest("Suspend AUDIO FROM only when source and bound Input are both set");
+
+        expect(Core::shouldSuspendAudioFromSelection("mono:0", "Scarlett"));
+        expect(! Core::shouldSuspendAudioFromSelection({}, "Scarlett"));
+        expect(! Core::shouldSuspendAudioFromSelection("mono:0", {}));
+    }
+
+    void testReviveWhenBoundInputAndCatalogMatch()
+    {
+        beginTest("Revive suspended AUDIO FROM when Input and catalog match");
+
+        const juce::StringArray catalog { "mono:0", "stereo:0" };
+        expect(Core::shouldReviveSuspendedAudioFrom(
+            "mono:0", "Scarlett", "Scarlett", catalog));
+        expect(! Core::shouldReviveSuspendedAudioFrom(
+            "mono:0", "Scarlett", "BlackHole", catalog));
+        expect(! Core::shouldReviveSuspendedAudioFrom(
+            "mono:3", "Scarlett", "Scarlett", catalog));
+        expect(! Core::shouldReviveSuspendedAudioFrom(
+            {}, "Scarlett", "Scarlett", catalog));
     }
 };
 

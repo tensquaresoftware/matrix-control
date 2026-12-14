@@ -159,6 +159,11 @@ void PluginProcessor::setAudioFromSourceId(const juce::String& sourceId)
 
     if (sourceId.isEmpty())
         apvts.state.removeProperty(Core::kAudioFromBoundInputDeviceNameProperty, nullptr);
+    else
+    {
+        // A new live selection replaces any stash from a previous device-absence clear.
+        clearSuspendedAudioFrom();
+    }
 
     syncAudioPassthroughFromSourceId(sourceId);
 
@@ -183,6 +188,64 @@ void PluginProcessor::bindAudioFromInputDeviceIdentity(const juce::String& devic
     }
 
     apvts.state.setProperty(Core::kAudioFromBoundInputDeviceNameProperty, deviceName, nullptr);
+}
+
+void PluginProcessor::suspendAudioFromForDeviceAbsence()
+{
+    const auto sourceId = apvts.state.getProperty("audioFromSourceId", juce::String()).toString();
+    const auto boundIdentity =
+        apvts.state.getProperty(Core::kAudioFromBoundInputDeviceNameProperty, juce::String()).toString();
+
+    if (Core::shouldSuspendAudioFromSelection(sourceId, boundIdentity))
+    {
+        apvts.state.setProperty(Core::kAudioFromSuspendedSourceIdProperty, sourceId, nullptr);
+        apvts.state.setProperty(Core::kAudioFromSuspendedBoundInputDeviceNameProperty,
+                                boundIdentity,
+                                nullptr);
+    }
+
+    // Clear the live selection directly. Empty setAudioFromSourceId does not clear the stash
+    // (intentional: absence clear must not cancel revive); only a new non-empty selection does.
+    apvts.state.setProperty("audioFromSourceId", juce::String(), nullptr);
+    apvts.state.removeProperty(Core::kAudioFromBoundInputDeviceNameProperty, nullptr);
+    syncAudioPassthroughFromSourceId({});
+
+    const auto decision = Core::decideAudioFromSourceSync({});
+    if (decision.shouldWriteChannelModeProperty)
+    {
+        apvts.state.setProperty("audioFromChannelMode",
+                                static_cast<int>(decision.channelMode),
+                                nullptr);
+    }
+}
+
+void PluginProcessor::clearSuspendedAudioFrom()
+{
+    apvts.state.removeProperty(Core::kAudioFromSuspendedSourceIdProperty, nullptr);
+    apvts.state.removeProperty(Core::kAudioFromSuspendedBoundInputDeviceNameProperty, nullptr);
+}
+
+bool PluginProcessor::tryReviveSuspendedAudioFrom()
+{
+    const auto suspendedSourceId =
+        apvts.state.getProperty(Core::kAudioFromSuspendedSourceIdProperty, juce::String()).toString();
+    const auto suspendedBound =
+        apvts.state
+            .getProperty(Core::kAudioFromSuspendedBoundInputDeviceNameProperty, juce::String())
+            .toString();
+    const auto currentIdentity = Core::StandaloneAudioInputRouter::getCurrentInputDeviceName();
+    const auto catalogIds = getAudioInputSourceIds();
+
+    if (! Core::shouldReviveSuspendedAudioFrom(
+            suspendedSourceId, suspendedBound, currentIdentity, catalogIds))
+    {
+        return false;
+    }
+
+    clearSuspendedAudioFrom();
+    setAudioFromSourceId(suspendedSourceId);
+    bindAudioFromInputDeviceIdentity(currentIdentity);
+    return true;
 }
 
 juce::StringArray PluginProcessor::getAudioInputSourceNames() const

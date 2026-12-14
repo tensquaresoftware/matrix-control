@@ -44,6 +44,16 @@ namespace Core
         StandaloneAudioInputRouterDetail::scheduleAvailableAudioDeviceProfileRestoreAtLaunch();
     }
 
+    bool StandaloneAudioInputRouter::tryRestorePreferredAudioDeviceProfileOnDeviceChange()
+    {
+        return StandaloneAudioInputRouterDetail::tryRestorePreferredAudioDeviceProfileOnDeviceChange();
+    }
+
+    void StandaloneAudioInputRouter::recordExplicitAudioDeviceChoice()
+    {
+        StandaloneAudioInputRouterDetail::recordExplicitAudioDeviceChoice();
+    }
+
     void StandaloneAudioInputRouter::addAudioDeviceChangeListener(juce::ChangeListener& listener)
     {
         StandaloneAudioInputRouterDetail::addAudioDeviceChangeListener(listener);
