@@ -18,11 +18,12 @@ context:
 
 **Problem:** In Standalone, when the preferred audio interface (e.g. Scarlett) is missing at launch and comes back later, the ADM change path only refreshes SYNTH FROM / missing-device None — it never reopens the remembered interface. Users stay on None or an OS fallback (e.g. BlackHole) until they re-pick manually.
 
-**Approach:** On Standalone audio-device change (hot-plug), if the preferred `AudioDeviceProfiles` entry (absolute newest `lastUsedUtcMs`) is available again and the live endpoints are still None or not that preferred identity, reopen it and apply its stored channels / rate / buffer — unless the voluntary lock flag is set. Keep existing scene-safety for SYNTH FROM; do not invent listen-source from the profile.
+**Approach:** On Standalone audio-device change (hot-plug), if the preferred `AudioDeviceProfiles` entry is available again and the live endpoints are still None or not that preferred identity, reopen it and apply its stored channels / rate / buffer — unless the voluntary lock flag is set. Preferred = newest `lastUsedUtcMs` among profiles with both Input and Output set (fall back to absolute newest if none are complete). Keep existing scene-safety for SYNTH FROM; do not invent listen-source from the profile. Restore must work with Settings open.
 
 **Decisions:**
 - Scope keeps the full single-goal spec (no split).
 - Voluntary lock = persisted boolean in Standalone holder settings. Set only from Settings AUDIO explicit apply paths when preferred endpoints are currently listed and live identity is not preferred. Clear when preferred disappears, when preferred auto-restore succeeds, or when an explicit Settings apply lands back on preferred endpoints. Launch honors the same lock as hot-plug (quit→relaunch must not force preferred while lock is active). Do not set the flag from ADM-driven OS fallback.
+- One-sided profiles (empty Input or Output) must not become the preferred tip over a complete pair: `findPreferredProfileIndex` prefers dual-endpoint newest; Settings capture of a one-sided setup does not bump `lastUsedUtcMs`.
 
 ## Boundaries & Constraints
 
@@ -110,18 +111,22 @@ context:
 
 ## Implementation Notes
 
-- Pure SSOT in `AudioDeviceProfiles.h`: `findPreferredProfileIndex` (absolute newest, `>=` tie-break like best-available), `classifyProfileAvailability` (scan incomplete / other driver type / missing / listed), `decidePreferredProfileHotPlugRestore` (defer / restore / clear lock), `shouldSetVoluntaryLockOnExplicitApply`, `shouldTouchProfileLastUsedAfterAutoOpen`. Lock key `preferredAudioDeviceVoluntaryLock` lives in Standalone holder settings (not `profiles.xml`).
+- Pure SSOT in `AudioDeviceProfiles.h`: `findPreferredProfileIndex` (newest dual-endpoint pair, else absolute newest; `>=` tie-break like best-available), `lastUsedUtcMsForProfileCapture` / `shouldBumpLastUsedOnProfileCapture` (one-sided capture keeps stamp), `classifyProfileAvailability`, `decidePreferredProfileHotPlugRestore`, `shouldSetVoluntaryLockOnExplicitApply`, `shouldTouchProfileLastUsedAfterAutoOpen`. Lock key `preferredAudioDeviceVoluntaryLock` lives in Standalone holder settings (not `profiles.xml`).
 - Tests: new `Tests/Unit/AudioDeviceProfilesHotPlugTests.cpp` (unit name `AudioDeviceProfilesHotPlug`, still selected by the `AudioDeviceProfiles` substring filter) — split from `AudioDeviceProfilesTests.cpp` to stay under the 400-useful-line gate.
 - Standalone: launch + hot-plug profile restore moved to new TU `StandaloneAudioDeviceProfileRestore.cpp` (router TU was at the file-size gate); shared `openProfileAndRefine` used by both. `collectAvailableDeviceNames` / `persistHolderAudioSetup` exposed via `StandaloneAudioInputRouterInternal.h` (Standalone target only).
 - Launch: opens best available as before but bumps `lastUsedUtcMs` only when that profile is the absolute preferred; releases the lock when preferred is missing; clears it after opening preferred. When the voluntary lock is active, skips force-opening the preferred (quit→relaunch leaves the locked non-preferred choice alone).
 - Hot-plug (`tryRestorePreferredAudioDeviceProfileOnDeviceChange`, called from the editor ADM listener after missing-device None and before SYNTH FROM refresh): re-entrancy flag; skipped for the whole first-run Criterion C session; incomplete scan → bounded retry timer (800/1600/3200 ms); open failure or null device → revert to the previous setup, remember the device-list signature so the revert's own change message does not loop, and retry via the same bounded timer. Success touches only the preferred and clears the lock.
 - Lock: `recordExplicitAudioDeviceChoice()` after a successful Settings AUDIO apply (`applySetupFromUi` when opened, `applyChannelPair` when applied, after driver-type change); set when the preferred is listed and live ≠ preferred; clear when the preferred is listed and live = preferred. A different driver type neither restores nor releases the lock via this path.
 - Review fixes (2026-12-12): incomplete scan = unknown driver type or both lists empty (one-sided empty → missing); failed-list signature cleared whenever no restore is due and after the retry series is exhausted; pure `planLaunchProfileOpen` and `shouldAttemptPreferredProfileRestore`; Settings sync takes `userInitiated` — non-user changes (OS fallback, hot-plug, snap-back, page open) only capture when the live key is the absolute preferred.
-- Verification: `Matrix-Control_Tests` (full suite 0 failures; `AudioDeviceProfiles` filter 0 failures), Standalone + VST3 + AU Debug link, `lint_touched.py` OK. Hardware smoke not run.
+- AUDIO FROM continuity (post-smoke): on missing-device / None, `suspendAudioFromForDeviceAbsence` stashes `audioFromSuspendedSourceId` + bound Input in APVTS (does not invent from the device profile). Revive via `tryReviveSuspendedAudioFrom` only when current Input identity matches the stash and the source id is still in the live catalogue. Wired from: editor ADM change (after preferred restore + catalog refresh), editor attach (`restoreAndWireHeader`), and successful launch profile open. Explicit NO INPUT clears the stash; empty `setAudioFromSourceId({})` does not. Pure predicates live in `SceneAudioSafety.h` with unit coverage in `SceneAudioSafetyTests`.
+- Verification: `Matrix-Control_Tests` (full suite 0 failures; `AudioDeviceProfiles` filter 0 failures), Standalone + VST3 + AU Debug link, `lint_touched.py` OK. Hardware smoke Scarlett off→on OK (Settings open/closed) after tip dual + suspend/revive.
 
 ## Spec Change Log
 
 - 2026-12-12 code review: launch honors voluntary lock; explicit Settings apply on preferred clears lock (decisions 1→2, 2→1).
+- 2026-12-14 smoke KO: preferred tip stolen by one-sided BlackHole; preferred = newest complete pair + capture does not bump lastUsed on one-sided setups (option 2).
+- 2026-12-14 smoke KO: AUDIO FROM stayed NO INPUT after Scarlett return; suspend on absence + revive when bound Input + catalogue match (NO INPUT cancels stash).
+- 2026-12-14 code review: also tryRevive on editor attach and after launch restore (decision option 2); HotPlug tests cover output-only tip steal and all-one-sided newest fallback.
 
 ## Review Triage Log
 
@@ -169,4 +174,27 @@ Golden sequence (no voluntary lock):
 - `python3 Scripts/quality/lint_touched.py` -- expected: exit 0 on touched C++ under Source/ and Tests/
 
 **Manual checks (if no CLI):**
-- Standalone smoke: Scarlett off → launch (None or BlackHole) → Scarlett on → auto return to Scarlett + profile; then with Scarlett on, pick BlackHole in Settings → stay on BlackHole after a device-list change; confirm SYNTH FROM not silently remapped across interfaces.
+- Standalone smoke: Scarlett off → launch (None or BlackHole) → Scarlett on → auto return to Scarlett + profile + AUDIO FROM revived; Settings open or closed during hot-plug OK; then with Scarlett on, pick BlackHole in Settings → stay on BlackHole after a device-list change; confirm AUDIO FROM not invented from the profile.
+- Launch with Scarlett already present and a leftover AUDIO FROM stash → editor attach (or launch restore) revives when Input + catalogue still match; explicit NO INPUT cancels revive.
+
+## Code Review
+
+### 2026-12-14
+Code review complete. 0 `decision-needed`, 4 `patch`, 0 `defer`, 10 rejected. Decision 2026-12-14: option 2 (tryRevive on attach / after launch restore). Scope: uncommitted working tree vs `15976ea1` (post-smoke tip dual + AUDIO FROM suspend/revive).
+
+- [x] [Review][Patch] Stash persists in APVTS and revive runs only on ADM change — also call tryRevive on editor attach / after launch restore (decision 2026-12-14 → option 2); keep clear on explicit NO INPUT [`Source/GUI/PluginEditorUiConstruction.cpp` `restoreAndWireHeader`; `StandaloneAudioDeviceProfileRestore.cpp` launch open]
+- [x] [Review][Patch] AUDIO FROM suspend/revive missing from spec SSOT (Implementation Notes / Change Log / AC wording) [`_bmad-output/implementation-artifacts/spec-preferred-audio-interface-hotplug-restore.md`]
+- [x] [Review][Patch] Preferred/capture tests miss empty-Input one-sided and multi one-sided fallback [`Tests/Unit/AudioDeviceProfilesHotPlugTests.cpp`]
+- [x] [Review][Patch] Misleading comment — empty setAudioFromSourceId does not wipe stash [`Source/Core/PluginProcessorAudio.cpp` `suspendAudioFromForDeviceAbsence`]
+
+#### Rejected
+- Settings-open restore has no new code/AC — false: inherited ADM restore; Scarlett smoke with Settings open/closed OK
+- Spec Boundaries/Code Map absolute preferred contradict dual Approach — rejected: fix would edit frozen intent/Boundaries
+- Comments/API names still say absolute preferred — low: naming drift only; helpers already dual-first
+- Revive test never asserts empty suspendedBound — low: minor matrix hole
+- Empty selection paths diverge (combo clears stash, setAudioFromSourceId does not) — false: intentional per decisions
+- findPreferred_picksAbsoluteNewestIgnoringAvailability name stale — low cosmetic
+- Absence with sourceId but empty bound clears without stash — false: safe revive impossible without bound
+- Full store + first one-sided capture lastUsed 0 then LRU-evicted — low/rare; skip-upsert adds complexity
+- Intent Settings-open surface vs doc-only — false: same as smoke-validated inherited path
+- Intent AC vs suspend/revive thickness alone — folded into patch SSOT (R20→F1); not a separate code defect

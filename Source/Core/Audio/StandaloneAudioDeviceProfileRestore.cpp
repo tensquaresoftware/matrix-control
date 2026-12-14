@@ -2,6 +2,7 @@
 #include "Core/Audio/StandaloneAudioInputRouterInternal.h"
 
 #include "Core/Audio/AudioDeviceProfiles.h"
+#include "Core/PluginProcessor.h"
 
 #include <juce_audio_devices/juce_audio_devices.h>
 #include <juce_audio_utils/juce_audio_utils.h>
@@ -177,7 +178,7 @@ namespace Core::StandaloneAudioInputRouterDetail
             return false;
 
         // Do not wipe APVTS audioFromSourceId here. Profile payload never stores SYNTH FROM;
-        // scene-safety sync (editor ADM listener) keeps a still-valid selection or clears it.
+        // revive uses the absence stash when bound Input + catalogue still match.
         if (openProfileAndRefine(*holder, std::move(profiles), plan.profileIndex, plan.touchLastUsed)
             != ProfileOpenResult::kOpened)
         {
@@ -186,6 +187,10 @@ namespace Core::StandaloneAudioInputRouterDetail
 
         if (plan.clearVoluntaryLockAfterOpen)
             writeVoluntaryLock(*holder, false);
+
+        // Cover launch opens that do not re-enter the editor ADM listener.
+        if (auto* processor = dynamic_cast<PluginProcessor*>(holder->processor.get()))
+            processor->tryReviveSuspendedAudioFrom();
 
         return true;
     }

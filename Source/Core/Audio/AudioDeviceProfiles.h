@@ -230,25 +230,52 @@ namespace Core
     inline constexpr const char* kPreferredAudioDeviceVoluntaryLockProperty =
         "preferredAudioDeviceVoluntaryLock";
 
+    /** True when both Input and Output endpoint names are set (a complete interface pair). */
+    inline bool profileHasBothEndpoints(const AudioDeviceProfileKey& key) noexcept
+    {
+        return key.inputDeviceName.isNotEmpty() && key.outputDeviceName.isNotEmpty();
+    }
+
     /**
-        Absolute preferred profile = newest lastUsedUtcMs in the full store; availability is
-        ignored. Ties resolve like findBestAvailableProfileIndex (later entry wins) so a listed
-        preferred is also the best available. Returns -1 when the store is empty.
+        Preferred profile for hot-plug / launch restore = newest lastUsedUtcMs among profiles with
+        both endpoints set; availability is ignored. If none are complete, fall back to the absolute
+        newest entry. Ties resolve like findBestAvailableProfileIndex (later entry wins). Returns -1
+        when the store is empty.
     */
     inline int findPreferredProfileIndex(const juce::Array<AudioDeviceProfile>& profiles) noexcept
     {
-        int bestIndex = -1;
+        int bestDualIndex = -1;
+        int bestAnyIndex = -1;
 
         for (int i = 0; i < profiles.size(); ++i)
         {
-            if (bestIndex < 0
-                || profiles.getReference(i).lastUsedUtcMs >= profiles.getReference(bestIndex).lastUsedUtcMs)
+            const auto& profile = profiles.getReference(i);
+            if (bestAnyIndex < 0
+                || profile.lastUsedUtcMs >= profiles.getReference(bestAnyIndex).lastUsedUtcMs)
             {
-                bestIndex = i;
+                bestAnyIndex = i;
+            }
+
+            if (! profileHasBothEndpoints(profile.key))
+                continue;
+
+            if (bestDualIndex < 0
+                || profile.lastUsedUtcMs >= profiles.getReference(bestDualIndex).lastUsedUtcMs)
+            {
+                bestDualIndex = i;
             }
         }
 
-        return bestIndex;
+        return bestDualIndex >= 0 ? bestDualIndex : bestAnyIndex;
+    }
+
+    /**
+        Capture may still upsert a one-sided fallback profile, but must not bump lastUsedUtcMs —
+        otherwise a half-open OS fallback steals the preferred tip from a complete interface.
+    */
+    inline bool shouldBumpLastUsedOnProfileCapture(const AudioDeviceProfileKey& key) noexcept
+    {
+        return profileHasBothEndpoints(key);
     }
 
     /** Launch / hot-plug auto-open bumps lastUsed only when it opened the absolute preferred. */
@@ -534,6 +561,19 @@ namespace Core
         }
 
         return -1;
+    }
+
+    /** lastUsed stamp to write on capture: "now" for complete pairs; keep existing (or 0) otherwise. */
+    inline juce::int64 lastUsedUtcMsForProfileCapture(const AudioDeviceProfileKey& key,
+                                                      const juce::Array<AudioDeviceProfile>& existingProfiles,
+                                                      juce::int64 nowUtcMs) noexcept
+    {
+        if (shouldBumpLastUsedOnProfileCapture(key))
+            return nowUtcMs;
+
+        const int existingIndex = findProfileIndex(existingProfiles, key);
+        return existingIndex >= 0 ? existingProfiles.getReference(existingIndex).lastUsedUtcMs
+                                  : static_cast<juce::int64>(0);
     }
 
     /**

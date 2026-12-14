@@ -8,9 +8,37 @@ namespace Core
     inline constexpr const char* kAudioFromBoundInputDeviceNameProperty =
         "audioFromBoundInputDeviceName";
 
+    /**
+        Session stash when missing-device / fallback clears AUDIO FROM: revive after the bound
+        Input device (e.g. preferred Scarlett) is restored so the user can play immediately.
+    */
+    inline constexpr const char* kAudioFromSuspendedSourceIdProperty =
+        "audioFromSuspendedSourceId";
+    inline constexpr const char* kAudioFromSuspendedBoundInputDeviceNameProperty =
+        "audioFromSuspendedBoundInputDeviceName";
+
     /** ApplicationProperties one-shot: first-run Input None + AUDIO FROM empty applied. */
     inline constexpr const char* kSceneAudioSafetyDefaultsAppliedProperty =
         "sceneAudioSafetyDefaultsApplied";
+
+    /** Stash a non-empty AUDIO FROM tied to a known Input identity for later revive. */
+    inline bool shouldSuspendAudioFromSelection(const juce::String& sourceId,
+                                                const juce::String& boundInputDeviceIdentity) noexcept
+    {
+        return sourceId.isNotEmpty() && boundInputDeviceIdentity.isNotEmpty();
+    }
+
+    /** Revive only when the bound Input is back and the channel id is in the live catalog. */
+    inline bool shouldReviveSuspendedAudioFrom(const juce::String& suspendedSourceId,
+                                               const juce::String& suspendedBoundIdentity,
+                                               const juce::String& currentInputDeviceIdentity,
+                                               const juce::StringArray& catalogIds) noexcept
+    {
+        return suspendedSourceId.isNotEmpty()
+            && suspendedBoundIdentity.isNotEmpty()
+            && currentInputDeviceIdentity == suspendedBoundIdentity
+            && catalogIds.contains(suspendedSourceId);
+    }
 
     /**
         Valid non-empty selection: id is in the active-channel catalog AND the current Input

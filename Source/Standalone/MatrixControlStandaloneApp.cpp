@@ -78,11 +78,11 @@ public:
                 processor->setAudioFromSourceId({});
         }
 
-        // Scarlett (etc.) gone: do not keep OS fallback Mic/Speakers — force None endpoints.
+        // Scarlett (etc.) gone: force None endpoints; stash AUDIO FROM for revive after restore.
         if (Core::StandaloneAudioInputRouter::applyMissingAudioDeviceNonePolicy())
         {
             if (auto* processor = dynamic_cast<PluginProcessor*>(holder->processor.get()))
-                processor->setAudioFromSourceId({});
+                processor->suspendAudioFromForDeviceAbsence();
         }
 
         // Defer profile restore: CoreAudio/USB enumeration is often incomplete in this ctor.

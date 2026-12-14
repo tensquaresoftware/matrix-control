@@ -10,6 +10,10 @@ public:
     void runTest() override
     {
         findPreferred_picksAbsoluteNewestIgnoringAvailability();
+        findPreferred_prefersCompletePairOverNewerOneSided();
+        findPreferred_prefersCompletePairOverNewerOutputOnly();
+        findPreferred_fallsBackToNewestAmongOneSidedOnly();
+        captureLastUsed_bumpsOnlyCompleteEndpointPairs();
         autoOpenTouch_onlyForPreferredProfile();
         hotPlug_restoresWhenPreferredReturnsToNoneOrOtherDevice();
         hotPlug_skipsWhenVoluntaryLockActive();
@@ -99,6 +103,92 @@ private:
         expectEquals(preferred, 1);
         expectEquals(bestAvailable, 0);
         expectEquals(Core::findPreferredProfileIndex({}), -1);
+    }
+
+    void findPreferred_prefersCompletePairOverNewerOneSided()
+    {
+        beginTest("findPreferred_prefersCompletePairOverNewerOneSided");
+
+        // Arrange — smoke regression: BlackHole input-only newer than Scarlett dual must not win.
+        juce::Array<Core::AudioDeviceProfile> profiles;
+        profiles.add(makeProfile("Scarlett", 6, 300));
+        auto oneSidedBlackHole = makeProfile("BlackHole", 2, 999);
+        oneSidedBlackHole.key.outputDeviceName = {};
+        oneSidedBlackHole.key.availableOutputChannelCount = 0;
+        profiles.add(oneSidedBlackHole);
+
+        // Act / Assert
+        expectEquals(Core::findPreferredProfileIndex(profiles), 0);
+
+        const auto decision = Core::decidePreferredProfileHotPlugRestore(
+            profiles, makeLive(namesWithScarlett(), "BlackHole", {}), false);
+        expect(decision.shouldRestore);
+        expectEquals(decision.preferredIndex, 0);
+    }
+
+    void findPreferred_prefersCompletePairOverNewerOutputOnly()
+    {
+        beginTest("findPreferred_prefersCompletePairOverNewerOutputOnly");
+
+        // Arrange — output-only incomplete must not beat a complete pair either.
+        juce::Array<Core::AudioDeviceProfile> profiles;
+        profiles.add(makeProfile("Scarlett", 6, 300));
+        auto outputOnly = makeProfile("Speakers", 2, 999);
+        outputOnly.key.inputDeviceName = {};
+        outputOnly.key.availableInputChannelCount = 0;
+        profiles.add(outputOnly);
+
+        expectEquals(Core::findPreferredProfileIndex(profiles), 0);
+        expect(! Core::shouldBumpLastUsedOnProfileCapture(outputOnly.key));
+        // Existing one-sided keeps its stamp; brand-new one-sided stays at 0 (no tip bump).
+        expectEquals(Core::lastUsedUtcMsForProfileCapture(outputOnly.key, profiles, 5000),
+                     static_cast<juce::int64>(999));
+        expectEquals(Core::lastUsedUtcMsForProfileCapture(outputOnly.key, {}, 5000),
+                     static_cast<juce::int64>(0));
+    }
+
+    void findPreferred_fallsBackToNewestAmongOneSidedOnly()
+    {
+        beginTest("findPreferred_fallsBackToNewestAmongOneSidedOnly");
+
+        juce::Array<Core::AudioDeviceProfile> profiles;
+        auto olderInputOnly = makeProfile("BlackHole", 2, 100);
+        olderInputOnly.key.outputDeviceName = {};
+        olderInputOnly.key.availableOutputChannelCount = 0;
+        profiles.add(olderInputOnly);
+
+        auto newerInputOnly = makeProfile("MacBook Mic", 1, 200);
+        newerInputOnly.key.outputDeviceName = {};
+        newerInputOnly.key.availableOutputChannelCount = 0;
+        profiles.add(newerInputOnly);
+
+        expectEquals(Core::findPreferredProfileIndex(profiles), 1);
+    }
+
+    void captureLastUsed_bumpsOnlyCompleteEndpointPairs()
+    {
+        beginTest("captureLastUsed_bumpsOnlyCompleteEndpointPairs");
+
+        const auto store = makeScarlettPreferredStore();
+        const auto dualKey = store.getReference(1).key;
+        auto oneSidedKey = store.getReference(0).key;
+        oneSidedKey.outputDeviceName = {};
+        oneSidedKey.availableOutputChannelCount = 0;
+
+        expect(Core::shouldBumpLastUsedOnProfileCapture(dualKey));
+        expect(! Core::shouldBumpLastUsedOnProfileCapture(oneSidedKey));
+        expectEquals(Core::lastUsedUtcMsForProfileCapture(dualKey, store, 5000),
+                     static_cast<juce::int64>(5000));
+        expectEquals(Core::lastUsedUtcMsForProfileCapture(oneSidedKey, store, 5000),
+                     static_cast<juce::int64>(0));
+
+        juce::Array<Core::AudioDeviceProfile> withExistingOneSided;
+        auto existing = makeProfile("BlackHole", 2, 77);
+        existing.key.outputDeviceName = {};
+        existing.key.availableOutputChannelCount = 0;
+        withExistingOneSided.add(existing);
+        expectEquals(Core::lastUsedUtcMsForProfileCapture(existing.key, withExistingOneSided, 5000),
+                     static_cast<juce::int64>(77));
     }
 
     void autoOpenTouch_onlyForPreferredProfile()

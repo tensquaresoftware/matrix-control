@@ -179,6 +179,12 @@ public:
     void setAudioFromChannelMode(int mode);
     void setAudioFromSourceId(const juce::String& sourceId);
     void bindAudioFromInputDeviceIdentity(const juce::String& deviceName);
+    /** Stash AUDIO FROM then clear it when the Input device disappears / falls back. */
+    void suspendAudioFromForDeviceAbsence();
+    /** Re-apply stashed AUDIO FROM when the bound Input device is back with a live catalog. */
+    bool tryReviveSuspendedAudioFrom();
+    /** Drop a pending revive (user chose NO INPUT while the interface was absent). */
+    void clearSuspendedAudioFrom();
     void syncAudioPassthroughFromSourceId(const juce::String& sourceId);
     juce::StringArray getAudioInputSourceNames() const;
     juce::StringArray getAudioInputSourceIds() const;

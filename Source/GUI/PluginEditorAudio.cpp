@@ -119,8 +119,9 @@ void PluginEditor::changeListenerCallback(juce::ChangeBroadcaster*)
 {
     if (pluginProcessor.isStandalone())
     {
+        // Stash AUDIO FROM before clearing — preferred restore may revive it when Input returns.
         if (Core::StandaloneAudioInputRouter::applyMissingAudioDeviceNonePolicy())
-            pluginProcessor.setAudioFromSourceId({});
+            pluginProcessor.suspendAudioFromForDeviceAbsence();
 
         // Before SYNTH FROM refresh so scene-safety sees the restored Input identity.
         Core::StandaloneAudioInputRouter::tryRestorePreferredAudioDeviceProfileOnDeviceChange();
@@ -130,6 +131,10 @@ void PluginEditor::changeListenerCallback(juce::ChangeBroadcaster*)
 
     if (! pluginProcessor.isStandalone())
         return;
+
+    // After preferred open + catalog refresh: put back the channel that was cleared on unplug.
+    if (pluginProcessor.tryReviveSuspendedAudioFrom())
+        refreshAudioFromCombo();
 
     const auto sourceId = pluginProcessor.getApvts().state.getProperty("audioFromSourceId", juce::String()).toString();
     if (sourceId.isNotEmpty())

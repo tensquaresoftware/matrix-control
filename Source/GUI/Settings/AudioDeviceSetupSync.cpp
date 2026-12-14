@@ -230,16 +230,19 @@ namespace AudioDeviceSetupSync
         if (! Core::shouldCaptureAudioDeviceProfile(key))
             return;
 
+        auto profiles = Core::loadAudioDeviceProfiles();
+
         Core::AudioDeviceProfile profile;
         profile.key = key;
         profile.inputChannels = setup.inputChannels;
         profile.outputChannels = setup.outputChannels;
         profile.sampleRate = setup.sampleRate;
         profile.bufferSize = setup.bufferSize;
-        profile.lastUsedUtcMs = juce::Time::currentTimeMillis();
+        // One-sided setups (common after missing-device None) must not steal the preferred tip.
+        profile.lastUsedUtcMs = Core::lastUsedUtcMsForProfileCapture(
+            key, profiles, juce::Time::currentTimeMillis());
 
-        auto profiles = Core::upsertProfileLru(Core::loadAudioDeviceProfiles(), profile);
-        Core::saveAudioDeviceProfiles(profiles);
+        Core::saveAudioDeviceProfiles(Core::upsertProfileLru(std::move(profiles), profile));
     }
 
     void syncPreferredSetupFromDeviceManager(juce::AudioDeviceManager& deviceManager,
