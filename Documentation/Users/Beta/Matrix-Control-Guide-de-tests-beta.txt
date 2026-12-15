@@ -5,9 +5,9 @@ Organisation : Ten Square Software
 Auteur : Guillaume DUPONT
 Email : tensquaresoftware@gmail.com
 Produit : Matrix-Control
-Version du produit : 1.0.0-beta.3
-Version du guide : 1.1
-Date de révision : 11/12/2026
+Version du produit : 1.0.0-beta.4
+Version du guide : 1.2
+Date de révision : 15/12/2026
 
 --------------------------------------------------------------------------------
 SOMMAIRE
@@ -1076,7 +1076,14 @@ Boutons principaux :
 [ ] E exporte la session ; vous pouvez la rouvrir via le module
     COMPUTER PATCHES → OPEN
 [ ] Les dialogues (historique plein, mutations non exportées, dossier déjà
-    existant) proposent des choix clairs, sans perte silencieuse
+    existant), quand ils s'affichent, proposent des choix clairs (pas de
+    perte silencieuse via ces dialogues)
+[ ] Avec UNSAVED MUTATIONS sur ALWAYS WARN (SETTINGS → PATCH MUTATOR) et un
+    historique non vide, changer de patch affiche le dialogue Unsaved
+    mutations
+[ ] Avec UNSAVED MUTATIONS sur NEVER WARN et un historique non vide, changer
+    de patch se fait sans dialogue Unsaved mutations (historique vidé après
+    le chargement, comme DISCARD — abandon silencieux voulu, pas un bug)
 
 --------------------------------------------------------------------------------
 14.3. MODE et PITCH
@@ -1327,6 +1334,11 @@ Raccourcis utiles (fenêtre Matrix-Control au premier plan) :
 
 [ ] UNSAVED STATE : ALWAYS WARN vs NEVER WARN — le dialogue UNSAVED
     PATCH apparaît ou non comme attendu
+[ ] UNSAVED MUTATIONS (onglet PATCH MUTATOR) : avec un historique de
+    mutations non vide, ALWAYS WARN affiche le dialogue Unsaved mutations
+    quand vous changez de patch ; NEVER WARN change de patch sans dialogue
+    (historique vidé après le chargement, comme DISCARD). Avec un historique
+    vide, aucun dialogue dans les deux cas
 [ ] CONTEXTUAL HELP sur SHOW : le survol d'un contrôle affiche le texte
     HELP en bas de fenêtre ; sur HIDE, ce texte ne s'affiche plus
 [ ] INIT TEMPLATE (PATCH) dans SETTINGS : SAVE AS INIT enregistre un

@@ -83,6 +83,7 @@ public:
     TSS::Button& getRunSetupAgainButton() { return *runSetupAgainButton_; }
     TSS::ComboBox& getUnsavedStateCombo() { return *unsavedStateCombo_; }
     TSS::ComboBox& getDeleteWarningCombo() { return *deleteWarningCombo_; }
+    TSS::ComboBox& getUnsavedMutationsCombo() { return *unsavedMutationsCombo_; }
     TSS::ComboBox& getDiagnosticLoggingCombo() { return *diagnosticLoggingCombo_; }
     TSS::Button& getOpenLogFolderButton() { return *openLogFolderButton_; }
 
@@ -250,6 +251,8 @@ private:
 
     std::unique_ptr<TSS::Label> deleteWarningLabel_;
     std::unique_ptr<TSS::ComboBox> deleteWarningCombo_;
+    std::unique_ptr<TSS::Label> unsavedMutationsLabel_;
+    std::unique_ptr<TSS::ComboBox> unsavedMutationsCombo_;
     std::unique_ptr<TSS::Label> defragHistoryLabel_;
     std::unique_ptr<TSS::Button> defragHistoryButton_;
 

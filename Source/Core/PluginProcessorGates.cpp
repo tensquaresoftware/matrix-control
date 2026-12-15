@@ -8,6 +8,7 @@
 #include "Core/Models/PatchModel.h"
 #include "Core/Models/PatchNameSyncer.h"
 #include "Core/Services/DirtyPatchTracker.h"
+#include "Core/Services/MutatorUnsavedMutationsWarningPolicy.h"
 #include "Core/Services/PatchMutator/PatchMutatorEngine.h"
 #include "Core/Services/UnsavedEditWarningPolicy.h"
 #include "Shared/Definitions/PluginDisplayNames.h"
@@ -223,6 +224,14 @@ bool PluginProcessor::confirmPatchContextChangeGate(bool includeUnsavedEditWarni
 
     // No mutations to lose -> proceed silently.
     if (patchMutatorEngine_ == nullptr || patchMutatorEngine_->rootCount() == 0)
+        return true;
+
+    const int unsavedMutationsPolicy = static_cast<int>(apvts.state.getProperty(
+        PluginIDs::Settings::kUnsavedMutationsPolicy,
+        PluginIDs::Settings::UnsavedMutationsPolicy::kDefault));
+
+    // NEVER WARN behaves like Discard; history clear still waits for onPatchLoaded.
+    if (! Core::MutatorUnsavedMutationsWarning::shouldPrompt(unsavedMutationsPolicy))
         return true;
 
     // No UI gate wired (headless / tests) -> proceed without blocking.

@@ -435,6 +435,14 @@ void PluginProcessor::initializeDeleteWarningPolicyProperty()
     }
 }
 
+void PluginProcessor::initializeUnsavedMutationsPolicyProperty()
+{
+    using namespace PluginIDs::Settings;
+
+    if (! apvts.state.hasProperty(kUnsavedMutationsPolicy))
+        apvts.state.setProperty(kUnsavedMutationsPolicy, UnsavedMutationsPolicy::kDefault, nullptr);
+}
+
 void PluginProcessor::initializeMatrix1000PatchesNamesModeProperty()
 {
     if (! apvts.state.hasProperty(PluginIDs::Settings::kMatrix1000PatchesNamesMode))

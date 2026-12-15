@@ -5,9 +5,9 @@ Organisation: Ten Square Software
 Author: Guillaume DUPONT
 Email: tensquaresoftware@gmail.com
 Product: Matrix-Control
-Product version: 1.0.0-beta.3
-Guide version: 1.1
-Revision date: 2026-12-11
+Product version: 1.0.0-beta.4
+Guide version: 1.2
+Revision date: 2026-12-15
 
 --------------------------------------------------------------------------------
 CONTENTS
@@ -1278,8 +1278,13 @@ Main buttons:
 [ ] Disabling Compare restores editing
 [ ] D and F behave as expected (delete / clear history)
 [ ] E exports the session; you can reopen it via COMPUTER PATCHES → OPEN
-[ ] Dialogs (full history, unexported mutations, folder already exists)
-    offer clear choices, with no silent loss
+[ ] Dialogs (full history, unexported mutations, folder already exists),
+    when they appear, offer clear choices (no silent loss through those dialogs)
+[ ] With UNSAVED MUTATIONS on ALWAYS WARN (SETTINGS → PATCH MUTATOR) and a
+    non-empty history, changing patch shows the Unsaved mutations dialog
+[ ] With UNSAVED MUTATIONS on NEVER WARN and a non-empty history, changing
+    patch proceeds with no Unsaved mutations dialog (history cleared after
+    load, like DISCARD — intentional silent discard, not a bug)
 
 --------------------------------------------------------------------------------
 14.3. MODE and PITCH
@@ -1527,6 +1532,10 @@ Useful shortcuts (Matrix-Control window in front):
 
 [ ] UNSAVED STATE: ALWAYS WARN vs NEVER WARN — the UNSAVED PATCH dialog
     appears or not as expected
+[ ] UNSAVED MUTATIONS (PATCH MUTATOR tab): with a non-empty mutation
+    history, ALWAYS WARN shows the Unsaved mutations dialog when you change
+    patch; NEVER WARN changes patch with no dialog (history cleared after the
+    load, like DISCARD). With an empty history, no dialog either way
 [ ] CONTEXTUAL HELP on SHOW: hovering a control shows HELP text at the
     bottom of the window; on HIDE, that text no longer appears
 [ ] INIT TEMPLATE (PATCH) in SETTINGS: SAVE AS INIT saves a template;

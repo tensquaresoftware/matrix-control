@@ -30,6 +30,8 @@ namespace PluginIDs
             "settingsInfoMessage";
         constexpr const char* kDeleteWarningPolicy =
             "settingsMutatorDeleteWarningPolicy";
+        constexpr const char* kUnsavedMutationsPolicy =
+            "settingsMutatorUnsavedMutationsPolicy";
         constexpr const char* kMatrix1000PatchesNamesMode =
             "settingsPatchNameDisplayMode";
         constexpr const char* kEpromType = "settingsEpromType";
@@ -97,6 +99,13 @@ namespace PluginIDs
         }
 
         namespace DeleteWarningPolicy
+        {
+            constexpr int kAlwaysWarn = 1;
+            constexpr int kNeverWarn = 2;
+            constexpr int kDefault = kAlwaysWarn;
+        }
+
+        namespace UnsavedMutationsPolicy
         {
             constexpr int kAlwaysWarn = 1;
             constexpr int kNeverWarn = 2;

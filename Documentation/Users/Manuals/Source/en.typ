@@ -866,7 +866,7 @@ You can then reopen them one by one via `COMPUTER PATCHES` → `OPEN` (or by dra
 
 If a session folder with the same name already exists, the `Export folder exists` box offers `OVERWRITE`, `KEEP BOTH` (create a neighboring folder like `…-2`, `…-3`, …) or `CANCEL`.
 
-Another box may also appear when the history is full, or when you change patch without having exported: it generally offers to export (`E`), to compact (`DEFRAG` in `SETTINGS…` → `PATCH MUTATOR`), to discard the history, or to cancel. Unexported variations disappear if you confirm a patch change without having saved them.
+When the mutation history is full, a box may appear and can point you toward exporting (`E`), compacting with `DEFRAG` in `SETTINGS…` → `PATCH MUTATOR`, or cancelling. Separately, when you change patch while the history is not empty, the `Unsaved mutations` box offers `EXPORT`, `DISCARD`, or `CANCEL` — not `DEFRAG`. Unexported variations disappear if you discard or confirm a patch change without having saved them. You can turn the leave-patch box off with `UNSAVED MUTATIONS` in `SETTINGS…` → `PATCH MUTATOR` (#link(<patch-mutator-tab>)[section 20]): with `NEVER WARN`, changing patch proceeds without asking and the history is cleared once the new patch has loaded, as with `DISCARD`.
 
 = 16. Managing the synth's Master parameters
 <16-managing-the-synths-master-parameters>
@@ -1131,6 +1131,8 @@ The `INIT TEMPLATE` row offers `SAVE AS INIT` and `DELETE` for the Master, on th
 
 `DELETE WARNING` controls the warning before deleting an entry from the mutation history with the `D` button. `ALWAYS WARN` displays the confirmation at each deletion; `NEVER WARN` disables it. In the confirmation box itself, the #raw("Don't ask again") checkbox also switches this setting to `NEVER WARN`.
 
+`UNSAVED MUTATIONS` controls the `Unsaved mutations` box that appears when you change patch while the mutation history is not empty. `ALWAYS WARN` (default) shows the box, with its `EXPORT`, `DISCARD` and `CANCEL` choices. `NEVER WARN` skips the box: the patch change proceeds as if you had chosen `DISCARD`, and the history is cleared once the new patch has loaded. With an empty history, the box never appears. This setting is independent of `UNSAVED STATE` and `DELETE WARNING`.
+
 The `MUTATION HISTORY` row offers the `DEFRAG` button. When you have deleted variations, "gaps" remain in the numbering (`M00`, `M02`…), and the history may end up full while useful room remains. `DEFRAG` #strong[compacts] the list: the entries still present are renumbered consecutively, slots are freed for new `MUTATE` / `RETRY`, and the current selection is kept. A `Defrag mutation history?` confirmation precedes the operation.
 
 == SUPPORT tab
@@ -1180,7 +1182,7 @@ When you save your DAW project (Ableton Live, Logic Pro, Bitwig Studio, Cubase, 
 
 - the `SYNTH FROM` / `SYNTH TO` ports — the Matrix-Control tries to reopen them, then asks the synth to identify itself (`DEVICE` at the bottom right); if the port no longer exists on that machine, you will need to reselect it
 - the appearance (Skin, interface scale) and window size
-- the `SETTINGS…` preferences useful in the plugin — including `HARDWARE LATENCY` and the `UNSAVED STATE` policy
+- the `SETTINGS…` preferences useful in the plugin — including `HARDWARE LATENCY`, the `UNSAVED STATE` policy and the `UNSAVED MUTATIONS` policy
 - the `PATCH MUTATOR` #strong[recipe] (amount, random, mode, pitch, checked modules)
 
 Each plugin instance in a project has its own state: two Matrix-Control tracks can therefore keep different ports or a different Mutator recipe. A #strong[new] instance (new track or new project without saved state) generally starts with empty ports and may reopen the `GETTING STARTED` wizard.

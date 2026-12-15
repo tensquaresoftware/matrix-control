@@ -866,7 +866,7 @@ Vous les rouvrez ensuite un par un via `COMPUTER PATCHES` → `OPEN` (ou par gli
 
 Si un dossier de session du même nom existe déjà, la boîte `Export folder exists` propose `OVERWRITE` (écraser), `KEEP BOTH` (créer un dossier voisin du type `…-2`, `…-3`, …) ou `CANCEL`.
 
-Une autre boîte peut également apparaître quand l’historique est plein, ou quand vous changez de patch sans avoir exporté : elle propose en général d’exporter (`E`), de compacter (`DEFRAG` dans `SETTINGS…` → `PATCH MUTATOR`), d’abandonner l’historique ou d’annuler. Les variations non exportées disparaissent si vous validez un changement de patch sans les avoir sauvées.
+Quand l’historique de mutations est plein, une boîte peut apparaître et vous orienter vers l’export (`E`), le compactage avec `DEFRAG` dans `SETTINGS…` → `PATCH MUTATOR`, ou l’annulation. À part, quand vous changez de patch alors que l’historique n’est pas vide, la boîte `Unsaved mutations` propose `EXPORT`, `DISCARD` ou `CANCEL` — pas `DEFRAG`. Les variations non exportées disparaissent si vous abandonnez l’historique ou validez un changement de patch sans les avoir sauvées. Vous pouvez désactiver cette boîte de changement de patch avec `UNSAVED MUTATIONS` dans `SETTINGS…` → `PATCH MUTATOR` (#link(<onglet-patch-mutator>)[section 20]) : avec `NEVER WARN`, le changement de patch se fait sans demander et l’historique est vidé une fois le nouveau patch chargé, comme avec `DISCARD`.
 
 = 16. Gérer les paramètres Master du synthé
 <16-gérer-les-paramètres-master-du-synthé>
@@ -1131,6 +1131,8 @@ La ligne `INIT TEMPLATE` propose `SAVE AS INIT` et `DELETE` pour le Master, sur 
 
 `DELETE WARNING` contrôle l’avertissement avant de supprimer une entrée de l’historique de mutations avec le bouton `D`. `ALWAYS WARN` affiche la confirmation à chaque suppression ; `NEVER WARN` la désactive. Dans la boîte de confirmation elle-même, la case #raw("Don't ask again") bascule également ce réglage vers `NEVER WARN`.
 
+`UNSAVED MUTATIONS` contrôle la boîte `Unsaved mutations` qui apparaît quand vous changez de patch alors que l’historique de mutations n’est pas vide. `ALWAYS WARN` (par défaut) affiche la boîte, avec ses choix `EXPORT`, `DISCARD` et `CANCEL`. `NEVER WARN` ne l’affiche pas : le changement de patch se fait comme si vous aviez choisi `DISCARD`, et l’historique est vidé une fois le nouveau patch chargé. Avec un historique vide, la boîte n’apparaît jamais. Ce réglage est indépendant de `UNSAVED STATE` et de `DELETE WARNING`.
+
 La ligne `MUTATION HISTORY` propose le bouton `DEFRAG`. Quand vous avez supprimé des variations, des « trous » restent dans la numérotation (`M00`, `M02`…), et l’historique peut se retrouver plein alors qu’il reste de la place utile. `DEFRAG` #strong[compacte] la liste : les entrées encore présentes sont renumérotées à la suite, des emplacements se libèrent pour de nouveaux `MUTATE` / `RETRY`, et la sélection courante est conservée. Une confirmation `Defrag mutation history?` précède l’opération.
 
 == Onglet SUPPORT
@@ -1180,7 +1182,7 @@ Quand vous enregistrez le projet de votre DAW (Ableton Live, Logic Pro, Bitwig S
 
 - les ports `SYNTH FROM` / `SYNTH TO` — le Matrix-Control tente de les rouvrir, puis demande au synthé de s’identifier (`DEVICE` en bas à droite) ; si le port n’existe plus sur cette machine, il faudra le resélectionner
 - l’apparence (Skin, échelle d’interface) et la taille de fenêtre
-- les préférences de `SETTINGS…` utiles en plugin — dont `HARDWARE LATENCY` et la politique `UNSAVED STATE`
+- les préférences de `SETTINGS…` utiles en plugin — dont `HARDWARE LATENCY`, la politique `UNSAVED STATE` et la politique `UNSAVED MUTATIONS`
 - la #strong[recette] du `PATCH MUTATOR` (intensité, aléatoire, mode, pitch, modules cochés)
 
 Chaque instance de plugin dans un projet a son propre état : deux pistes Matrix-Control peuvent donc garder des ports ou une recette Mutator différents. Une #strong[nouvelle] instance (nouvelle piste ou nouveau projet sans état sauvé) repart en général avec des ports vides et peut rouvrir l’assistant `GETTING STARTED`.

@@ -35,26 +35,6 @@ namespace
         return kDefault;
     }
 
-    int normalizeUnsavedStatePolicy(int policyRaw)
-    {
-        using namespace PluginIDs::Settings::UnsavedStatePolicy;
-
-        if (policyRaw == kAlwaysWarn || policyRaw == kNeverWarn)
-            return policyRaw;
-
-        return kDefault;
-    }
-
-    int normalizeDeleteWarningPolicy(int policyRaw)
-    {
-        using namespace PluginIDs::Settings::DeleteWarningPolicy;
-
-        if (policyRaw == kAlwaysWarn || policyRaw == kNeverWarn)
-            return policyRaw;
-
-        return kDefault;
-    }
-
     int readNormalizedProperty(juce::ValueTree& state,
                                const char* propertyId,
                                int defaultValue,
@@ -65,6 +45,45 @@ namespace
         if (normalized != raw)
             state.setProperty(propertyId, normalized, nullptr);
         return normalized;
+    }
+
+    // Warn policies share ALWAYS WARN / NEVER WARN ids; anything else restores ALWAYS WARN.
+    struct WarnPolicyIds
+    {
+        const char* propertyId;
+        int alwaysWarn;
+        int neverWarn;
+    };
+
+    constexpr WarnPolicyIds kUnsavedStateWarn{ PluginIDs::Settings::kUnsavedStatePolicy,
+                                               PluginIDs::Settings::UnsavedStatePolicy::kAlwaysWarn,
+                                               PluginIDs::Settings::UnsavedStatePolicy::kNeverWarn };
+    constexpr WarnPolicyIds kDeleteWarn{ PluginIDs::Settings::kDeleteWarningPolicy,
+                                         PluginIDs::Settings::DeleteWarningPolicy::kAlwaysWarn,
+                                         PluginIDs::Settings::DeleteWarningPolicy::kNeverWarn };
+    constexpr WarnPolicyIds kUnsavedMutationsWarn{ PluginIDs::Settings::kUnsavedMutationsPolicy,
+                                                   PluginIDs::Settings::UnsavedMutationsPolicy::kAlwaysWarn,
+                                                   PluginIDs::Settings::UnsavedMutationsPolicy::kNeverWarn };
+
+    void restoreWarnPolicyCombo(TSS::ComboBox& combo, juce::ValueTree& state, const WarnPolicyIds& ids)
+    {
+        combo.setSelectedId(
+            readNormalizedProperty(state,
+                                   ids.propertyId,
+                                   ids.alwaysWarn,
+                                   [&ids](int raw) { return raw == ids.neverWarn ? raw : ids.alwaysWarn; }),
+            juce::dontSendNotification);
+    }
+
+    void bindWarnPolicyCombo(PluginProcessor& processor, TSS::ComboBox& combo, const WarnPolicyIds& ids)
+    {
+        combo.onChange = [&processor, &combo, &ids]
+        {
+            const int selectedId = combo.getSelectedId();
+            if (selectedId != ids.alwaysWarn && selectedId != ids.neverWarn)
+                return;
+            processor.getApvts().state.setProperty(ids.propertyId, selectedId, nullptr);
+        };
     }
 }
 
@@ -100,19 +119,9 @@ void PluginEditor::restoreSettingsPolicyCombosFromState(SettingsPanel& panel)
                                normalizeComputerPatchesNamesPolicy),
         juce::dontSendNotification);
 
-    panel.getUnsavedStateCombo().setSelectedId(
-        readNormalizedProperty(state,
-                               PluginIDs::Settings::kUnsavedStatePolicy,
-                               PluginIDs::Settings::UnsavedStatePolicy::kDefault,
-                               normalizeUnsavedStatePolicy),
-        juce::dontSendNotification);
-
-    panel.getDeleteWarningCombo().setSelectedId(
-        readNormalizedProperty(state,
-                               PluginIDs::Settings::kDeleteWarningPolicy,
-                               PluginIDs::Settings::DeleteWarningPolicy::kDefault,
-                               normalizeDeleteWarningPolicy),
-        juce::dontSendNotification);
+    restoreWarnPolicyCombo(panel.getUnsavedStateCombo(), state, kUnsavedStateWarn);
+    restoreWarnPolicyCombo(panel.getDeleteWarningCombo(), state, kDeleteWarn);
+    restoreWarnPolicyCombo(panel.getUnsavedMutationsCombo(), state, kUnsavedMutationsWarn);
 
     panel.getDiagnosticLoggingCombo().setSelectedId(
         readNormalizedProperty(state,
@@ -387,25 +396,9 @@ void PluginEditor::wireSettingsPolicyCombos(SettingsPanel& panel)
             pluginProcessor.refreshComputerPatchNameDisplayForSettingsPolicy();
     };
 
-    panel.getUnsavedStateCombo().onChange = [this, &panel]
-    {
-        using namespace PluginIDs::Settings::UnsavedStatePolicy;
-        const int selectedId = panel.getUnsavedStateCombo().getSelectedId();
-        if (selectedId != kAlwaysWarn && selectedId != kNeverWarn)
-            return;
-        pluginProcessor.getApvts().state.setProperty(
-            PluginIDs::Settings::kUnsavedStatePolicy, selectedId, nullptr);
-    };
-
-    panel.getDeleteWarningCombo().onChange = [this, &panel]
-    {
-        using namespace PluginIDs::Settings::DeleteWarningPolicy;
-        const int selectedId = panel.getDeleteWarningCombo().getSelectedId();
-        if (selectedId != kAlwaysWarn && selectedId != kNeverWarn)
-            return;
-        pluginProcessor.getApvts().state.setProperty(
-            PluginIDs::Settings::kDeleteWarningPolicy, selectedId, nullptr);
-    };
+    bindWarnPolicyCombo(pluginProcessor, panel.getUnsavedStateCombo(), kUnsavedStateWarn);
+    bindWarnPolicyCombo(pluginProcessor, panel.getDeleteWarningCombo(), kDeleteWarn);
+    bindWarnPolicyCombo(pluginProcessor, panel.getUnsavedMutationsCombo(), kUnsavedMutationsWarn);
 }
 
 void PluginEditor::wireSettingsPanel(SettingsPanel& panel)
