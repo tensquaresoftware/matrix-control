@@ -1,0 +1,412 @@
+================================================================================
+Organisation ....... Ten Square Software
+Produit ............ Matrix-Control
+Document ........... Checklist MIDI (mioXL + Auracle X)
+Périmètre .......... Synthé Matrix-6 + clavier maître JX-10
+Auteur ............. Guillaume DUPONT
+Destinataire ....... Johnny MORGAN
+Version du guide ... 1.0
+Date de révision ... 2026-12-15
+================================================================================
+
+Salut Johnny,
+
+Merci de creuser avec moi ta config MIDI mioXL / Auracle X, pour que le
+Matrix-Control parle correctement avec ton Matrix-6 et que ton JX-10
+alimente l'application (pas le synthé en direct via la mioXL).
+
+Durée estimée
+-------------
+Environ 30-45 minutes si tes câbles MIDI sont déjà en place, un peu plus s'il
+faut re-câbler ou fouiller un routage Auracle X dense.
+
+Ce qu'on vise
+-------------
+  1) Matrix-6 <-> ordinateur (le Matrix-Control) : communication MIDI
+     bidirectionnelle, avec échanges de messages MIDI SysEx
+  2) JX-10 -> ordinateur (menu déroulant KEYBOARD FROM du Matrix-Control) :
+     notes / CC dans l'application autonome du Matrix-Control
+  3) PAS de route matérielle directe JX-10 -> Matrix-6 dans la mioXL
+     (ça contournerait le Matrix-Control et laisserait la LED
+     FROM KEYBOARD éteinte)
+
+Libellés MIDI du Matrix-Control (carte rapide)
+----------------------------------------------
+Tu régleras tout ça dans SETTINGS… → MIDI & DEVICE (application autonome) :
+
+  SYNTH FROM     — menu déroulant : entrée MIDI DEPUIS le Matrix-6
+                   (MIDI OUT du synthé -> ordinateur)
+  SYNTH TO       — menu déroulant : sortie MIDI VERS le Matrix-6
+                   (ordinateur -> MIDI IN du synthé)
+  KEYBOARD FROM  — menu déroulant : entrée MIDI DEPUIS ton clavier maître
+                   (ici : le JX-10)
+
+Dans le groupe MIDI du HEADER (mêmes LEDs aussi dans MIDI & DEVICE) :
+
+  FROM SYNTH     — LED : s'allume quand du MIDI arrive du synthé
+  TO SYNTH       — LED : s'allume quand le Matrix-Control envoie du MIDI
+                   vers le synthé
+  FROM KEYBOARD  — LED : s'allume quand du MIDI arrive du clavier maître
+
+Note le libellé : le menu déroulant s'appelle KEYBOARD FROM, la LED
+FROM KEYBOARD.
+
+Comment utiliser cette checklist
+--------------------------------
+- Suis les étapes dans l'ordre.
+- Coche chaque [ ] une fois l'opération effectuée ([ ] devient [x]).
+- Certaines étapes demandent une capture d'écran — utilise le nom suggéré.
+- Si une étape échoue, arrête-toi là — ne saute pas d'étapes.
+- Une fois terminé (ou bloqué), envoie-moi par mail :
+    1) ce fichier TXT complété
+    2) les captures d'écran prises
+  Les cases cochées + les captures suffisent pour continuer.
+
+Note de prudence
+----------------
+On ne commence PAS par tout effacer sur ta mioXL. D'abord une sauvegarde,
+puis on retire seulement les routes en conflit. Si ça bloque encore,
+l'étape 12 est le chemin optionnel « preset Matrix-Control propre »
+(tu pourras toujours restaurer ta configuration initiale ensuite via la
+sauvegarde).
+
+
+================================================================================
+ÉTAPE 1 — Sauvegarde tes réglages mioXL actuels (à faire en premier !)
+================================================================================
+
+Dans Auracle X :
+
+  [ ] Ouvre Auracle X avec la mioXL connectée
+  [ ] Va dans Presets
+  [ ] Clique sur "Backup Interface Presets to File"
+  [ ] Enregistre le fichier dans un endroit sûr (ex : Desktop ou Documents)
+  [ ] Optionnel : utilise également "Save Preset As" dans un emplacement
+      nommé, ex. "Before Matrix-Control" (si ta mioXL gère plusieurs
+      presets)
+
+Pas de capture nécessaire ici — garde le fichier de backup de ton côté.
+
+
+================================================================================
+ÉTAPE 2 — Câbles MIDI physiques : Matrix-6 <-> mioXL (les deux sens)
+================================================================================
+
+Règle de câblage (elle doit être correcte avant tout travail logiciel) :
+
+  [ ] Branche Matrix-6 MIDI OUT  ----cable---->  mioXL MIDI IN
+      (le port DIN que tu as choisi pour le Matrix-6)
+
+  [ ] Branche mioXL MIDI OUT     ----cable---->  Matrix-6 MIDI IN
+      (la même paire de ports DIN pour le Matrix-6)
+
+  [ ] Allume le Matrix-6
+  [ ] Allume la mioXL / connecte-la à l'ordinateur
+
+
+================================================================================
+ÉTAPE 3 — Câble MIDI physique : JX-10 -> mioXL
+================================================================================
+
+  [ ] Branche JX-10 MIDI OUT  ----cable---->  mioXL MIDI IN
+      (un port DIN DIFFÉRENT de celui du Matrix-6)
+
+
+================================================================================
+ÉTAPE 4 — Nomme les ports DIN dans Auracle X
+================================================================================
+
+Dans Auracle X > MIDI Routing (optionnel mais recommandé) :
+
+  [ ] Clique sur l'icône crayon à côté du Matrix-6 DIN Input  -> ex. "Matrix-6"
+  [ ] Clique sur l'icône crayon à côté du Matrix-6 DIN Output -> ex. "Matrix-6"
+  [ ] Clique sur l'icône crayon à côté du JX-10 DIN Input     -> ex. "JX-10"
+
+Capture :
+
+  [ ] Prends une capture de la page MIDI Routing avec les ports renommés
+      Nom suggéré : step04-auracle-port-names.png
+
+
+================================================================================
+ÉTAPE 5 — Supprime tout routage DIRECT JX-10 -> Matrix-6 (critique)
+================================================================================
+
+Pourquoi c'est important
+------------------------
+Si la mioXL route encore les notes MIDI du JX-10 directement vers le
+MIDI IN du Matrix-6, le synthé peut jouer alors que le Matrix-Control ne
+voit jamais le clavier. Symptôme que tu as signalé : la LED FROM KEYBOARD
+reste éteinte quand tu joues sur le JX-10.
+
+Dans Auracle X > MIDI Routing :
+
+  [ ] Sélectionne le JX-10 DIN Input (colonne de gauche)
+  [ ] Regarde chaque destination Output activée / surlignée
+  [ ] DÉSACTIVE toute route JX-10 Input -> Matrix-6 DIN Output
+  [ ] Désactive aussi d'éventuelles routes JX-10 -> autres sorties DIN
+      de synthés dont tu n'as pas besoin pour ce test (optionnel)
+  [ ] Confirme : aucune route JX-10 Input -> Matrix-6 Output
+
+Laisse de côté les routes vers l'ordinateur pour l'instant ; on les règle
+aux étapes 7-8.
+
+Capture :
+
+  [ ] Prends une capture de MIDI Routing avec JX-10 Input sélectionné
+      (destinations visibles)
+      Nom suggéré : step05-auracle-jx10-routing.png
+
+
+================================================================================
+ÉTAPE 6 — Les messages SysEx ne doivent PAS être filtrés (chemin Matrix-6)
+================================================================================
+
+Le Matrix-Control parle au Matrix-6 principalement avec des messages MIDI
+SysEx. Si le SysEx est filtré dans un sens ou l'autre, la détection ou
+l'édition échoueront.
+
+Dans Auracle X > Filter & Remap :
+
+Dans la grille Filter, une case cochée DÉSACTIVE et donc FILTRE ce type de
+message MIDI. Pour laisser passer le SysEx, les cases System Exclusive /
+SysEx doivent donc être DÉCOCHÉES (y compris la colonne All si besoin).
+
+  [ ] Sélectionne Input, puis le port Matrix-6 DIN Input
+  [ ] Décoche System Exclusive / SysEx s'il est coché (All channels /
+      cellules concernées) — le SysEx ne doit PAS être filtré
+  [ ] Sélectionne Output, puis le port Matrix-6 DIN Output
+  [ ] Même vérif : décoche System Exclusive / SysEx s'il est coché
+
+Vérifie aussi les ports virtuels USB DAW que tu utiliseras pour le
+Matrix-Control (après les avoir choisis à l'étape 7) :
+
+  [ ] USB DAW Input (ordinateur -> Matrix-6) : Décoche SysEx s'il est
+      coché
+  [ ] USB DAW Output (Matrix-6 -> ordinateur) : Décoche SysEx s'il est
+      coché
+
+Si la page Filter est brouillonnée / inconnue :
+
+  [ ] Préfère n'effacer QUE les cellules de filtre liées au Matrix-6.
+      N'utilise Clear All sur Filter & Remap que si tu acceptes de
+      réinitialiser tous les filtres/remaps (le backup de l'étape 1 peut
+      les restaurer).
+
+Captures :
+
+  [ ] Prends une capture de Filter & Remap — Matrix-6 DIN Input
+      Nom suggéré : step06-auracle-filter-matrix6-in.png
+  [ ] Prends une capture de Filter & Remap — Matrix-6 DIN Output
+      Nom suggéré : step06-auracle-filter-matrix6-out.png
+
+
+================================================================================
+ÉTAPE 7 — Matrix-6 <-> ordinateur en bidirectionnel (ports USB DAW dédiés)
+================================================================================
+
+Choisis UNE paire de ports virtuels USB DAW pour le Matrix-Control /
+Matrix-6. Astuce : le même numéro dans les deux sens (ex. USB DAW Port 1).
+
+Dans Auracle X > MIDI Routing, crée LES DEUX directions :
+
+  A) Synthé -> ordinateur
+
+  [ ] Route Matrix-6 DIN Input  ----route---->  port virtuel USB DAW N
+      (ex. Port 1 — choisi plus tard dans le menu déroulant SYNTH FROM)
+
+  B) Ordinateur -> synthé
+
+  [ ] Route port virtuel USB DAW N  ----route---->  Matrix-6 DIN Output
+      (choisi plus tard dans le menu déroulant SYNTH TO)
+
+Important :
+
+  [ ] Préfère une paire dédiée : n'envoie pas plein d'autres appareils sur
+      ce même port USB DAW pendant le test du Matrix-Control
+  [ ] Évite de router Matrix-6 DIN Input vers Matrix-6 DIN Output (boucle)
+  [ ] Évite de router USB DAW Port N vers lui-même (boucle)
+
+Renommage optionnel (recommandé) :
+
+  [ ] Renomme ce port virtuel USB DAW en ex. "Matrix-Control"
+
+Captures :
+
+  [ ] Prends une capture de MIDI Routing — Matrix-6 DIN Input sélectionné
+      (destinations visibles)
+      Nom suggéré : step07-auracle-matrix6-in-routing.png
+  [ ] Prends une capture de MIDI Routing — USB DAW port N sélectionné
+      vers Matrix-6 Out
+      Nom suggéré : step07-auracle-matrix6-out-routing.png
+
+
+================================================================================
+ÉTAPE 8 — JX-10 -> ordinateur seulement (pour le menu déroulant KEYBOARD FROM)
+================================================================================
+
+Dans Auracle X > MIDI Routing :
+
+  [ ] Route JX-10 DIN Input  ----route---->  un AUTRE port virtuel USB DAW M
+      (exemple : USB DAW Port 2, renommé "JX-10")
+
+  [ ] Confirme à nouveau : JX-10 Input N'EST PAS routé vers Matrix-6 DIN
+      Output
+
+N'utilise PAS le même port USB DAW que la paire Matrix-6 de l'étape 7.
+(Des ports séparés gardent les menus déroulants SYNTH FROM et KEYBOARD FROM
+propres et faciles à diagnostiquer.)
+
+Capture :
+
+  [ ] Prends une capture de MIDI Routing avec JX-10 Input sélectionné
+      (destinations finales)
+      Nom suggéré : step08-auracle-jx10-to-usb.png
+
+
+================================================================================
+ÉTAPE 9 — Le Matrix-Control : menus déroulants SYNTH FROM / SYNTH TO + LEDs MIDI
+================================================================================
+
+Ferme les autres apps qui pourraient verrouiller les mêmes ports MIDI si
+besoin (surtout sous Windows ; sous macOS, évite aussi que le DAW prenne
+ces ports si tu testes le plugin — voir note plus bas).
+
+Dans l'application autonome du Matrix-Control (pas le plugin) :
+
+  [ ] Ouvre SETTINGS… → MIDI & DEVICE
+  [ ] Dans le menu déroulant SYNTH FROM, choisis le port USB DAW de l'étape 7
+      (Matrix-6 -> ordinateur)
+  [ ] Dans le menu déroulant SYNTH TO, choisis le port USB DAW de l'étape 7
+      (ordinateur -> Matrix-6)
+  [ ] Laisse le menu déroulant KEYBOARD FROM de côté pour l'instant (étape 10)
+
+Regarde les LEDs MIDI du HEADER (ou les mêmes LEDs dans MIDI & DEVICE) :
+
+  [ ] La LED FROM SYNTH clignote / montre de l'activité (l'app interroge
+      le synthé)
+  [ ] La LED TO SYNTH clignote quand le Matrix-Control envoie vers le synthé
+  [ ] Le statut device / connexion montre le Matrix-6 détecté
+      (footer / badge DEVICE — pas bloqué sur "No synth detected")
+
+Si rien n'est détecté :
+
+  [ ] Revérifie les étapes 2, 6, 7 avant de passer à l'étape 10
+  [ ] Éteins/rallume le Matrix-6 une fois, attends quelques secondes,
+      puis revérifie les LEDs
+
+Note concernant le plugin Matrix-Control :
+  (seulement si tu dois utiliser le plugin au lieu de l'application autonome)
+  Dans les préférences MIDI du DAW, désactive Track/Sync/Remote sur la
+  paire de ports USB DAW réservée au Matrix-6, pour que le Matrix-Control
+  puisse les ouvrir.
+
+Capture :
+
+  [ ] Prends une capture de SETTINGS… → MIDI & DEVICE montrant les
+      menus déroulants SYNTH FROM / SYNTH TO, les LEDs MIDI, et le statut
+      device / connexion
+      Nom suggéré : step09-matrix-control-midi-device.png
+
+
+================================================================================
+ÉTAPE 10 — Le Matrix-Control : menu déroulant KEYBOARD FROM + LED FROM KEYBOARD
+================================================================================
+
+Toujours dans SETTINGS… → MIDI & DEVICE (application autonome) :
+
+  [ ] Dans le menu déroulant KEYBOARD FROM, choisis le port USB DAW de l'étape 8
+      (JX-10 -> ordinateur)
+
+Joue quelques notes sur le JX-10 :
+
+  [ ] La LED FROM KEYBOARD clignote
+  [ ] Le Matrix-6 produit du son (notes MIDI renvoyées par le Matrix-Control)
+  [ ] Pas de notes MIDI en double / flamming
+      (les notes doubles indiquent souvent une route JX-10->Matrix-6
+      encore présente)
+
+Si le synthé sonne mais la LED FROM KEYBOARD reste éteinte :
+  -> une route matérielle directe existe probablement encore
+     (reviens aux étapes 5 / 8)
+
+Si la LED FROM KEYBOARD clignote mais le Matrix-6 est muet :
+  -> menu déroulant SYNTH TO / étape 7B / câble Matrix-6 MIDI IN est le suspect
+
+Capture :
+
+  [ ] Prends une capture de SETTINGS… → MIDI & DEVICE (ou HEADER) en
+      jouant sur le JX-10, avec le menu déroulant KEYBOARD FROM réglé et la
+      LED FROM KEYBOARD visible
+      Nom suggéré : step10-matrix-control-keyboard-from.png
+
+
+================================================================================
+ÉTAPE 11 — Test rapide d'édition de patch dans le Matrix-Control
+================================================================================
+
+Avec les étapes 9-10 OK :
+
+  [ ] Bouge un contrôle à l'écran dans PATCH EDIT (ex : VCF/VCA >
+      FREQUENCY)
+  [ ] Le Matrix-6 réagit (paramètre / son change)
+  [ ] Activité de la LED TO SYNTH pendant ce geste
+  [ ] Optionnel : charge ou demande un patch et confirme l'activité de
+      la LED FROM SYNTH
+
+Capture (optionnelle) :
+
+  [ ] Prends une capture de la fenêtre principale après une édition /
+      demande de patch réussie
+      Nom suggéré : step11-matrix-control-edit-ok.png
+
+
+================================================================================
+ÉTAPE 12 — OPTIONNEL : si tu es toujours bloqué, preset temporaire propre
+================================================================================
+
+Seulement si les étapes 5-11 échouent encore.
+
+Comme tu as déjà le backup de l'étape 1, tu peux tester sans risque un
+preset de routage propre pour le Matrix-Control, puis restaurer la
+configuration de ta mioXL plus tard.
+
+Option A — chirurgicale (préférable) :
+
+  [ ] Garde les presets existants
+  [ ] Sauve la tentative actuelle comme preset "Matrix-Control test"
+  [ ] Continue à débugger seulement les routes Matrix-6 / JX-10
+
+Option B — table rase pour les ports du Matrix-Control seulement :
+
+  [ ] Fais un Save Preset As "Matrix-Control clean"
+  [ ] Sur ce preset, configure UNIQUEMENT :
+        - routes étape 7 (Matrix-6 <-> USB DAW N)
+        - route étape 8  (JX-10 -> USB DAW M)
+        - pas de route directe JX-10 -> Matrix-6
+        - SysEx non filtré sur ces ports
+  [ ] Reteste les étapes 9-11
+
+Option C — restauration complète du studio plus tard :
+
+  [ ] Va dans Presets → Restore Interface Presets From File → fichier
+      de l'étape 1
+  [ ] Puis fais un Load Preset pour l'emplacement restauré
+      (Auracle X exige un Load après Restore)
+
+Capture (seulement si tu utilises l'étape 12) :
+
+  [ ] Prends une capture de la page Presets d'Auracle X montrant le
+      preset utilisé
+      Nom suggéré : step12-auracle-presets.png
+
+
+================================================================================
+Envoie-moi ce fichier TXT complété + tes captures par mail quand tu as
+fini, ou quand tu bloques sur une étape. On partira de là.
+
+Merci encore, Johnny — j'espère que ce guide te permettra d'utiliser le
+Matrix-Control avec ton Matrix-6 et ton JX-10.
+
+Guillaume
+================================================================================
