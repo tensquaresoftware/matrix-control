@@ -23,10 +23,10 @@
 #let callout-bar = rgb("#2f6fad")
 #let link-blue = rgb("#1a5f9e")
 
-#let manual-version = "1.0"
+#let manual-version = "1.1"
 // Prefer compile-fr.sh --input (CMake VERSION + PRERELEASE_SUFFIX + today).
-#let product-version = sys.inputs.at("product-version", default: "1.0.0-beta.3")
-#let revision-date = sys.inputs.at("revision-date", default: "08/12/2026")
+#let product-version = sys.inputs.at("product-version", default: "1.0.0-beta.4")
+#let revision-date = sys.inputs.at("revision-date", default: "15/12/2026")
 
 // --- Spacing tokens (em = body 10pt; resolved before heading face size) -----
 // Body block weak above/below. 1.8em so para→list ink gap ≈ space-body intent:
