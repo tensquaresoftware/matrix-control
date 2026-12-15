@@ -185,6 +185,11 @@ void SettingsPanel::layoutPatchMutatorSection(juce::Rectangle<int>& bounds, cons
                             LabeledControlRowArgs{ deleteWarningLabel_.get(),
                                                    deleteWarningCombo_.get(),
                                                    metrics.comboWidth });
+    layoutLabeledControlRow(bounds,
+                            metrics,
+                            LabeledControlRowArgs{ unsavedMutationsLabel_.get(),
+                                                   unsavedMutationsCombo_.get(),
+                                                   metrics.comboWidth });
     layoutButtonRow(bounds,
                     metrics,
                     ButtonRowLayoutArgs{ defragHistoryLabel_.get(),

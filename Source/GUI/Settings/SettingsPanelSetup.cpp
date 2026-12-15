@@ -131,6 +131,9 @@ void SettingsPanel::setupPatchMutatorSection(TSS::ISkin& skin)
 {
     deleteWarningLabel_ = makeLabel(skin, kLabelWidth_, PluginDisplayNames::Settings::kDeleteWarningLabel);
     deleteWarningCombo_ = makeCombo(skin, kComboWidth_);
+    unsavedMutationsLabel_ =
+        makeLabel(skin, kLabelWidth_, PluginDisplayNames::Settings::kUnsavedMutationsLabel);
+    unsavedMutationsCombo_ = makeCombo(skin, kComboWidth_);
     defragHistoryLabel_ = makeLabel(skin, kLabelWidth_, PluginDisplayNames::Settings::kDefragHistoryLabel);
     defragHistoryButton_ =
         makeButton(skin, kDefragButtonWidth_, PluginDisplayNames::Settings::kDefragButton);
@@ -138,6 +141,8 @@ void SettingsPanel::setupPatchMutatorSection(TSS::ISkin& skin)
 
     addAndMakeVisible(*deleteWarningLabel_);
     addAndMakeVisible(*deleteWarningCombo_);
+    addAndMakeVisible(*unsavedMutationsLabel_);
+    addAndMakeVisible(*unsavedMutationsCombo_);
     addAndMakeVisible(*defragHistoryLabel_);
     addAndMakeVisible(*defragHistoryButton_);
 }
@@ -231,6 +236,11 @@ void SettingsPanel::populateComboItems()
     deleteWarningCombo_->addItem(PluginDisplayNames::Settings::kNeverWarn,
                                  PluginIDs::Settings::DeleteWarningPolicy::kNeverWarn);
 
+    unsavedMutationsCombo_->addItem(PluginDisplayNames::Settings::kAlwaysWarn,
+                                    PluginIDs::Settings::UnsavedMutationsPolicy::kAlwaysWarn);
+    unsavedMutationsCombo_->addItem(PluginDisplayNames::Settings::kNeverWarn,
+                                    PluginIDs::Settings::UnsavedMutationsPolicy::kNeverWarn);
+
     using namespace PluginIDs::Settings::DiagnosticLogging;
     diagnosticLoggingCombo_->addItem(PluginDisplayNames::Settings::kOff, kOff);
     diagnosticLoggingCombo_->addItem(PluginDisplayNames::Settings::kOn, kOn);
@@ -257,6 +267,7 @@ void SettingsPanel::applyComboPopupLooks(TSS::ISkin& skin)
     computerPatchesCombo_->setPopupMenuLook(popupLook);
     unsavedStateCombo_->setPopupMenuLook(popupLook);
     deleteWarningCombo_->setPopupMenuLook(popupLook);
+    unsavedMutationsCombo_->setPopupMenuLook(popupLook);
     diagnosticLoggingCombo_->setPopupMenuLook(popupLook);
 }
 
@@ -265,15 +276,16 @@ void SettingsPanel::applyChildLooks(TSS::ISkin& skin)
     const auto labelLook = TSS::labelLookFromSkin(skin);
     const auto comboLook = TSS::comboBoxLookForZone(skin, TSS::SkinZone::kModales);
     const auto buttonLook = TSS::buttonLookFromSkin(skin);
+    const auto styleRow = [&](TSS::Label& label, TSS::ComboBox& combo)
+    {
+        label.setLook(labelLook);
+        combo.setLook(comboLook);
+    };
 
-    uiScaleLabel_->setLook(labelLook);
-    uiScaleCombo_->setLook(comboLook);
-    skinLabel_->setLook(labelLook);
-    skinCombo_->setLook(comboLook);
-    infoMessageLabel_->setLook(labelLook);
-    infoMessageCombo_->setLook(comboLook);
-    contextualHelpLabel_->setLook(labelLook);
-    contextualHelpCombo_->setLook(comboLook);
+    styleRow(*uiScaleLabel_, *uiScaleCombo_);
+    styleRow(*skinLabel_, *skinCombo_);
+    styleRow(*infoMessageLabel_, *infoMessageCombo_);
+    styleRow(*contextualHelpLabel_, *contextualHelpCombo_);
     setupWizardLabel_->setLook(labelLook);
     gettingStartedAutoOpenCombo_->setLook(comboLook);
     runSetupAgainButton_->setLook(buttonLook);
@@ -281,25 +293,20 @@ void SettingsPanel::applyChildLooks(TSS::ISkin& skin)
     deviceLabel_->setLook(labelLook);
     if (deviceValueField_ != nullptr)
         deviceValueField_->setSkin(skin);
-    presenceCheckLabel_->setLook(labelLook);
-    presenceCheckCombo_->setLook(comboLook);
+    styleRow(*presenceCheckLabel_, *presenceCheckCombo_);
     hardwareLatencyLabel_->setLook(labelLook);
     hardwareLatencySlider_->setLook(TSS::sliderLookForZone(skin, TSS::SkinZone::kModales));
-    epromTypeLabel_->setLook(labelLook);
-    epromTypeCombo_->setLook(comboLook);
+    styleRow(*epromTypeLabel_, *epromTypeCombo_);
 
-    matrix1000PatchesLabel_->setLook(labelLook);
-    matrix1000PatchesCombo_->setLook(comboLook);
-    computerPatchesLabel_->setLook(labelLook);
-    computerPatchesCombo_->setLook(comboLook);
-    unsavedStateLabel_->setLook(labelLook);
-    unsavedStateCombo_->setLook(comboLook);
+    styleRow(*matrix1000PatchesLabel_, *matrix1000PatchesCombo_);
+    styleRow(*computerPatchesLabel_, *computerPatchesCombo_);
+    styleRow(*unsavedStateLabel_, *unsavedStateCombo_);
     patchInitTemplateLabel_->setLook(labelLook);
     patchSaveAsInitButton_->setLook(buttonLook);
     patchDeleteInitButton_->setLook(buttonLook);
 
-    deleteWarningLabel_->setLook(labelLook);
-    deleteWarningCombo_->setLook(comboLook);
+    styleRow(*deleteWarningLabel_, *deleteWarningCombo_);
+    styleRow(*unsavedMutationsLabel_, *unsavedMutationsCombo_);
     defragHistoryLabel_->setLook(labelLook);
     defragHistoryButton_->setLook(buttonLook);
 
@@ -311,8 +318,7 @@ void SettingsPanel::applyChildLooks(TSS::ISkin& skin)
     masterSaveAsInitButton_->setLook(buttonLook);
     masterDeleteInitButton_->setLook(buttonLook);
 
-    diagnosticLoggingLabel_->setLook(labelLook);
-    diagnosticLoggingCombo_->setLook(comboLook);
+    styleRow(*diagnosticLoggingLabel_, *diagnosticLoggingCombo_);
     openLogFolderButton_->setLook(buttonLook);
 
     applyComboPopupLooks(skin);
@@ -420,6 +426,8 @@ void SettingsPanel::setPatchMutatorSectionVisible(bool visible)
 {
     deleteWarningLabel_->setVisible(visible);
     deleteWarningCombo_->setVisible(visible);
+    unsavedMutationsLabel_->setVisible(visible);
+    unsavedMutationsCombo_->setVisible(visible);
     defragHistoryLabel_->setVisible(visible);
     defragHistoryButton_->setVisible(visible);
 }

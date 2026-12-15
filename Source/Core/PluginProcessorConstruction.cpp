@@ -328,6 +328,7 @@ void PluginProcessor::initializeSettingsPolicyProperties()
     initializeInfoMessageProperty();
     initializeDiagnosticLoggingProperty();
     initializeDeleteWarningPolicyProperty();
+    initializeUnsavedMutationsPolicyProperty();
     initializeMatrix1000PatchesNamesModeProperty();
     initializeEpromTypeProperties();
 }

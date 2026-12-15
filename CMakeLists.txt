@@ -567,6 +567,7 @@ if(MC_BUILD_TESTS)
         Tests/Unit/ClipboardFeedbackResolverTests.cpp
         Tests/Unit/DirtyPatchTrackerTests.cpp
         Tests/Unit/PluginProcessorCloseGateTests.cpp
+        Tests/Unit/MutatorUnsavedMutationsWarningPolicyTests.cpp
         Tests/Unit/StandaloneWindowPlacementTests.cpp
         Tests/Unit/MutationHistoryStoreTests.cpp
         Tests/Unit/MutationNamingTests.cpp

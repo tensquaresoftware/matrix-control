@@ -211,6 +211,7 @@ namespace PluginDisplayNames
         constexpr const char* kComputerPatchesLabel    = "COMPUTER PATCHES";
         constexpr const char* kUnsavedStateLabel       = "UNSAVED STATE";
         constexpr const char* kDeleteWarningLabel      = "DELETE WARNING";
+        constexpr const char* kUnsavedMutationsLabel   = "UNSAVED MUTATIONS";
         constexpr const char* kShow                    = "SHOW";
         constexpr const char* kHide                    = "HIDE";
         constexpr const char* kDefragHistoryLabel      = "MUTATION HISTORY";

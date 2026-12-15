@@ -404,6 +404,7 @@ private:
     void initializeContextualHelpProperty();
     void initializeInfoMessageProperty();
     void initializeDeleteWarningPolicyProperty();
+    void initializeUnsavedMutationsPolicyProperty();
     void initializeMatrix1000PatchesNamesModeProperty();
     void initializeEpromTypeProperties();
     void initializeSettingsPolicyProperties();
