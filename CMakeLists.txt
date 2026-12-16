@@ -1079,6 +1079,7 @@ juce_add_plugin(Matrix-Control
     AU_MAIN_TYPE kAudioUnitType_MusicDevice
     MICROPHONE_PERMISSION_ENABLED TRUE
     MICROPHONE_PERMISSION_TEXT "Lets Matrix-Control monitor your synthesizer through an input on your audio interface."
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Assets/Icons/Matrix-Control-Icon.png"
 )
 
 target_sources(Matrix-Control PRIVATE

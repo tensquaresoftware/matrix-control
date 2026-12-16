@@ -13,6 +13,10 @@ links at the bottom of this file).
 
 ## [Unreleased]
 
+### Added
+
+- Standalone app icon (macOS / Windows / Linux) from `Assets/Icons/Matrix-Control-Icon.png`.
+
 ## [1.0.0-beta.4] - 2026-12-15
 
 ### Added
