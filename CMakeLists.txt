@@ -1321,6 +1321,7 @@ if(MC_BUILD_SKIN_DESIGNER)
         PRODUCT_NAME "Matrix-Control Skin Designer"
         COMPANY_NAME "Ten Square Software"
         BUNDLE_ID "com.TenSquareSoftware.Matrix-Control-SkinDesigner"
+        ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Assets/Icons/Matrix-Control-Skin-Designer-Icon.png"
     )
 
     target_sources(Matrix-Control_SkinDesigner PRIVATE
