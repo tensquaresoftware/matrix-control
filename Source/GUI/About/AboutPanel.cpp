@@ -330,6 +330,7 @@ void AboutPanel::paint(juce::Graphics& g)
     }
 
     paintBmadCredit(g);
+    paintAsioCredit(g);
 }
 
 void AboutPanel::paintBmadCredit(juce::Graphics& g)
@@ -361,6 +362,28 @@ void AboutPanel::paintBmadCredit(juce::Graphics& g)
                credit.suffixBounds,
                juce::Justification::centredLeft,
                false);
+}
+
+void AboutPanel::paintAsioCredit(juce::Graphics& g)
+{
+    const float sf = uiScale_;
+    const int padding = juce::roundToInt(static_cast<float>(kPadding_) * sf);
+    const auto credit = getBmadCreditLayout();
+    const int gap = juce::roundToInt(static_cast<float>(kGapAfterBmadCredit_) * sf);
+    const int height = juce::roundToInt(static_cast<float>(kAsioCreditHeight_) * sf);
+    const juce::Rectangle<int> bounds {
+        padding,
+        credit.suffixBounds.getBottom() + gap,
+        juce::jmax(0, getWidth() - padding * 2),
+        height
+    };
+
+    g.setFont(getScaledCreditFont());
+    g.setColour(skin_->getColour(SkinObjectType::kLabel, SkinColourProperty::kText));
+    g.drawFittedText(PluginDisplayNames::About::kAsioCredit,
+                     bounds,
+                     juce::Justification::centred,
+                     2);
 }
 
 void AboutPanel::layoutHyperlinkButtons()

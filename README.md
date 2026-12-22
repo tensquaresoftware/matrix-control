@@ -2,7 +2,7 @@
 
 ![Matrix-Control GUI](./matrix-control.png)
 
-[![Status: Public Beta](https://img.shields.io/badge/Status-Public%20Beta-FFA500?style=for-the-badge)](https://github.com/tensquaresoftware/matrix-control/releases)
+[![Status: 1.0.0](https://img.shields.io/badge/Status-1.0.0-2E8B57?style=for-the-badge)](https://github.com/tensquaresoftware/matrix-control/releases)
 [![Language: C++](https://img.shields.io/badge/Language-C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)](https://github.com/tensquaresoftware/matrix-control)
 [![Framework: JUCE 9](https://img.shields.io/badge/Framework-JUCE%209-5765A4?style=for-the-badge)](https://juce.com)
 [![Formats: AU / VST3 / Standalone](https://img.shields.io/badge/Formats-AU%20%7C%20VST3%20%7C%20Standalone-2E86AB?style=for-the-badge)](https://github.com/tensquaresoftware/matrix-control)
@@ -114,14 +114,13 @@ Each GitHub Release ships **four** platform ZIPs: Linux, Windows, **macOS-arm64*
 
 ## Current status
 
-**`1.0.0-beta.4`** — Latest [GitHub Release](https://github.com/tensquaresoftware/matrix-control/releases/tag/v1.0.0-beta.4) (Settings → Patch Mutator → Unsaved mutations warn policy). Five shipping skins (**BLACK/GREEN**, **BLACK/CHROMA**, **BLACK/MINIMAL**, **CREAM/GREEN**, **CREAM/MINIMAL**), Matrix-6/6R interrogation, patch/master editing, Patch Mutator, Computer Patches, Bank Utility, Getting Started, contextual HELP, and CI/CD. Standalone **JACK** on Linux; Windows Standalone ships **without ASIO** in this beta (Steinberg written licence pending). Release zips include user manuals, beta test guides, and Test-Data. Product-facing changes already on `main` but not yet tagged live under `[Unreleased]` in `CHANGELOG.md`.
+**`1.0.0`** — First stable [GitHub Release](https://github.com/tensquaresoftware/matrix-control/releases/tag/v1.0.0). Five shipping skins (**BLACK/GREEN**, **BLACK/CHROMA**, **BLACK/MINIMAL**, **CREAM/GREEN**, **CREAM/MINIMAL**), Matrix-6/6R interrogation, patch/master editing, Patch Mutator, Computer Patches, Bank Utility, Getting Started, contextual HELP, and CI/CD. Standalone **JACK** on Linux; Windows Standalone offers **WASAPI** and **ASIO**. ASIO is a registered trademark of Steinberg Media Technologies GmbH. Release zips include user manuals and Test-Data. Product-facing changes already on `main` but not yet tagged live under `[Unreleased]` in `CHANGELOG.md`.
 
 User manuals: Typst FR/EN under `Documentation/Users/Manuals/Source/` — see `Documentation/Users/Manuals/README.md`.
 
-Still evolving toward a polished `1.0`:
+Later work:
 
-- 🔄 Broader DAW / hardware validation and polish based on beta feedback
-- 🔜 Additional skins and further UX refinements
+- Additional skins and further UX refinements
 
 Binary builds: [GitHub Releases](https://github.com/tensquaresoftware/matrix-control/releases).
 

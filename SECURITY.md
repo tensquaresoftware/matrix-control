@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Matrix-Control is in public beta. Security fixes, when needed, land in the latest beta release only.
+Security fixes, when needed, land in the latest Matrix-Control release.
 
 ## Reporting a vulnerability
 
@@ -19,6 +19,5 @@ Please **do not open a public GitHub issue** for an exploitable problem until it
 These are ordinary bugs or expected beta behaviour. Please report them through [GitHub Issues](https://github.com/tensquaresoftware/matrix-control/issues) or follow the support guides in `Documentation/Users/Support/` (for example `Matrix-Control-How-to-report-a-bug.txt`):
 
 - Gatekeeper or "unidentified developer" warnings (macOS builds are not notarized).
-- Missing ASIO support in the Windows Standalone beta.
 - MIDI port, hardware, or DAW quirks that are not exploitable.
 - Crashes with no security impact (still worth reporting as a normal bug).

@@ -153,6 +153,7 @@ namespace PluginDisplayNames
         constexpr const char* kBmadCreditLinkDisplay = "BMad";
         constexpr const char* kBmadCreditSuffix      = "!";
         constexpr const char* kBmadCreditUrl         = "https://github.com/bmad-code-org/bmad-method";
+        constexpr const char* kAsioCredit            = "ASIO is a registered trademark of Steinberg Media Technologies GmbH.";
     }
 
     namespace Settings

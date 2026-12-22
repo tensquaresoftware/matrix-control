@@ -13,9 +13,14 @@ links at the bottom of this file).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-24
+
+First stable release.
+
 ### Added
 
-- Standalone app icon (macOS / Windows / Linux) from `Assets/Icons/Matrix-Control-Icon.png`.
+- Windows Standalone can use ASIO as well as the system driver (WASAPI). ASIO is a registered trademark of Steinberg Media Technologies GmbH.
+- Standalone app icon (macOS / Windows / Linux).
 
 ## [1.0.0-beta.4] - 2026-12-15
 
@@ -73,7 +78,8 @@ First public beta.
 - Windows Standalone ships without ASIO in this beta (use the system driver, WASAPI).
 - macOS builds are not notarized: clear the download quarantine flag after unzipping (see the install steps on the release page).
 
-[Unreleased]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.4...HEAD
+[Unreleased]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.4...v1.0.0
 [1.0.0-beta.4]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.3...v1.0.0-beta.4
 [1.0.0-beta.3]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.2...v1.0.0-beta.3
 [1.0.0-beta.2]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.1...v1.0.0-beta.2

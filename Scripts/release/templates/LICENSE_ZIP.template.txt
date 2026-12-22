@@ -18,6 +18,10 @@ https://polyformproject.org/licenses/noncommercial/1.0.0
 Required Notice:
 Copyright 2026 Ten Square Software (https://tensquaresoftware.com)
 
+Third-party notices
+-------------------
+Windows Standalone can use ASIO. ASIO is a registered trademark of Steinberg Media Technologies GmbH.
+
 Additional End-User Grant (Matrix-Control binaries)
 ---------------------------------------------------
 Notwithstanding the Noncommercial Purposes limitation in the terms below,
@@ -159,6 +163,10 @@ https://polyformproject.org/licenses/noncommercial/1.0.0
 
 Avis requis :
 Copyright 2026 Ten Square Software (https://tensquaresoftware.com)
+
+Avis relatifs aux tiers
+-----------------------
+L'application autonome Windows peut utiliser ASIO. ASIO est une marque déposée de Steinberg Media Technologies GmbH.
 
 Concession supplémentaire à l'utilisateur final (binaires Matrix-Control)
 ------------------------------------------------------------------------
