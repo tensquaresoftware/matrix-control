@@ -261,6 +261,8 @@ private:
         expect(! TSS::shouldShowContextualHelp(true, false, true));
         expect(TSS::shouldShowContextualHelp(true, false, false));
         expect(! TSS::shouldShowContextualHelp(false, false, false));
+        expect(! TSS::contextualHelpPointerMovedEnough({ 10, 10 }, { 11, 10 }));
+        expect(TSS::contextualHelpPointerMovedEnough({ 10, 10 }, { 14, 10 }));
     }
 
     void errorStickyWinsOverOverlay()

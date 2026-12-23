@@ -238,7 +238,11 @@ int FooterPanel::setContextualHelpOverlay(const juce::String& detailText)
 
 void FooterPanel::noteMouseMovedForContextualHelp()
 {
-    helpSuppressedUntilMouseMove_ = false;
+    const auto now = juce::Desktop::getInstance().getMousePosition();
+    if (helpSuppressedUntilMouseMove_
+        && TSS::contextualHelpPointerMovedEnough({ helpSuppressAnchor_.x, helpSuppressAnchor_.y },
+                                                 { now.x, now.y }))
+        helpSuppressedUntilMouseMove_ = false;
 }
 
 void FooterPanel::clearContextualHelpOverlay()

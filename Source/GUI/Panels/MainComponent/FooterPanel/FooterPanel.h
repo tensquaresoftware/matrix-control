@@ -189,6 +189,7 @@ private:
     SeverityBadgeHitArea severityBadgeHitArea_ { *this };
     bool severityBadgeHovered_ = false;
     bool helpSuppressedUntilMouseMove_ = false;
+    juce::Point<int> helpSuppressAnchor_;
     bool autoClearArmed_ = false;
     bool autoClearPaused_ = false;
     int autoClearRemainingMs_ = 0;

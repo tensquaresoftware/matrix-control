@@ -213,9 +213,7 @@ namespace TSS
 
     void ContextualHelpBinder::mouseEnter(const juce::MouseEvent& event)
     {
-        if (auto* footer = resolveFooter())
-            footer->noteMouseMovedForContextualHelp();
-
+        // Re-entry after a dialog closes is not a pointer move.
         showHelpFor(event.eventComponent);
     }
 

@@ -29,7 +29,7 @@ First stable release.
 
 - GETTING STARTED follows the current skin.
 - Program Change follows MASTER EDIT CHANNEL: CHANNEL n uses channel n, MONO Gx uses basic channel x, and OMNI uses channel 1.
-- After an action message appears, HELP stays hidden while the pointer stays still. HELP returns after the pointer moves again. An ERROR message still stays visible.
+- After an action message appears, HELP stays hidden while the pointer stays still, including when a dialog closes under the pointer. HELP returns only after a real pointer move. An ERROR message still stays visible.
 - Master load failures say `MASTER load failed`. Master save failures say `MASTER save failed`.
 - User manuals and beta test guides describe the footer HELP return after a pointer move and the SETTINGS MASTER action result.
 - CI and source-build docs now pin JUCE 9.0.7.

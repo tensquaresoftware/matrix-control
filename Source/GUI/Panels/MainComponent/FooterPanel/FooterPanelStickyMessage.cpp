@@ -145,6 +145,7 @@ bool FooterPanel::helpCoversStickyBand() const
 void FooterPanel::suppressContextualHelpUntilMouseMove()
 {
     helpSuppressedUntilMouseMove_ = true;
+    helpSuppressAnchor_ = juce::Desktop::getInstance().getMousePosition();
     clearContextualHelpOverlay();
 }
 

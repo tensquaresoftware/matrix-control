@@ -78,6 +78,23 @@ namespace TSS
         return preferenceEnabled && ! errorStickyPresent && ! suppressedUntilMouseMove;
     }
 
+    struct ContextualHelpPointerSample
+    {
+        int x = 0;
+        int y = 0;
+    };
+
+    /** Ignore hover re-entry and 1 px jitter after an action message.
+        HELP may return only after a real pointer move. */
+    inline bool contextualHelpPointerMovedEnough(ContextualHelpPointerSample anchor,
+                                                 ContextualHelpPointerSample now)
+    {
+        constexpr int kThresholdPx = 4;
+        const int dx = now.x - anchor.x;
+        const int dy = now.y - anchor.y;
+        return (dx * dx + dy * dy) >= (kThresholdPx * kThresholdPx);
+    }
+
     /**
      * Anti-flicker leave gate: apply clear only if this delayed callback is still current
      * and no bound control is still under the pointer.
