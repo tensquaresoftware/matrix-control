@@ -146,7 +146,7 @@ Also see **[Luthier](https://github.com/tensquaresoftware/luthier)** — a Proju
 - **Cursor** or **VS Code** (with the CMake Tools and C/C++ extensions)
 - CMake 3.22+
 - Ninja build system
-- JUCE 9.0.6 installed (set `JUCE_DIR` to your JUCE checkout, e.g. `/path/to/JUCE-9`)
+- JUCE 9.0.7 installed (set `JUCE_DIR` to your JUCE checkout, e.g. `/path/to/JUCE-9`)
 
 #### Windows
 
@@ -154,7 +154,7 @@ Also see **[Luthier](https://github.com/tensquaresoftware/luthier)** — a Proju
 - **Cursor** or **VS Code** (with the CMake Tools and C/C++ extensions)
 - CMake 3.22+ (add to system PATH during installation)
 - Visual Studio 2026 (or 2022) with "Desktop development with C++" workload
-- JUCE 9.0.6 installed (set `JUCE_DIR` to your JUCE checkout, e.g. `C:\path\to\JUCE-9`)
+- JUCE 9.0.7 installed (set `JUCE_DIR` to your JUCE checkout, e.g. `C:\path\to\JUCE-9`)
 
 ### Environment Setup
 

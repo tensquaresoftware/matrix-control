@@ -32,6 +32,7 @@ First stable release.
 - After an action message appears, HELP stays hidden while the pointer stays still. HELP returns after the pointer moves again. An ERROR message still stays visible.
 - Master load failures say `MASTER load failed`. Master save failures say `MASTER save failed`.
 - User manuals and beta test guides describe the footer HELP return after a pointer move and the SETTINGS MASTER action result.
+- CI and source-build docs now pin JUCE 9.0.7.
 
 ### Fixed
 
