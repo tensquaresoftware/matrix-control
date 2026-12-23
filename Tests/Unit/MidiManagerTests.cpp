@@ -97,7 +97,7 @@ private:
         MidiManager manager(proc.apvts, queue, tracker);
 
         proc.apvts.state.setProperty("deviceDetected", false, nullptr);
-        manager.sendProgramChange(12, 1);
+        manager.sendProgramChange(12);
         expect(queue.isEmpty(), "Program Change must not enqueue while locked");
     }
 
@@ -129,7 +129,7 @@ private:
                                       MatrixDeviceTypes::kMatrix1000Id,
                                       nullptr);
 
-        manager.sendProgramChange(12, 1);
+        manager.sendProgramChange(12);
         manager.enqueueRemoteParameterEdit(10, 64);
         expect(!queue.isEmpty(), "Editor outbound must enqueue when unlocked");
     }

@@ -626,6 +626,7 @@ if(MC_BUILD_TESTS)
         Tests/Unit/MasterModelTests.cpp
         Tests/Unit/MidiActivityTrackerTests.cpp
         Tests/Unit/MidiManagerTests.cpp
+        Tests/Unit/MidiManagerProgramChangeChannelTests.cpp
         Tests/Unit/MidiManagerUnisonDetuneTests.cpp
         Tests/Unit/UnisonDetuneDispatchTests.cpp
         Tests/Unit/MidiManagerRealtimeTests.cpp

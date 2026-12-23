@@ -137,7 +137,7 @@ private:
                                       nullptr);
 
         manager.startThread();
-        manager.sendProgramChange(42, 1);
+        manager.sendProgramChange(42);
 
         juce::Thread::sleep(50);
         expect(!queue.isEmpty(), "Realtime message should remain queued without output port");
@@ -214,7 +214,7 @@ private:
         bool threw = false;
         try
         {
-            manager.sendProgramChange(7, 1);
+            manager.sendProgramChange(7);
             manager.enqueueRemoteParameterEdit(5, 32);
             juce::Thread::sleep(50);
             expect(!queue.isEmpty(), "Queue should retain messages when output unavailable");
