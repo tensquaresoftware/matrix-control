@@ -47,10 +47,6 @@ namespace TSS
             TonesFuchsia
         };
 
-        /** Getting Started Matrix monochrome chrome always uses BLACK/GREEN,
-            never BLACK/CHROMA or CREAM/GREEN (dark plate vs cream body text). */
-        static constexpr ColourVariant kGettingStartedMatrixChromeVariant = ColourVariant::Black;
-
         enum class SkinComboBoxItemId : int
         {
             kBlack = 1,

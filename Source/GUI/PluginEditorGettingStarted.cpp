@@ -220,24 +220,19 @@ void PluginEditor::openGettingStartedWizard(GettingStartedWizard::Step startStep
     closeEpromTypePromptDialog();
     hideBankTransferProgressDialog();
 
-    // Matrix monochrome chrome only — never follow the live product skin. Cream's
-    // kLabelText is dark (body text); Matrix modal plate stays dark, so those labels
-    // vanish unless the wizard keeps Skin::kGettingStartedMatrixChromeVariant
-    // (product BLACK) (+ dark-panel label looks).
-    auto& matrixChromeSkin = *skinBlack_;
-    jassert(skinBlack_->getColourVariant() == TSS::Skin::kGettingStartedMatrixChromeVariant);
+    jassert(skin_ != nullptr);
 
     if (gettingStartedWizardDialog_ == nullptr)
     {
         gettingStartedWizardDialog_ = std::make_unique<GettingStartedWizardDialog>(
-            matrixChromeSkin,
+            *skin_,
             ! pluginProcessor.isStandalone(),
             [this] { closeGettingStartedWizard(); });
         addChildComponent(*gettingStartedWizardDialog_);
     }
     else
     {
-        gettingStartedWizardDialog_->setSkin(matrixChromeSkin);
+        gettingStartedWizardDialog_->setSkin(*skin_);
     }
 
     if (pluginProcessor.isStandalone())

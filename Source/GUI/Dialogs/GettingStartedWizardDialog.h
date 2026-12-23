@@ -23,8 +23,8 @@ namespace TSS
     class ISkin;
 }
 
-/** GETTING STARTED wizard: Matrix monochrome chrome (pass Black skin; ignore Cream),
-    live step controls, nav marking durable flags. */
+/** GETTING STARTED wizard: follows the live product skin, like SETTINGS / ABOUT.
+    Live step controls, nav marking durable flags. */
 class GettingStartedWizardDialog : public juce::Component,
                                    private juce::Timer
 {
