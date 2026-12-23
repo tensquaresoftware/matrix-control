@@ -38,6 +38,7 @@ public:
         writer_m1kmMasterSettingsOnlyAppliesPolicy();
         writer_m1kmFullMasterPreservesGroups();
         writer_m1kmThenSaveWritesSyxOnly();
+        writer_emptyPathReportsMasterSaveFailed();
         decodeUserFile_missingFails();
         decodeWithoutCommit_leavesLiveMasterUnchanged();
     }
@@ -434,6 +435,20 @@ private:
         expectEquals(static_cast<int>(m1km.getSize()), static_cast<int>(Core::MasterM1kmCodec::kFileByteSize));
 
         tempDir.deleteRecursively();
+    }
+
+    void writer_emptyPathReportsMasterSaveFailed()
+    {
+        beginTest("writer_emptyPathReportsMasterSaveFailed");
+
+        SysExEncoder encoder;
+        Core::MasterModel live;
+        live.loadFrom(Core::InitDefaults::masterData());
+
+        const auto write = Core::InitTemplateWriter::writeMasterToFile(live, juce::File(), encoder);
+        expect(! write.success);
+        expectEquals(write.infoMessage,
+                     juce::String(PluginDisplayNames::Settings::FooterMessages::kMasterSaveFailed));
     }
 
     void decodeUserFile_missingFails()

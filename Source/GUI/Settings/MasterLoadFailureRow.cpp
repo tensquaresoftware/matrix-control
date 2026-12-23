@@ -1,7 +1,7 @@
 #include "MasterLoadFailureRow.h"
 
 #include "GUI/Helpers/FooterSeverityBadge.h"
-#include "GUI/Helpers/TextFitHelpers.h"
+#include "MasterLoadFailureLines.h"
 #include "GUI/Layout/ScaledLayout.h"
 #include "GUI/Skins/ISkin.h"
 #include "Shared/Definitions/PluginDisplayNames.h"
@@ -62,62 +62,17 @@ juce::Font MasterLoadFailureRow::messageFont() const
 
 juce::StringArray MasterLoadFailureRow::modalLines(int messageWidth) const
 {
-    juce::StringArray logical;
-    const int paren = message_.indexOf(" (");
-    if (paren >= 0)
-    {
-        logical.add(message_.substring(0, paren));
-        logical.add(message_.substring(paren + 1));
-    }
-    else
-    {
-        logical.add(message_);
-    }
-
-    juce::StringArray lines;
-    const auto font = messageFont();
-    const float maxWidth = static_cast<float>(juce::jmax(0, messageWidth));
-
-    for (const auto& part : logical)
-    {
-        if (maxWidth <= 0.0f
-            || TSS::TextFitHelpers::measureWidth(font, part) <= maxWidth)
-        {
-            lines.add(part);
-            continue;
-        }
-
-        juce::String current;
-        for (const auto& word : juce::StringArray::fromTokens(part, " ", {}))
-        {
-            const auto candidate = current.isEmpty() ? word : current + " " + word;
-            if (TSS::TextFitHelpers::measureWidth(font, candidate) <= maxWidth)
-            {
-                current = candidate;
-                continue;
-            }
-
-            if (current.isNotEmpty())
-                lines.add(current);
-            current = word;
-        }
-
-        if (current.isNotEmpty())
-            lines.add(current);
-    }
-
-    return lines;
+    return TSS::masterSettingsModalLines(message_, messageFont(), messageWidth);
 }
 
 int MasterLoadFailureRow::preferredHeight(int controlHeight, int messageWidth) const
 {
-    const int lineCount = juce::jmax(1, modalLines(messageWidth).size());
-    return lineCount * controlHeight;
+    return TSS::masterSettingsPreferredHeight(modalLines(messageWidth).size(), controlHeight);
 }
 
 juce::Rectangle<int> MasterLoadFailureRow::badgeBounds() const
 {
-    const int height = controlHeight_ > 0 ? controlHeight_ : getHeight();
+    const int height = TSS::masterSettingsBadgeHeight(controlHeight_, getHeight());
     return getLocalBounds().withHeight(height).withWidth(juce::jmax(0, labelColumnWidth_));
 }
 
@@ -132,7 +87,7 @@ MasterLoadFailureRow::BadgeChrome MasterLoadFailureRow::badgeChrome() const
     const auto label = juce::String(warning_
                                         ? PluginDisplayNames::FooterPanel::kSeverityWarningPrefix
                                         : PluginDisplayNames::FooterPanel::kSeverityInfoPrefix);
-    const int badgeHeight = controlHeight_ > 0 ? controlHeight_ : getHeight();
+    const int badgeHeight = TSS::masterSettingsBadgeHeight(controlHeight_, getHeight());
     chrome.metrics = {
         badgeHeight,
         TSS::stickySeveritySeparatorThickness(uiScale_),

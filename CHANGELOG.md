@@ -13,17 +13,13 @@ links at the bottom of this file).
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-24
-
-First stable release.
-
 ## [1.0.0-beta.5] - 2026-12-23
 
 ### Added
 
 - Windows Standalone can use ASIO as well as the system driver (WASAPI). ASIO is a registered trademark of Steinberg Media Technologies GmbH.
 - Standalone app icon (macOS / Windows / Linux).
-- SETTINGS → MASTER shows the Master action result under INIT TEMPLATE: an `INFO` badge when the action succeeds, or a `WARNING` badge such as `MASTER load failed` when a Master file cannot be loaded. Click the badge cross to dismiss the result in SETTINGS and in the footer. Long MASTER results wrap in SETTINGS only, including the file name in parentheses and a long warning such as the Master read failure. The footer stays on one line. In SETTINGS, the first wrapped line lines up with the badge.
+- SETTINGS → MASTER shows the Master action result under INIT TEMPLATE: an `INFO` badge when the action succeeds, or a `WARNING` badge such as `MASTER load failed` when a Master file cannot be loaded. Click the badge cross to dismiss the result in SETTINGS and in the footer. Long MASTER results wrap in SETTINGS only, including the file name in parentheses and a long warning such as the Master read failure. The footer stays on one line. In SETTINGS, the first wrapped line lines up with the badge. SETTINGS MASTER shows only Master results, including a Master init-template failure and a rejected Master drop.
 
 ### Changed
 
@@ -95,8 +91,7 @@ First public beta.
 - Windows Standalone ships without ASIO in this beta (use the system driver, WASAPI).
 - macOS builds are not notarized: clear the download quarantine flag after unzipping (see the install steps on the release page).
 
-[Unreleased]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.5...v1.0.0
+[Unreleased]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.5...HEAD
 [1.0.0-beta.5]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.4...v1.0.0-beta.5
 [1.0.0-beta.4]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.3...v1.0.0-beta.4
 [1.0.0-beta.3]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.2...v1.0.0-beta.3

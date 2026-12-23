@@ -88,6 +88,7 @@ PluginEditor::PluginEditor(PluginProcessor& p)
     setMutatorPanelDefragRecoveryBinding();
     restoreAndWireHeader();
     attachEditorRuntimeListeners();
+    juce::Desktop::getInstance().addGlobalMouseListener(this);
 
     if (pluginProcessor.isStandalone())
     {
@@ -98,6 +99,7 @@ PluginEditor::PluginEditor(PluginProcessor& p)
 
 PluginEditor::~PluginEditor()
 {
+    juce::Desktop::getInstance().removeGlobalMouseListener(this);
     removeKeyListener(this);
     pluginProcessor.setMutatorDefragLimitModalGate({});
     pluginProcessor.setMutatorExportCollisionModalGate({});
@@ -188,6 +190,24 @@ void PluginEditor::mouseDown(const juce::MouseEvent& event)
 
     unfocusAllComponents();
     grabKeyboardFocus();
+}
+
+void PluginEditor::mouseMove(const juce::MouseEvent& event)
+{
+    juce::ignoreUnused(event);
+    noteFooterPointerMoved();
+}
+
+void PluginEditor::mouseDrag(const juce::MouseEvent& event)
+{
+    juce::ignoreUnused(event);
+    noteFooterPointerMoved();
+}
+
+void PluginEditor::noteFooterPointerMoved()
+{
+    if (mainComponent_ != nullptr)
+        mainComponent_->getFooterPanel().noteMouseMovedForContextualHelp();
 }
 
 bool PluginEditor::keyPressed(const juce::KeyPress& key)

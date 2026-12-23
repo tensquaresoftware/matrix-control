@@ -318,6 +318,7 @@ void PluginEditor::filesDropped(const juce::StringArray& files, int, int)
             clearPatchNameDragOverlay();
             TSS::GrayedControlHelper::setFooterWarningMessage(
                 pluginProcessor.getApvts(), MasterFooter::kDropRejectedMasterMulti);
+            syncSettingsMasterStatusFromFooter();
             return;
         }
 
@@ -342,6 +343,7 @@ void PluginEditor::filesDropped(const juce::StringArray& files, int, int)
             clearPatchNameDragOverlay();
             TSS::GrayedControlHelper::setFooterWarningMessage(
                 pluginProcessor.getApvts(), MasterFooter::kDropRejectedNotMaster);
+            syncSettingsMasterStatusFromFooter();
             return;
         }
     }

@@ -14,6 +14,7 @@
 #include "GUI/Panels/MainComponent/HeaderPanel/HeaderPanel.h"
 #include "GUI/Settings/SettingsAudioPage.h"
 #include "GUI/Settings/SettingsMidiPage.h"
+#include "GUI/Helpers/SettingsMasterStatusPolicy.h"
 #include "GUI/Settings/SettingsPanel.h"
 #include "GUI/Settings/SettingsShellMetrics.h"
 #include "GUI/Settings/SettingsWindow.h"
@@ -241,7 +242,7 @@ void PluginEditor::showReadySettingsWindow(SettingsPanel& panel, bool isPluginMo
     refreshSettingsLiveDeviceStatus();
     refreshAudioFromCombo();
     const auto footerMessage = pluginProcessor.getApvts().state.getProperty("uiMessageText").toString();
-    if (footerMessage.startsWith("MASTER"))
+    if (TSS::isSettingsMasterStatusMessage(footerMessage))
         syncSettingsMasterStatusFromFooter();
     settingsWindow_->toFront(true);
     settingsWindow_->grabKeyboardFocus();
@@ -256,7 +257,7 @@ void PluginEditor::syncSettingsMasterStatusFromFooter()
     const auto& state = pluginProcessor.getApvts().state;
     const auto message = state.getProperty("uiMessageText").toString();
     const auto severity = state.getProperty("uiMessageSeverity").toString();
-    if (message.isEmpty())
+    if (! TSS::isSettingsMasterStatusMessage(message))
     {
         panel->clearMasterLoadFailure();
         return;
@@ -285,7 +286,7 @@ void PluginEditor::syncSettingsMasterStatusIfVisible()
         return;
     }
 
-    if (panel->isMasterStatusVisible())
+    if (panel->isMasterStatusVisible() || TSS::isSettingsMasterStatusMessage(message))
         syncSettingsMasterStatusFromFooter();
 }
 

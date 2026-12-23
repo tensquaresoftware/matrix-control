@@ -347,6 +347,9 @@ namespace TSS
 
     void HeaderLogoPopupMenu::mouseMove(const juce::MouseEvent& e)
     {
+        if (contextualHelpBinder_ != nullptr)
+            contextualHelpBinder_->notePointerMoved();
+
         const int flatIndex = getFlatIndexAt(e.getPosition().x, e.getPosition().y);
         updateHighlightedItem(flatIndex);
         updateContextualHelpForItem(flatIndex);

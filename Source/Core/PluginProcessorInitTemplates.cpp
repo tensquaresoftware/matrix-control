@@ -61,7 +61,7 @@ void PluginProcessor::saveMasterAsInitTemplate()
     if (masterModel_ == nullptr || apvtsMasterMapper_ == nullptr || midiManager == nullptr)
     {
         publishSettingsFooter(apvts,
-                              PluginDisplayNames::Settings::FooterMessages::kInitTemplateWriteFailed,
+                              PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateWriteFailed,
                               true);
         return;
     }
@@ -100,7 +100,7 @@ void PluginProcessor::initAllMasterModulesFromTemplate()
     if (masterModuleInitService_ == nullptr)
     {
         publishSettingsFooter(apvts,
-                              PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed,
+                              PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed,
                               true);
         return;
     }

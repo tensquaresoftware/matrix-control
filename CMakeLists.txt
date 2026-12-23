@@ -613,6 +613,7 @@ if(MC_BUILD_TESTS)
         Tests/Unit/EditorOutboundGateTests.cpp
         Tests/Unit/LockDimmingFilmPolicyTests.cpp
         Tests/Unit/ContextualHelpOverlayTests.cpp
+        Tests/Unit/SettingsMasterStatusTests.cpp
         Tests/Unit/StickyInfoMessagePolicyTests.cpp
         Tests/Unit/InitDefaultsTests.cpp
         Tests/Unit/InitTemplateLoaderTests.cpp

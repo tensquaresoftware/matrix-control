@@ -142,11 +142,10 @@ bool FooterPanel::helpCoversStickyBand() const
                                                     hasErrorStickyMessage());
 }
 
-void FooterPanel::suppressContextualHelpUntilMouseMove()
+TSS::ContextualHelpPointerSample FooterPanel::currentPointerSample() const
 {
-    helpSuppressedUntilMouseMove_ = true;
-    helpSuppressAnchor_ = juce::Desktop::getInstance().getMousePosition();
-    clearContextualHelpOverlay();
+    const auto now = juce::Desktop::getInstance().getMousePosition();
+    return { now.x, now.y };
 }
 
 int FooterPanel::readInfoMessagePreference() const

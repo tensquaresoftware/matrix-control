@@ -263,6 +263,19 @@ private:
         expect(! TSS::shouldShowContextualHelp(false, false, false));
         expect(! TSS::contextualHelpPointerMovedEnough({ 10, 10 }, { 11, 10 }));
         expect(TSS::contextualHelpPointerMovedEnough({ 10, 10 }, { 14, 10 }));
+
+        TSS::ContextualHelpSuppressGate gate;
+        gate.onStickyChanged(true, { 10, 10 });
+        expect(gate.suppressedUntilMouseMove);
+        gate.noteMouseEnter();
+        expect(gate.suppressedUntilMouseMove, "mouseEnter is not a pointer move");
+        gate.notePointerMoved({ 11, 10 });
+        expect(gate.suppressedUntilMouseMove, "1 px jitter must keep HELP hidden");
+        gate.notePointerMoved({ 14, 10 });
+        expect(! gate.suppressedUntilMouseMove, "4 px move restores HELP");
+        gate.onStickyChanged(true, { 20, 20 });
+        gate.onStickyChanged(false, { 20, 20 });
+        expect(! gate.suppressedUntilMouseMove, "HELP returns when the sticky message is gone");
     }
 
     void errorStickyWinsOverOverlay()

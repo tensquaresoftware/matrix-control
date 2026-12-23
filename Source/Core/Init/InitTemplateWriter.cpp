@@ -110,7 +110,7 @@ namespace Core
     {
         if (! initDirectory.isDirectory())
         {
-            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kInitTemplateWriteFailed);
+            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateWriteFailed);
         }
 
         const auto target = InitTemplateLoader::resolveMasterInitFile(initDirectory);
@@ -119,7 +119,7 @@ namespace Core
         if (result.success)
             result.infoMessage = PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateSaved;
         else
-            result.infoMessage = PluginDisplayNames::Settings::FooterMessages::kInitTemplateWriteFailed;
+            result.infoMessage = PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateWriteFailed;
 
         return result;
     }
@@ -216,11 +216,14 @@ namespace Core
     {
         if (! initDirectory.isDirectory())
         {
-            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kInitTemplateDeleteFailed);
+            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateDeleteFailed);
         }
 
-        return deleteInitFile(InitTemplateLoader::resolveMasterInitFile(initDirectory),
-                              PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateDeleted);
+        const auto target = InitTemplateLoader::resolveMasterInitFile(initDirectory);
+        if (! target.existsAsFile() || ! target.deleteFile())
+            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateDeleteFailed);
+
+        return makeSuccess(PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateDeleted);
     }
 
     bool InitTemplateWriter::patchInitExists()

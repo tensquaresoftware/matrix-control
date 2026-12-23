@@ -371,7 +371,7 @@ private:
         const auto deleted = Core::InitTemplateWriter::deleteMasterInit(tempDir);
         expect(! deleted.success);
         expectEquals(deleted.infoMessage,
-                     juce::String(PluginDisplayNames::Settings::FooterMessages::kInitTemplateDeleteFailed));
+                     juce::String(PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateDeleteFailed));
         expect(! Core::InitTemplateWriter::masterInitExists(tempDir));
 
         tempDir.deleteRecursively();

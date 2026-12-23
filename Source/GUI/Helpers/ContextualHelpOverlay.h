@@ -95,6 +95,37 @@ namespace TSS
         return (dx * dx + dy * dy) >= (kThresholdPx * kThresholdPx);
     }
 
+    /** Production handshake: sticky arms HELP hide; mouseEnter is not a move. */
+    struct ContextualHelpSuppressGate
+    {
+        bool suppressedUntilMouseMove = false;
+        ContextualHelpPointerSample anchor {};
+
+        void onStickyChanged(bool hasSticky, ContextualHelpPointerSample now)
+        {
+            if (hasSticky)
+            {
+                suppressedUntilMouseMove = true;
+                anchor = now;
+                return;
+            }
+
+            suppressedUntilMouseMove = false;
+        }
+
+        void notePointerMoved(ContextualHelpPointerSample now)
+        {
+            if (suppressedUntilMouseMove
+                && contextualHelpPointerMovedEnough(anchor, now))
+                suppressedUntilMouseMove = false;
+        }
+
+        void noteMouseEnter() noexcept
+        {
+            // Re-entry after a dialog closes is not a pointer move.
+        }
+    };
+
     /**
      * Anti-flicker leave gate: apply clear only if this delayed callback is still current
      * and no bound control is still under the pointer.

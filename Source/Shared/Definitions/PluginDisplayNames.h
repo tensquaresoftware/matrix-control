@@ -254,12 +254,16 @@ namespace PluginDisplayNames
                 "MASTER init template saved (MasterInit.syx)";
             constexpr const char* kInitTemplateWriteFailed =
                 "Could not write init template";
+            constexpr const char* kMasterInitTemplateWriteFailed =
+                "Could not write Master init template";
             constexpr const char* kPatchInitTemplateDeleted =
                 "Patch init template deleted (PatchInit.syx)";
             constexpr const char* kMasterInitTemplateDeleted =
                 "MASTER init template deleted (MasterInit.syx)";
             constexpr const char* kInitTemplateDeleteFailed =
                 "Could not delete init template";
+            constexpr const char* kMasterInitTemplateDeleteFailed =
+                "Could not delete Master init template";
             constexpr const char* kMasterLoaded = "MASTER loaded";
             constexpr const char* kMasterSaved = "MASTER saved";
             constexpr const char* kMasterFileFailed = "MASTER file failed";

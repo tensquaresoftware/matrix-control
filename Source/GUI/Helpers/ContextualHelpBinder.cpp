@@ -121,6 +121,12 @@ namespace TSS
             lastShownEpoch_ = footer->setContextualHelpOverlay(helpText);
     }
 
+    void ContextualHelpBinder::notePointerMoved()
+    {
+        if (auto* footer = resolveFooter())
+            footer->noteMouseMovedForContextualHelp();
+    }
+
     FooterPanel* ContextualHelpBinder::resolveFooter() const
     {
         return resolveFooter_ != nullptr ? resolveFooter_() : nullptr;
@@ -219,9 +225,13 @@ namespace TSS
 
     void ContextualHelpBinder::mouseMove(const juce::MouseEvent& event)
     {
-        if (auto* footer = resolveFooter())
-            footer->noteMouseMovedForContextualHelp();
+        notePointerMoved();
+        showHelpFor(event.eventComponent);
+    }
 
+    void ContextualHelpBinder::mouseDrag(const juce::MouseEvent& event)
+    {
+        notePointerMoved();
         showHelpFor(event.eventComponent);
     }
 

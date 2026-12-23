@@ -59,6 +59,8 @@ public:
     void resized() override;
     void visibilityChanged() override;
     void mouseDown(const juce::MouseEvent& e) override;
+    void mouseMove(const juce::MouseEvent& e) override;
+    void mouseDrag(const juce::MouseEvent& e) override;
     bool keyPressed(const juce::KeyPress& key) override;
     bool keyPressed(const juce::KeyPress& key, juce::Component* originatingComponent) override;
 
@@ -269,6 +271,7 @@ private:
     void syncSettingsMasterStatusFromFooter();
     void dismissSettingsMasterStatus();
     void syncSettingsMasterStatusIfVisible();
+    void noteFooterPointerMoved();
     void refreshInitTemplateDeleteButtons(SettingsPanel& panel);
     bool confirmDeleteInitTemplate(const juce::String& bodyMessage);
     void wireHeaderPanel(HeaderPanel& headerPanel);

@@ -212,7 +212,7 @@ int FooterPanel::setContextualHelpOverlay(const juce::String& detailText)
 {
     if (! TSS::shouldShowContextualHelp(isContextualHelpEnabled(),
                                         hasErrorStickyMessage(),
-                                        helpSuppressedUntilMouseMove_))
+                                        helpSuppressGate_.suppressedUntilMouseMove))
     {
         // HIDE, error result, or wait for a later mouse move: do not cover the footer.
         clearContextualHelpOverlay();
@@ -239,10 +239,7 @@ int FooterPanel::setContextualHelpOverlay(const juce::String& detailText)
 void FooterPanel::noteMouseMovedForContextualHelp()
 {
     const auto now = juce::Desktop::getInstance().getMousePosition();
-    if (helpSuppressedUntilMouseMove_
-        && TSS::contextualHelpPointerMovedEnough({ helpSuppressAnchor_.x, helpSuppressAnchor_.y },
-                                                 { now.x, now.y }))
-        helpSuppressedUntilMouseMove_ = false;
+    helpSuppressGate_.notePointerMoved({ now.x, now.y });
 }
 
 void FooterPanel::clearContextualHelpOverlay()
@@ -317,8 +314,9 @@ void FooterPanel::syncStickyOrDeviceProperty(juce::ValueTree& tree,
     syncFromApvtsState(tree);
     if (property == kMessageTextId || property == kMessageSeverityId)
     {
+        helpSuppressGate_.onStickyChanged(hasStickyMessage(), currentPointerSample());
         if (hasStickyMessage())
-            suppressContextualHelpUntilMouseMove();
+            clearContextualHelpOverlay();
         syncAutoClearPolicyFromState();
     }
     updateSeverityBadgeHitAreaBounds();
