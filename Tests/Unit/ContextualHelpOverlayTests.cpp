@@ -127,12 +127,13 @@ public:
         hoverSetsOverlayWithoutTouchingSticky();
         leaveClearsOverlayAndRestoresStickyPreference();
         focusAndBlurUseSameOverlayGateAsHover();
-        compareStickyRemainsInApvtsWhileHelpCovers();
+        compareStickyRemainsInApvtsWhileHelpYields();
         compareFilmOnlyExposesCompareHole();
         adjacentTraverseSupersedesPendingClear();
         stickyWriterDuringHelpLeavesOverlayUntilClear();
-        warningStickyCoveredWhileOverlayActive();
+        warningStickyWinsOverOverlay();
         errorStickyWinsOverOverlay();
+        stickyMessageBlocksHelpUntilMouseMove();
         mutatorPopupDefersClearUntilIdle();
         helpCopyConstantsMatchSpec();
         wave2TitleHelpCopyConstantsMatchSpec();
@@ -187,9 +188,9 @@ private:
         expect(! TSS::shouldClearContextualHelpOverlay(1, 1, true));
     }
 
-    void compareStickyRemainsInApvtsWhileHelpCovers()
+    void compareStickyRemainsInApvtsWhileHelpYields()
     {
-        beginTest("Compare + C - help covers paint; sticky property value unchanged");
+        beginTest("Compare + C - info sticky yields to help; sticky property value unchanged");
 
         juce::String apvtsSticky =
             PluginDisplayNames::PatchManagerSection::PatchMutatorModule::Messages::kCompareLockedFooter;
@@ -198,7 +199,7 @@ private:
         TSS::ContextualHelpOverlay overlay;
         overlay.setDetail(MutatorHelp::kCompare);
 
-        expect(TSS::shouldPaintContextualHelpOverSticky(true));
+        expect(TSS::shouldPaintContextualHelpOverSticky(true, false));
         expectEquals(apvtsSticky, stickyBefore);
         expectEquals(overlay.getDetail(), juce::String(MutatorHelp::kCompare));
     }
@@ -243,12 +244,23 @@ private:
         expect(apvtsSticky.startsWith("PATCH MUTATOR: Exported "));
     }
 
-    void warningStickyCoveredWhileOverlayActive()
+    void warningStickyWinsOverOverlay()
     {
-        beginTest("Warning sticky + hover - overlay covers while active");
+        beginTest("Warning sticky + hover - HELP may cover the warning after a mouse move");
 
         expect(TSS::shouldPaintContextualHelpOverSticky(true, false));
         expect(! TSS::shouldPaintContextualHelpOverSticky(false, false));
+        expect(! TSS::shouldShowContextualHelp(true, false, true));
+    }
+
+    void stickyMessageBlocksHelpUntilMouseMove()
+    {
+        beginTest("Action message - HELP waits for a later mouse move; error still wins");
+
+        expect(! TSS::shouldShowContextualHelp(true, true, false));
+        expect(! TSS::shouldShowContextualHelp(true, false, true));
+        expect(TSS::shouldShowContextualHelp(true, false, false));
+        expect(! TSS::shouldShowContextualHelp(false, false, false));
     }
 
     void errorStickyWinsOverOverlay()

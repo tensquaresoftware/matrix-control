@@ -126,11 +126,26 @@ int FooterPanel::paintBadgeChrome(juce::Graphics& g,
     return badgeWidth;
 }
 
+bool FooterPanel::hasStickyMessage() const
+{
+    return currentMessage.isNotEmpty() && currentSeverity != MessageSeverity::None;
+}
+
+bool FooterPanel::hasErrorStickyMessage() const
+{
+    return hasStickyMessage() && currentSeverity == MessageSeverity::Error;
+}
+
 bool FooterPanel::helpCoversStickyBand() const
 {
-    const bool stickyError = currentSeverity == MessageSeverity::Error;
     return TSS::shouldPaintContextualHelpOverSticky(contextualHelpOverlay_.isActive(),
-                                                    stickyError);
+                                                    hasErrorStickyMessage());
+}
+
+void FooterPanel::suppressContextualHelpUntilMouseMove()
+{
+    helpSuppressedUntilMouseMove_ = true;
+    clearContextualHelpOverlay();
 }
 
 int FooterPanel::readInfoMessagePreference() const

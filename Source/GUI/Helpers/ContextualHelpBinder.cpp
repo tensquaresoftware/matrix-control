@@ -213,6 +213,17 @@ namespace TSS
 
     void ContextualHelpBinder::mouseEnter(const juce::MouseEvent& event)
     {
+        if (auto* footer = resolveFooter())
+            footer->noteMouseMovedForContextualHelp();
+
+        showHelpFor(event.eventComponent);
+    }
+
+    void ContextualHelpBinder::mouseMove(const juce::MouseEvent& event)
+    {
+        if (auto* footer = resolveFooter())
+            footer->noteMouseMovedForContextualHelp();
+
         showHelpFor(event.eventComponent);
     }
 

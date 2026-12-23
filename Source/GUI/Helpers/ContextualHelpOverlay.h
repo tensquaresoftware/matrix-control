@@ -62,12 +62,20 @@ namespace TSS
     }
 
     /** True when the left band should paint help instead of the sticky APVTS message.
-        Error stickies always win so disconnect / lock guidance stays visible even if a
-        bound control still holds hover or keyboard focus (e.g. MIDI TO after port change). */
+        Info and warning yield to HELP after a later mouse move. An error stays visible. */
     inline bool shouldPaintContextualHelpOverSticky(bool overlayActive,
-                                                    bool stickyErrorPresent = false)
+                                                    bool errorStickyPresent = false)
     {
-        return overlayActive && ! stickyErrorPresent;
+        return overlayActive && ! errorStickyPresent;
+    }
+
+    /** HELP may appear when enabled, no error is showing, and the pointer has
+        moved again after the last action message. */
+    inline bool shouldShowContextualHelp(bool preferenceEnabled,
+                                         bool errorStickyPresent,
+                                         bool suppressedUntilMouseMove)
+    {
+        return preferenceEnabled && ! errorStickyPresent && ! suppressedUntilMouseMove;
     }
 
     /**

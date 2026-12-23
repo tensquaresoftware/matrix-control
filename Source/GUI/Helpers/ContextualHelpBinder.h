@@ -40,6 +40,7 @@ namespace TSS
 
     private:
         void mouseEnter(const juce::MouseEvent& event) override;
+        void mouseMove(const juce::MouseEvent& event) override;
         void mouseExit(const juce::MouseEvent& event) override;
         void globalFocusChanged(juce::Component* focusedComponent) override;
 
