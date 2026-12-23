@@ -37,6 +37,8 @@ void MasterInitConfirmDialog::prepareForShow(const juce::String& moduleDisplayNa
     globalReset_ = false;
     moduleDisplayName_ = moduleDisplayName;
     onConfirm_ = std::move(onConfirm);
+    resetButton_->setButtonText(PluginDisplayNames::Dialogs::MasterInitConfirm::kConfirm);
+    resized();
     repaint();
 }
 
@@ -45,6 +47,8 @@ void MasterInitConfirmDialog::prepareForGlobalShow(std::function<void()> onConfi
     globalReset_ = true;
     moduleDisplayName_.clear();
     onConfirm_ = std::move(onConfirm);
+    resetButton_->setButtonText(PluginDisplayNames::Dialogs::MasterGlobalInitConfirm::kConfirm);
+    resized();
     repaint();
 }
 

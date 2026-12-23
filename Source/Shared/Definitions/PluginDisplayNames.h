@@ -407,11 +407,11 @@ namespace PluginDisplayNames
 
         namespace MasterGlobalInitConfirm
         {
-            constexpr const char* kTitle = "RESET ALL MASTER MODULES?";
+            constexpr const char* kTitle = "INIT ALL MASTER MODULES?";
             constexpr const char* kBody =
                 "This will reset MIDI, VIBRATO, and MISC to the Master init template "
                 "(or built-in defaults) and send a full master SysEx to the synth.";
-            constexpr const char* kConfirm = "RESET";
+            constexpr const char* kConfirm = "INIT";
             constexpr const char* kCancel  = "CANCEL";
         }
 

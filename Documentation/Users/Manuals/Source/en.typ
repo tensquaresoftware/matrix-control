@@ -912,7 +912,7 @@ Still in `SETTINGS…` → `MASTER` tab → `UTILITY` row:
     columns: (auto, 1fr),
     table.header([Button], [Action]),
     [`SAVE AS`], [Saves the current Master to a file],
-    [`INIT`], [Resets #strong[all] Master modules from the template (confirmation `RESET ALL MASTER MODULES?`)],
+    [`INIT`], [Resets #strong[all] Master modules from the template (confirmation `INIT ALL MASTER MODULES?`)],
   ),
   kind: table,
 )

@@ -912,7 +912,7 @@ Toujours dans `SETTINGS…` → onglet `MASTER` → ligne `UTILITY` :
     columns: (auto, 1fr),
     table.header([Bouton], [Action]),
     [`SAVE AS`], [Enregistre le Master courant dans un fichier],
-    [`INIT`], [Réinitialise #strong[tous] les modules Master à partir du modèle (confirmation `RESET ALL MASTER MODULES?`)],
+    [`INIT`], [Réinitialise #strong[tous] les modules Master à partir du modèle (confirmation `INIT ALL MASTER MODULES?`)],
   ),
   kind: table,
 )
