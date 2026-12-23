@@ -456,7 +456,7 @@ Dans `MASTER EDIT` → `MISC` :
     columns: (auto, 1fr),
     table.header([Réglage], [Effet]),
     [`MEMORY PROTECT`], [Empêche d’écrire des patches. Si `STORE` ne produit aucun enregistrement apparent, vérifiez ici d’abord],
-    [`BANK LOCK`], [Verrouille le changement de banque côté Matrix-1000],
+    [`BANK LOCK`], [Garde la saisie de patch en façade du Matrix-1000 dans la banque courante. Le point décimal de l’afficheur s’allume quand il est actif. Il n’empêche pas `STORE`.],
   ),
   kind: table,
 )
@@ -551,7 +551,7 @@ Après un `INIT`, l’afficheur `PATCH NAME` montre le libellé provisoire `* IN
 == Si l’enregistrement échoue
 <si-lenregistrement-échoue>
 
-Si `STORE` ne semble rien enregistrer : sur Matrix-1000, vérifiez `MEMORY PROTECT` et `BANK LOCK` (#link(<8-autoriser-lécriture-dans-le-synthé>)[section 8]) ; sur Matrix-6/6R, passez #strong[Memory Protect] sur Off à l’arrière.
+Si `STORE` ne semble rien enregistrer : sur Matrix-1000, vérifiez `MEMORY PROTECT` (#link(<8-autoriser-lécriture-dans-le-synthé>)[section 8]) ; sur Matrix-6/6R, passez #strong[Memory Protect] sur Off à l’arrière. `BANK LOCK` n’empêche pas `STORE`.
 
 Sur les banques #strong[2–9] (Matrix-1000), `INIT`, `PASTE` et `STORE` sont grisés — #link(<banques-dusine-2-9>)[section 8]. Pour garder un patch d’usine retouché : `SAVE AS` vers un `.syx`, passez en banque `0` ou `1`, rouvrez via `COMPUTER PATCHES`, puis `STORE`.
 <cas-des-banques-2-à-9-matrix-1000>
@@ -876,7 +876,7 @@ Quand l’historique de mutations est plein, une boîte peut apparaître et vous
 == Modules MIDI, VIBRATO, MISC
 <modules-midi-vibrato-misc>
 
-La section est organisée en trois modules : `MIDI`, `VIBRATO` et `MISC`. Chacun dispose d’un bouton `I` pour le réinitialiser ; une confirmation `RESET MASTER MODULE?` précède l’opération. Vous y trouvez notamment le canal MIDI, le vibrato, l’accordage, la transposition, et la protection mémoire.
+La section est organisée en trois modules : `MIDI`, `VIBRATO` et `MISC`. Chacun dispose d’un bouton `I` pour le réinitialiser ; une confirmation `RESET MASTER MODULE?` précède l’opération. Vous y trouvez notamment le canal MIDI, le vibrato, l’accordage, la transposition, et la protection mémoire. `CHANNEL` fixe aussi le canal MIDI utilisé quand le Matrix-Control sélectionne un patch sur le synthé : `1`-`16` utilise ce canal, `MONO G1`-`MONO G9` utilise le canal de base de ce groupe, et `OMNI` utilise le canal 1.
 
 Curseurs et menus se manipulent comme dans `PATCH EDIT` — `←`/`→`/`↑`/`↓`, `shift` + `←`/`→`/`↑`/`↓`, double-clic, `command` / `Ctrl` + clic : voir #link(<ajuster-un-curseur>)[section 13].
 
@@ -885,7 +885,7 @@ L’édition du Master est toutefois un peu particulière : #strong[chaque] modi
 == Rappel concernant la protection mémoire
 <rappel-concernant-la-protection-mémoire>
 
-Les interrupteurs `MEMORY PROTECT` et `BANK LOCK` se trouvent dans `MISC`. Leur effet sur `STORE` et le changement de banque — y compris le cas Matrix-6/6R (interrupteur à l’arrière) et l’équivalent façade du Matrix-1000 — est décrit en #link(<8-autoriser-lécriture-dans-le-synthé>)[section 8].
+Les interrupteurs `MEMORY PROTECT` et `BANK LOCK` se trouvent dans `MISC`. `MEMORY PROTECT` bloque `STORE`. `BANK LOCK` garde la saisie de patch en façade dans la banque courante ; le point décimal de l’afficheur du Matrix-1000 s’allume quand il est actif. Le détail, y compris le cas Matrix-6/6R (interrupteur à l’arrière) et l’équivalent façade du Matrix-1000, figure en #link(<8-autoriser-lécriture-dans-le-synthé>)[section 8].
 
 == Charger un Master
 <charger-un-master>
@@ -895,7 +895,7 @@ Deux façons de #strong[charger] un fichier Master (`.syx` ou `.m1km`) : depuis 
 === Via la fenêtre SETTINGS…
 <via-la-fenêtre-settings>
 
-Dans l’onglet `MASTER` de `SETTINGS…`, la ligne `UTILITY` propose le bouton `LOAD` : il ouvre un fichier Master et l’applique à la machine. Le rappel des utilitaires figure à la #link(<onglet-master>)[section 20].
+Dans l’onglet `MASTER` de `SETTINGS…`, la ligne `UTILITY` propose le bouton `LOAD` : il ouvre un fichier Master et l’applique à la machine. Si le fichier ne peut pas être chargé, un badge `WARNING` apparaît sous `INIT TEMPLATE`, avec `MASTER load failed` à côté. Cliquez la croix du badge pour fermer cet avertissement. Le rappel des utilitaires figure à la #link(<onglet-master>)[section 20].
 
 === Par glisser-déposer
 <par-glisser-déposer>
@@ -1038,7 +1038,7 @@ Cet onglet regroupe la taille de fenêtre (`UI SCALE`), l’apparence (`SKIN`), 
 
 `INFO MESSAGE` concerne les messages d’information du `FOOTER` (par exemple une confirmation après un `STORE` ou un export). Avec `KEEP`, le dernier message reste affiché jusqu’à ce qu’un nouveau le remplace. Avec `AUTO CLEAR`, le message disparaît tout seul après un court délai.
 
-`CONTEXTUAL HELP` concerne le texte d’aide qui apparaît au survol d’un élément de l’interface. `SHOW` active cette aide ; `HIDE` la masque si vous préférez un bas de fenêtre plus calme.
+`CONTEXTUAL HELP` concerne le texte d’aide qui apparaît au survol d’un élément de l’interface. `SHOW` active cette aide ; `HIDE` la masque si vous préférez un bas de fenêtre plus calme. Un message de résultat reste visible dans le bandeau tant que le pointeur reste immobile sur la commande. L’aide revient après un nouveau mouvement du pointeur. Quand vous quittez la commande, le message de résultat redevient visible. Un message `ERROR` reste visible même lorsque l’aide pourrait sinon s’afficher.
 
 == Onglet MIDI & DEVICE
 <onglet-midi-device>
@@ -1124,7 +1124,7 @@ La ligne `INIT TEMPLATE` propose `SAVE AS INIT` et `DELETE`. `SAVE AS INIT` enre
 
 La ligne `UTILITY` propose `LOAD`, `SAVE AS` et `INIT` — chargement, glisser-déposer, enregistrement et Groupes sont décrits à la #link(<charger-un-master>)[section 16].
 
-La ligne `INIT TEMPLATE` propose `SAVE AS INIT` et `DELETE` pour le Master, sur le même principe que dans l’onglet `PATCH` : le modèle sert ensuite à `UTILITY` → `INIT`.
+La ligne `INIT TEMPLATE` propose `SAVE AS INIT` et `DELETE` pour le Master, sur le même principe que dans l’onglet `PATCH` : le modèle sert ensuite à `UTILITY` → `INIT`. Après une action Master, le même résultat apparaît sous `INIT TEMPLATE` : un badge `INFO` si l’action réussit, ou un badge `WARNING` tel que `MASTER load failed` si elle échoue. Cliquez la croix du badge pour fermer ce résultat dans `SETTINGS` et dans le bandeau du bas.
 
 == Onglet PATCH MUTATOR
 <onglet-patch-mutator>
@@ -1210,7 +1210,7 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
     [Note coincée / message invitant à cliquer `PANIC` (bouton éventuellement rouge)], [Cliquez sur `PANIC` dans le groupe `MIDI` et vérifiez que le port `SYNTH TO` est correct. Si le synthé reste figé après un gros transfert SysEx, éteignez-le puis rallumez-le, puis recliquez sur `PANIC` si besoin. Voir #link(<18-couper-les-notes-midi-coincées>)[section 18].],
     [En application autonome : message sur `SYNTH FROM` et `KEYBOARD FROM`], [Choisissez #strong[deux ports MIDI d’entrée distincts]. Le même périphérique ne peut pas servir à la fois pour le synthé et pour le clavier maître.],
     [Le synthé ne répond plus après un chargement Master ou un gros échange SysEx], [Suivez la procédure de la #link(<si-le-synthé-ne-répond-plus>)[section 16] (`INIT` Master, puis ENTER à l’allumage si besoin). `PANIC` peut également aider.],
-    [Les contrôles bougent mais le patch ne change pas], [Vérifiez le port `SYNTH TO`, le canal MIDI (Matrix-1000 : `MASTER EDIT` → `MIDI` → `CHANNEL` ; Matrix-6/6R : en façade), ainsi que `MEMORY PROTECT` / Memory Protect et `BANK LOCK`. Voir #link(<8-autoriser-lécriture-dans-le-synthé>)[section 8].],
+    [Les contrôles bougent mais le patch ne change pas], [Vérifiez le port `SYNTH TO` et le canal MIDI (Matrix-1000 : `MASTER EDIT` → `MIDI` → `CHANNEL` ; Matrix-6/6R : en façade). Si `STORE` semble ne rien enregistrer, vérifiez `MEMORY PROTECT` / Memory Protect. Voir #link(<8-autoriser-lécriture-dans-le-synthé>)[section 8].],
     [`FREQ < LFO 1` / `PW < LFO 2` : le timbre bouge peu ou pas, sans modulation cyclique], [Sur certains Matrix-1000, ces mods hardwired peuvent rester inertes jusqu’à un cran sur `SPEED < PRESSURE` (`LFO 1`) ou `SPEED < KEYBD` (`LFO 2`). Contournement fiable : brancher le LFO via `MATRIX MODULATION` (#link(<14-éditer-la-matrice-de-modulation>)[section 14]). Ce n’est en général pas un défaut d’envoi du Matrix-Control.],
     [`FM < ENV 3` : pas de FM enveloppe après INIT / édition live], [Sur certains Matrix-1000, la mod hardwired peut rester inerte jusqu’à un cran sur `AMP < VELOCITY` (`ENV 3`). Après `STORE` puis rappel du patch, l’effet part en général dès la première note. Contournement : `MATRIX MODULATION` (`ENV 3` → `VCF FM BY DCO 1`). Même famille de symptôme que `FREQ < LFO 1` / `PW < LFO 2`.],
     [Changement de patch : l’écran ne se met pas à jour], [Vérifiez le port MIDI `SYNTH FROM` dans `SETTINGS…` → `MIDI & DEVICE`. Si vous avez changé de patch en façade, cliquez le titre `INTERNAL PATCHES` pour resynchroniser.],
@@ -1247,7 +1247,7 @@ Pour conserver un travail de patch, utilisez `STORE` (mémoire du synthé) ou `S
     [#strong[CoreAudio]], [Sous macOS, type de pilote audio système. Peut apparaître dans `SETTINGS…` → `AUDIO` → `DRIVER TYPE` en application autonome.],
     [`AUDIO FROM`], [Canaux d’écoute du retour audio du synthé dans `SETTINGS…` → `AUDIO` (application autonome) et à l’étape Audio de l’assistant.],
     [#strong[Banque (Bank)]], [Sur le Matrix-1000 : regroupement de 100 patches. Il y a 10 banques (0–9). Les Matrix-6 et Matrix-6R ne possèdent pas de banques.],
-    [#strong[BANK LOCK]], [Dans `MASTER EDIT` → `MISC` : verrouille le changement de banque côté Matrix-1000.],
+    [#strong[BANK LOCK]], [Dans `MASTER EDIT` → `MISC` : garde la saisie de patch en façade du Matrix-1000 dans la banque courante. Le point décimal de l’afficheur s’allume quand il est actif.],
     [#strong[Bus de modulation]], [Une des dix voies de la section `MATRIX MODULATION` (source, intensité, destination).],
     [#strong[DAW]], [Digital Audio Workstation — ou STAN en français, pour Station de Travail Audio Numérique : un séquenceur audio & MIDI / studio logiciel (Live, Logic, Reason, Reaper…). On dit #emph[un] DAW.],
     [`DEVICE`], [Badge en bas à droite : modèle du synthé détecté et, si disponible, indice d’EPROM ; sur un Matrix-6 ou Matrix-6R : `Matrix-6/6R` sans numéro de version (#link(<principe-de-base-du-matrix-control>)[section 1]) ; sinon état de connexion (`NOT CONNECTED`, parfois `UNKNOWN`). Voir #link(<panneau-footer>)[section 7].],
