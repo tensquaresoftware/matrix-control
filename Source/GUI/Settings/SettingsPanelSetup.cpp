@@ -432,17 +432,6 @@ void SettingsPanel::setPatchMutatorSectionVisible(bool visible)
     defragHistoryButton_->setVisible(visible);
 }
 
-void SettingsPanel::setMasterSectionVisible(bool visible)
-{
-    masterUtilityLabel_->setVisible(visible);
-    masterLoadButton_->setVisible(visible);
-    masterSaveAsButton_->setVisible(visible);
-    masterInitButton_->setVisible(visible);
-    masterInitTemplateLabel_->setVisible(visible);
-    masterSaveAsInitButton_->setVisible(visible);
-    masterDeleteInitButton_->setVisible(visible);
-}
-
 void SettingsPanel::layoutSupportSection(juce::Rectangle<int>& bounds, const RowLayoutMetrics& metrics)
 {
     layoutLabeledControlRow(bounds,

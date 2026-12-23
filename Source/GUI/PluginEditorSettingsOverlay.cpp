@@ -3,6 +3,7 @@
 #include "PluginEditor.h"
 #include "PluginEditorInternal.h"
 
+#include "Core/Exceptions/ExceptionPropagator.h"
 #include "Core/Audio/AudioPassthroughProcessor.h"
 #include "Core/Audio/StandaloneAudioInputRouter.h"
 #include "Core/MIDI/MidiActivityTracker.h"
@@ -239,8 +240,53 @@ void PluginEditor::showReadySettingsWindow(SettingsPanel& panel, bool isPluginMo
         pluginProcessor.getApvts().state, isPluginMode));
     refreshSettingsLiveDeviceStatus();
     refreshAudioFromCombo();
+    const auto footerMessage = pluginProcessor.getApvts().state.getProperty("uiMessageText").toString();
+    if (footerMessage.startsWith("MASTER"))
+        syncSettingsMasterStatusFromFooter();
     settingsWindow_->toFront(true);
     settingsWindow_->grabKeyboardFocus();
+}
+
+void PluginEditor::syncSettingsMasterStatusFromFooter()
+{
+    auto* panel = getSettingsPanelIfOpen();
+    if (panel == nullptr)
+        return;
+
+    const auto& state = pluginProcessor.getApvts().state;
+    const auto message = state.getProperty("uiMessageText").toString();
+    const auto severity = state.getProperty("uiMessageSeverity").toString();
+    if (message.isEmpty())
+    {
+        panel->clearMasterLoadFailure();
+        return;
+    }
+
+    panel->showMasterStatus(severity != "info" && severity != "success", message);
+}
+
+void PluginEditor::dismissSettingsMasterStatus()
+{
+    ExceptionPropagator::clearMessage(pluginProcessor.getApvts());
+    if (auto* panel = getSettingsPanelIfOpen())
+        panel->clearMasterLoadFailure();
+}
+
+void PluginEditor::syncSettingsMasterStatusIfVisible()
+{
+    auto* panel = getSettingsPanelIfOpen();
+    if (panel == nullptr)
+        return;
+
+    const auto message = pluginProcessor.getApvts().state.getProperty("uiMessageText").toString();
+    if (message.isEmpty())
+    {
+        panel->clearMasterLoadFailure();
+        return;
+    }
+
+    if (panel->isMasterStatusVisible())
+        syncSettingsMasterStatusFromFooter();
 }
 
 void PluginEditor::closeSettingsWindow()
@@ -250,6 +296,7 @@ void PluginEditor::closeSettingsWindow()
     if (settingsWindow_ != nullptr)
     {
         auto& panel = settingsWindow_->getSettingsPanel();
+        panel.clearMasterLoadFailure();
         panel.stopLiveTimers();
         if (auto* midiPage = panel.getMidiPage())
             midiPage->setMonitoringActive(false);

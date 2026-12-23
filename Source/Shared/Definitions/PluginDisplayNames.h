@@ -263,6 +263,8 @@ namespace PluginDisplayNames
             constexpr const char* kMasterLoaded = "MASTER loaded";
             constexpr const char* kMasterSaved = "MASTER saved";
             constexpr const char* kMasterFileFailed = "MASTER file failed";
+            constexpr const char* kMasterLoadFailed = "MASTER load failed";
+            constexpr const char* kMasterSaveFailed = "MASTER save failed";
             constexpr const char* kDropRejectedNotMaster =
                 "Drop rejected: not a Matrix Master file";
             constexpr const char* kDropRejectedMasterMulti =

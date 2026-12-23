@@ -266,6 +266,9 @@ private:
     void wireSettingsPolicyCombos(SettingsPanel& panel);
     void wireSettingsInitAndMasterActions(SettingsPanel& panel);
     void wireSettingsMasterFileActions(SettingsPanel& panel);
+    void syncSettingsMasterStatusFromFooter();
+    void dismissSettingsMasterStatus();
+    void syncSettingsMasterStatusIfVisible();
     void refreshInitTemplateDeleteButtons(SettingsPanel& panel);
     bool confirmDeleteInitTemplate(const juce::String& bodyMessage);
     void wireHeaderPanel(HeaderPanel& headerPanel);

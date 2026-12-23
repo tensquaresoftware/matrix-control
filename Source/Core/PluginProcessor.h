@@ -284,12 +284,13 @@ public:
     bool patchInitTemplateExists() const;
     bool masterInitTemplateExists() const;
     void initAllMasterModulesFromTemplate();
-    void loadMasterFromUserFile(const juce::File& file);
+    bool loadMasterFromUserFile(const juce::File& file);
     // Decodes .m1km into packedOut (172 bytes) without touching the live master.
-    // On failure publishes the MASTER file failed footer and returns false.
+    // On failure publishes the MASTER load failed footer and returns false.
     bool tryDecodeMasterM1kmUserFile(const juce::File& file, juce::uint8* packedOut172);
     // Commits a previously decoded .m1km buffer after the Groups/cascade choice modal.
-    void commitMasterM1kmUserLoad(const juce::uint8* packed172, Core::MasterM1kmGroupsPolicy policy);
+    // On failure publishes the MASTER load failed footer and returns false.
+    bool commitMasterM1kmUserLoad(const juce::uint8* packed172, Core::MasterM1kmGroupsPolicy policy);
     void saveMasterToUserFile(const juce::File& file);
 
     // Settings — Patch Mutator mutation-history defrag (message thread).

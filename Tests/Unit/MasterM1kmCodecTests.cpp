@@ -323,7 +323,7 @@ private:
         const auto result = Core::InitTemplateWriter::loadMasterFromUserFile(live, target, loader);
         expect(! result.success);
         expectEquals(result.infoMessage,
-                     juce::String(PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed));
+                     juce::String(PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed));
         expect(std::memcmp(live.data(), before, sizeof(before)) == 0);
 
         tempDir.deleteRecursively();
@@ -452,7 +452,7 @@ private:
         const auto result = Core::InitTemplateWriter::decodeMasterUserFile(scratch, missing, loader);
         expect(! result.success);
         expectEquals(result.infoMessage,
-                     juce::String(PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed));
+                     juce::String(PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed));
     }
 
     // Cancel on the Groups/cascade modal = successful decode into a scratch buffer with no commit.

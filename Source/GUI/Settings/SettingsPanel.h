@@ -12,6 +12,7 @@
 #include "GUI/Widgets/Label.h"
 #include "GUI/Widgets/ReadOnlyValueField.h"
 #include "GUI/Widgets/Slider.h"
+#include "GUI/Settings/MasterLoadFailureRow.h"
 #include "GUI/Settings/SettingsAudioPage.h"
 #include "GUI/Settings/SettingsMidiPage.h"
 #include "GUI/Settings/SettingsShellMetrics.h"
@@ -97,6 +98,11 @@ public:
     TSS::Button& getMasterDeleteInitButton() { return *masterDeleteInitButton_; }
 
     void refreshInitTemplateDeleteEnablement(bool patchInitExists, bool masterInitExists);
+    void showMasterLoadFailure();
+    void showMasterStatus(bool warning, const juce::String& message);
+    void clearMasterLoadFailure();
+    void setOnMasterStatusDismiss(std::function<void()> callback);
+    bool isMasterStatusVisible() const { return masterLoadFailureVisible_; }
     void refreshDefragHistoryEnablement(bool hasMutationHistory);
 
     /** Rebuild EPROM TYPE items for the current device family; returns selected id after coerce.
@@ -263,6 +269,9 @@ private:
     std::unique_ptr<TSS::Label> masterInitTemplateLabel_;
     std::unique_ptr<TSS::Button> masterSaveAsInitButton_;
     std::unique_ptr<TSS::Button> masterDeleteInitButton_;
+    std::unique_ptr<MasterLoadFailureRow> masterLoadFailureRow_;
+    bool masterLoadFailureVisible_ = false;
+    std::function<void()> onMasterStatusDismiss_;
 
     std::unique_ptr<TSS::Label> diagnosticLoggingLabel_;
     std::unique_ptr<TSS::ComboBox> diagnosticLoggingCombo_;

@@ -197,6 +197,7 @@ void PluginEditor::wireSettingsInitAndMasterActions(SettingsPanel& panel)
     {
         pluginProcessor.saveMasterAsInitTemplate();
         refreshInitTemplateDeleteButtons(panel);
+        syncSettingsMasterStatusFromFooter();
     };
 
     panel.getPatchDeleteInitButton().onClick = [this, &panel]
@@ -215,13 +216,14 @@ void PluginEditor::wireSettingsInitAndMasterActions(SettingsPanel& panel)
 
         pluginProcessor.deleteMasterInitTemplate();
         refreshInitTemplateDeleteButtons(panel);
+        syncSettingsMasterStatusFromFooter();
     };
 
     panel.getMasterInitButton().onClick = [this]
     {
-        openMasterGlobalInitConfirmDialog([this]
-        {
+        openMasterGlobalInitConfirmDialog([this] {
             pluginProcessor.initAllMasterModulesFromTemplate();
+            syncSettingsMasterStatusFromFooter();
         });
     };
 
@@ -256,27 +258,30 @@ void PluginEditor::wireSettingsMasterFileActions(SettingsPanel& panel)
         {
             auto packed = std::make_shared<std::array<juce::uint8, Core::MasterModel::kBufferSize>>();
             if (! pluginProcessor.tryDecodeMasterM1kmUserFile(file, packed->data()))
+            {
+                syncSettingsMasterStatusFromFooter();
                 return;
+            }
 
             openMasterM1kmLoadChoiceDialog(
-                [this, packed]
-                {
+                [this, packed] {
                     pluginProcessor.commitMasterM1kmUserLoad(
                         packed->data(), Core::MasterM1kmGroupsPolicy::kMasterSettingsOnly);
+                    syncSettingsMasterStatusFromFooter();
                 },
-                [this, packed]
-                {
+                [this, packed] {
                     pluginProcessor.commitMasterM1kmUserLoad(
                         packed->data(), Core::MasterM1kmGroupsPolicy::kFullMaster);
+                    syncSettingsMasterStatusFromFooter();
                 });
             return;
         }
 
         pluginProcessor.loadMasterFromUserFile(file);
+        syncSettingsMasterStatusFromFooter();
     };
 
-    panel.getMasterSaveAsButton().onClick = [this]
-    {
+    panel.getMasterSaveAsButton().onClick = [this] {
         const auto file = PluginEditorInternal::browseForFileToSaveSync(
             this,
             PluginDisplayNames::Settings::kSaveMasterAsDialogTitle,
@@ -284,7 +289,10 @@ void PluginEditor::wireSettingsMasterFileActions(SettingsPanel& panel)
             "*.syx");
 
         if (file.getFullPathName().isNotEmpty())
+        {
             pluginProcessor.saveMasterToUserFile(file);
+            syncSettingsMasterStatusFromFooter();
+        }
     };
 }
 
@@ -410,6 +418,7 @@ void PluginEditor::wireSettingsPanel(SettingsPanel& panel)
     wireSettingsGettingStartedControls(panel);
     wireSettingsPolicyCombos(panel);
     wireSettingsInitAndMasterActions(panel);
+    panel.setOnMasterStatusDismiss([this] { dismissSettingsMasterStatus(); });
 }
 
 void PluginEditor::updateMutatorHistoryDefragConfirmDialogLayout(float uiScale)
