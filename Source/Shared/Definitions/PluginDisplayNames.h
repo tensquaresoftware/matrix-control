@@ -1074,7 +1074,7 @@ namespace PluginDisplayNames
                 constexpr const char* kVolumeInvert =
                     "MISC: VOLUME INVERT inverts volume pedal response when enabled.";
                 constexpr const char* kBankLock =
-                    "MISC: BANK LOCK locks bank changes on the hardware.";
+                    "MISC: BANK LOCK keeps front-panel patch entry inside the current bank. The Matrix-1000 display decimal point lights when it is on.";
                 constexpr const char* kMemoryProtect =
                     "MISC: MEMORY PROTECT protects synth memory from being overwritten.";
             }
