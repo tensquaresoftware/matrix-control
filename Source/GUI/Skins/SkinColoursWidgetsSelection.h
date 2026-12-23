@@ -34,7 +34,7 @@ namespace TSS::SkinColours
                 skinColourKey(SkinObjectType::kComboBox, SkinColourProperty::kFocusBorder),
                 ColourChart::kGreen900,
                 ColourChart::kBlue750,
-                ColourChart::kGreen700
+                ColourChart::kGreen950
             };
 
             inline constexpr ColourElement kBorder = {
@@ -119,7 +119,7 @@ namespace TSS::SkinColours
                               SkinColourState::kDefault, ColourSet::k2),
                 ColourChart::kGreen900,
                 ColourChart::kOrange750,
-                ColourChart::kGreen700
+                ColourChart::kGreen950
             };
 
             inline constexpr ColourElement kText = {
