@@ -61,7 +61,7 @@ void PluginProcessor::saveMasterAsInitTemplate()
     if (masterModel_ == nullptr || apvtsMasterMapper_ == nullptr || midiManager == nullptr)
     {
         publishSettingsFooter(apvts,
-                              PluginDisplayNames::Settings::FooterMessages::kInitTemplateWriteFailed,
+                              PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateWriteFailed,
                               true);
         return;
     }
@@ -100,7 +100,7 @@ void PluginProcessor::initAllMasterModulesFromTemplate()
     if (masterModuleInitService_ == nullptr)
     {
         publishSettingsFooter(apvts,
-                              PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed,
+                              PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed,
                               true);
         return;
     }
@@ -114,24 +114,24 @@ void PluginProcessor::initAllMasterModulesFromTemplate()
     Core::InitTemplateFooter::propagateMessage(apvts, result);
 }
 
-void PluginProcessor::loadMasterFromUserFile(const juce::File& file)
+bool PluginProcessor::loadMasterFromUserFile(const juce::File& file)
 {
     if (masterModel_ == nullptr || apvtsMasterMapper_ == nullptr || initTemplateLoader_ == nullptr
         || masterParameterSysExDispatcher_ == nullptr)
     {
         publishSettingsFooter(apvts,
-                              PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed,
+                              PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed,
                               true);
-        return;
+        return false;
     }
 
     // .m1km requires an explicit Groups/cascade choice before commit (editor modal).
     if (Core::MasterM1kmCodec::hasExtension(file))
     {
         publishSettingsFooter(apvts,
-                              PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed,
+                              PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed,
                               true);
-        return;
+        return false;
     }
 
     const auto result = Core::InitTemplateWriter::loadMasterFromUserFile(
@@ -140,12 +140,13 @@ void PluginProcessor::loadMasterFromUserFile(const juce::File& file)
     if (! result.success || result.source != Core::InitTemplateSource::kUserFile)
     {
         publishSettingsFooter(apvts,
-                              PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed,
+                              PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed,
                               true);
-        return;
+        return false;
     }
 
     commitMasterUserLoadToApvtsAndSynth();
+    return true;
 }
 
 bool PluginProcessor::tryDecodeMasterM1kmUserFile(const juce::File& file, juce::uint8* packedOut172)
@@ -154,7 +155,7 @@ bool PluginProcessor::tryDecodeMasterM1kmUserFile(const juce::File& file, juce::
         || ! Core::MasterM1kmCodec::hasExtension(file))
     {
         publishSettingsFooter(apvts,
-                              PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed,
+                              PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed,
                               true);
         return false;
     }
@@ -166,7 +167,7 @@ bool PluginProcessor::tryDecodeMasterM1kmUserFile(const juce::File& file, juce::
     if (! result.success || result.source != Core::InitTemplateSource::kUserFile)
     {
         publishSettingsFooter(apvts,
-                              PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed,
+                              PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed,
                               true);
         return false;
     }
@@ -175,21 +176,22 @@ bool PluginProcessor::tryDecodeMasterM1kmUserFile(const juce::File& file, juce::
     return true;
 }
 
-void PluginProcessor::commitMasterM1kmUserLoad(const juce::uint8* packed172,
+bool PluginProcessor::commitMasterM1kmUserLoad(const juce::uint8* packed172,
                                                Core::MasterM1kmGroupsPolicy policy)
 {
     if (packed172 == nullptr || masterModel_ == nullptr || apvtsMasterMapper_ == nullptr
         || masterParameterSysExDispatcher_ == nullptr)
     {
         publishSettingsFooter(apvts,
-                              PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed,
+                              PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed,
                               true);
-        return;
+        return false;
     }
 
     Core::MasterM1kmLoadPolicy::loadPackedIntoModel(
         *masterModel_, packed172, policy, Core::InitDefaults::masterData());
     commitMasterUserLoadToApvtsAndSynth();
+    return true;
 }
 
 void PluginProcessor::commitMasterUserLoadToApvtsAndSynth()
@@ -207,7 +209,7 @@ void PluginProcessor::saveMasterToUserFile(const juce::File& file)
     if (masterModel_ == nullptr || apvtsMasterMapper_ == nullptr || midiManager == nullptr)
     {
         publishSettingsFooter(apvts,
-                              PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed,
+                              PluginDisplayNames::Settings::FooterMessages::kMasterSaveFailed,
                               true);
         return;
     }

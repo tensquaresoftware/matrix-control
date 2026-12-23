@@ -88,6 +88,7 @@ PluginEditor::PluginEditor(PluginProcessor& p)
     setMutatorPanelDefragRecoveryBinding();
     restoreAndWireHeader();
     attachEditorRuntimeListeners();
+    juce::Desktop::getInstance().addGlobalMouseListener(this);
 
     if (pluginProcessor.isStandalone())
     {
@@ -98,6 +99,7 @@ PluginEditor::PluginEditor(PluginProcessor& p)
 
 PluginEditor::~PluginEditor()
 {
+    juce::Desktop::getInstance().removeGlobalMouseListener(this);
     removeKeyListener(this);
     pluginProcessor.setMutatorDefragLimitModalGate({});
     pluginProcessor.setMutatorExportCollisionModalGate({});
@@ -184,10 +186,31 @@ void PluginEditor::requestEditorKeyboardFocusIfNeeded()
 
 void PluginEditor::mouseDown(const juce::MouseEvent& event)
 {
-    juce::ignoreUnused(event);
+    // The global mouse listener also sees clicks on sliders, combos, and other windows.
+    // Only a click on the editor background should drop keyboard focus from a control.
+    if (event.eventComponent != this)
+        return;
 
     unfocusAllComponents();
     grabKeyboardFocus();
+}
+
+void PluginEditor::mouseMove(const juce::MouseEvent& event)
+{
+    juce::ignoreUnused(event);
+    noteFooterPointerMoved();
+}
+
+void PluginEditor::mouseDrag(const juce::MouseEvent& event)
+{
+    juce::ignoreUnused(event);
+    noteFooterPointerMoved();
+}
+
+void PluginEditor::noteFooterPointerMoved()
+{
+    if (mainComponent_ != nullptr)
+        mainComponent_->getFooterPanel().noteMouseMovedForContextualHelp();
 }
 
 bool PluginEditor::keyPressed(const juce::KeyPress& key)

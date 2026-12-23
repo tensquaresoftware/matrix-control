@@ -61,9 +61,8 @@ void PluginEditor::updateSkin()
     if (epromTypePromptDialog_ != nullptr)
         epromTypePromptDialog_->setSkin(*skin_);
 
-    // GETTING STARTED keeps Matrix monochrome chrome regardless of Black/Cream product skin.
     if (gettingStartedWizardDialog_ != nullptr)
-        gettingStartedWizardDialog_->setSkin(*skinBlack_);
+        gettingStartedWizardDialog_->setSkin(*skin_);
 
     repaint();
 }

@@ -289,9 +289,9 @@ def test_pack_platform_keeps_distinct_macos_bundle_roots(prepare_release, tmp_pa
     assert "ENGLISH" in readme
     assert readme.index("ENGLISH") < readme.index("FRANÇAIS")
     assert "French version is available further down" in readme
-    assert "Noël 2026" in readme or "Noel 2026" in readme
-    assert "Christmas 2026" in readme
     assert "ASIO" in readme
+    assert "Steinberg Media Technologies GmbH" in readme
+    assert "Steinberg Media Technologies GmbH" in license_txt
     assert license_txt.index("ENGLISH") < license_txt.index("FRANÇAIS")
     assert "French version is available further down" in license_txt
     assert "PolyForm Noncommercial" in license_txt
@@ -479,7 +479,7 @@ def test_templates_mention_zip_docs(prepare_release):
     assert "Test-Data/" in notes
     assert "Oberheim" in notes
     assert "manuals" in notes.lower()
-    assert "beta test guides" in notes.lower()
+    assert "checklists" in notes.lower()
 
 
 SAMPLE_CHANGELOG = """\
@@ -625,7 +625,7 @@ def test_write_release_notes_injects_changelog_section(prepare_release, tmp_path
     assert "Test-Data/" in notes
     assert "Oberheim" in notes
     assert "manuals" in notes.lower()
-    assert "beta test guides" in notes.lower()
+    assert "checklists" in notes.lower()
 
 
 def test_write_release_notes_fails_without_section_and_writes_nothing(
@@ -764,7 +764,7 @@ def test_release_workflow_structure():
     assert "tags" in triggers["push"]
     assert "v*.*.*" in triggers["push"]["tags"]
     assert "branches" not in triggers["push"]
-    assert workflow["env"]["JUCE_VERSION"] == "9.0.6"
+    assert workflow["env"]["JUCE_VERSION"] == "9.0.7"
     assert workflow["permissions"]["contents"] == "write"
     assert workflow["concurrency"]["cancel-in-progress"] is False
 

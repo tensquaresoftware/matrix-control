@@ -25,6 +25,9 @@ public:
         runReferenceRoundTrip();
         runSignedFieldCodec();
         runChoiceField();
+        runBankLockMsbFlag();
+        runGroupModeMsbFlag();
+        runMemoryProtectPlainChoice();
     }
 
 private:
@@ -138,6 +141,73 @@ private:
 
         model.setChoiceIndex(onOff, 99);
         expectEquals(model.getChoiceIndex(onOff), 1);
+    }
+
+    void runBankLockMsbFlag()
+    {
+        beginTest("Bank Lock uses the MSB flag and ignores leftover low bits");
+
+        Core::MasterModel model;
+        const PluginDescriptors::ChoiceParameterDescriptor bankLock {
+            .choices = { "OFF", "ON" }, .sysExOffset = 165
+        };
+
+        model.data()[165] = 0x83;
+        expectEquals(model.getChoiceIndex(bankLock), 1, "0x83 must read as ON");
+
+        model.setChoiceIndex(bankLock, 0);
+        expectEquals(static_cast<int>(model.data()[165]), 0x03, "OFF clears only the MSB");
+        expectEquals(model.getChoiceIndex(bankLock), 0);
+
+        model.setChoiceIndex(bankLock, 1);
+        expectEquals(static_cast<int>(model.data()[165]), 0x83, "ON sets only the MSB");
+
+        model.data()[165] = 0x09;
+        expectEquals(model.getChoiceIndex(bankLock), 0, "0x09 must read as OFF");
+
+        model.data()[165] = 0x00;
+        model.setChoiceIndex(bankLock, 1);
+        expectEquals(static_cast<int>(model.data()[165]), 0x80, "ON from zero writes 0x80");
+    }
+
+    void runGroupModeMsbFlag()
+    {
+        beginTest("Group Mode uses the MSB flag and ignores leftover low bits");
+
+        Core::MasterModel model;
+        const PluginDescriptors::ChoiceParameterDescriptor groupMode {
+            .choices = { "OFF", "ON" }, .sysExOffset = 168
+        };
+
+        model.data()[168] = 0x83;
+        expectEquals(model.getChoiceIndex(groupMode), 1, "0x83 must read as ON");
+
+        model.setChoiceIndex(groupMode, 0);
+        expectEquals(static_cast<int>(model.data()[168]), 0x03, "OFF clears only the MSB");
+
+        model.data()[168] = 0x09;
+        expectEquals(model.getChoiceIndex(groupMode), 0, "0x09 must read as OFF");
+
+        model.data()[168] = 0x00;
+        model.setChoiceIndex(groupMode, 1);
+        expectEquals(static_cast<int>(model.data()[168]), 0x80, "ON from zero writes 0x80");
+    }
+
+    void runMemoryProtectPlainChoice()
+    {
+        beginTest("Memory Protect stays a plain 0/1 choice");
+
+        Core::MasterModel model;
+        const PluginDescriptors::ChoiceParameterDescriptor memoryProtect {
+            .choices = { "OFF", "ON" }, .sysExOffset = 171
+        };
+
+        model.setChoiceIndex(memoryProtect, 1);
+        expectEquals(static_cast<int>(model.data()[171]), 1, "ON writes 1, not 0x80");
+        expectEquals(model.getChoiceIndex(memoryProtect), 1);
+
+        model.data()[171] = 0x09;
+        expectEquals(model.getChoiceIndex(memoryProtect), 1, "0x09 still reads as ON");
     }
 };
 

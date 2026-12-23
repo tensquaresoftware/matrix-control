@@ -12,6 +12,7 @@ public:
         testMutatorBodies();
         testDeleteInitBodies();
         testMasterBodies();
+        testMasterInitConfirmCopy();
         testBankAndUnsavedBodies();
         testPatchNameMismatchCopy();
     }
@@ -76,6 +77,17 @@ private:
                             "Choose whether to load MASTER SETTINGS ONLY (Groups/cascade reset) or the "
                             "FULL MASTER (Groups/cascade kept).\n\n"
                             "CANCEL leaves the current Master unchanged.");
+    }
+
+    void testMasterInitConfirmCopy()
+    {
+        beginTest("Master INIT confirms - global INIT vs module RESET");
+
+        namespace Dialog = PluginDisplayNames::Dialogs;
+        expectApprovedAscii(Dialog::MasterGlobalInitConfirm::kTitle, "INIT ALL MASTER MODULES?");
+        expectApprovedAscii(Dialog::MasterGlobalInitConfirm::kConfirm, "INIT");
+        expectApprovedAscii(Dialog::MasterInitConfirm::kTitle, "RESET MASTER MODULE?");
+        expectApprovedAscii(Dialog::MasterInitConfirm::kConfirm, "RESET");
     }
 
     void testBankAndUnsavedBodies()

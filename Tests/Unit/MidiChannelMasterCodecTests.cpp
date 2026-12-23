@@ -15,6 +15,7 @@ public:
         runEncodeCases();
         runDecodeCases();
         runMonoChannelAboveNineDisplayClamp();
+        runProgramChangeChannelFromComboIndex();
     }
 
 private:
@@ -125,6 +126,22 @@ private:
 
         expectEquals(Core::MidiChannelMasterCodec::readComboIndex(buf.data(), buf.size()), 25,
                      "Odd Mono channel>9 → MONO G9");
+    }
+
+    void runProgramChangeChannelFromComboIndex()
+    {
+        beginTest("Program Change channel follows CHANNEL / MONO / OMNI");
+
+        using Core::MidiChannelMasterCodec::programChangeChannelFromComboIndex;
+
+        expectEquals(programChangeChannelFromComboIndex(0), 1, "OMNI → channel 1");
+        expectEquals(programChangeChannelFromComboIndex(1), 1, "CHANNEL 1");
+        expectEquals(programChangeChannelFromComboIndex(5), 5, "CHANNEL 5");
+        expectEquals(programChangeChannelFromComboIndex(16), 16, "CHANNEL 16");
+        expectEquals(programChangeChannelFromComboIndex(17), 1, "MONO G1 → basic channel 1");
+        expectEquals(programChangeChannelFromComboIndex(19), 3, "MONO G3 → basic channel 3");
+        expectEquals(programChangeChannelFromComboIndex(25), 9, "MONO G9 → basic channel 9");
+        expectEquals(programChangeChannelFromComboIndex(-4), 1, "Invalid index clamps to OMNI");
     }
 };
 

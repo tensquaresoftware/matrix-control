@@ -143,9 +143,8 @@ void FooterPanel::paintContextualHelp(juce::Graphics& g,
     if (! isContextualHelpEnabled())
         return;
 
-    const bool stickyError = currentSeverity == MessageSeverity::Error;
     if (! TSS::shouldPaintContextualHelpOverSticky(contextualHelpOverlay_.isActive(),
-                                                   stickyError))
+                                                   hasErrorStickyMessage()))
         return;
 
     const auto helpChrome = skin_->getColour(SkinObjectType::kFooterPanel, SkinColourProperty::kBorder);
@@ -168,10 +167,8 @@ void FooterPanel::paint(juce::Graphics& g)
     const auto font = skin_->getBaseFont().withHeight(skin_->getBaseFont().getHeight() * uiScale_);
     const auto chromeGrey = skin_->getColour(SkinObjectType::kFooterMessage, SkinColourProperty::kText, SkinColourState::kInfo);
     const auto leftBounds = layout.leftBand.reduced(layout.padding, 0);
-    const bool stickyError = currentSeverity == MessageSeverity::Error;
-
     if (TSS::shouldPaintContextualHelpOverSticky(contextualHelpOverlay_.isActive(),
-                                                 stickyError))
+                                                 hasErrorStickyMessage()))
         paintContextualHelp(g, leftBounds, font);
     else
         paintStatusMessage(g, leftBounds, font, chromeGrey);
@@ -213,9 +210,11 @@ void FooterPanel::setMidiQueuePressureAlert(bool active)
 
 int FooterPanel::setContextualHelpOverlay(const juce::String& detailText)
 {
-    if (! isContextualHelpEnabled())
+    if (! TSS::shouldShowContextualHelp(isContextualHelpEnabled(),
+                                        hasErrorStickyMessage(),
+                                        helpSuppressGate_.suppressedUntilMouseMove))
     {
-        // HIDE (incl. after replaceState): drop any stale overlay; do not show.
+        // HIDE, error result, or wait for a later mouse move: do not cover the footer.
         clearContextualHelpOverlay();
         return 0;
     }
@@ -235,6 +234,12 @@ int FooterPanel::setContextualHelpOverlay(const juce::String& detailText)
     }
 
     return contextualHelpEpoch_;
+}
+
+void FooterPanel::noteMouseMovedForContextualHelp()
+{
+    const auto now = juce::Desktop::getInstance().getMousePosition();
+    helpSuppressGate_.notePointerMoved({ now.x, now.y });
 }
 
 void FooterPanel::clearContextualHelpOverlay()
@@ -300,13 +305,22 @@ void FooterPanel::valueTreePropertyChanged(juce::ValueTree& tree,
         || property == kDeviceTypeId
         || property == kDeviceVersionId
         || property == kDeviceMidiUnresponsiveId)
+        syncStickyOrDeviceProperty(tree, property);
+}
+
+void FooterPanel::syncStickyOrDeviceProperty(juce::ValueTree& tree,
+                                            const juce::Identifier& property)
+{
+    syncFromApvtsState(tree);
+    if (property == kMessageTextId || property == kMessageSeverityId)
     {
-        syncFromApvtsState(tree);
-        if (property == kMessageTextId || property == kMessageSeverityId)
-            syncAutoClearPolicyFromState();
-        updateSeverityBadgeHitAreaBounds();
-        repaint();
+        helpSuppressGate_.onStickyChanged(hasStickyMessage(), currentPointerSample());
+        if (hasStickyMessage())
+            clearContextualHelpOverlay();
+        syncAutoClearPolicyFromState();
     }
+    updateSeverityBadgeHitAreaBounds();
+    repaint();
 }
 
 void FooterPanel::valueTreeRedirected(juce::ValueTree&)

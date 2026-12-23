@@ -149,7 +149,7 @@ If an existing build tree still copies artefacts after this default change, reco
 
 Each leg:
 
-1. Checks out JUCE **9.0.6** (cached between runs)
+1. Checks out JUCE **9.0.7** (cached between runs)
 2. Configures with `MC_BUILD_TESTS=ON` and plugin copy disabled (`USER_COPY_TO_*=OFF`)
 3. Links plugin format targets plus tests: macOS `Matrix-Control_VST3` / `_Standalone` / `_AU` / `_Tests`; Windows and Linux `Matrix-Control_VST3` / `_Standalone` / `_Tests` (SharedCode-only `Matrix-Control` is not enough on Win/Linux)
 4. Runs the `Matrix-Control_Tests` console binary (headless Core unit tests — no MIDI hardware)
@@ -160,7 +160,7 @@ The matrix uses `fail-fast: false` so all three OS results appear in one run. Wa
 
 ### Reproduce CI locally
 
-Set `JUCE_DIR` to your JUCE 9.0.6 install, then configure with the preset for your platform and the same CI flags:
+Set `JUCE_DIR` to your JUCE 9.0.7 install, then configure with the preset for your platform and the same CI flags:
 
 **macOS (Apple Silicon):**
 

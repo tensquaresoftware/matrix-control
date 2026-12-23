@@ -13,6 +13,30 @@ links at the bottom of this file).
 
 ## [Unreleased]
 
+## [1.0.0-beta.5] - 2026-12-23
+
+### Added
+
+- Windows Standalone can use ASIO as well as the system driver (WASAPI). ASIO is a registered trademark of Steinberg Media Technologies GmbH.
+- Standalone app icon (macOS / Windows / Linux).
+- SETTINGS → MASTER shows the Master action result under INIT TEMPLATE: an `INFO` badge when the action succeeds, or a `WARNING` badge such as `MASTER load failed` when a Master file cannot be loaded. Click the badge cross to dismiss the result in SETTINGS and in the footer. Long MASTER results wrap in SETTINGS only, including the file name in parentheses and a long warning such as the Master read failure. The footer stays on one line. In SETTINGS, the first wrapped line lines up with the badge. SETTINGS MASTER shows only Master results, including a Master init-template failure and a rejected Master drop.
+
+### Changed
+
+- GETTING STARTED follows the current skin.
+- Program Change follows MASTER EDIT CHANNEL: CHANNEL n uses channel n, MONO Gx uses basic channel x, and OMNI uses channel 1.
+- After an action message appears, HELP stays hidden while the pointer stays still, including when a dialog closes under the pointer. HELP returns only after a real pointer move. An ERROR message still stays visible.
+- SETTINGS → MASTER INIT confirmation is titled INIT ALL MASTER MODULES? and its confirm button is INIT.
+- Master load failures say `MASTER load failed`. Master save failures say `MASTER save failed`.
+- User manuals and beta test guides describe the footer HELP return after a pointer move and the SETTINGS MASTER action result.
+- CI and source-build docs now pin JUCE 9.0.7.
+
+### Fixed
+
+- BANK LOCK writes the Matrix-1000 display decimal-point flag correctly.
+- A click keeps keyboard focus on a slider or combo, so the computer keyboard can change the value.
+- On CREAM/GREEN and CREAM/CHROMA, the keyboard-focus ring around a slider or combo is visible again.
+
 ## [1.0.0-beta.4] - 2026-12-15
 
 ### Added
@@ -69,7 +93,8 @@ First public beta.
 - Windows Standalone ships without ASIO in this beta (use the system driver, WASAPI).
 - macOS builds are not notarized: clear the download quarantine flag after unzipping (see the install steps on the release page).
 
-[Unreleased]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.4...HEAD
+[Unreleased]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.5...HEAD
+[1.0.0-beta.5]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.4...v1.0.0-beta.5
 [1.0.0-beta.4]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.3...v1.0.0-beta.4
 [1.0.0-beta.3]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.2...v1.0.0-beta.3
 [1.0.0-beta.2]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.1...v1.0.0-beta.2

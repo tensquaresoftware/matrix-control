@@ -70,7 +70,9 @@ public:
                                   juce::uint8 patchNumber,
                                   bool deviceHasBankConcept);
     void sendMaster(juce::uint8 version, const juce::uint8* packedData);
-    void sendProgramChange(int programNumber, int channel = 1);
+    // Program Change follows MASTER EDIT CHANNEL: 1–16 as selected, MONO Gx on
+    // basic channel x, OMNI on channel 1.
+    void sendProgramChange(int programNumber);
     void sendSetBank(int bank);
     void sendUnlockBank();
     SysExEncoder& getSysExEncoder() noexcept { return *sysExEncoder; }

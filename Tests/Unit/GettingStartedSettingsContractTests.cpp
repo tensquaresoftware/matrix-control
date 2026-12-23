@@ -19,7 +19,6 @@ public:
         userInterfaceSettingsCopyContract();
         scaleAndSkinSettingsShareLogoApvtsKeys();
         logoMenuScaleAndSkinSectionCopy();
-        matrixWizardChromeUsesBlackCompiledSkin();
         autoOpenPreferencePersistsAndDefaults();
     }
 
@@ -122,22 +121,6 @@ private:
                      juce::String("TONES"));
         expectEquals(juce::String(PluginDisplayNames::ChoiceLists::SkinVariants::kTonesEmerald),
                      juce::String("TONES/EMERALD"));
-    }
-
-    void matrixWizardChromeUsesBlackCompiledSkin()
-    {
-        beginTest("Getting Started chrome - Matrix plate always uses BLACK/GREEN compiled skin");
-
-        expect(TSS::Skin::kGettingStartedMatrixChromeVariant == TSS::Skin::ColourVariant::Black);
-        expectEquals(PluginIDs::Settings::SkinVariants::kBlack, 1);
-
-        const auto chromeSkin = TSS::Skin::create(TSS::Skin::kGettingStartedMatrixChromeVariant);
-        const auto liveCream = TSS::Skin::create(TSS::Skin::ColourVariant::Cream);
-        expect(chromeSkin->getColourVariant() == TSS::Skin::ColourVariant::Black);
-        expect(liveCream->getColourVariant() == TSS::Skin::ColourVariant::Cream);
-        expect(chromeSkin->getColourVariant() != liveCream->getColourVariant());
-        expectEquals(juce::String(PluginDisplayNames::ChoiceLists::SkinVariants::kBlack),
-                     juce::String("BLACK/GREEN"));
     }
 
     void autoOpenPreferencePersistsAndDefaults()

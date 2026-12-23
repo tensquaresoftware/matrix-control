@@ -3,6 +3,7 @@
 #include "PluginEditor.h"
 #include "PluginEditorInternal.h"
 
+#include "Core/Exceptions/ExceptionPropagator.h"
 #include "Core/Audio/AudioPassthroughProcessor.h"
 #include "Core/Audio/StandaloneAudioInputRouter.h"
 #include "Core/MIDI/MidiActivityTracker.h"
@@ -13,6 +14,7 @@
 #include "GUI/Panels/MainComponent/HeaderPanel/HeaderPanel.h"
 #include "GUI/Settings/SettingsAudioPage.h"
 #include "GUI/Settings/SettingsMidiPage.h"
+#include "GUI/Helpers/SettingsMasterStatusPolicy.h"
 #include "GUI/Settings/SettingsPanel.h"
 #include "GUI/Settings/SettingsShellMetrics.h"
 #include "GUI/Settings/SettingsWindow.h"
@@ -239,8 +241,53 @@ void PluginEditor::showReadySettingsWindow(SettingsPanel& panel, bool isPluginMo
         pluginProcessor.getApvts().state, isPluginMode));
     refreshSettingsLiveDeviceStatus();
     refreshAudioFromCombo();
+    const auto footerMessage = pluginProcessor.getApvts().state.getProperty("uiMessageText").toString();
+    if (TSS::isSettingsMasterStatusMessage(footerMessage))
+        syncSettingsMasterStatusFromFooter();
     settingsWindow_->toFront(true);
     settingsWindow_->grabKeyboardFocus();
+}
+
+void PluginEditor::syncSettingsMasterStatusFromFooter()
+{
+    auto* panel = getSettingsPanelIfOpen();
+    if (panel == nullptr)
+        return;
+
+    const auto& state = pluginProcessor.getApvts().state;
+    const auto message = state.getProperty("uiMessageText").toString();
+    const auto severity = state.getProperty("uiMessageSeverity").toString();
+    if (! TSS::isSettingsMasterStatusMessage(message))
+    {
+        panel->clearMasterLoadFailure();
+        return;
+    }
+
+    panel->showMasterStatus(severity != "info" && severity != "success", message);
+}
+
+void PluginEditor::dismissSettingsMasterStatus()
+{
+    ExceptionPropagator::clearMessage(pluginProcessor.getApvts());
+    if (auto* panel = getSettingsPanelIfOpen())
+        panel->clearMasterLoadFailure();
+}
+
+void PluginEditor::syncSettingsMasterStatusIfVisible()
+{
+    auto* panel = getSettingsPanelIfOpen();
+    if (panel == nullptr)
+        return;
+
+    const auto message = pluginProcessor.getApvts().state.getProperty("uiMessageText").toString();
+    if (message.isEmpty())
+    {
+        panel->clearMasterLoadFailure();
+        return;
+    }
+
+    if (panel->isMasterStatusVisible() || TSS::isSettingsMasterStatusMessage(message))
+        syncSettingsMasterStatusFromFooter();
 }
 
 void PluginEditor::closeSettingsWindow()
@@ -250,6 +297,7 @@ void PluginEditor::closeSettingsWindow()
     if (settingsWindow_ != nullptr)
     {
         auto& panel = settingsWindow_->getSettingsPanel();
+        panel.clearMasterLoadFailure();
         panel.stopLiveTimers();
         if (auto* midiPage = panel.getMidiPage())
             midiPage->setMonitoringActive(false);

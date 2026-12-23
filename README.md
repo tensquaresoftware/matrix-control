@@ -114,14 +114,13 @@ Each GitHub Release ships **four** platform ZIPs: Linux, Windows, **macOS-arm64*
 
 ## Current status
 
-**`1.0.0-beta.4`** — Latest [GitHub Release](https://github.com/tensquaresoftware/matrix-control/releases/tag/v1.0.0-beta.4) (Settings → Patch Mutator → Unsaved mutations warn policy). Five shipping skins (**BLACK/GREEN**, **BLACK/CHROMA**, **BLACK/MINIMAL**, **CREAM/GREEN**, **CREAM/MINIMAL**), Matrix-6/6R interrogation, patch/master editing, Patch Mutator, Computer Patches, Bank Utility, Getting Started, contextual HELP, and CI/CD. Standalone **JACK** on Linux; Windows Standalone ships **without ASIO** in this beta (Steinberg written licence pending). Release zips include user manuals, beta test guides, and Test-Data. Product-facing changes already on `main` but not yet tagged live under `[Unreleased]` in `CHANGELOG.md`.
+**`1.0.0-beta.5`** — Public beta before 1.0.0 ([GitHub Releases](https://github.com/tensquaresoftware/matrix-control/releases): Program Change channel, BANK LOCK, footer HELP priority, SETTINGS MASTER load-failure warning, keyboard focus on sliders and combos, and visible focus rings on CREAM/GREEN and CREAM/CHROMA). Six shipping skins (**BLACK/GREEN**, **BLACK/CHROMA**, **BLACK/MINIMAL**, **CREAM/GREEN**, **CREAM/CHROMA**, **CREAM/MINIMAL**), Matrix-6/6R interrogation, patch/master editing, Patch Mutator, Computer Patches, Bank Utility, Getting Started, contextual HELP, and CI/CD. Standalone **JACK** on Linux; Windows Standalone offers **WASAPI** and **ASIO**. ASIO is a registered trademark of Steinberg Media Technologies GmbH. Release zips include user manuals, beta test guides, and Test-Data. Product-facing changes already on `main` but not yet tagged live under `[Unreleased]` in `CHANGELOG.md`.
 
 User manuals: Typst FR/EN under `Documentation/Users/Manuals/Source/` — see `Documentation/Users/Manuals/README.md`.
 
-Still evolving toward a polished `1.0`:
+Later work:
 
-- 🔄 Broader DAW / hardware validation and polish based on beta feedback
-- 🔜 Additional skins and further UX refinements
+- Additional skins and further UX refinements
 
 Binary builds: [GitHub Releases](https://github.com/tensquaresoftware/matrix-control/releases).
 
@@ -147,7 +146,7 @@ Also see **[Luthier](https://github.com/tensquaresoftware/luthier)** — a Proju
 - **Cursor** or **VS Code** (with the CMake Tools and C/C++ extensions)
 - CMake 3.22+
 - Ninja build system
-- JUCE 9.0.6 installed (set `JUCE_DIR` to your JUCE checkout, e.g. `/path/to/JUCE-9`)
+- JUCE 9.0.7 installed (set `JUCE_DIR` to your JUCE checkout, e.g. `/path/to/JUCE-9`)
 
 #### Windows
 
@@ -155,7 +154,7 @@ Also see **[Luthier](https://github.com/tensquaresoftware/luthier)** — a Proju
 - **Cursor** or **VS Code** (with the CMake Tools and C/C++ extensions)
 - CMake 3.22+ (add to system PATH during installation)
 - Visual Studio 2026 (or 2022) with "Desktop development with C++" workload
-- JUCE 9.0.6 installed (set `JUCE_DIR` to your JUCE checkout, e.g. `C:\path\to\JUCE-9`)
+- JUCE 9.0.7 installed (set `JUCE_DIR` to your JUCE checkout, e.g. `C:\path\to\JUCE-9`)
 
 ### Environment Setup
 

@@ -153,6 +153,7 @@ namespace PluginDisplayNames
         constexpr const char* kBmadCreditLinkDisplay = "BMad";
         constexpr const char* kBmadCreditSuffix      = "!";
         constexpr const char* kBmadCreditUrl         = "https://github.com/bmad-code-org/bmad-method";
+        constexpr const char* kAsioCredit            = "ASIO is a registered trademark of Steinberg Media Technologies GmbH.";
     }
 
     namespace Settings
@@ -253,15 +254,21 @@ namespace PluginDisplayNames
                 "MASTER init template saved (MasterInit.syx)";
             constexpr const char* kInitTemplateWriteFailed =
                 "Could not write init template";
+            constexpr const char* kMasterInitTemplateWriteFailed =
+                "Could not write Master init template";
             constexpr const char* kPatchInitTemplateDeleted =
                 "Patch init template deleted (PatchInit.syx)";
             constexpr const char* kMasterInitTemplateDeleted =
                 "MASTER init template deleted (MasterInit.syx)";
             constexpr const char* kInitTemplateDeleteFailed =
                 "Could not delete init template";
+            constexpr const char* kMasterInitTemplateDeleteFailed =
+                "Could not delete Master init template";
             constexpr const char* kMasterLoaded = "MASTER loaded";
             constexpr const char* kMasterSaved = "MASTER saved";
             constexpr const char* kMasterFileFailed = "MASTER file failed";
+            constexpr const char* kMasterLoadFailed = "MASTER load failed";
+            constexpr const char* kMasterSaveFailed = "MASTER save failed";
             constexpr const char* kDropRejectedNotMaster =
                 "Drop rejected: not a Matrix Master file";
             constexpr const char* kDropRejectedMasterMulti =
@@ -404,11 +411,11 @@ namespace PluginDisplayNames
 
         namespace MasterGlobalInitConfirm
         {
-            constexpr const char* kTitle = "RESET ALL MASTER MODULES?";
+            constexpr const char* kTitle = "INIT ALL MASTER MODULES?";
             constexpr const char* kBody =
                 "This will reset MIDI, VIBRATO, and MISC to the Master init template "
                 "(or built-in defaults) and send a full master SysEx to the synth.";
-            constexpr const char* kConfirm = "RESET";
+            constexpr const char* kConfirm = "INIT";
             constexpr const char* kCancel  = "CANCEL";
         }
 
@@ -1073,7 +1080,7 @@ namespace PluginDisplayNames
                 constexpr const char* kVolumeInvert =
                     "MISC: VOLUME INVERT inverts volume pedal response when enabled.";
                 constexpr const char* kBankLock =
-                    "MISC: BANK LOCK locks bank changes on the hardware.";
+                    "MISC: BANK LOCK keeps front-panel patch entry inside the current bank. The Matrix-1000 display decimal point lights when it is on.";
                 constexpr const char* kMemoryProtect =
                     "MISC: MEMORY PROTECT protects synth memory from being overwritten.";
             }

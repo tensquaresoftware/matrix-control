@@ -4,6 +4,7 @@
 #include "Core/MIDI/EditorOutboundGate.h"
 #include "Core/MIDI/MasterEditGate.h"
 #include "Core/MIDI/Queue/SysExDelayProfile.h"
+#include "Core/Models/MidiChannelMasterCodec.h"
 #include "Core/Services/DeviceTypeRegistry.h"
 #include "Core/Services/EpromTypePolicy.h"
 #include "Shared/Definitions/PluginIDs.h"
@@ -11,6 +12,16 @@
 
 namespace
 {
+    int programChangeChannelFromApvts(juce::AudioProcessorValueTreeState& apvts)
+    {
+        auto* choice = dynamic_cast<juce::AudioParameterChoice*>(
+            apvts.getParameter(PluginIDs::MasterEditSection::MidiModule::ParameterWidgets::kChannel));
+        if (choice == nullptr)
+            return 1;
+
+        return Core::MidiChannelMasterCodec::programChangeChannelFromComboIndex(choice->getIndex());
+    }
+
     void seedPatchManagerStateDefaults(juce::ValueTree& state)
     {
         namespace PatchManager = PluginIDs::PatchManagerSection;
@@ -210,14 +221,14 @@ void MidiManager::sendMaster(juce::uint8 version, const juce::uint8* packedData)
     }
 }
 
-void MidiManager::sendProgramChange(int programNumber, int channel)
+void MidiManager::sendProgramChange(int programNumber)
 {
     if (! isEditorOutboundAllowed())
         return;
 
     try
     {
-        editorPath_.enqueueProgramChange(programNumber, channel);
+        editorPath_.enqueueProgramChange(programNumber, programChangeChannelFromApvts(apvts));
         MidiLogger::getInstance().logProgramChange(static_cast<juce::uint8>(programNumber), "QUEUED");
     }
     catch (const std::exception& e)

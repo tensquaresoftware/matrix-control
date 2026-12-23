@@ -87,4 +87,17 @@ namespace Core
         return humanChannelFromWire(basicWire, kMaxBasicChannel);
     }
 
+    int MidiChannelMasterCodec::programChangeChannelFromComboIndex(int comboIndex) noexcept
+    {
+        const int index = clampComboIndex(comboIndex);
+
+        if (index >= kFirstChannelIndex && index <= kLastChannelIndex)
+            return index;
+
+        if (index >= kFirstMonoIndex && index <= kLastMonoIndex)
+            return index - kLastChannelIndex;
+
+        return 1;
+    }
+
 } // namespace Core

@@ -55,15 +55,14 @@ project(Matrix-Control VERSION 1.0.0)
 
 string(TIMESTAMP MATRIX_CONTROL_BUILD_DATE "%Y-%m-%d" UTC)
 # FORCE: CMakeLists is SSOT for the prerelease label; without FORCE a stale cache keeps the old suffix.
-set(MATRIX_CONTROL_PRERELEASE_SUFFIX "beta.4"
+set(MATRIX_CONTROL_PRERELEASE_SUFFIX "beta.5"
     CACHE STRING "Pre-release suffix appended to version (empty string for release builds)" FORCE)
 
-# Windows ASIO (Steinberg): keep OFF until written licence countersignature is on file.
-# Flip to ON + reconfigure to re-enable; no source deletion required.
-# Override: cmake -DMATRIX_CONTROL_ENABLE_ASIO=ON ...
+# Windows ASIO (Steinberg): ON now that the countersigned licence is on file.
+# Override: cmake -DMATRIX_CONTROL_ENABLE_ASIO=OFF ...
 option(MATRIX_CONTROL_ENABLE_ASIO
     "Enable Steinberg ASIO in Windows builds (requires written Steinberg licence)"
-    OFF)
+    ON)
 
 # BUILD_DATE must stay on PluginVersion.cpp only. Putting it on the Matrix-Control
 # target invalidates every TU (including amalgamated JUCE modules) whenever CMake
@@ -396,7 +395,9 @@ set(PLUGIN_SOURCES
     Source/GUI/Settings/SettingsAudioPageDevices.cpp
     Source/GUI/Settings/SettingsAudioPageLayout.cpp
     Source/GUI/Settings/SettingsMidiPage.cpp
+    Source/GUI/Settings/MasterLoadFailureRow.cpp
     Source/GUI/Settings/SettingsPanel.cpp
+    Source/GUI/Settings/SettingsPanelMasterStatus.cpp
     Source/GUI/Settings/SettingsPanelSetup.cpp
     Source/GUI/Settings/SettingsPanelDevice.cpp
     Source/GUI/Settings/SettingsTabRail.cpp
@@ -612,6 +613,7 @@ if(MC_BUILD_TESTS)
         Tests/Unit/EditorOutboundGateTests.cpp
         Tests/Unit/LockDimmingFilmPolicyTests.cpp
         Tests/Unit/ContextualHelpOverlayTests.cpp
+        Tests/Unit/SettingsMasterStatusTests.cpp
         Tests/Unit/StickyInfoMessagePolicyTests.cpp
         Tests/Unit/InitDefaultsTests.cpp
         Tests/Unit/InitTemplateLoaderTests.cpp
@@ -627,6 +629,7 @@ if(MC_BUILD_TESTS)
         Tests/Unit/MasterModelTests.cpp
         Tests/Unit/MidiActivityTrackerTests.cpp
         Tests/Unit/MidiManagerTests.cpp
+        Tests/Unit/MidiManagerProgramChangeChannelTests.cpp
         Tests/Unit/MidiManagerUnisonDetuneTests.cpp
         Tests/Unit/UnisonDetuneDispatchTests.cpp
         Tests/Unit/MidiManagerRealtimeTests.cpp
@@ -1079,6 +1082,7 @@ juce_add_plugin(Matrix-Control
     AU_MAIN_TYPE kAudioUnitType_MusicDevice
     MICROPHONE_PERMISSION_ENABLED TRUE
     MICROPHONE_PERMISSION_TEXT "Lets Matrix-Control monitor your synthesizer through an input on your audio interface."
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Assets/Icons/Matrix-Control-Icon.png"
 )
 
 target_sources(Matrix-Control PRIVATE
@@ -1178,7 +1182,7 @@ target_compile_definitions(Matrix-Control
 )
 
 # Windows Standalone Settings AUDIO: register JUCE ASIO device type (GH-42).
-# Gated by MATRIX_CONTROL_ENABLE_ASIO (default OFF until Steinberg written licence).
+# Gated by MATRIX_CONTROL_ENABLE_ASIO (default ON; Steinberg countersigned licence on file).
 # Shared-target PUBLIC so juce_audio_devices compiles with ASIO; Standalone-only is insufficient.
 # Tests link juce_audio_devices separately and need the same flag to assert ASIO registration.
 # Uses JUCE bundled Steinberg headers (JUCE_ASIO_USE_EXTERNAL_SDK stays off).
@@ -1220,7 +1224,7 @@ if(WIN32)
         endif()
         message(STATUS
             "ASIO disabled (MATRIX_CONTROL_ENABLE_ASIO=OFF); "
-            "re-enable with -DMATRIX_CONTROL_ENABLE_ASIO=ON after Steinberg written licence")
+            "re-enable with -DMATRIX_CONTROL_ENABLE_ASIO=ON")
     endif()
 endif()
 
@@ -1320,6 +1324,7 @@ if(MC_BUILD_SKIN_DESIGNER)
         PRODUCT_NAME "Matrix-Control Skin Designer"
         COMPANY_NAME "Ten Square Software"
         BUNDLE_ID "com.TenSquareSoftware.Matrix-Control-SkinDesigner"
+        ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Assets/Icons/Matrix-Control-Skin-Designer-Icon.png"
     )
 
     target_sources(Matrix-Control_SkinDesigner PRIVATE

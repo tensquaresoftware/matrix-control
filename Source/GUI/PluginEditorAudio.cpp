@@ -178,6 +178,9 @@ void PluginEditor::valueTreePropertyChanged(juce::ValueTree&,
 
     handleDeviceSetupAssistantProperty(propertyName);
 
+    if (propertyName == "uiMessageText" || propertyName == "uiMessageSeverity")
+        syncSettingsMasterStatusIfVisible();
+
     if (propertyName == MatrixDeviceTypes::kApvtsPropertyName)
         coerceEpromTypeForCurrentDeviceFamily();
 

@@ -62,13 +62,69 @@ namespace TSS
     }
 
     /** True when the left band should paint help instead of the sticky APVTS message.
-        Error stickies always win so disconnect / lock guidance stays visible even if a
-        bound control still holds hover or keyboard focus (e.g. MIDI TO after port change). */
+        Info and warning yield to HELP after a later mouse move. An error stays visible. */
     inline bool shouldPaintContextualHelpOverSticky(bool overlayActive,
-                                                    bool stickyErrorPresent = false)
+                                                    bool errorStickyPresent = false)
     {
-        return overlayActive && ! stickyErrorPresent;
+        return overlayActive && ! errorStickyPresent;
     }
+
+    /** HELP may appear when enabled, no error is showing, and the pointer has
+        moved again after the last action message. */
+    inline bool shouldShowContextualHelp(bool preferenceEnabled,
+                                         bool errorStickyPresent,
+                                         bool suppressedUntilMouseMove)
+    {
+        return preferenceEnabled && ! errorStickyPresent && ! suppressedUntilMouseMove;
+    }
+
+    struct ContextualHelpPointerSample
+    {
+        int x = 0;
+        int y = 0;
+    };
+
+    /** Ignore hover re-entry and 1 px jitter after an action message.
+        HELP may return only after a real pointer move. */
+    inline bool contextualHelpPointerMovedEnough(ContextualHelpPointerSample anchor,
+                                                 ContextualHelpPointerSample now)
+    {
+        constexpr int kThresholdPx = 4;
+        const int dx = now.x - anchor.x;
+        const int dy = now.y - anchor.y;
+        return (dx * dx + dy * dy) >= (kThresholdPx * kThresholdPx);
+    }
+
+    /** Production handshake: sticky arms HELP hide; mouseEnter is not a move. */
+    struct ContextualHelpSuppressGate
+    {
+        bool suppressedUntilMouseMove = false;
+        ContextualHelpPointerSample anchor {};
+
+        void onStickyChanged(bool hasSticky, ContextualHelpPointerSample now)
+        {
+            if (hasSticky)
+            {
+                suppressedUntilMouseMove = true;
+                anchor = now;
+                return;
+            }
+
+            suppressedUntilMouseMove = false;
+        }
+
+        void notePointerMoved(ContextualHelpPointerSample now)
+        {
+            if (suppressedUntilMouseMove
+                && contextualHelpPointerMovedEnough(anchor, now))
+                suppressedUntilMouseMove = false;
+        }
+
+        void noteMouseEnter() noexcept
+        {
+            // Re-entry after a dialog closes is not a pointer move.
+        }
+    };
 
     /**
      * Anti-flicker leave gate: apply clear only if this delayed callback is still current

@@ -31,7 +31,7 @@ body:
     attributes:
       label: Matrix-Control version
       description: Plugin or GitHub Release version (About dialog or the release tag).
-      placeholder: 1.0.0-beta.3
+      placeholder: 1.0.0
     validations:
       required: true
   - type: textarea

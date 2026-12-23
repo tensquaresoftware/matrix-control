@@ -58,6 +58,8 @@ public:
         runReferenceRoundTrip();
         runMidiChannelCompositionRoundTrip();
         runUnisonEnableRoundTrip();
+        runBankLockMsbRoundTrip();
+        runMemoryProtectPlainRoundTrip();
         runUnisonDetuneExcludedFromPackedMapper();
     }
 
@@ -289,6 +291,84 @@ private:
         expectEquals(juce::roundToInt(raw->load()), 0);
 
         model.data()[169] = 1;
+        mapper.bufferToApvts();
+        expectEquals(juce::roundToInt(raw->load()), 1);
+    }
+
+    const ChoiceDesc* findChoice(const char* parameterId)
+    {
+        static const auto choiceDescs = Core::ApvtsMasterMapper::buildChoiceDescriptors();
+        for (const auto& d : choiceDescs)
+        {
+            if (d.parameterId == parameterId)
+                return &d;
+        }
+
+        return nullptr;
+    }
+
+    void runBankLockMsbRoundTrip()
+    {
+        beginTest("Bank Lock (octet 165): APVTS ON writes 0x80; leftover low bits ignored");
+
+        const auto* bankLock = findChoice(
+            PluginIDs::MasterEditSection::MiscModule::ParameterWidgets::kBankLockEnable);
+        expect(bankLock != nullptr, "miscBankLockEnable descriptor must exist");
+        if (bankLock == nullptr)
+            return;
+
+        expectEquals(bankLock->sysExOffset, 165);
+
+        juce::AudioProcessorValueTreeState::ParameterLayout layout;
+        layout.add(std::make_unique<juce::AudioParameterChoice>(
+            juce::ParameterID(bankLock->parameterId, 1), bankLock->hostName,
+            bankLock->choices, bankLock->defaultIndex));
+
+        TestAudioProcessorMaster proc(std::move(layout));
+        Core::MasterModel model;
+        Core::ApvtsMasterMapper mapper(proc.apvts, model);
+        auto* raw = proc.apvts.getRawParameterValue(bankLock->parameterId);
+
+        *raw = 1.0f;
+        mapper.apvtsToBuffer();
+        expectEquals(static_cast<int>(model.data()[165]), 0x80);
+
+        model.data()[165] = 0x83;
+        mapper.bufferToApvts();
+        expectEquals(juce::roundToInt(raw->load()), 1);
+
+        model.data()[165] = 0x09;
+        mapper.bufferToApvts();
+        expectEquals(juce::roundToInt(raw->load()), 0);
+    }
+
+    void runMemoryProtectPlainRoundTrip()
+    {
+        beginTest("Memory Protect (octet 171): APVTS ON writes 1; 0x09 reads as ON");
+
+        const auto* memoryProtect = findChoice(
+            PluginIDs::MasterEditSection::MiscModule::ParameterWidgets::kMemoryProtectEnable);
+        expect(memoryProtect != nullptr, "miscMemoryProtectEnable descriptor must exist");
+        if (memoryProtect == nullptr)
+            return;
+
+        expectEquals(memoryProtect->sysExOffset, 171);
+
+        juce::AudioProcessorValueTreeState::ParameterLayout layout;
+        layout.add(std::make_unique<juce::AudioParameterChoice>(
+            juce::ParameterID(memoryProtect->parameterId, 1), memoryProtect->hostName,
+            memoryProtect->choices, memoryProtect->defaultIndex));
+
+        TestAudioProcessorMaster proc(std::move(layout));
+        Core::MasterModel model;
+        Core::ApvtsMasterMapper mapper(proc.apvts, model);
+        auto* raw = proc.apvts.getRawParameterValue(memoryProtect->parameterId);
+
+        *raw = 1.0f;
+        mapper.apvtsToBuffer();
+        expectEquals(static_cast<int>(model.data()[171]), 1);
+
+        model.data()[171] = 0x09;
         mapper.bufferToApvts();
         expectEquals(juce::roundToInt(raw->load()), 1);
     }

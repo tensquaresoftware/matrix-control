@@ -83,17 +83,17 @@ namespace Core
                                                                  SysExEncoder& encoder)
     {
         if (targetFile.getFullPathName().isEmpty())
-            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed);
+            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kMasterSaveFailed);
 
         const auto encoded = encoder.encodeMasterSysEx(kMasterSysExVersion, masterModel.data());
         if (encoded.getSize() == 0)
-            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed);
+            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kMasterSaveFailed);
 
         const auto target = targetFile.withFileExtension("syx");
         target.getParentDirectory().createDirectory();
 
         if (! target.replaceWithData(encoded.getData(), encoded.getSize()))
-            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed);
+            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kMasterSaveFailed);
 
         return makeSuccess(PluginDisplayNames::Settings::FooterMessages::kMasterSaved);
     }
@@ -110,7 +110,7 @@ namespace Core
     {
         if (! initDirectory.isDirectory())
         {
-            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kInitTemplateWriteFailed);
+            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateWriteFailed);
         }
 
         const auto target = InitTemplateLoader::resolveMasterInitFile(initDirectory);
@@ -119,7 +119,7 @@ namespace Core
         if (result.success)
             result.infoMessage = PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateSaved;
         else
-            result.infoMessage = PluginDisplayNames::Settings::FooterMessages::kInitTemplateWriteFailed;
+            result.infoMessage = PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateWriteFailed;
 
         return result;
     }
@@ -136,7 +136,7 @@ namespace Core
             failed.success = false;
             failed.source = InitTemplateSource::kHardcodedFallback;
             failed.fallbackReason = result.fallbackReason;
-            failed.infoMessage = PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed;
+            failed.infoMessage = PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed;
             return failed;
         }
 
@@ -162,7 +162,7 @@ namespace Core
                 failed.success = false;
                 failed.source = InitTemplateSource::kHardcodedFallback;
                 failed.fallbackReason = InitTemplateFallbackReason::kFileInvalid;
-                failed.infoMessage = PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed;
+                failed.infoMessage = PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed;
                 return failed;
             }
 
@@ -216,11 +216,14 @@ namespace Core
     {
         if (! initDirectory.isDirectory())
         {
-            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kInitTemplateDeleteFailed);
+            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateDeleteFailed);
         }
 
-        return deleteInitFile(InitTemplateLoader::resolveMasterInitFile(initDirectory),
-                              PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateDeleted);
+        const auto target = InitTemplateLoader::resolveMasterInitFile(initDirectory);
+        if (! target.existsAsFile() || ! target.deleteFile())
+            return makeFailure(PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateDeleteFailed);
+
+        return makeSuccess(PluginDisplayNames::Settings::FooterMessages::kMasterInitTemplateDeleted);
     }
 
     bool InitTemplateWriter::patchInitExists()

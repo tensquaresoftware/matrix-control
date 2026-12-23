@@ -125,6 +125,14 @@ private:
         expect(SliderK2::kValueBar.creamVariant == Slider::kValueBar.creamVariant);
         expect(SliderK3::kValueBar.creamVariant == Slider::kValueBar.creamVariant);
         expect(Slider::kText.creamVariant == ColourChart::kGreen100);
+        // Green700 on Green600 is too close: the keyboard-focus ring disappears on CREAM/GREEN.
+        expect(Slider::kFocusBorder.creamVariant == ColourChart::kGreen950);
+        expect(SliderK2::kFocusBorder.creamVariant == ColourChart::kGreen950);
+        expect(SliderK3::kFocusBorder.creamVariant == ColourChart::kGreen950);
+        expect(ComboBox::kFocusBorder.creamVariant == ColourChart::kGreen950);
+        expect(ComboBoxK2::kFocusBorder.creamVariant == ColourChart::kGreen950);
+        expect(Slider::kFocusBorder.creamVariant != Slider::kTrack.creamVariant);
+        expect(ComboBox::kFocusBorder.creamVariant != ComboBox::kBorder.creamVariant);
     }
 
     void assertPatchSliderFromSkin()

@@ -38,6 +38,7 @@ public:
         writer_m1kmMasterSettingsOnlyAppliesPolicy();
         writer_m1kmFullMasterPreservesGroups();
         writer_m1kmThenSaveWritesSyxOnly();
+        writer_emptyPathReportsMasterSaveFailed();
         decodeUserFile_missingFails();
         decodeWithoutCommit_leavesLiveMasterUnchanged();
     }
@@ -323,7 +324,7 @@ private:
         const auto result = Core::InitTemplateWriter::loadMasterFromUserFile(live, target, loader);
         expect(! result.success);
         expectEquals(result.infoMessage,
-                     juce::String(PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed));
+                     juce::String(PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed));
         expect(std::memcmp(live.data(), before, sizeof(before)) == 0);
 
         tempDir.deleteRecursively();
@@ -436,6 +437,20 @@ private:
         tempDir.deleteRecursively();
     }
 
+    void writer_emptyPathReportsMasterSaveFailed()
+    {
+        beginTest("writer_emptyPathReportsMasterSaveFailed");
+
+        SysExEncoder encoder;
+        Core::MasterModel live;
+        live.loadFrom(Core::InitDefaults::masterData());
+
+        const auto write = Core::InitTemplateWriter::writeMasterToFile(live, juce::File(), encoder);
+        expect(! write.success);
+        expectEquals(write.infoMessage,
+                     juce::String(PluginDisplayNames::Settings::FooterMessages::kMasterSaveFailed));
+    }
+
     void decodeUserFile_missingFails()
     {
         beginTest("decodeUserFile_missingFails");
@@ -452,7 +467,7 @@ private:
         const auto result = Core::InitTemplateWriter::decodeMasterUserFile(scratch, missing, loader);
         expect(! result.success);
         expectEquals(result.infoMessage,
-                     juce::String(PluginDisplayNames::Settings::FooterMessages::kMasterFileFailed));
+                     juce::String(PluginDisplayNames::Settings::FooterMessages::kMasterLoadFailed));
     }
 
     // Cancel on the Groups/cascade modal = successful decode into a scratch buffer with no commit.

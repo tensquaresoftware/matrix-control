@@ -13,7 +13,7 @@ class AboutPanel : public juce::Component
 {
 public:
     static constexpr int kDesignWidth = 480;
-    static constexpr int kDesignHeight = 264;
+    static constexpr int kDesignHeight = 296;
 
     explicit AboutPanel(TSS::ISkin& skin);
     ~AboutPanel() override = default;
@@ -81,6 +81,7 @@ private:
     void layoutHyperlinkButtons();
     void refreshHyperlinkAppearance();
     void paintBmadCredit(juce::Graphics& g);
+    void paintAsioCredit(juce::Graphics& g);
 
     inline constexpr static int kPadding_ = 8;
     inline constexpr static int kTitleHeight_ = 28;
@@ -94,6 +95,8 @@ private:
     inline constexpr static int kCreditSeparatorBand_ = 8;
     inline constexpr static int kGapAfterCreditSeparator_ = 8;
     inline constexpr static int kCreditLineHeight_ = 16;
+    inline constexpr static int kGapAfterBmadCredit_ = 4;
+    inline constexpr static int kAsioCreditHeight_ = 28;
     /** Italic BMad credit vs body font height (modal body = Montserrat). */
     inline constexpr static float kCreditFontScale_ = 0.85f;
 

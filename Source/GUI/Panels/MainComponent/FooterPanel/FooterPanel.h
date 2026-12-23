@@ -38,6 +38,7 @@ public:
     int setContextualHelpOverlay(const juce::String& detailText);
     void clearContextualHelpOverlay();
     void clearContextualHelpOverlayIfEpoch(int epoch);
+    void noteMouseMovedForContextualHelp();
 
     void valueTreePropertyChanged(juce::ValueTree& tree,
                                  const juce::Identifier& property) override;
@@ -131,12 +132,16 @@ private:
                              juce::Rectangle<int> bounds,
                              const juce::Font& font) const;
     void syncFromApvtsState(juce::ValueTree& tree);
+    void syncStickyOrDeviceProperty(juce::ValueTree& tree, const juce::Identifier& property);
     void updateBandHitAreaBounds();
     void updateSeverityBadgeHitAreaBounds();
     void registerBandContextualHelp();
     bool isContextualHelpEnabled() const;
     void clearContextualHelpOverlayIfPreferenceHidden();
     bool helpCoversStickyBand() const;
+    bool hasStickyMessage() const;
+    bool hasErrorStickyMessage() const;
+    TSS::ContextualHelpPointerSample currentPointerSample() const;
     int readInfoMessagePreference() const;
     void syncAutoClearPolicyFromState();
     void cancelAutoClearTimer();
@@ -183,6 +188,7 @@ private:
     juce::Component deviceHitArea_;
     SeverityBadgeHitArea severityBadgeHitArea_ { *this };
     bool severityBadgeHovered_ = false;
+    TSS::ContextualHelpSuppressGate helpSuppressGate_;
     bool autoClearArmed_ = false;
     bool autoClearPaused_ = false;
     int autoClearRemainingMs_ = 0;

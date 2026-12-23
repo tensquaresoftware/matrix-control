@@ -218,7 +218,7 @@ namespace TSS::SkinColours
                 skinColourKey(SkinObjectType::kSlider, SkinColourProperty::kFocusBorder),
                 ColourChart::kGreen900,
                 ColourChart::kBlue750,
-                ColourChart::kGreen700
+                ColourChart::kGreen950
             };
 
             inline constexpr ColourElement kBackgroundDisabled = {
@@ -279,7 +279,7 @@ namespace TSS::SkinColours
                               SkinColourState::kDefault, ColourSet::k2),
                 ColourChart::kGreen900,
                 ColourChart::kOrange750,
-                ColourChart::kGreen700
+                ColourChart::kGreen950
             };
 
             inline constexpr ColourElement kText = {
@@ -362,7 +362,7 @@ namespace TSS::SkinColours
                               SkinColourState::kDefault, ColourSet::k3),
                 ColourChart::kGreen900,
                 ColourChart::kYellow850,
-                ColourChart::kGreen700
+                ColourChart::kGreen950
             };
 
             inline constexpr ColourElement kText = {

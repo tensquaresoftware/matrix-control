@@ -28,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  JUCE_VERSION: "9.0.6"
+  JUCE_VERSION: "9.0.7"
 
 jobs:
   validate-tag:

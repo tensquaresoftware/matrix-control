@@ -5,9 +5,9 @@ Organisation ...... Ten Square Software
 Author ............ Guillaume DUPONT
 Email ............. tensquaresoftware@gmail.com
 Product ........... Matrix-Control
-Product version ... 1.0.0-beta.4
-Guide version ..... 1.2
-Revision date ..... 2026-12-15
+Product version ... 1.0.0-beta.5
+Guide version ..... 1.3
+Revision date ..... 2026-12-23
 
 --------------------------------------------------------------------------------
 CONTENTS
@@ -92,8 +92,10 @@ the checkboxes as you go.
           (e.g. AU plugin on Windows, BANK UTILITY on a Matrix-6/6R)
 
    For [F] or [?], add detail under "Personal notes" (just below the
-   relevant section): exact on-screen message, what you expected, what
-   happened. That is the place for detail.
+   relevant checkbox block): exact on-screen message, what you expected,
+   what happened. Every checkbox block has its own "Personal notes:"
+   field, even if everything went well. Exception: the session identity
+   sheet (section 3) has a single notes field, after point 11.
 
 3. You may not finish every test: that is fine. PART A (essential tests)
    matters most. If you stop at the end of PART A and move on to the
@@ -175,12 +177,16 @@ At least one Oberheim synthesizer compatible with Matrix-Control:
 [ ] Matrix-6 / Matrix-6R: also very useful; some areas of the software
     will be intentionally grayed out — that is normal
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 1.2. Computer
 --------------------------------------------------------------------------------
 [ ] A computer running one of the supported operating systems:
     macOS 11 (Big Sur) or later (Apple Silicon or Intel), Windows 10 or 11,
     or Linux (Ubuntu 24.x / 26.x or close)
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 1.3. Accessories
@@ -191,6 +197,8 @@ At least one Oberheim synthesizer compatible with Matrix-Control:
 [ ] An audio path to hear the synth (synth output to an audio interface
     input, mixer or speakers). Matrix-Control only drives the synth over
     MIDI: it does not record sound and does not replace the synth audio.
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 1.4. Software
@@ -209,6 +217,8 @@ At least one Oberheim synthesizer compatible with Matrix-Control:
 [ ] Either a DAW to test the VST3/AU plugin (Ableton Live, Bitwig Studio,
     Logic Pro, Cubase, Reason, Reaper, etc.), or only the Matrix-Control
     standalone application
+
+Personal notes:
 
 ================================================================================
 2. IMPORTANT POINTS BEFORE YOU START
@@ -252,21 +262,13 @@ can monitor the synth's audio return via the audio interface connected to
 your computer. Under Windows, that uses the system audio driver
 (often called WASAPI).
 
-In this first public beta, ASIO is not offered: it is a driver widely used
-in music production, usually more responsive (lower latency). The developer
-is waiting for a written licence agreement from Steinberg, the owner of
-that technology, before enabling it. ASIO will arrive in a later beta once
-that agreement is received. If you do not see ASIO in the audio list, that
-is not a bug: note it, and mainly check that monitoring works with the
-system driver. The essential point is to hear the synth and be able to
-edit it.
-
-To be notified as soon as a beta with ASIO (or any other update) is
-available, you can watch the project's Releases on GitHub:
-
-  https://github.com/tensquaresoftware/matrix-control/releases
-
-  On the repository page: Watch → Custom → check Releases.
+ASIO is offered as well: it is a driver widely used in music production,
+usually more responsive (lower latency). ASIO is a registered trademark
+of Steinberg Media Technologies GmbH. If ASIO does not appear in the
+audio list, install the ASIO driver supplied with your audio interface.
+If a DAW already holds the ASIO device, close that DAW or continue with
+the system driver. The essential point is to hear the synth and be able
+to edit it.
 
 --------------------------------------------------------------------------------
 2.4. Protect your internal patches before starting the tests
@@ -284,8 +286,9 @@ reminder sits just before write tests (section 12). The full file path
 --------------------------------------------------------------------------------
 2.5. If STORE seems not to save
 --------------------------------------------------------------------------------
-On a Matrix-1000, memory protect or bank lock (MEMORY PROTECT / BANK LOCK,
-on the machine or in the MASTER EDIT section) can block patch writes.
+On a Matrix-1000, MEMORY PROTECT (on the machine or in MASTER EDIT) can
+block patch writes. BANK LOCK does not block STORE: it only keeps
+front-panel patch entry inside the current bank.
 
 On a Matrix-6/6R, check especially the Memory Protect switch on the back
 of the machine (set to Off to allow saving), and possibly the per-patch
@@ -340,6 +343,8 @@ not open a DAW during your tests)
 
 11. Audio interface used (model or name shown on the computer):
 
+Personal notes:
+
 ********************************************************************************
 PART A — ESSENTIAL TESTS
 ********************************************************************************
@@ -393,6 +398,8 @@ should find at least:
 
 If something is missing, note the exact ZIP file name and what is absent.
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 4.2. Testing on macOS
 --------------------------------------------------------------------------------
@@ -417,6 +424,8 @@ Go menu → Go to Folder…, then paste the path above.
 [ ] Copy Matrix-Control.component into Components
 [ ] Copy Matrix-Control.vst3 into VST3
 [ ] (Optional) Copy Matrix-Control.app into Applications
+
+Personal notes:
 
 4.2.2. Clear the quarantine flag (Terminal)
 -------------------------------------------
@@ -451,6 +460,8 @@ Variant without drag-and-drop: copy the example command (⌘C), paste into
 Terminal (⌘V), adapt the paths, then Return.
 
 [ ] The xattr command ran with no error message
+
+Personal notes:
 
 4.2.3. First launch and DAW rescan
 ----------------------------------
@@ -511,6 +522,8 @@ Where to copy the files:
        (Ableton Live, Bitwig Studio, Cubase, Reason, Reaper, etc.)
        have their own plugin folder, or let you add one in preferences.
 
+Personal notes:
+
 4.3.2. First launch and SmartScreen
 -----------------------------------
 [ ] Launch Matrix-Control.exe (double-click): the window opens.
@@ -527,6 +540,8 @@ Where to copy the files:
 
     If you only see "Don't run" without the extra link, enlarge the
     window or look for "More info" before giving up.
+
+Personal notes:
 
 4.3.3. DAW rescan
 -----------------
@@ -588,6 +603,8 @@ Where to copy the files:
     Replace /path/to/… by dragging the .vst3 file from the file manager
     into Terminal after typing "cp" and a space.
 
+Personal notes:
+
 4.4.2. Make the Standalone executable
 -------------------------------------
 [ ] If Linux refuses to launch Standalone ("Permission denied", grayed
@@ -603,6 +620,8 @@ Where to copy the files:
     4. Press Return. Usually nothing is shown if the command succeeded
        — that is normal.
     5. Quit Terminal (closing the window is enough).
+
+Personal notes:
 
 4.4.3. First launch, DAW rescan and audio
 -----------------------------------------
@@ -675,6 +694,8 @@ on SHOW WHEN INCOMPLETE).
 [ ] CONTINUE moves to the next wizard step
 [ ] (Optional) CONFIGURE LATER closes without marking everything done
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 6.2. Shared steps (plugin and Standalone)
 --------------------------------------------------------------------------------
@@ -688,16 +709,21 @@ on SHOW WHEN INCOMPLETE).
     - In Standalone: choose KEYBOARD FROM, or SKIP if you have no
       master keyboard.
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 6.3. Standalone only
 --------------------------------------------------------------------------------
 
 This step is STEP 4 / AUDIO in the GETTING STARTED wizard
-(it does not appear in plugin mode).
+(it does not appear in plugin mode). PLAY TEST TONE checks the computer
+output (speakers or headphones). It does not play the synth. To hear the
+Matrix, use AUDIO FROM monitoring.
 
 [ ] Choose your audio interface
 [ ] Choose the synth-return monitoring channels (AUDIO FROM in the
     AUDIO tab)
+[ ] PLAY TEST TONE is audible on the computer output
 [ ] FINISH closes the wizard
 
 [ ] Expected result: you complete GETTING STARTED through FINISH.
@@ -726,11 +752,15 @@ intentional, to avoid sending changes "blind".
 [ ] If NOT CONNECTED: follow the message at the bottom of the window
     (cables — section 5 —, ports, power-cycle the synth)
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 7.2. Editing locked then unlocked
 --------------------------------------------------------------------------------
 [ ] Without correct detection, editing stays locked (normal)
 [ ] Once the synth is recognized, PATCH EDIT and useful areas unlock
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 7.3. Under Windows: MIDI ports already in use
@@ -742,6 +772,8 @@ a time.
     holds it, then try again
 [ ] Expected result: DEVICE recognized, editing possible, no cascade of
     errors when ports are correct.
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 7.4. Matrix-Control version and EPROM type
@@ -788,6 +820,8 @@ Matrix-Control can be used in two ways:
 [ ] GETTING STARTED does not impose a step titled "Step 4: Audio"
 [ ] SETTINGS… is reachable (MATRIX-CONTROL logo or shortcut)
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 8.2. As Standalone
 --------------------------------------------------------------------------------
@@ -795,6 +829,8 @@ Matrix-Control can be used in two ways:
 [ ] You hear the synth return via the chosen audio interface
 [ ] KEYBOARD FROM is selectable (or SKIP in GETTING STARTED)
 [ ] If INPUT GAIN / monitoring appears in the strip: it responds
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 8.3. Audio monitoring under Windows (Standalone)
@@ -805,11 +841,13 @@ during the tests.
 
 [ ] With the system driver (often WASAPI): the input is audible and
     latency is acceptable for editing
-[ ] ASIO missing from the list: expected for this beta (section 2.3) —
-    that is not a failure; continue with the system driver
+[ ] If an ASIO driver is installed: ASIO appears in DRIVER TYPE and
+    monitoring works when the device is free (section 2.3)
 
 [ ] Expected result: plugin and Standalone usable; at minimum, Standalone
     monitoring via the system driver.
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 8.4. AU and VST3 parity (macOS only)
@@ -891,6 +929,8 @@ Modules in the PATCH EDIT section:
 [ ] In the FM/TRACK module, drag a Track Generator point with the mouse:
     sound or display reacts
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 10.2. Sliders and lists: keyboard and fine editing
 --------------------------------------------------------------------------------
@@ -909,6 +949,8 @@ it focus (outline / highlight).
     the choice changes without opening the menu (or clearly); note the
     exact behavior
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 10.3. I / C / P buttons on a module
 --------------------------------------------------------------------------------
@@ -922,6 +964,8 @@ On several modules, the header offers:
 [ ] On an incompatible module, P is grayed out; a click may show a
     message in the FOOTER (bottom left in the window)
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 10.4. Undo / redo
 --------------------------------------------------------------------------------
@@ -929,11 +973,16 @@ On several modules, the header offers:
 [ ] Redo (Cmd+Shift+Z / Ctrl+Shift+Z) restores the last operation
 [ ] Loading another patch clears this undo history
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 10.5. Patch name
 --------------------------------------------------------------------------------
 
 The name is shown and edited in the PATCH NAME field (8 characters).
+A new name stays in the current edit buffer until you STORE. Synth
+memory keeps the old name until then. If you change patch without
+storing, UNSAVED PATCH appears. That is expected.
 
 On a Matrix-1000, banks 0 and 1 are writable; banks 2 to 9 are factory
 read-only memories (rename / STORE / INIT / PASTE are blocked there —
@@ -1015,6 +1064,8 @@ section 13 — you can jump there briefly, then return here.)
 [ ] Matrix-1000, banks 2 to 9: INIT, PASTE and STORE are grayed out —
     that is normal (factory memories)
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 12.2. INIT / COPY / PASTE
 --------------------------------------------------------------------------------
@@ -1028,17 +1079,28 @@ Matrix-6/6R (writable memory).
 [ ] COPY then PASTE to another slot: sound and screen stay coherent
 [ ] After PASTE, you can use STORE to freeze into synth memory
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 12.3. UNSAVED PATCH dialog
 --------------------------------------------------------------------------------
+
+This section tests INTERNAL PATCHES (synth memory). In that case, the
+UNSAVED PATCH dialog offers CANCEL, DISCARD, and one persist button:
+STORE on a writable bank (Matrix-1000: banks 0 and 1), or SAVE AS on a
+factory bank (Matrix-1000: banks 2 to 9), where STORE is not possible.
+SAVE and SAVE AS appear only when the current patch comes from a computer
+file (COMPUTER PATCHES, section 13): SAVE if a .syx is already associated,
+SAVE AS otherwise. Do not be surprised if SAVE / SAVE AS are absent
+during this memory test.
 
 [ ] Force the dialog: change a parameter, then change patch number
     (or bank) without STORE or SAVE — the UNSAVED PATCH dialog appears
     (unless UNSAVED STATE = NEVER WARN in SETTINGS)
 [ ] Test CANCEL: you stay on the current patch, edits kept on screen
 [ ] Again: DISCARD — edits are abandoned, navigation continues
-[ ] Again: STORE and/or SAVE / SAVE AS depending on the buttons offered —
-    choices are clear, no silent loss
+[ ] Again: the persist button offered is clear — STORE (or SAVE AS on a
+    factory bank) — and there is no silent loss
 [ ] After DISCARD / STORE / SAVE: further navigation stays coherent
 
 [ ] Expected result: smooth navigation; STORE / INIT / COPY / PASTE OK on
@@ -1068,6 +1130,8 @@ to PART C (sections 18 to 20: known points, summary, send). Your essential
 test results already make a very good report! :)
 
 Otherwise: continue with PART B below (full path).
+
+Personal notes:
 
 ********************************************************************************
 PART B — IN-DEPTH TESTS
@@ -1130,7 +1194,8 @@ replaced, length reduced to 8 if needed).
     where you copied both formats)
 [ ] After OPEN on a folder that mixes valid and invalid-* files: a
     message at the bottom of the window states how many files are valid
-    and invalid (e.g. "N valid, M invalid") — note the exact text
+    and invalid (e.g. "N valid, M invalid") — note the exact text.
+    Invalid files are not highlighted in the list; they are simply left out.
 [ ] Valid .syx and .m1kp patches appear in the list; invalid-* files do
     not appear as loadable patches
 [ ] Load a .syx: the patch displays and is heard; PATCH NAME is coherent
@@ -1142,6 +1207,8 @@ replaced, length reduced to 8 if needed).
 [ ] Browse the list with < / > and reload a .syx then a .m1kp
 [ ] After loading a .m1kp, SAVE / SAVE AS writes a .syx (the original
     .m1kp is not overwritten) — note any dialogs
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 13.2. Patch names: file vs SysEx
@@ -1162,6 +1229,8 @@ internal name (once cleaned).
     cleaned file name) and CANCEL (note what happens — load cancelled or
     previous state kept)
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 13.3. .syx and .m1km Masters (Matrix-1000 only)
 --------------------------------------------------------------------------------
@@ -1180,21 +1249,30 @@ Matrix-1000 may still use them):
   are in the file;
 - CANCEL — leaves the current Master unchanged.
 
-[ ] SETTINGS → LOAD of a valid .syx Master: loading works
+[ ] SETTINGS → LOAD of a valid .syx Master: loading works. In the
+    SETTINGS MASTER tab, an INFO badge appears under INIT TEMPLATE,
+    with "MASTER loaded" beside it. Click the badge cross: the SETTINGS
+    result and the bottom-bar message both disappear.
 [ ] SETTINGS → LOAD of a valid .m1km Master (Matrix-1000 Editor): the
     dialog above appears; try at least MASTER SETTINGS ONLY and
     FULL MASTER — each choice is clear; note what you see
     (and CANCEL if you want to check that nothing changes)
 [ ] SETTINGS → LOAD of an invalid-Master.syx or invalid-Master.m1km:
-    refusal or clear message, no crash
+    refusal or clear message, no crash. In the SETTINGS MASTER tab, a
+    WARNING badge appears under INIT TEMPLATE, with "MASTER load failed"
+    beside it. The same text also appears in the bottom bar of the main
+    window. Click the badge cross: the SETTINGS result and the
+    bottom-bar message both disappear.
 [ ] SETTINGS → SAVE AS of a Master: a file is created (in practice .syx)
-    and can be reloaded
+    and can be reloaded. SETTINGS MASTER then shows INFO "MASTER saved".
 [ ] Drag a valid .syx Master: LOAD MASTER overlay, loading OK
 [ ] Drag a valid .m1km Master: LOAD MASTER overlay (or .m1km dialog);
     loading completes or a clear message appears
 [ ] Drag invalid-Master.syx or invalid-Master.m1km: on PATCH NAME,
     "********" + "BAD FILE" overlay (clear refusal, no crash)
 [ ] Drag several Masters at once: refusal or clear message, no crash
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 13.4. Drag-and-drop — mixed cases and refusals
@@ -1286,6 +1364,8 @@ Main buttons:
     patch proceeds with no Unsaved mutations dialog (history cleared after
     load, like DISCARD — intentional silent discard, not a bug)
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 14.3. MODE and PITCH
 --------------------------------------------------------------------------------
@@ -1325,6 +1405,8 @@ synth models). That is intentional.
     logic as a patch change
 [ ] Matrix-6/6R: BANK UTILITY is grayed out
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 15.2. COPY / PASTE / IMPORT
 --------------------------------------------------------------------------------
@@ -1343,6 +1425,8 @@ working on banks 0 or 1.
 [ ] During a transfer: the UI stays coherent (no accidental click that
     breaks everything); an "in progress" message or progress title is
     visible
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 15.3. Bank EXPORT — expected folder tree
@@ -1409,11 +1493,15 @@ support; for this beta, treat MASTER EDIT as Matrix-1000 only.
 
 [ ] Matrix-1000: MIDI, VIBRATO and MISC modules are visible and editable
 [ ] Change MIDI CHANNEL carefully: coherent behavior
+[ ] After setting MIDI CHANNEL to 5, selecting a patch still changes
+    the synth patch
 [ ] I button on a module: RESET MASTER MODULE? dialog — RESET / CANCEL
     work
 [ ] A master setting influences overall behavior, whichever patch is
     loaded
 [ ] Matrix-6/6R: MASTER EDIT is grayed out
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 16.2. UNISON DETUNE (depends on EPROM)
@@ -1436,6 +1524,8 @@ Controller #94).
 [ ] EPROM FACTORY or UNKNOWN: UNISON DETUNE is grayed out; a help /
     footer message may explain it — that is not a bug
 [ ] Matrix-6/6R: mark [-] (MASTER EDIT is grayed out)
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 16.3. Master utilities (INIT)
@@ -1461,16 +1551,20 @@ reference for Master initialisations — distinct from the patch template
 [ ] (Optional) Master INIT TEMPLATE: SAVE AS INIT saves a template;
     DELETE removes it; labels / dialogs stay clear
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 16.4. MEMORY PROTECT and BANK LOCK
 --------------------------------------------------------------------------------
 
-In the MASTER EDIT MISC module (Matrix-1000), two switches protect
-memory:
+In the MASTER EDIT MISC module (Matrix-1000), two switches matter here:
 
 - MEMORY PROTECT: prevents writing patches to synth memory
   (STORE may seem "broken" if it is on);
-- BANK LOCK: locks bank changes.
+- BANK LOCK: keeps Matrix-1000 front-panel patch entry inside the
+  current bank. It does not block STORE, and it does not gray out the
+  BANK UTILITY 0-9 buttons. When BANK LOCK is on, the Matrix-1000
+  display shows a decimal point.
 
 Work on a writable bank (0 or 1). Note the starting state before
 toggling these options, then set them back as you want at the end of the
@@ -1478,8 +1572,8 @@ test.
 
 [ ] MEMORY PROTECT on: try STORE — writing is blocked or a clear message
     says so; turn it off, STORE becomes possible again
-[ ] BANK LOCK on: bank change is blocked or clearly signalled; turn it
-    off, BANK UTILITY buttons 0–9 respond again
+[ ] BANK LOCK on: the Matrix-1000 display decimal point lights; turn it
+    off, the decimal point disappears
 [ ] Set MEMORY PROTECT / BANK LOCK back to the state you want for later
 
 [ ] Expected result: Master editing possible on a Matrix-1000 only;
@@ -1526,6 +1620,8 @@ Useful shortcuts (Matrix-Control window in front):
     note if a shortcut does not respond on your keyboard
     (e.g. AZERTY layout)
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 17.2. Warnings, help and patch templates
 --------------------------------------------------------------------------------
@@ -1537,10 +1633,16 @@ Useful shortcuts (Matrix-Control window in front):
     patch; NEVER WARN changes patch with no dialog (history cleared after the
     load, like DISCARD). With an empty history, no dialog either way
 [ ] CONTEXTUAL HELP on SHOW: hovering a control shows HELP text at the
-    bottom of the window; on HIDE, that text no longer appears
+    bottom of the window; on HIDE, that text no longer appears. After an
+    action message appears, that message stays visible while the pointer
+    stays still on the control. HELP comes back after you move the
+    pointer again. When you leave the control, the action message is
+    visible again. An ERROR message stays visible.
 [ ] INIT TEMPLATE (PATCH) in SETTINGS: SAVE AS INIT saves a template;
     then INIT in INTERNAL PATCHES uses that template
     (PATCH NAME "* INIT *" or equivalent depending on the template)
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 17.3. Displayed names (Matrix-1000 only)
@@ -1560,6 +1662,8 @@ of a patch loaded from synth memory:
     you see
 [ ] Matrix-6/6R: mark [-] (this list does not apply)
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 17.4. HARDWARE LATENCY (plugin only)
 --------------------------------------------------------------------------------
@@ -1574,6 +1678,8 @@ only if you notice MIDI/audio offset in the DAW.
     change of the value does not crash the plugin or the DAW
 [ ] Standalone: HARDWARE LATENCY does not appear — that is normal
     (mark [-] if you only test Standalone)
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 17.5. ABOUT and closing
@@ -1618,6 +1724,8 @@ Some behaviors surprise people. Confirm what you see.
     section 16.2).
     If you already tested it in 16.2, mark [V] here too, otherwise [-].
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 18.2. KEYBOARD MODE
 --------------------------------------------------------------------------------
@@ -1627,6 +1735,8 @@ Some behaviors surprise people. Confirm what you see.
     worked around or fixed with an Untergeek EPROM v1.21.
     Note your EPROM and what happens (stuck notes, mode that does not
     "take", etc.).
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 18.3. Hardwired LFO → DCO mods (FREQ < LFO / PW < LFO)
@@ -1645,6 +1755,8 @@ workaround. Note your EPROM TYPE.
 [ ] Same idea with PW < LFO 2 (DCO on PULSE or BOTH) and SPEED < KEYBD
 [ ] Same destination via MATRIX MODULATION: immediate effect yes / no?
 [ ] EPROM TYPE noted (section 7.4):
+
+Personal notes:
 
 --------------------------------------------------------------------------------
 18.4. Hardwired FM ← ENV 3 mod (FM < ENV 3)
@@ -1666,6 +1778,8 @@ same symptom family as section 18.3.
 [ ] Same idea via MATRIX MODULATION (ENV 3 → VCF FM BY DCO 1): immediate?
 [ ] EPROM TYPE noted (section 7.4):
 
+Personal notes:
+
 --------------------------------------------------------------------------------
 18.5. Quick reminders
 --------------------------------------------------------------------------------
@@ -1679,8 +1793,8 @@ same symptom family as section 18.3.
 [ ] macOS / Windows launch warnings: often normal (section 2)
 [ ] On Matrix-6 / Matrix-6R: the DEVICE badge shows Matrix-6/6R, with no
     version number (section 7.1)
-[ ] ASIO absent under Windows Standalone: expected for this beta
-    (context in section 2.3, monitoring test in 8.3)
+[ ] Under Windows Standalone: WASAPI monitoring works; ASIO appears
+    when an ASIO driver is installed (section 2.3, test in 8.3)
 
 Personal notes:
 
@@ -1703,6 +1817,8 @@ What you disliked:
 What blocked or surprised you:
 
 What would deserve to be clearer (software or this guide):
+
+Personal notes:
 
 ================================================================================
 20. SEND YOUR RESULTS TO THE DEVELOPER

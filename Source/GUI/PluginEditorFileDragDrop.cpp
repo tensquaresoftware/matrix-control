@@ -228,23 +228,29 @@ void PluginEditor::handleMasterFileDropped(const juce::File& file)
     {
         auto packed = std::make_shared<std::array<juce::uint8, Core::MasterModel::kBufferSize>>();
         if (! pluginProcessor.tryDecodeMasterM1kmUserFile(file, packed->data()))
+        {
+            syncSettingsMasterStatusFromFooter();
             return;
+        }
 
         openMasterM1kmLoadChoiceDialog(
             [this, packed]
             {
                 pluginProcessor.commitMasterM1kmUserLoad(
                     packed->data(), Core::MasterM1kmGroupsPolicy::kMasterSettingsOnly);
+                syncSettingsMasterStatusFromFooter();
             },
             [this, packed]
             {
                 pluginProcessor.commitMasterM1kmUserLoad(
                     packed->data(), Core::MasterM1kmGroupsPolicy::kFullMaster);
+                syncSettingsMasterStatusFromFooter();
             });
         return;
     }
 
     pluginProcessor.loadMasterFromUserFile(file);
+    syncSettingsMasterStatusFromFooter();
 }
 
 void PluginEditor::handleSyxFilesDropped(const juce::StringArray& files)
@@ -312,6 +318,7 @@ void PluginEditor::filesDropped(const juce::StringArray& files, int, int)
             clearPatchNameDragOverlay();
             TSS::GrayedControlHelper::setFooterWarningMessage(
                 pluginProcessor.getApvts(), MasterFooter::kDropRejectedMasterMulti);
+            syncSettingsMasterStatusFromFooter();
             return;
         }
 
@@ -336,6 +343,7 @@ void PluginEditor::filesDropped(const juce::StringArray& files, int, int)
             clearPatchNameDragOverlay();
             TSS::GrayedControlHelper::setFooterWarningMessage(
                 pluginProcessor.getApvts(), MasterFooter::kDropRejectedNotMaster);
+            syncSettingsMasterStatusFromFooter();
             return;
         }
     }

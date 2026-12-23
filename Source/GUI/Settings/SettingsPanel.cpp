@@ -24,6 +24,15 @@ SettingsPanel::SettingsPanel(TSS::ISkin& skin, bool isPluginMode)
     setupPatchSection(skin);
     setupPatchMutatorSection(skin);
     setupMasterSection(skin);
+    masterLoadFailureRow_ = std::make_unique<MasterLoadFailureRow>(skin);
+    masterLoadFailureRow_->setOnDismiss([this]
+    {
+        if (onMasterStatusDismiss_)
+            onMasterStatusDismiss_();
+        else
+            clearMasterLoadFailure();
+    });
+    addChildComponent(*masterLoadFailureRow_);
     setupSupportSection(skin);
     populateComboItems();
     applyComboPopupLooks(skin);
@@ -213,6 +222,18 @@ void SettingsPanel::layoutMasterSection(juce::Rectangle<int>& bounds, const RowL
                     ButtonRowLayoutArgs{ masterInitTemplateLabel_.get(),
                                          { masterSaveAsInitButton_.get(), masterDeleteInitButton_.get() },
                                          { metrics.saveAsInitWidth, metrics.deleteInitWidth } });
+
+    if (! masterLoadFailureVisible_ || masterLoadFailureRow_ == nullptr)
+        return;
+
+    masterLoadFailureRow_->setUiScale(uiScale_);
+    masterLoadFailureRow_->setControlHeight(metrics.controlHeight);
+    masterLoadFailureRow_->setLabelColumnWidth(metrics.labelWidth);
+    const int messageWidth = juce::jmax(0, bounds.getWidth() - metrics.labelWidth);
+    auto row = bounds.removeFromTop(
+        masterLoadFailureRow_->preferredHeight(metrics.controlHeight, messageWidth));
+    masterLoadFailureRow_->setBounds(row);
+    masterLoadFailureRow_->setVisible(true);
 }
 
 void SettingsPanel::layoutAudioSection(juce::Rectangle<int>& bounds)
@@ -280,6 +301,8 @@ void SettingsPanel::setSkin(TSS::ISkin& skin)
         midiPage_->setSkin(skin);
     if (audioPage_ != nullptr)
         audioPage_->setSkin(skin);
+    if (masterLoadFailureRow_ != nullptr)
+        masterLoadFailureRow_->setSkin(skin);
     refreshDeviceValueField();
     repaint();
 }

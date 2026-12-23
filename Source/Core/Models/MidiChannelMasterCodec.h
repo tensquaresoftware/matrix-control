@@ -32,6 +32,10 @@ namespace Core
         // Reads bytes 11 / 12 / 35 into a combo index. Mono wins over Omni; Mono group
         // channels above 9 clamp to MONO G9 for display.
         int readComboIndex(const juce::uint8* buffer, size_t bufferSize) noexcept;
+
+        // MIDI channel for editor Program Change: CHANNEL n → n, MONO Gx → basic
+        // channel x, OMNI (and any invalid index) → 1.
+        int programChangeChannelFromComboIndex(int comboIndex) noexcept;
     }
 
 } // namespace Core
