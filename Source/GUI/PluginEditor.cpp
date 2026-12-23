@@ -186,7 +186,10 @@ void PluginEditor::requestEditorKeyboardFocusIfNeeded()
 
 void PluginEditor::mouseDown(const juce::MouseEvent& event)
 {
-    juce::ignoreUnused(event);
+    // The global mouse listener also sees clicks on sliders, combos, and other windows.
+    // Only a click on the editor background should drop keyboard focus from a control.
+    if (event.eventComponent != this)
+        return;
 
     unfocusAllComponents();
     grabKeyboardFocus();
