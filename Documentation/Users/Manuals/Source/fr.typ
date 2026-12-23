@@ -1124,7 +1124,7 @@ La ligne `INIT TEMPLATE` propose `SAVE AS INIT` et `DELETE`. `SAVE AS INIT` enre
 
 La ligne `UTILITY` propose `LOAD`, `SAVE AS` et `INIT` — chargement, glisser-déposer, enregistrement et Groupes sont décrits à la #link(<charger-un-master>)[section 16].
 
-La ligne `INIT TEMPLATE` propose `SAVE AS INIT` et `DELETE` pour le Master, sur le même principe que dans l’onglet `PATCH` : le modèle sert ensuite à `UTILITY` → `INIT`. Après une action Master, le même résultat apparaît sous `INIT TEMPLATE` : un badge `INFO` si l’action réussit, ou un badge `WARNING` tel que `MASTER load failed` si elle échoue. Cliquez la croix du badge pour fermer ce résultat dans `SETTINGS` et dans le bandeau du bas.
+La ligne `INIT TEMPLATE` propose `SAVE AS INIT` et `DELETE` pour le Master, sur le même principe que dans l’onglet `PATCH` : le modèle sert ensuite à `UTILITY` → `INIT`. Après une action Master, le même résultat apparaît sous `INIT TEMPLATE` : un badge `INFO` si l’action réussit, ou un badge `WARNING` tel que `MASTER load failed` si elle échoue. Si ce résultat est trop long pour une seule ligne, `SETTINGS` le passe sur les lignes suivantes. Le bandeau du bas garde le même texte sur une seule ligne. Cliquez la croix du badge pour fermer ce résultat dans `SETTINGS` et dans le bandeau du bas.
 
 == Onglet PATCH MUTATOR
 <onglet-patch-mutator>

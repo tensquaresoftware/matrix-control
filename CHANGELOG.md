@@ -23,7 +23,7 @@ First stable release.
 
 - Windows Standalone can use ASIO as well as the system driver (WASAPI). ASIO is a registered trademark of Steinberg Media Technologies GmbH.
 - Standalone app icon (macOS / Windows / Linux).
-- SETTINGS → MASTER shows the Master action result under INIT TEMPLATE: an `INFO` badge when the action succeeds, or a `WARNING` badge such as `MASTER load failed` when a Master file cannot be loaded. Click the badge cross to dismiss the result in SETTINGS and in the footer.
+- SETTINGS → MASTER shows the Master action result under INIT TEMPLATE: an `INFO` badge when the action succeeds, or a `WARNING` badge such as `MASTER load failed` when a Master file cannot be loaded. Click the badge cross to dismiss the result in SETTINGS and in the footer. Long MASTER results wrap in SETTINGS only, including the file name in parentheses and a long warning such as the Master read failure. The footer stays on one line. In SETTINGS, the first wrapped line lines up with the badge.
 
 ### Changed
 

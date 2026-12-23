@@ -1124,7 +1124,7 @@ The `INIT TEMPLATE` row offers `SAVE AS INIT` and `DELETE`. `SAVE AS INIT` saves
 
 The `UTILITY` row offers `LOAD`, `SAVE AS` and `INIT` — loading, drag and drop, saving and Groups are described in #link(<loading-a-master>)[section 16].
 
-The `INIT TEMPLATE` row offers `SAVE AS INIT` and `DELETE` for the Master, on the same principle as in the `PATCH` tab: the template is then used by `UTILITY` → `INIT`. After a Master action, the same result appears under `INIT TEMPLATE`: an `INFO` badge when the action succeeds, or a `WARNING` badge such as `MASTER load failed` when it fails. Click the badge cross to dismiss that result in `SETTINGS` and in the footer.
+The `INIT TEMPLATE` row offers `SAVE AS INIT` and `DELETE` for the Master, on the same principle as in the `PATCH` tab: the template is then used by `UTILITY` → `INIT`. After a Master action, the same result appears under `INIT TEMPLATE`: an `INFO` badge when the action succeeds, or a `WARNING` badge such as `MASTER load failed` when it fails. If that result is too long for one line, `SETTINGS` wraps it onto the following lines. The footer keeps the same text on one line. Click the badge cross to dismiss that result in `SETTINGS` and in the footer.
 
 == PATCH MUTATOR tab
 <patch-mutator-tab>

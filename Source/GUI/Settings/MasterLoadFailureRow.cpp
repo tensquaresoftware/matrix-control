@@ -28,6 +28,12 @@ void MasterLoadFailureRow::setUiScale(float uiScale)
     repaint();
 }
 
+void MasterLoadFailureRow::setControlHeight(int height)
+{
+    controlHeight_ = height;
+    repaint();
+}
+
 void MasterLoadFailureRow::setLabelColumnWidth(int width)
 {
     labelColumnWidth_ = width;
@@ -46,9 +52,73 @@ void MasterLoadFailureRow::setStatus(bool warning, const juce::String& message)
     repaint();
 }
 
+juce::Font MasterLoadFailureRow::messageFont() const
+{
+    if (skin_ == nullptr)
+        return juce::Font(juce::FontOptions().withHeight(12.0f * uiScale_));
+
+    return skin_->getBaseFont().withHeight(skin_->getBaseFont().getHeight() * uiScale_);
+}
+
+juce::StringArray MasterLoadFailureRow::modalLines(int messageWidth) const
+{
+    juce::StringArray logical;
+    const int paren = message_.indexOf(" (");
+    if (paren >= 0)
+    {
+        logical.add(message_.substring(0, paren));
+        logical.add(message_.substring(paren + 1));
+    }
+    else
+    {
+        logical.add(message_);
+    }
+
+    juce::StringArray lines;
+    const auto font = messageFont();
+    const float maxWidth = static_cast<float>(juce::jmax(0, messageWidth));
+
+    for (const auto& part : logical)
+    {
+        if (maxWidth <= 0.0f
+            || TSS::TextFitHelpers::measureWidth(font, part) <= maxWidth)
+        {
+            lines.add(part);
+            continue;
+        }
+
+        juce::String current;
+        for (const auto& word : juce::StringArray::fromTokens(part, " ", {}))
+        {
+            const auto candidate = current.isEmpty() ? word : current + " " + word;
+            if (TSS::TextFitHelpers::measureWidth(font, candidate) <= maxWidth)
+            {
+                current = candidate;
+                continue;
+            }
+
+            if (current.isNotEmpty())
+                lines.add(current);
+            current = word;
+        }
+
+        if (current.isNotEmpty())
+            lines.add(current);
+    }
+
+    return lines;
+}
+
+int MasterLoadFailureRow::preferredHeight(int controlHeight, int messageWidth) const
+{
+    const int lineCount = juce::jmax(1, modalLines(messageWidth).size());
+    return lineCount * controlHeight;
+}
+
 juce::Rectangle<int> MasterLoadFailureRow::badgeBounds() const
 {
-    return getLocalBounds().withWidth(juce::jmax(0, labelColumnWidth_));
+    const int height = controlHeight_ > 0 ? controlHeight_ : getHeight();
+    return getLocalBounds().withHeight(height).withWidth(juce::jmax(0, labelColumnWidth_));
 }
 
 MasterLoadFailureRow::BadgeChrome MasterLoadFailureRow::badgeChrome() const
@@ -62,12 +132,13 @@ MasterLoadFailureRow::BadgeChrome MasterLoadFailureRow::badgeChrome() const
     const auto label = juce::String(warning_
                                         ? PluginDisplayNames::FooterPanel::kSeverityWarningPrefix
                                         : PluginDisplayNames::FooterPanel::kSeverityInfoPrefix);
+    const int badgeHeight = controlHeight_ > 0 ? controlHeight_ : getHeight();
     chrome.metrics = {
-        getHeight(),
+        badgeHeight,
         TSS::stickySeveritySeparatorThickness(uiScale_),
         juce::roundToInt(juce::GlyphArrangement::getStringWidth(badgeFont, label)),
         TSS::ScaledLayout::scaledInt(4.0f, uiScale_),
-        getHeight()
+        badgeHeight
     };
     chrome.badge = TSS::stickySeverityBadgeBounds(badgeBounds(), chrome.metrics);
     chrome.close = TSS::stickySeverityCloseSquareBounds(chrome.badge, chrome.metrics);
@@ -120,15 +191,29 @@ void MasterLoadFailureRow::paint(juce::Graphics& g)
     g.setColour(badgeText);
     g.drawText(label, labelArea, juce::Justification::centred, false);
 
+    paintStatusMessage(g, severityColour, font);
+}
+
+void MasterLoadFailureRow::paintStatusMessage(juce::Graphics& g,
+                                              juce::Colour colour,
+                                              const juce::Font& font)
+{
     auto messageArea = getLocalBounds().withTrimmedLeft(labelColumnWidth_);
     g.setFont(font);
-    g.setColour(severityColour);
-    const auto fitted = TSS::TextFitHelpers::fitWithAsciiEllipsis(
-        message_,
-        font,
-        static_cast<float>(messageArea.getWidth()),
-        false);
-    g.drawText(fitted, messageArea, juce::Justification::centredLeft, false);
+    g.setColour(colour);
+
+    const int lineHeight = controlHeight_ > 0 ? controlHeight_ : getHeight();
+    const auto lines = modalLines(messageArea.getWidth());
+    int y = messageArea.getY();
+
+    for (const auto& line : lines)
+    {
+        g.drawText(line,
+                   messageArea.withY(y).withHeight(lineHeight),
+                   juce::Justification::centredLeft,
+                   false);
+        y += lineHeight;
+    }
 }
 
 void MasterLoadFailureRow::mouseUp(const juce::MouseEvent& event)

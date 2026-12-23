@@ -226,9 +226,12 @@ void SettingsPanel::layoutMasterSection(juce::Rectangle<int>& bounds, const RowL
     if (! masterLoadFailureVisible_ || masterLoadFailureRow_ == nullptr)
         return;
 
-    auto row = bounds.removeFromTop(metrics.controlHeight);
     masterLoadFailureRow_->setUiScale(uiScale_);
+    masterLoadFailureRow_->setControlHeight(metrics.controlHeight);
     masterLoadFailureRow_->setLabelColumnWidth(metrics.labelWidth);
+    const int messageWidth = juce::jmax(0, bounds.getWidth() - metrics.labelWidth);
+    auto row = bounds.removeFromTop(
+        masterLoadFailureRow_->preferredHeight(metrics.controlHeight, messageWidth));
     masterLoadFailureRow_->setBounds(row);
     masterLoadFailureRow_->setVisible(true);
 }
