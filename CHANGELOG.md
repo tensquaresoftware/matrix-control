@@ -34,6 +34,8 @@ links at the bottom of this file).
 ### Fixed
 
 - BANK LOCK writes the Matrix-1000 display decimal-point flag correctly.
+- A click keeps keyboard focus on a slider or combo, so the computer keyboard can change the value.
+- On CREAM/GREEN and CREAM/CHROMA, the keyboard-focus ring around a slider or combo is visible again.
 
 ## [1.0.0-beta.4] - 2026-12-15
 
