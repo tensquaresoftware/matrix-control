@@ -47,7 +47,7 @@ When renaming is allowed, do it as the **first tool call**, before other work.
 
 ## After rename — story-command amorce
 
-For `bmad-build` and `bmad-code-review`, follow `.cursor/rules/bmad-story-context-amorce.mdc` for the first user-facing content (`Contexte de la Story`).
+For `bmad-agent-dev`, `bmad-build` and `bmad-code-review`, follow `.cursor/rules/bmad-story-context-amorce.mdc` for the first user-facing content (`Contexte de la Story`).
 
 ---
 
@@ -62,19 +62,21 @@ These commands keep a compact ID-only title when a story ID is present:
 | Skill / command | Title |
 |---|---|
 | `bmad-code-review` | `BMad — Code Review {Story ID}` |
+| `bmad-agent-dev` | `BMad — Build {Story ID}` |
 | `bmad-build` | `BMad — Build {Story ID}` |
 
-Omit `{Story ID}` only when none can be inferred. For `bmad-build` without a story ID, fall through to format B.
+Omit `{Story ID}` only when none can be inferred. For `bmad-agent-dev` or `bmad-build` without a story ID, fall through to format B.
 
 Examples:
 
 - `/bmad-code-review 4-4` → `BMad — Code Review 4-4`
+- `/bmad-agent-dev 8-4` → `BMad — Build 8-4`
 - `/bmad-build 8-4` → `BMad — Build 8-4`
 - `/bmad-build` + story `8-4` in the message → `BMad — Build 8-4`
 
 ### B — All other BMad commands (label + short topic)
 
-Also used for `bmad-build` **only when no story ID** can be inferred.
+Also used for `bmad-agent-dev` or `bmad-build` **only when no story ID** can be inferred.
 
 Format: `BMad — {Workflow Label} : {Topic}`
 
@@ -85,6 +87,7 @@ Format: `BMad — {Workflow Label} : {Topic}`
 
 Examples:
 
+- `/bmad-agent-dev` + disabled controls look (no story ID) → `BMad — Build : Look contrôles inactifs`
 - `/bmad-build` + disabled controls look (no story ID) → `BMad — Build : Look contrôles inactifs`
 - `/bmad-correct-course` + bank unlock simplify → `BMad — Correct Course : Unlock banque`
 - `/bmad-sprint-planning` → `BMad — Sprint Planning` (no topic needed)
@@ -98,6 +101,7 @@ Examples:
 | `bmad-code-review` | Code Review |
 | `bmad-correct-course` | Correct Course |
 | `bmad-sprint-planning` | Sprint Planning |
+| `bmad-agent-dev` | Build |
 | `bmad-build` | Build |
 | `bmad-build-auto` | Build Auto |
 | `bmad-create-epics-and-stories` | Create Epics |

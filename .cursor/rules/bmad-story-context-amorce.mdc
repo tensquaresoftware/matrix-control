@@ -9,6 +9,7 @@ alwaysApply: true
 
 Applies on **first activation** of any of these skills / slash commands:
 
+- `bmad-agent-dev`
 - `bmad-build`
 - `bmad-code-review`
 

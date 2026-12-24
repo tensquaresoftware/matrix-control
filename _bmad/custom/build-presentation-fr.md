@@ -1,6 +1,6 @@
 # Build — contrat de présentation (Matrix-Control)
 
-Ce document s’applique à **toute** sortie utilisateur de `bmad-build` : clarification, plan, implémentation, **revue interne**, présentation finale.
+Ce document s’applique à **toute** sortie utilisateur de `bmad-agent-dev` (Amelia) et de `bmad-build` : clarification, plan, implémentation, **revue interne**, présentation finale.
 Il prime sur le style télégraphique des étapes internes et des sous-agents.
 
 **Barème partagé (obligatoire) :** charger et appliquer `clarity-bar-fr.md` en premier. Rien ici n’assouplit ce barème.
@@ -15,7 +15,7 @@ Il prime sur le style télégraphique des étapes internes et des sous-agents.
 - Ne jamais coller tel quel un output sous-agent ou une note interne en anglais.
 - **Distinction importante :**
   - Chat avec Guillaume → français + barème de clarté
-  - Artifacts générés (spec, code map, etc.) → anglais (`document_output_language`), sauf si Guillaume demande autrement
+  - Artifacts générés (spec, result, code map, etc.) → anglais, sauf si Guillaume demande autrement
 - Les chemins `fichier:ligne` et identifiants de code : **ligne complémentaire**, pas le cœur du message.
 
 ## Ton et clarté

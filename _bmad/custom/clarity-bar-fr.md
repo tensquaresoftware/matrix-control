@@ -3,6 +3,7 @@
 Ce document est la **référence unique** pour le chat avec Guillaume pendant :
 
 - `bmad-code-review`
+- `bmad-agent-dev` (Amelia ; y compris la revue interne et le bilan)
 - `bmad-build` (y compris la revue interne et le bilan)
 
 Il prime sur le style des sous-agents, des étapes internes et de tout jargon d’ingénierie.
@@ -151,5 +152,5 @@ Critères de choix : (1) risque utilisateur / stabilité, (2) `project-context.m
 ## Artifacts vs chat
 
 - **Chat** → français, barème ci-dessus.
-- **Fichiers générés** (story, spec, code map, Review Findings techniques) → anglais (`document_output_language`), sauf demande contraire.
+- **Fichiers générés** (story, spec, result, code map, Review Findings techniques) → anglais, sauf demande contraire.
 - Ne **jamais** coller tel quel un bloc dense d’artifact / sous-agent dans le chat : toujours reformuler au niveau « phrase-test ».

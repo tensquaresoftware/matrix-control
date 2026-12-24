@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Build — communication with Guillaume
 
-During any **build** session (`bmad-build`, or an explicit “build / fix / implement this” run that follows that workflow):
+During any **build** session (`bmad-agent-dev`, `bmad-build`, or an explicit “build / fix / implement this” run that follows that workflow):
 
 ## Amorce « Contexte de la Story »
 
@@ -33,7 +33,7 @@ The Build **review phase** has the **same** clarity requirement as `bmad-code-re
 ## Artifacts vs chat
 
 - **Chat** with Guillaume → French + clarity bar.
-- **Generated artifacts** (spec file, code map, suggested review order in the spec) → English (`document_output_language`), unless Guillaume asks otherwise.
+- **Generated artifacts** (spec file, result file, code map, suggested review order in the spec) → English, unless Guillaume asks otherwise.
 
 ## Structure for important messages
 
