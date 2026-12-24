@@ -16,7 +16,7 @@ Please **do not open a public GitHub issue** for an exploitable problem until it
 
 ## What is not a security issue
 
-These are ordinary bugs or expected beta behaviour. Please report them through [GitHub Issues](https://github.com/tensquaresoftware/matrix-control/issues) or follow the support guides in `Documentation/Users/Support/` (for example `Matrix-Control-How-to-report-a-bug.txt`):
+These are ordinary bugs or expected behaviour. Please report them through [GitHub Issues](https://github.com/tensquaresoftware/matrix-control/issues) or follow the support guides in `Documentation/Users/Support/` (for example `Matrix-Control-How-to-report-a-bug.txt`):
 
 - Gatekeeper or "unidentified developer" warnings (macOS builds are not notarized).
 - MIDI port, hardware, or DAW quirks that are not exploitable.

@@ -25,8 +25,8 @@
 
 #let manual-version = "1.1"
 // Prefer compile-fr.sh --input (CMake VERSION + PRERELEASE_SUFFIX + today).
-#let product-version = sys.inputs.at("product-version", default: "1.0.0-beta.5")
-#let revision-date = sys.inputs.at("revision-date", default: "15/12/2026")
+#let product-version = sys.inputs.at("product-version", default: "1.0.0")
+#let revision-date = sys.inputs.at("revision-date", default: "24/12/2026")
 
 // --- Spacing tokens (em = body 10pt; resolved before heading face size) -----
 // Body block weak above/below. 1.8em so para→list ink gap ≈ space-body intent:

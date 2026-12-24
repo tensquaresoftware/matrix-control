@@ -30,8 +30,6 @@ What is in this archive
 - The application and plugin(s) for your system.
 - "Matrix-Control - User Manual.pdf" (English) and
   "Matrix-Control - Manuel Utilisateur.pdf" (French).
-- "Matrix-Control - Beta Test Guide.txt" (English) and
-  "Matrix-Control - Guide de tests bêta.txt" (French): optional checklists.
 - "Oberheim Matrix-1000 - Factory Patch Names.pdf": the Matrix-1000
   factory patch names.
 - The Test-Data/ folder: ready-to-use patches and Masters (including
@@ -74,9 +72,6 @@ Contenu de cette archive
 - L'application et le ou les plugins pour votre système.
 - « Matrix-Control - Manuel Utilisateur.pdf » (français) et
   « Matrix-Control - User Manual.pdf » (anglais).
-- « Matrix-Control - Guide de tests bêta.txt » (français) et
-  « Matrix-Control - Beta Test Guide.txt » (anglais) : listes de
-  vérification facultatives.
 - « Oberheim Matrix-1000 - Factory Patch Names.pdf » : les noms des
   patches d'usine du Matrix-1000.
 - Le dossier Test-Data/ : patches et Masters prêts à l'emploi (dont des

@@ -13,6 +13,15 @@ links at the bottom of this file).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-24
+
+First stable release.
+
+### Changed
+
+- About, the user manuals, and the release notes show 1.0.0. The manuals carry revision date 24/12/2026. This release matches the public 1.0.0-beta.5 product: patch and Master editing, Patch Mutator, Computer Patches, Bank Utility, Getting Started, HELP, six skins, and Windows Standalone ASIO.
+- Release zips no longer include the beta test guides. They still include the user manuals, the factory patch names PDF, and Test-Data.
+
 ## [1.0.0-beta.5] - 2026-12-23
 
 ### Added
@@ -93,7 +102,8 @@ First public beta.
 - Windows Standalone ships without ASIO in this beta (use the system driver, WASAPI).
 - macOS builds are not notarized: clear the download quarantine flag after unzipping (see the install steps on the release page).
 
-[Unreleased]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.5...HEAD
+[Unreleased]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.5...v1.0.0
 [1.0.0-beta.5]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.4...v1.0.0-beta.5
 [1.0.0-beta.4]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.3...v1.0.0-beta.4
 [1.0.0-beta.3]: https://github.com/tensquaresoftware/matrix-control/compare/v1.0.0-beta.2...v1.0.0-beta.3

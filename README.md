@@ -2,7 +2,7 @@
 
 ![Matrix-Control GUI](./matrix-control.png)
 
-[![Status: Public Beta](https://img.shields.io/badge/Status-Public%20Beta-FFA500?style=for-the-badge)](https://github.com/tensquaresoftware/matrix-control/releases)
+[![Status: 1.0.0](https://img.shields.io/badge/Status-1.0.0-2E8B57?style=for-the-badge)](https://github.com/tensquaresoftware/matrix-control/releases)
 [![Language: C++](https://img.shields.io/badge/Language-C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)](https://github.com/tensquaresoftware/matrix-control)
 [![Framework: JUCE 9](https://img.shields.io/badge/Framework-JUCE%209-5765A4?style=for-the-badge)](https://juce.com)
 [![Formats: AU / VST3 / Standalone](https://img.shields.io/badge/Formats-AU%20%7C%20VST3%20%7C%20Standalone-2E86AB?style=for-the-badge)](https://github.com/tensquaresoftware/matrix-control)
@@ -98,7 +98,7 @@ Inspired by Native Instruments’ Absynth mutator workflow:
 
 - **Getting Started** first-run assistant (UI scale & skin → synth MIDI → optional keyboard / Standalone audio), with Settings control to rerun or suppress auto-open
 - **Contextual HELP** — hover a control or section title to see short, on-product explanations in the footer band
-- **Five skins** — BLACK/GREEN, BLACK/CHROMA, BLACK/MINIMAL, CREAM/GREEN, CREAM/MINIMAL (more may follow)
+- **Six skins** — BLACK/GREEN, BLACK/CHROMA, BLACK/MINIMAL, CREAM/GREEN, CREAM/CHROMA, CREAM/MINIMAL (more may follow)
 - **UI Scale** from 50 % to 200 % with keyboard shortcuts (no blurry global transform — layout recalculates cleanly)
 - Sticky footer messages (info / success / warning / error) and live device identity
 - Settings for MIDI & device, UI, reconciliation / unsaved policy, Master utilities, optional MIDI & APVTS logging
@@ -114,7 +114,7 @@ Each GitHub Release ships **four** platform ZIPs: Linux, Windows, **macOS-arm64*
 
 ## Current status
 
-**`1.0.0-beta.5`** — Public beta before 1.0.0 ([GitHub Releases](https://github.com/tensquaresoftware/matrix-control/releases): Program Change channel, BANK LOCK, footer HELP priority, SETTINGS MASTER load-failure warning, keyboard focus on sliders and combos, and visible focus rings on CREAM/GREEN and CREAM/CHROMA). Six shipping skins (**BLACK/GREEN**, **BLACK/CHROMA**, **BLACK/MINIMAL**, **CREAM/GREEN**, **CREAM/CHROMA**, **CREAM/MINIMAL**), Matrix-6/6R interrogation, patch/master editing, Patch Mutator, Computer Patches, Bank Utility, Getting Started, contextual HELP, and CI/CD. Standalone **JACK** on Linux; Windows Standalone offers **WASAPI** and **ASIO**. ASIO is a registered trademark of Steinberg Media Technologies GmbH. Release zips include user manuals, beta test guides, and Test-Data. Product-facing changes already on `main` but not yet tagged live under `[Unreleased]` in `CHANGELOG.md`.
+**`1.0.0`** — First stable [GitHub Release](https://github.com/tensquaresoftware/matrix-control/releases/tag/v1.0.0). Six shipping skins (**BLACK/GREEN**, **BLACK/CHROMA**, **BLACK/MINIMAL**, **CREAM/GREEN**, **CREAM/CHROMA**, **CREAM/MINIMAL**), Matrix-6/6R interrogation, patch/master editing, Patch Mutator, Computer Patches, Bank Utility, Getting Started, contextual HELP, and CI/CD. Standalone **JACK** on Linux; Windows Standalone offers **WASAPI** and **ASIO**. ASIO is a registered trademark of Steinberg Media Technologies GmbH. Release zips include user manuals and Test-Data. Product-facing changes already on `main` but not yet tagged live under `[Unreleased]` in `CHANGELOG.md`.
 
 User manuals: Typst FR/EN under `Documentation/Users/Manuals/Source/` — see `Documentation/Users/Manuals/README.md`.
 

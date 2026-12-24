@@ -226,8 +226,6 @@ def _make_docs_project(root: Path, *, skip: str | None = None) -> Path:
 
 
 EXPECTED_DOC_ARCNAMES = (
-    "Matrix-Control - Guide de tests bêta.txt",
-    "Matrix-Control - Beta Test Guide.txt",
     "Matrix-Control - Manuel Utilisateur.pdf",
     "Matrix-Control - User Manual.pdf",
     "Oberheim Matrix-1000 - Factory Patch Names.pdf",
@@ -356,6 +354,10 @@ def test_pack_platform_includes_docs_and_test_data(prepare_release, tmp_path):
     assert not any(name.endswith(".template.txt") for name in names)
     # Source file names must not leak into the archive root.
     assert "Matrix-Control-Guide-de-tests-beta.txt" not in names
+    assert "Matrix-Control - Checklist.txt" not in names
+    assert "Matrix-Control - Liste de vérification.txt" not in names
+    assert "Matrix-Control - Beta Test Guide.txt" not in names
+    assert "Matrix-Control - Guide de tests bêta.txt" not in names
 
 
 @pytest.mark.parametrize(
@@ -479,7 +481,7 @@ def test_templates_mention_zip_docs(prepare_release):
     assert "Test-Data/" in notes
     assert "Oberheim" in notes
     assert "manuals" in notes.lower()
-    assert "checklists" in notes.lower()
+    assert "checklists" not in notes.lower()
 
 
 SAMPLE_CHANGELOG = """\
@@ -625,7 +627,7 @@ def test_write_release_notes_injects_changelog_section(prepare_release, tmp_path
     assert "Test-Data/" in notes
     assert "Oberheim" in notes
     assert "manuals" in notes.lower()
-    assert "checklists" in notes.lower()
+    assert "checklists" not in notes.lower()
 
 
 def test_write_release_notes_fails_without_section_and_writes_nothing(
