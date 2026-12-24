@@ -2,7 +2,7 @@
 
 Each platform zip includes a short bilingual `README.txt`.
 
-Every platform zip also includes the user manuals (English and French PDFs), optional checklists (English and French), the Oberheim Matrix-1000 factory patch names PDF, and a `Test-Data/` folder with sample patches and Masters.
+Every platform zip also includes the user manuals (English and French PDFs), the Oberheim Matrix-1000 factory patch names PDF, and a `Test-Data/` folder with sample patches and Masters.
 
 Download the zip for your platform below. Verify checksums with `SHA256SUMS.txt`.
 

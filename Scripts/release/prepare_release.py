@@ -51,14 +51,6 @@ MACOS_REQUIRED_ARCHES = ("arm64", "x86_64")
 # Renaming happens at ZIP write time only; tracked sources keep their names.
 RELEASE_DOCS: tuple[tuple[str, str], ...] = (
     (
-        "Documentation/Users/Beta/Matrix-Control-Guide-de-tests-beta.txt",
-        "Matrix-Control - Guide de tests bêta.txt",
-    ),
-    (
-        "Documentation/Users/Beta/Matrix-Control-Beta-Test-Guide.txt",
-        "Matrix-Control - Beta Test Guide.txt",
-    ),
-    (
         "Documentation/Users/Manuals/PDF/Matrix-Control-Manuel-Utilisateur.pdf",
         "Matrix-Control - Manuel Utilisateur.pdf",
     ),

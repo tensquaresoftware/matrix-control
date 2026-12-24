@@ -5,20 +5,15 @@ Organisation : Ten Square Software
 Auteur : Guillaume DUPONT
 Email : tensquaresoftware@gmail.com
 Produit : Matrix-Control
-Version du document : 1.0
-Date de révision : 23/11/2026
+Version du document : 1.1
+Date de révision : 24/12/2026
 
 --------------------------------------------------------------------------------
 À QUOI SERT CE DOCUMENT ?
 --------------------------------------------------------------------------------
 
 Ce texte sert pour la vie courante du produit : un bug, un comportement
-étrange ou une question précise, hors session de tests bêta structurée.
-
-Pendant une campagne de tests bêta, préférez le guide de tests rempli
-(Matrix-Control-Guide-de-tests-beta.txt) : il contient déjà la fiche de
-session, les cases cochées et les notes. Joignez simplement ce fichier
-par email (voir la section « Envoyer vos résultats » du guide).
+étrange ou une question précise.
 
 --------------------------------------------------------------------------------
 COMMENT CONTACTER LE DÉVELOPPEUR ?
